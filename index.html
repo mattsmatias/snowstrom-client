@@ -1336,7 +1336,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
  let SRV=null;
  function checkSrv(){if(!navigator.onLine){SRV=false;return;}const c=new AbortController(),to=setTimeout(()=>c.abort(),6000);
   fetch('status.json?t='+Date.now(),{cache:'no-store',signal:c.signal}).then(r=>r.ok?r.json():{open:false}).then(j=>{SRV=!!(j&&j.open);}).catch(()=>{SRV=false;}).finally(()=>clearTimeout(to));}
- checkSrv();setInterval(()=>{if(SRV===false)checkSrv();},8000);window.addEventListener('online',checkSrv);
+ setInterval(()=>{const N=window.SNET;if(!navigator.onLine){SRV=false;return;}if(!N)return;if(N.welcomed||N.authed||N.on)SRV=true;else if(N.tries>=2||(N.kicked&&N.kicked.why==='maint'))SRV=false;else if(SRV!==true)SRV=null;},250);
  const CLOSED={en:'Server is closed – try again later',fi:'Palvelin on suljettu – yritä myöhemmin uudelleen'};
  const STEPS={en:['Connecting to server…','Loading settings…','Loading assets…','Starting client…'],fi:['Yhdistetään palvelimeen…','Ladataan asetuksia…','Ladataan pelin tiedostoja…','Käynnistetään peliä…']};
  const lang=()=>{try{return localStorage.getItem('snowstorm.lang')==='fi'?'fi':'en';}catch(e){return 'en';}};
