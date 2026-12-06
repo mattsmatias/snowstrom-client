@@ -1250,6 +1250,57 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
 @media (max-width:760px){.redobj{width:auto}.redlib{grid-template-columns:repeat(4,1fr)}.redsel{top:auto;bottom:34px;right:6px;width:200px}}
 /*ROOMCSS-END*/
 </style>
+<style id="desktopCss">/* ===== Desktop layout: only on big screens (PC / laptop / big tablet landscape). Phones keep their layout untouched. ===== */
+@media (min-width:1000px) and (min-height:620px){
+ /* --- log-in page: picture on the left, form on the right --- */
+ #auth{background:linear-gradient(#a1ceff,#ecf4ff)}
+ #auth.on{display:flex;align-items:center;justify-content:center;min-height:100%;padding:32px}
+ #auth .acard{max-width:960px;width:100%;display:grid;grid-template-columns:1.15fr 1fr;column-gap:0;border-radius:18px;box-shadow:0 10px 40px rgba(20,50,100,.22)}
+ #auth .acard>*{grid-column:2}
+ #auth .acard>.abanner{grid-column:1;grid-row:1 / span 6;position:relative;display:flex;flex-direction:column;background:linear-gradient(#bfdcff,#eaf3ff);min-height:100%}
+ #auth .abanner img:first-child{aspect-ratio:2/1}
+ #auth .abanner::after{content:'';flex:1;min-height:260px;background:url(arena3.png) center 30%/118% auto no-repeat}
+ #auth .abanner .abeta{top:calc(50% - 10px);bottom:auto;right:14px}
+ #auth .alang{top:14px;right:14px}
+ #auth .aform{padding:62px 34px 0}
+ #auth .anote,#auth .ahelpbtn,#auth .alinks2{margin-left:auto;margin-right:auto;max-width:400px}
+ #auth .alinks2{padding-bottom:22px}
+
+ /* --- lobby: a compact dock instead of the full-width phone bar --- */
+ .nav{left:50%!important;right:auto!important;bottom:14px!important;transform:translateX(-50%);width:min(620px,64vw)!important;padding:6px!important;border:3px solid #0d1318!important;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ .nav button{height:62px!important;font-size:14px!important}
+ .nav button img{height:calc(32px*var(--k,1))!important;margin:calc(16px*(1 - var(--k,1))) 0!important}
+ .chatbar{bottom:98px!important;max-width:540px!important}
+ .ghint{bottom:156px!important}
+
+ /* --- menu panels: wide windows with room for two columns --- */
+ .panel{max-width:900px!important;top:70px!important;bottom:auto!important;height:-webkit-fit-content!important;height:fit-content!important;max-height:calc(100% - 170px)!important}
+ .panel:has(.nlist){bottom:100px!important;height:auto!important;max-height:none!important}   /* news: list + story need the full height */
+ /* Heroes (wardrobe): hero list on the left, the big preview on the right */
+ .panel:has(.cgrid)>.pbody{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:14px}
+ .panel:has(.cgrid) .cgrid{grid-template-columns:repeat(4,1fr)}
+ .panel:has(.cgrid) .kbox{zoom:1.3}
+ /* Collection: two columns of rows */
+ .panel .slist{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+ .panel .slist>.srow{width:auto!important;margin:0!important}
+ .panel .ctabs{width:430px;max-width:none;margin-left:auto;margin-right:auto;box-sizing:border-box}
+ .panel .ctabs button{flex:1 1 0}
+ /* Ranks: podium on the left, the list on the right */
+ .panel .lbwrap{display:grid!important;grid-template-columns:1fr 1fr;column-gap:22px;align-content:start}
+ .panel .lbwrap>.lbseg{grid-column:1;grid-row:1;justify-self:center}
+ .panel .lbwrap>.lbbar{grid-column:1;grid-row:2}
+ .panel .lbwrap>.pod2wrap{grid-column:1;grid-row:3 / span 3;zoom:1.25}
+ .panel .lbwrap>.lbhead{grid-column:2;grid-row:1}
+ .panel .lbwrap>.lblist2{grid-column:2;grid-row:2 / span 2;max-height:none}
+ .panel .lbwrap>.lbsep{grid-column:2;grid-row:4}
+ .panel .lbwrap>.mine{grid-column:2;grid-row:5}
+ /* News: the list and the open story side by side */
+ .panel .nlist{right:56%}
+ .panel .nlist.away{transform:none;opacity:1;pointer-events:auto}
+ .panel .ndetail{left:44%;transform:none;border-left:3px solid #c9d6e0}
+ .panel .ndetail .bbtn.img{display:none}
+}
+</style>
 </head>
 <body>
 <div id="ssLoad" aria-live="polite"><div class="ssl-box">
@@ -5168,6 +5219,32 @@ cv.addEventListener('pointermove',e=>{if(!FMOVE||!lobbyActive())return;if(e.poin
 
 window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,cocoaTap,hWP,startGame2:null,onMatchConfirmed,get DOORS(){return DOORS;},get DOORSEQ(){return DOORSEQ;},pollUpdate,UPD,updTick,setZoom,get ZOOM(){return ZOOM;},mentionsMe,botAnswerTags,goAfk,isAfkMsg,showUnlock,checkUnlocks,chatCheck,sendChat,skinFx,queueMatch,get MMQ(){return MMQ;},sendChat,hooks,WATER,drawWater,LOBBY,hallPath,hWP,l2s,s2l,lobbyTap,get G(){return G;},get SAVE(){return SAVE;},findPath,tileAt,walkP,throwClear,cmdMove,cmdThrow,cmdPick,startGame,newMatch,endMatch,onTap,w2s,cam,
  sim(sec,step=1/60){for(let t=0;t<sec;t+=step)update(step);},reload(){SESSION=(()=>{try{return JSON.parse(LS.get('snowstorm.session'));}catch(e){return null;}})();SAVE=loadSave();}};
+</script>
+<script>// Desktop extras: keyboard shortcuts and the news story shown next to the list.
+(function(){
+ const desk=window.matchMedia('(min-width:1000px) and (min-height:620px)');
+ const typingIn=t=>t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+ const shown=el=>el&&el.offsetParent!==null;
+ // Enter: start chatting · Esc: close the open window · 1-5: Lobby / Heroes / Collection / Ranks / News
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;
+  if(e.key==='Escape'){
+   if(typingIn(t)){t.blur();return;}
+   const x=document.querySelector('#panel .xbtn');if(shown(x)){x.click();e.preventDefault();return;}
+   return;
+  }
+  if(typingIn(t))return;
+  if(e.key==='Enter'){const ci=document.getElementById('chatIn');if(shown(ci)){e.preventDefault();ci.focus();}return;}
+  const tabs=['aula','hahmot','skinit','ranks','news'],i='12345'.indexOf(e.key);
+  if(i>=0){const b=document.querySelector(`[data-tab=${tabs[i]}]`);if(shown(b)){b.click();e.preventDefault();}}
+ });
+ // on a big screen the news window has room for the story: open the newest one right away
+ document.addEventListener('click',e=>{
+  if(!desk.matches||!e.target.closest('[data-tab=news]'))return;
+  setTimeout(()=>{try{if(typeof NEWS!=='undefined'&&NEWS.length&&!NEWS_OPEN)openNews(NEWS[0].id);}catch(_){}},60);
+ });
+})();
 </script>
 </body>
 </html>
