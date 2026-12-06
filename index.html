@@ -5274,7 +5274,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
   chat_slow:['Hidasta vähän!','Slow down!'],mod_ok:['🛡️ Olet nyt modi.','🛡️ You are now a moderator.'],mod_bad:['Väärä modiavain.','Wrong mod key.'],
   mod_off:['Palvelimella ei ole modiavainta (MOD_KEY puuttuu Fly.io:sta).','The server has no mod key set (MOD_KEY missing on Fly.io).'],
-  done:['Tehty.','Done.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
+  done:['Tehty.','Done.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
   room_locked:['Moderaattori on mykistänyt huoneen hetkeksi.','A moderator has muted the room for a moment.']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
@@ -5295,6 +5295,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
 
  function onMsg(m){
+  if(N.ext&&N.ext(m))return;   // online matches (netmatch.js)
   switch(m.h){
    case 'welcome':{const S=(typeof SESSION!=='undefined'&&SESSION)||null;let mk;try{mk=localStorage.getItem('snowstorm.modkey')||undefined;}catch(e){}
     send({h:'login_guest',name:(S&&!S.guest&&S.name)||undefined,char:SAVE.char,skin:SAVE.skin[SAVE.char],modKey:mk});break;}
@@ -5548,6 +5549,134 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    r.e.out=Math.max(0,Math.min(1,(r.y-TOP)/(rowH*1.2)));   // fades out as it reaches the top
    drawBubble(r.e,l2s(r.wx,0)[0],r.y,r.row===0);}
  };
+})();
+</script>
+<script>// ===== Online matches: queue on the server, play the server's match =====
+// The server runs the only real copy of the match (positions, snowballs, hits, knockouts, clock, score).
+// This screen sends what my player wants to do and draws the server's snapshots (15 per second) smoothly:
+// other players glide between snapshots, my own walk starts at once (prediction) and is corrected if the server disagrees.
+(function(){
+ const N=window.SNET;if(!N)return;
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const S_NAMES=['idle','walk','throw','pick','down'];
+ const M=window.NETM={id:null,snap:null,snapAt:0,prev:null,prevAt:0,balls:new Map()};
+
+ // ---------- queue: the same window as before, filled by the server ----------
+ function mySlot(){const S=(typeof SESSION!=='undefined'&&SESSION)||null;return{t:0,ch:SAVE.char,skin:SAVE.skin[SAVE.char],name:N.myName||((S&&!S.guest)?S.name:tl('You')),me:true,in:true};}
+ window.queueMatch=function(mode){
+  if(MMQ||!N.on)return;const n=mode==='5v5'?5:3;
+  MMQ={net:true,N:n,mode:n===5?'5v5':'3v3',slots:[mySlot(),...Array.from({length:n*2-1},()=>({in:false}))],done:false,t0:performance.now(),mates:[],foes:[]};
+  const w=document.createElement('div');w.id='mmq';w.className='mmq';document.body.appendChild(w);
+  mmqRender();N.send({h:'q_join',mode:MMQ.mode});};
+ const MC=window.mmqCancel;
+ window.mmqCancel=function(){if(MMQ&&MMQ.net){N.send({h:'q_leave'});mmqClose();return;}return MC.apply(this,arguments);};
+ function onQueue(m){const q=MMQ;if(!q||!q.net||m.mode!==q.mode)return;
+  if(m.startIn<0){mmqClose();return;}
+  const me=N.you,others=m.players.filter(p=>p.id!==me);
+  q.slots=[mySlot(),...others.map(p=>({in:true,ch:p.ch,skin:p.skin,name:p.name})),...Array.from({length:Math.max(0,q.N*2-1-others.length)},()=>({in:false}))];
+  q._shown=q.slots.map(()=>null);mmqRender();}
+
+ // ---------- match start ----------
+ function onStart(m){
+  const q=MMQ;if(q&&q.net){q.slots=m.slots.map(s=>({in:true,ch:s.ch,skin:s.skin,name:s.name,me:s.uid===N.you}));q._shown=q.slots.map(()=>null);q.done=true;mmqRender();}
+  M.id=m.id;M.snap=null;M.prev=null;M.balls.clear();N.inMatch=m.id;M.starting=true;
+  setTimeout(()=>{mmqClose();
+   onMatchConfirmed({id:'net-'+m.id,mode:m.mode,players:[LOBBY.me],onArena:()=>startNet(m)});},700);}
+ function startNet(m){
+  M.starting=false;if(M.id!==m.id)return;
+  const mates=[],foes=[];for(const s of m.slots)(s.team===0?mates:foes)[s.slot]=s.ch;
+  const keep=SAVE.arena;SAVE.arena=m.arena;startGame({mates,foes,size:m.size});SAVE.arena=keep;
+  if(!G)return;
+  if(G.boost){SAVE.ballBoost=(SAVE.ballBoost||0)+1;persist();G.boost=false;}   // pouches are not used online yet: give it back
+  G.net={id:m.id};G.bots=false;G.time=m.time;
+  for(const c of G.chars){const s=m.slots.find(x=>x.team===c.team&&x.slot===c.slot);if(!s)continue;
+   c.ch=s.ch;c.skin=s.skin;c.name=s.name;c.uid=s.uid;c.isPlayer=c.team===m.you.team&&c.slot===m.you.slot;c.maxB=MAX_BALLS;c.balls=MAX_BALLS;}
+  G.player=G.chars.find(c=>c.isPlayer)||G.chars[0];cam.x=G.player.x;cam.y=G.player.y;
+  if(M.snap)apply(M.snap,true);}
+
+ // ---------- snapshots ----------
+ function onSnap(m){if(m.id!==M.id)return;M.prev=M.snap;M.prevAt=M.snapAt;M.snap=m;M.snapAt=performance.now();
+  if(G&&G.net&&G.net.id===m.id&&!G.over)apply(m,false);}
+ function apply(m,first){
+  G.score=m.sc;G.srvTime=m.time;G.srvCd=m.cd;
+  for(const a of m.c){const c=G.chars.find(x=>x.id===a[0]);if(!c)continue;
+   const was=c.alive;
+   c.tx=a[1];c.ty=a[2];c.sState=S_NAMES[a[3]]||'idle';c.sDir=a[4];c.sFace=a[5];c.hp=a[6];c.balls=a[7];c.alive=!!a[8];c.sT=a[9];
+   c.flash=Math.max(c.flash||0,a[10]);c.inv=a[11];c.hitT=a[12];c.upT=a[13];c.maxB=a[14];c.sMoving=!!a[15];
+   if(first||Math.hypot(c.x-c.tx,c.y-c.ty)>140||(!was&&c.alive)){c.x=c.tx;c.y=c.ty;c.path=[];}   // respawn or big jump: no gliding across the map
+   if(!c.alive){c.path=[];c.state='down';c.t=a[9];}
+   if(c.isPlayer&&was&&!c.alive){G.my.downs=(G.my.downs||0)+1;toast('You are out! Back at your flag in 3 s');}
+   if(c.isPlayer&&!was&&c.alive&&!first)toast('Back in the game!');}
+  // snowballs: new ones appear, gone ones are removed (their puff comes as an event)
+  const seen=new Set();
+  for(const b of m.b){seen.add(b[0]);let o=M.balls.get(b[0]);
+   if(!o){const ow=G.chars.find(x=>x.id===b[1]);o={id:G.net.id+':b'+b[0],owner:ow,team:b[2],x:b[3],y:b[4],sx:b[3],sy:b[4],dx:b[5],dy:b[6],dist:b[7],range:b[8],h0:36,trail:[],dead:false,result:null};M.balls.set(b[0],o);}
+   else{o.x=b[3];o.y=b[4];o.dist=b[7];}}
+  for(const [k] of M.balls)if(!seen.has(k))M.balls.delete(k);
+  G.balls=[...M.balls.values()];
+  for(const e of m.ev||[])event(e);}
+ function event(e){const me=G.player;
+  if(e[0]==='puff')puff(e[1],e[2],e[3],e[4]||undefined);
+  else if(e[0]==='hit'||e[0]==='ko'){const v=G.chars.find(x=>x.id===e[1]);if(v)v.flash=0.18;
+   if(e[2]===me.id){G.my.hits++;G.stats.hits++;if(e[0]==='ko'){G.my.kos++;if(!G.firstKoDone)G.my.firstKo=true;}}
+   if(e[1]===me.id)G.my.taken=(G.my.taken||0)+1;
+   if(e[0]==='ko')G.firstKoDone=true;}
+  else if(e[0]==='pick'&&e[1]===me.id){toast('+1 snowball ('+me.balls+'/'+me.maxB+')');}}
+
+ // ---------- every frame: glide everyone to where the server has them ----------
+ const UP=window.update;
+ window.update=function(dt){if(G&&G.net&&!G.over)return step(dt);return UP.apply(this,arguments);};
+ function step(dt){const m=M.snap;if(!m){updateFx(dt);return;}
+  const age=Math.min(0.25,(performance.now()-M.snapAt)/1000);
+  G.countdown=Math.max(0,m.cd-age);G.time=Math.max(0,m.time-(G.countdown>0?0:age));
+  if(G.countdown>0)bigText(G.countdown>2.2?'':G.countdown>1.2?'READY…':'SNOWBALL FIGHT!');else if(G._cdShown!==false){bigText('');G._cdShown=false;}
+  for(const c of G.chars){if(c.tx==null)continue;
+   if(!c.alive){c.t=(c.t||0)+dt;continue;}
+   const mine=c.isPlayer;
+   if(mine&&c.path&&c.path.length&&c.sState!=='throw'&&c.sState!=='pick'){   // my own walk: start at once, the server follows
+    let move=WALK_SPEED*dt;while(move>0&&c.path.length){const[wx,wy]=c.path[0],dx=wx-c.x,dy=wy-c.y,d=Math.hypot(dx,dy);
+     if(d<=move){c.x=wx;c.y=wy;c.path.shift();move-=d;}else{c.x+=dx/d*move;c.y+=dy/d*move;c.dir=dirFromVec(dx,dy);if(Math.abs(dx)>0.3)c.faceX=dx>0?1:-1;move=0;}}
+    c.state='walk';c.walkT=(c.walkT||0)+dt;
+    if(Math.hypot(c.x-c.tx,c.y-c.ty)>56){c.x+=(c.tx-c.x)*0.3;c.y+=(c.ty-c.y)*0.3;}}
+   else{
+    // extrapolate a little along the server's movement, then ease there
+    let tx=c.tx,ty=c.ty;if(c.sMoving&&c.px!=null){const k=Math.min(1,age/0.067);tx+=(c.tx-c.px)*k;ty+=(c.ty-c.py)*k;}
+    const dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy),f=Math.min(1,dt*14);c.x+=dx*f;c.y+=dy*f;
+    if(c.sState==='walk'&&d>0.4){c.state='walk';c.walkT=(c.walkT||0)+dt;c.dir=c.sDir;c.faceX=c.sFace;}
+    else{c.state=c.sState;c.dir=c.sDir;c.faceX=c.sFace;c.t=c.sT+age;}
+    if(mine)c.path=[];}
+   // footprints like before
+   const md=Math.hypot(c.x-(c.lpx??c.x),c.y-(c.lpy??c.y));c.lpx=c.x;c.lpy=c.y;
+   if(c.state==='walk'){c.stepD=(c.stepD||0)+md;if(c.stepD>=PRINT_STEP){c.stepD-=PRINT_STEP;c.side=-(c.side||1);const v=DIRV[c.dir]||[1,0],px=c.x-v[1]*3.6*c.side,py=c.y+v[0]*2.6*c.side;if(tileAt(px,py)===0){G.prints.push({x:px,y:py,t:0});if(G.prints.length>240)G.prints.shift();}}}}
+  // remember where each one was at the last snapshot, for the extrapolation
+  if(M._pk!==M.snapAt){M._pk=M.snapAt;for(const c of G.chars){c.px=c._lt?c._lt[0]:c.tx;c.py=c._lt?c._lt[1]:c.ty;c._lt=[c.tx,c.ty];}}
+  for(const b of G.balls){if(b.dist<b.range){const st=Math.min(BALL_SPEED*dt,b.range-b.dist);b.x+=b.dx*st;b.y+=b.dy*st;b.dist+=st;}b.trail.push([b.x,b.y,ballH(b)]);if(b.trail.length>9)b.trail.shift();}
+  updateFx(dt);if(G.marker){G.marker.t+=dt;if(G.marker.t>0.7)G.marker=null;}}
+
+ // ---------- my player: requests go to the server ----------
+ const CM=window.cmdMove,CT=window.cmdThrow,CP=window.cmdPick;
+ const live=c=>G&&G.net&&!G.over&&c===G.player;
+ window.cmdMove=function(c,tx,ty){if(!live(c))return CM.apply(this,arguments);if(!c.alive||G.countdown>0)return false;
+  const st=c.state;c.state=c.sState==='throw'||c.sState==='pick'?'idle':c.state;const g=CM.call(this,c,tx,ty);if(c.sState==='throw'||c.sState==='pick'){c.state=st;}
+  N.send({h:'bi',a:'move',x:Math.round(tx),y:Math.round(ty)});return g;};
+ window.cmdThrow=function(c,tx,ty){if(!live(c))return CT.apply(this,arguments);
+  if(!c.alive||G.countdown>0||c.sState==='throw'||c.sState==='pick')return 'busy';if(c.balls<=0)return 'empty';
+  c.path=[];c.dir=dirFromVec(tx-c.x,ty-c.y);c.faceX=tx>=c.x?1:-1;G.stats.throws++;G.my.throws=(G.my.throws||0)+1;
+  N.send({h:'bi',a:'throw',x:Math.round(tx),y:Math.round(ty)});return 'ok';};
+ window.cmdPick=function(c){if(!live(c))return CP.apply(this,arguments);
+  if(!c.alive||G.countdown>0||c.sState==='throw'||c.sState==='pick')return 'busy';if(c.balls>=c.maxB)return 'full';if(tileAt(c.x,c.y)!==0)return 'nosnow';
+  c.path=[];N.send({h:'bi',a:'pick'});return 'ok';};
+
+ // ---------- end: the server's score decides ----------
+ function onEnd(m){if(!G||!G.net||G.net.id!==m.id){N.inMatch=null;return;}
+  G.score=m.sc;G.time=0;for(const c of G.chars){if(c.tx!=null){c.x=c.tx;c.y=c.ty;}c.path=[];}
+  G.balls=[];M.balls.clear();bigText('');endMatch();}
+
+ // back in the lobby (results closed, quit): the server puts me back in the lobby room
+ setInterval(()=>{if(N.inMatch&&!M.starting&&(!G||!G.net||G.net.id!==N.inMatch)){N.inMatch=null;M.id=null;
+  const me=LOBBY.me;N.send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});}},400);
+
+ N.ext=function(m){switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;};
 })();
 </script>
 <script>// ===== Automatic update: every push to GitHub reaches all open games =====
