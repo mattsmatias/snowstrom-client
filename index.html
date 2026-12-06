@@ -4587,7 +4587,7 @@ function renderLobby(){
   if(c.say){const nw=c._logged!==c.say||(c.sayT||0)>(c._prevT||0)+0.2;c._prevT=c.sayT||0;if(nw){c._logged=c.say;MODCHAT.push({n:c.me&&c.name==='You'?(LANG==='fi'?'Sinä':'You'):c.name,me:!!c.me,t:String(c.say),at:Date.now()});if(MODCHAT.length>200)MODCHAT.shift();}}
   if(!mu)drawEmo(c,now);
   if(c.say&&!mu){const out=c.sayT<0.3?Math.max(0,c.sayT/0.3):1;BUBQ.push({e:{c,say:c.say,bold:!!c.sayBold,born:c.saidAt||now,out},sx,sy:sy+(shown?-10:16)});}
-  else if(!mu&&(c._held||(c.me&&c.typing&&now-(c.typeKey||c.typing)<12000&&meTyping())))drawTyping(c,now,sx,sy+(shown?-10:16));else c._tb=null;}
+  else if(!mu&&(c._held||(c.net&&c.typing&&now-c.typing<15000)||(c.me&&c.typing&&now-(c.typeKey||c.typing)<12000&&meTyping())))drawTyping(c,now,sx,sy+(shown?-10:16));else c._tb=null;}
  placeBubbles();
  }finally{for(const c of all)c.y=c._ly;BUBQ.length=0;}
 }
@@ -5287,6 +5287,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // what others see on a player besides walking: worn effect, afk, cocoa cup
  function applySt(o,s){if('efx' in s)o.efx=s.efx||null;
   if('afk' in s){if(s.afk&&!o.afk)goAfk(o);else if(!s.afk&&o.afk)o.afk=null;}
+  if('dir' in s&&!(o.path&&o.path.length)){o.dir=s.dir;if(s.fx)o.faceX=s.fx;}
   if('cocoa' in s){if(s.cocoa&&!(o.cocoa&&o.cocoa.until>Date.now()))o.cocoa={until:Date.now()+3600e3,got:performance.now(),sip:performance.now()+4000+Math.random()*3000};else if(!s.cocoa)o.cocoa=null;}}
  function dropPlayer(id){const o=N.players.get(id);if(!o)return;N.players.delete(id);const i=LOBBY.others.indexOf(o);if(i>=0)LOBBY.others.splice(i,1);}
  function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
@@ -5302,10 +5303,14 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
     // the real lobby replaces the bots
     LOBBY.others=[];N.players.clear();
     for(const p of m.players)if(p.id!==N.you)addPlayer(p);
+    // furni stand where the server says; after a server start the first moderator's own layout restores it
+    {const L=m.layout||{},mine=(typeof SAVE!=='undefined'&&SAVE.lobbyLayoutV===3&&SAVE.lobbyLayout)||{};
+     if(!Object.keys(L).length&&Object.keys(mine).length&&N.mod)send({h:'layout',L:mine});else applyLayout(L);}
     N.sentDest=null;N.sentLook='';N.sentSt='';
     netBadge();break;}
    case 'player_in':{addPlayer(m.p);const o=N.players.get(m.p.id);if(o)o.enter={t:0};netBadge();break;}
    case 'st':{const o=N.players.get(m.id);if(o)applySt(o,m.s||{});break;}
+   case 'layout':applyLayout(m.L||{});break;
    case 'player_out':dropPlayer(m.id);netBadge();break;
    case 'moved':{const o=N.players.get(m.id);if(!o)break;
     // small differences: keep walking from where we are; big ones: jump to the server's place
@@ -5362,6 +5367,19 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  }
  N.gate=gate;setInterval(gate,250);
 
+ // ---- shared furni layout ----
+ function applyLayout(L){
+  try{if(typeof furniEnsure==='function')furniEnsure();if(typeof FURNI==='undefined'||!FURNI.length)return;
+   for(const f of FURNI){if(typeof FMOVE!=='undefined'&&FMOVE&&FMOVE.f===f)continue;const s=L[f.id],r4=R4(f.type);
+    if(s&&s.h){if(!fHidden(f))fSetHidden(f,true);continue;}
+    if(fHidden(f))fSetHidden(f,false);
+    const[x,y]=s?[s.x,s.y]:f.home;fSet(f,x,y);fSetFlip(f,r4?false:!!(s&&s.f));if(r4)r4.rot=s&&s.r!=null?s.r%4:0;}
+   furniBlocks();SAVE.lobbyLayout=L;SAVE.lobbyLayoutV=3;if(typeof fInvBtn==='function')fInvBtn();
+  }catch(e){console.warn('[net] layout',e);}}
+ N.applyLayout=applyLayout;
+ const FS=window.furniSave;
+ if(FS)window.furniSave=function(){const r=FS.apply(this,arguments);if(N.on)send({h:'layout',L:SAVE.lobbyLayout||{}});return r;};
+
  // every frame after the lobby update: tell the server where I go, if I'm typing, and my hero
  function netTick(){
   if(!LOBBY.me)return;
@@ -5379,7 +5397,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(!last)N.sentDest=null;
   const ty=!!me.typing;if(ty!==N.sentTyping){N.sentTyping=ty;send({h:'typing',on:ty});}
   const look=me.ch+':'+me.skin;if(look!==N.sentLook){if(N.sentLook)send({h:'look',char:me.ch,skin:me.skin});N.sentLook=look;}
-  {const st={efx:(typeof SAVE!=='undefined'&&SAVE.fxOn)||null,afk:!!me.afk,cocoa:!!(me.cocoa&&me.cocoa.until>Date.now())},k=JSON.stringify(st);if(k!==N.sentSt){N.sentSt=k;send({h:'st',s:st});}}
+  if(!(me.path&&me.path.length)){N.idleDir=me.dir|0;N.idleFx=me.faceX<0?-1:1;}
+  {const st={efx:(typeof SAVE!=='undefined'&&SAVE.fxOn)||null,afk:!!me.afk,cocoa:!!(me.cocoa&&me.cocoa.until>Date.now()),dir:N.idleDir|0,fx:N.idleFx||1},k=JSON.stringify(st);if(k!==N.sentSt){N.sentSt=k;send({h:'st',s:st});}}
   const now=performance.now();if(now-N.pingT>10000){N.pingT=now;send({h:'ping',t:now});}
  }
 
