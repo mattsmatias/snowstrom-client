@@ -2778,12 +2778,12 @@ const PRIZES=[10,6,3];
 function trend(e){if(e.me)return '';const h=hash32(e.name+weekKey()+'t')%5;return h<2?'<i class="tr up">▲</i>':h<3?'<i class="tr dn">▼</i>':'<i class="tr eq">–</i>';}
 function lbRow(e,i){return `<button class="lbrow${e.me?' me':''}${e.rank<=3?' r'+e.rank:''}" data-lbp="${esc(e.name)}" style="animation-delay:${Math.min(i,12)*35}ms"><span class="lbr">${e.rank}</span><img src="${pimg(e.ch,e.skin)}" alt=""><span class="lbn">${esc(e.name)}${e.me?` <i>${tl('You')}</i>`:''}</span><span class="lbp">${e.pts.toLocaleString('fi-FI')}${trend(e)}</span></button>`;}
 function lbProfile(e,tab=LB_TAB,where=''){
- const me=e.me,h=hash32(e.name+'p');
- const st=me?{m:SAVE.matches,w:Object.values(SAVE.wins).reduce((a,b)=>a+b,0),c:SAVE.crowns,best:SAVE.best||0}:{m:20+h%180,w:8+h%90,c:h%40,best:180+h%260};
+ const me=e.me,h=hash32(e.name+'p'),pub=!me&&window.pubData?pubData(e.name):null,net=!me&&window.SNET&&SNET.authed;
+ const st=me?{m:SAVE.matches,w:Object.values(SAVE.wins).reduce((a,b)=>a+b,0),c:SAVE.crowns,best:SAVE.best||0}:pub?{m:pub.matches,w:pub.wins,c:0,best:pub.best}:net?{m:'–',w:'–',c:0,best:'–'}:{m:20+h%180,w:8+h%90,c:h%40,best:180+h%260};if(pub&&e.pts==null)e.pts=pub.week;
  return `<div class="lbpro" id="lbPro"><div class="lbpcard"><button class="xbtn" data-act="lbproclose" aria-label="Close"><img src="ui/x.png" alt=""></button>
  <div class="lbphead" style="--c1:#bfe6f5;--c2:#3d8fc0"><img src="${pimg(e.ch,e.skin)}" alt=""></div>
- <b class="lbpname">${esc(e.name)}${(()=>{const f=me?(bdg().sel&&badgeEarned(bdg().sel)?bdg().sel:null):botBadges(e.name).fav;return f?`<img class="lbpfav" src="${bIcon(BADGE_BY[f])}" alt="" title="${esc(bL(BADGE_BY[f].name))}">`:'';})()}</b>${me&&SAVE.mod?'<img class="modbadge" src="ui/badge_mod.png?v=2" alt="MOD">':''}${me?collCard(bdg().earned,'me',bdg().sel):(()=>{const bb=botBadges(e.name);return collCard(bb.earned,e.name,bb.fav);})()}<span class="lbpleague">${where?`<i class="lbpdot"></i>${tl(where)} · `:''}${LANG==='fi'?(tab==='week'?'Viikkosija':'Kaikkien aikojen sija'):(tab==='week'?'Weekly rank':'All-time rank')} #${e.rank}</span>
- <div class="lbpstats"><div><b>${e.pts.toLocaleString('fi-FI')}</b>${LANG==='fi'?(tab==='week'?'viikkopisteet':'pisteet yhteensä'):(tab==='week'?'weekly points':'total points')}</div><div><b>${st.best}</b>${tl('best match')}</div><div><b>${st.m}</b>${tl('matches')}</div><div><b>${st.w}</b>${tl('wins')}</div></div>${me?'':muteBtn(e.name)}${me?'':(reported(e.name)?`<div class="rpdone">✓ ${tl('Reported')}</div>`:`<button class="rpbtn" data-rp="open" data-who="${esc(e.name)}"><img src="ui/fb_report.png" alt="">${tl('Report player')}</button>`)}</div></div>`;}
+ <b class="lbpname">${esc(e.name)}${(()=>{const f=me?(bdg().sel&&badgeEarned(bdg().sel)?bdg().sel:null):net?(pub&&pub.fav&&BADGE_BY[pub.fav]?pub.fav:null):botBadges(e.name).fav;return f?`<img class="lbpfav" src="${bIcon(BADGE_BY[f])}" alt="" title="${esc(bL(BADGE_BY[f].name))}">`:'';})()}</b>${me&&SAVE.mod?'<img class="modbadge" src="ui/badge_mod.png?v=2" alt="MOD">':''}${me?collCard(bdg().earned,'me',bdg().sel):(()=>{const bb=(net&&window.pubBadges&&pubBadges(e.name))||(net?{earned:{},fav:null}:botBadges(e.name));return collCard(bb.earned,e.name,bb.fav);})()}<span class="lbpleague">${where?`<i class="lbpdot"></i>${tl(where)} · `:''}${LANG==='fi'?(tab==='week'?'Viikkosija':'Kaikkien aikojen sija'):(tab==='week'?'Weekly rank':'All-time rank')} #${e.rank}</span>
+ <div class="lbpstats"><div><b>${e.pts.toLocaleString('fi-FI')}</b>${LANG==='fi'?(tab==='week'?'viikkopisteet':'pisteet yhteensä'):(tab==='week'?'weekly points':'total points')}</div><div><b>${st.best}</b>${tl('best match')}</div><div><b>${st.m}</b>${tl('matches')}</div><div><b>${st.w}</b>${tl('wins')}</div></div>${me?'':(window.NETF?NETF.btns(e.name):'')+muteBtn(e.name)}${me?'':(reported(e.name)?`<div class="rpdone">✓ ${tl('Reported')}</div>`:`<button class="rpbtn" data-rp="open" data-who="${esc(e.name)}"><img src="ui/fb_report.png" alt="">${tl('Report player')}</button>`)}</div></div>`;}
 let LB_PRO=null;
 // ================= MOD tools (only for MOD accounts) =================
 // state: timed mutes / bans, an action log, handled reports
@@ -2971,7 +2971,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!
  const sh=card.querySelector('.rpsheet');if(!sh)return;
  if(k==='cancel'){sh.remove();return;}
  if(k==='pick'){sh.querySelectorAll('.rpopt').forEach(o=>o.classList.toggle('on',o===b));sh.dataset.i=b.dataset.i;sh.querySelector('.rpsend').disabled=false;return;}
- if(k==='send'&&sh.dataset.i!=null){const l=rpList();l.push({who:sh.dataset.who,reason:RP_REASONS[+sh.dataset.i],by:SESSION?SESSION.id:'guest',at:Date.now()});LS.set('snowstorm.reports',JSON.stringify(l));
+ if(k==='send'&&sh.dataset.i!=null){const l=rpList();l.push({who:sh.dataset.who,reason:RP_REASONS[+sh.dataset.i],by:SESSION?SESSION.id:'guest',at:Date.now()});LS.set('snowstorm.reports',JSON.stringify(l));try{if(window.SNET&&SNET.authed)SNET.send({h:'report',who:sh.dataset.who,reason:RP_REASONS[+sh.dataset.i]});}catch(_){}
   sh.innerHTML=`<div class="rpok">✓</div><b>${tl('Thanks for the report')}</b><small>${tl('Our team will review it.')}</small><div class="rprow"><button class="rpdonebtn" data-rp="cancel">OK</button></div>`;
   const btn=card.querySelector('.rpbtn');if(btn)btn.outerHTML=`<div class="rpdone">✓ ${tl('Reported')}</div>`;}
 },true);
@@ -3520,6 +3520,7 @@ function lobbyTap(sx,sy){
 }
 function lobbyEntry(c){
  const list=lbEntries('week');let e=list.find(x=>c.me?x.me:x.name===c.name);
+ if(!e&&c.net&&window.pubData){const pb=pubData(c.name);e={name:c.name,ch:c.ch,skin:c.skin,pts:pb?pb.week:0,rank:pb?list.filter(x=>x.pts>pb.week).length+1:'–'};}
  if(!e){const pts=botWeekPts(c.name);e={name:c.name,ch:c.ch,skin:c.skin,pts,rank:list.filter(x=>x.pts>pts).length+1};}
  return {...e,ch:c.ch,skin:c.skin};}
 // like Habbo: tapping another player turns your avatar to look at them (unless you're walking)
@@ -5275,7 +5276,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
   chat_slow:['Hidasta vähän!','Slow down!'],mod_ok:['🛡️ Olet nyt modi.','🛡️ You are now a moderator.'],mod_bad:['Väärä modiavain.','Wrong mod key.'],
   mod_off:['Palvelimella ei ole modiavainta (MOD_KEY puuttuu Fly.io:sta).','The server has no mod key set (MOD_KEY missing on Fly.io).'],
-  done:['Tehty.','Done.'],p_not_leader:['Vain ryhmän johtaja voi kutsua.','Only the party leader can invite.'],p_unavailable:['Pelaaja ei ole nyt aulassa.','That player is not in the lobby right now.'],p_in_party:['Pelaaja on jo toisessa ryhmässä.','That player is already in a party.'],p_expired:['Kutsu ei ole enää voimassa.','The invite has expired.'],p_full:['Ryhmä on jo täynnä.','The party is already full.'],p_too_many:['Ryhmässä on liikaa pelaajia tähän tilaan.','Too many players in the party for this mode.'],p_wait_members:['Odota, että kaikki ryhmäläiset ovat aulassa.','Wait until everyone in the party is back in the lobby.'],buy_no_crowns:['Kruunut eivät riitä.','Not enough crowns.'],buy_owned:['Sinulla on jo tämä.','You already own this.'],buy_not_for_sale:['Ei enää myynnissä.','No longer for sale.'],buy_bad_item:['Tuotetta ei löydy.','Item not found.'],buy_error:['Osto epäonnistui – kruunuja ei veloitettu.','Purchase failed – no crowns were taken.'],not_owned:['Sinulla ei ole tätä hahmoa.','You do not own this hero.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
+  done:['Tehty.','Done.'],maint_on:['🔧 Huoltokatko päällä – vain modit pääsevät sisään.','🔧 Maintenance on – only moderators can get in.'],maint_off:['✅ Huoltokatko ohi – kaikki pääsevät taas sisään.','✅ Maintenance over – everyone can get in again.'],f_not_found:['Pelaajaa ei löytynyt.','Player not found.'],f_exists:['Olette jo kavereita tai pyyntö on jo lähetetty.','You are already friends or the request was sent.'],f_sent:['Kaveripyyntö lähetetty!','Friend request sent!'],f_now_friends:['🤝 Olette nyt kavereita!','🤝 You are friends now!'],dm_not_friend:['Viestejä voi lähettää vain kavereille.','You can only message friends.'],you_muted:['Sinut on mykistetty.','You are muted.'],chat_link:['Linkkejä ei voi lähettää.','Links are not allowed.'],chat_code:['Koodia ei voi lähettää.','Code is not allowed.'],p_not_leader:['Vain ryhmän johtaja voi kutsua.','Only the party leader can invite.'],p_unavailable:['Pelaaja ei ole nyt aulassa.','That player is not in the lobby right now.'],p_in_party:['Pelaaja on jo toisessa ryhmässä.','That player is already in a party.'],p_expired:['Kutsu ei ole enää voimassa.','The invite has expired.'],p_full:['Ryhmä on jo täynnä.','The party is already full.'],p_too_many:['Ryhmässä on liikaa pelaajia tähän tilaan.','Too many players in the party for this mode.'],p_wait_members:['Odota, että kaikki ryhmäläiset ovat aulassa.','Wait until everyone in the party is back in the lobby.'],buy_no_crowns:['Kruunut eivät riitä.','Not enough crowns.'],buy_owned:['Sinulla on jo tämä.','You already own this.'],buy_not_for_sale:['Ei enää myynnissä.','No longer for sale.'],buy_bad_item:['Tuotetta ei löydy.','Item not found.'],buy_error:['Osto epäonnistui – kruunuja ei veloitettu.','Purchase failed – no crowns were taken.'],not_owned:['Sinulla ei ole tätä hahmoa.','You do not own this hero.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
   room_locked:['Moderaattori on mykistänyt huoneen hetkeksi.','A moderator has muted the room for a moment.']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
@@ -5292,6 +5293,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if('afk' in s){if(s.afk&&!o.afk)goAfk(o);else if(!s.afk&&o.afk)o.afk=null;}
   if('dir' in s&&!(o.path&&o.path.length)){o.dir=s.dir;if(s.fx)o.faceX=s.fx;}
   if('cocoa' in s){if(s.cocoa&&!(o.cocoa&&o.cocoa.until>Date.now()))o.cocoa={until:Date.now()+3600e3,got:performance.now(),sip:performance.now()+4000+Math.random()*3000};else if(!s.cocoa)o.cocoa=null;}}
+ // another player went to a match: everyone sees them walk in through that gate
+ function doorOut(id,door){const o=N.players.get(id);try{if(!o||!lobbyVisible()||!DOORS[door])return false;N.players.delete(id);o.doorOut=true;o.say=null;
+  onMatchConfirmed({id:'out-'+id+'-'+Date.now(),mode:door,players:[o]});if(!o.leaving){LOBBY.others=LOBBY.others.filter(x=>x!==o);}
+  setTimeout(()=>{LOBBY.others=LOBBY.others.filter(x=>x!==o);},9000);return true;}catch(e){return false;}}
  function dropPlayer(id){const o=N.players.get(id);if(!o)return;N.players.delete(id);const i=LOBBY.others.indexOf(o);if(i>=0)LOBBY.others.splice(i,1);}
  function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
 
@@ -5325,7 +5330,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    case 'modded':modMsg(m);break;
    case 'kicked':N.kicked={why:m.why,min:m.min,at:Date.now()};clearPlayers();gate();break;
    case 'acted':{const o=N.players.get(m.id);if(o)try{onAct(o,m.a,m.d||{});}catch(e){console.warn('[net] act',e);}break;}
-   case 'player_out':dropPlayer(m.id);netBadge();break;
+   case 'player_out':if(!(m.door&&doorOut(m.id,m.door)))dropPlayer(m.id);netBadge();break;
    case 'moved':{const o=N.players.get(m.id);if(!o)break;
     // small differences: keep walking from where we are; big ones: jump to the server's place
     if(Math.hypot(o.x-m.x,o.y-m.y)>48){o.x=m.x;o.y=m.y;}
@@ -5357,7 +5362,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    netBadge();gate();retry();};
   ws.onerror=()=>{};
  }
- function retry(){if(N.kicked&&N.kicked.why!=='close'){gate();return;}if(N.kicked){clearTimeout(N.rt);N.nextAt=Date.now()+30000;N.rt=setTimeout(connect,30000);return;}N.tries++;clearTimeout(N.rt);N.nextAt=Date.now()+Math.min(8000,1500*Math.pow(1.5,N.tries));N.rt=setTimeout(connect,N.nextAt-Date.now());}
+ function retry(){if(N.kicked&&N.kicked.why!=='close'&&N.kicked.why!=='maint'){gate();return;}if(N.kicked){clearTimeout(N.rt);N.nextAt=Date.now()+30000;N.rt=setTimeout(connect,30000);return;}N.tries++;clearTimeout(N.rt);N.nextAt=Date.now()+Math.min(8000,1500*Math.pow(1.5,N.tries));N.rt=setTimeout(connect,N.nextAt-Date.now());}
  N.retryNow=()=>{N.kicked=null;N.tries=0;clearTimeout(N.rt);N.nextAt=0;
   if(N.ws&&!N.on){const w=N.ws;N.ws=null;w.onclose=null;try{w.close();}catch(e){}}   // a half-open socket (refused login) is replaced by a fresh one
   connect();gate();};
@@ -5370,15 +5375,16 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(!g){g=document.createElement('div');g.id='netGate';g.className='updov';g.style.zIndex='96';
    g.innerHTML='<div class="updovc"><div class="updspin" id="ngSpin"></div><b id="ngT"></b><span id="ngS"></span><button class="btn" id="ngBtn" style="margin-top:10px;min-width:180px" hidden></button><img src="ui/logo.png" alt="Snowstorm"></div>';
    document.body.appendChild(g);g.querySelector('#ngBtn').addEventListener('click',N.retryNow);}
-  const need=!N.on&&playing();g.hidden=!need;if(!need)return;
+  const need=(!N.on&&playing())||!!(N.kicked&&N.kicked.why==='maint'&&!N.on);g.hidden=!need;if(!need)return;
   const conn=N.ws&&N.ws.readyState===0,failing=N.tries>=2,lost=N.everOn;
   let t,sub;
   if(N.kicked){const k=N.kicked,mins=k.min===-1?(fi()?'pysyvästi':'permanently'):k.min?`${k.min} min`:'';
-   if(k.why==='ban'){t=fi()?'Sinut on bannattu':'You are banned';sub=(fi()?'Moderaattori on estänyt sinut ':'A moderator has banned you ')+(k.min===-1?mins:(fi()?`(${mins}).`:`(${mins}).`));}
+   if(k.why==='maint'){t=fi()?'Huoltokatko':'Maintenance break';sub=(fi()?'Snowstormia huolletaan. Pääset takaisin heti, kun huolto on valmis. Yritetään uudelleen ':'Snowstorm is being serviced. You will get back in as soon as it is done. Trying again ')+Math.max(0,Math.ceil(((N.nextAt||0)-Date.now())/1000))+' s…';}
+   else if(k.why==='ban'){t=fi()?'Sinut on bannattu':'You are banned';sub=(fi()?'Moderaattori on estänyt sinut ':'A moderator has banned you ')+(k.min===-1?mins:(fi()?`(${mins}).`:`(${mins}).`));}
    else if(k.why==='close'){t=fi()?'Aula on suljettu hetkeksi':'The lobby is closed for a moment';sub=(fi()?'Moderaattori sulki aulan. Yritetään uudelleen ':'A moderator closed the lobby. Trying again ')+Math.max(0,Math.ceil(((N.nextAt||0)-Date.now())/1000))+' s…';}
    else{t=fi()?'Sinut potkaistiin aulasta':'You were kicked from the lobby';sub=fi()?'Moderaattori poisti sinut aulasta. Voit palata takaisin.':'A moderator removed you from the lobby. You can come back.';}
    g.querySelector('#ngT').textContent=t;g.querySelector('#ngS').textContent=sub;g.querySelector('#ngS').hidden=false;
-   const b=g.querySelector('#ngBtn');b.hidden=k.why==='close';b.disabled=false;b.textContent=k.why==='ban'?(fi()?'Yritä uudelleen':'Try again'):(fi()?'Palaa aulaan':'Back to the lobby');
+   const b=g.querySelector('#ngBtn');b.hidden=k.why==='close'||k.why==='maint';b.disabled=false;b.textContent=k.why==='ban'?(fi()?'Yritä uudelleen':'Try again'):(fi()?'Palaa aulaan':'Back to the lobby');
    g.querySelector('#ngSpin').style.display='none';return;}
   if(N.restarting){t=fi()?'Palvelin käynnistyy uudelleen':'Server restarting';sub=fi()?'Snowstorm päivittyy. Pääset takaisin hetken päästä.':'Snowstorm is updating. You will be back in a moment.';}
   else if(!failing){t=fi()?(lost?'Yhdistetään uudelleen…':'Yhdistetään palvelimeen…'):(lost?'Reconnecting…':'Connecting to the server…');sub='';}
@@ -5480,7 +5486,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(!N.on){if(LOBBY.others.length)LOBBY.others=[];return;}
   const me=LOBBY.me;
   for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;o.hold=0;}   // no bot brain for real players
-  if(LOBBY.others.some(o=>!o.net)||LOBBY.others.length!==N.players.size){LOBBY.others=LOBBY.others.filter(o=>o.net&&N.players.has(o.net));for(const o of N.players.values())if(!LOBBY.others.includes(o))LOBBY.others.push(o);}
+  if(LOBBY.others.some(o=>!o.net)||LOBBY.others.filter(o=>!o.doorOut).length!==N.players.size){LOBBY.others=LOBBY.others.filter(o=>o.net&&(N.players.has(o.net)||o.doorOut));for(const o of N.players.values())if(!LOBBY.others.includes(o))LOBBY.others.push(o);}
   const p=me.path,last=p&&p.length?p[p.length-1]:null;
   if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];
    // the exact route this screen walks, so every other screen walks the very same one
@@ -5511,6 +5517,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // chat commands start with "/": they never show as a bubble
  function command(txt){const [c,...a]=txt.trim().slice(1).split(/\s+/),k=(c||'').toLowerCase();
   if(k==='restart'){if(!N.on){toast2(fi()?'Ei yhteyttä palvelimeen.':'Not connected.');return;}const sec=parseInt(a[0],10);send({h:'cmd',c:'restart',sec:sec>=5&&sec<=600?sec:undefined});N.cmdWait=setTimeout(()=>toast2(fi()?'Palvelin ei vastannut komentoon (palvelimen versio on vanha).':'The server did not answer (old server version).'),3000);return;}
+  if(k==='huolto'||k==='maint'){const on=/^(on|päälle|1)$/i.test(a[0]||''),off=/^(off|pois|0)$/i.test(a[0]||'');if(!on&&!off){toast2(fi()?'Käyttö: /huolto on | off':'Usage: /maint on | off');return;}send({h:'cmd',c:on?'maint_on':'maint_off'});return;}
   if(k==='modkey'){try{if(a[0])localStorage.setItem('snowstorm.modkey',a[0]);else localStorage.removeItem('snowstorm.modkey');}catch(e){}
    if(a[0]){if(N.on)send({h:'mod_auth',key:a[0]});else toast2(fi()?'Avain tallennettu – se lähetetään, kun yhteys palaa.':'Key saved – sent when the connection is back.');}
    else toast2(fi()?'Modiavain poistettu tältä laitteelta.':'Mod key removed from this device.');return;}
@@ -5567,7 +5574,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // ---------- the server's values into the game ----------
  function crit(d,p){d.crowns=p.crowns;d.unlocked=(p.unlocked||[]).slice();d.fx=(p.fx||[]).slice();d.fxOn=p.fxOn||null;d.ballBoost=p.ballBoost||0;
   d.wins=Object.assign({},d.wins||{},p.wins||{});d.matches=p.matches||0;d.score=p.score||{all:0,week:0,wk:weekKey()};d.best=p.best||0;d.mod=!!p.mod||!!N.mod;
-  d.char=p.char||d.char;d.skin=Object.assign({},d.skin||{},p.skin||{});return d;}
+  d.char=p.char||d.char;d.skin=Object.assign({},d.skin||{},p.skin||{});d.srv=p.srv||d.srv||{};if(p.tourWins!=null)d.tourWins=p.tourWins;return d;}
  function onAuth(m){busy(false);const kind=pending&&pending.form;pending=null;
   if(m.token)try{localStorage.setItem(TOKEN,m.token);}catch(e){}
   const sess={id:'p'+m.user.id,name:m.user.name,guest:false};
@@ -5579,9 +5586,11 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    if(kind==='login')toast2((fi()?'Tervetuloa takaisin, ':'Welcome back, ')+m.user.name+'!');else if(kind==='signup')toast2((fi()?'Tervetuloa Snowstormiin, ':'Welcome to Snowstorm, ')+m.user.name+'!');}
   else{SAVE=d;persist();try{buildMenu();}catch(e){}}}
  function onFail(m){busy(false);const kind=pending&&pending.form;pending=null;
+  if(m.why==='maintenance'){toast2(fi()?'Huoltokatko – yritä hetken päästä uudelleen.':'Maintenance break – try again in a moment.');return;}   // keep the login token
   if(kind==='resume'||!kind){try{localStorage.removeItem(TOKEN);}catch(e){}toAuth();return;}
   if(kind==='login')bad('liPass','liErr',msg(m.why));else bad(m.why==='name_taken'||m.why==='bad_name'?'suName':m.why==='email_taken'||m.why==='bad_email'?'suEmail':'suPass','suErr',msg(m.why));}
- function onProf(p){if(typeof SAVE==='undefined')return;crit(SAVE,p);persist();
+ function onProf(p){if(typeof SAVE==='undefined')return;const was=JSON.stringify(SAVE.srv||{});crit(SAVE,p);persist();
+  if(JSON.stringify(SAVE.srv||{})!==was)try{const f=badgeUnlock(bdg());persist();if(f.length)badgeNotify();}catch(e){}   // the server's counters moved: badges catch up
   if(LOBBY&&LOBBY.me&&LOBBY.me.ch!==SAVE.char){/* the server refused a hero change: the menu shows the right one */}
   try{if(document.getElementById('menu').classList.contains('on')&&!document.querySelector('#mmq,#vendOv'))buildMenu();}catch(e){}}
  N.exts.push(m=>{if(m.h==='auth_ok'){onAuth(m);return false;}if(m.h==='auth_fail'){onFail(m);return false;}if(m.h==='prof'){onProf(m.p);return true;}if(m.h==='top'){onTop(m);return true;}return false;});
@@ -5609,8 +5618,13 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   out.sort((a,b)=>b.pts-a.pts||(a.me?-1:b.me?1:0));out.forEach((e,i)=>e.rank=i+1);return out;};
  // weekly prizes come from the server later; no local crowns
  if(window.settleWeek)window.settleWeek=function(){};
-})();
-</script>
+ // ---------- badges: the counters the server keeps decide (the client cannot raise them) ----------
+ const SRV_MAP={played:'matches',wins:'wins',wins3:'wins3',wins5:'wins5',tour:'tour',tourWins:'tourWins',finals:'finals',partyMatches:'partyMatches',weekWins:'weekWins',crownsEarned:'crownsEarned',hits:'hits'};
+ const BU=window.badgeUnlock;
+ if(BU)window.badgeUnlock=function(s){if(N.authed&&SAVE&&SAVE.srv&&s){for(const [k,v] of Object.entries(SRV_MAP))s[k]=Number(SAVE.srv[v])||0;}return BU.apply(this,arguments);};
+ // weekly prize from the server
+ N.exts.push(m=>{if(m.h!=='week_prize')return false;const f=fi();setTimeout(()=>toast2((f?'Viime viikko: #':'Last week: #')+m.place+' → +'+m.crowns+' 👑'),600);return true;});
+})();</script>
 <script>// ===== Habbo-style rising chat =====
 // A new message appears on the chat line at the speaker's spot. Every new message pushes the older ones up one row,
 // and when it is quiet the whole stack still drifts up a row every few seconds, until the bubbles leave at the top.
@@ -5789,7 +5803,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // after a login: my match ended while I was away
  function onNone(){if(G&&G.net&&!G.over){G=null;M.id=null;M.balls.clear();bigText('');try{show('menu');TAB='aula';buildMenu();}catch(e){}
   toast2(fi()?'Ottelu päättyi yhteyskatkon aikana':'The match ended while you were offline');}}
- N.exts.push(function(m){if(m.h==='m_none'){onNone();return true;}switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
+ // Match Board: the server's real queue numbers; tournaments start any time
+ const BD={q3:0,q5:0,m:0,got:false},BDF=window.boardData;
+ window.boardData=function(){if(!BD.got||!N.authed)return BDF.apply(this,arguments);const f=fi();return{q3:BD.q3,q5:BD.q5,hh:f?'Avoin':'Open',mins:0};};
+ N.exts.push(function(m){if(m.h==='m_none'){onNone();return true;}if(m.h==='board'){BD.q3=m.q3;BD.q5=m.q5;BD.m=m.m;BD.got=true;return true;}switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
 })();
 </script>
 <script>// ===== Online tournament: the server keeps the bracket and plays my matches =====
@@ -5818,7 +5835,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  T.started=function(m){const L=fi()?'fi':'en';const nm=m.opp!=null?TOUR_NAMES[L][m.opp]:'';toast(`${TOUR_RNAME[L][m.round||0]}: vs ${nm}`);};
  // Play / New buttons: the server decides
  document.addEventListener('click',e=>{const b=e.target.closest('#tourOv [data-t]');if(!b)return;const a=b.dataset.t;
-  if(a==='play'){e.stopImmediatePropagation();e.preventDefault();if(N.inMatch)return;closeTour();N.send({h:'t_play'});}
+  if(a==='play'){e.stopImmediatePropagation();e.preventDefault();if(N.inMatch)return;if(window.NETP&&NETP.p&&NETP.p.members.length>1&&NETP.p.leader!==N.you){toast2(fi()?'Ryhmän johtaja aloittaa turnausottelun – pelaat hänen joukkueessaan.':'The party leader starts the tournament match – you play on their team.');return;}closeTour();N.send({h:'t_play'});}
   else if(a==='new'){e.stopImmediatePropagation();e.preventDefault();N.send({h:'t_new'});T.wantOpen=true;}},true);
  N.exts.push(function(m){if(m.h==='t_state'){onState(m);return true;}return false;});
 })();
@@ -5910,6 +5927,114 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  N.exts.push(function(m){switch(m.h){case 'p_state':onState(m);return true;case 'p_inv':showInvite(m);return true;case 'p_ans':onAns(m);return true;}return false;});
 })();
 </script>
+<script>// ===== Friends and private messages (kept by the server) =====
+// Top bar: a friends button with a red count (requests + unread messages). The window has the friends list (online
+// first), requests to accept, and "add by name". Tapping a friend opens the private chat. Player profiles get
+// "Add friend" / "Message" buttons.
+(function(){
+ const N=window.SNET;if(!N)return;
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const F=window.NETF={list:[],chat:null,hist:new Map(),tab:'friends'};
+ const css=`#frBtn{position:relative}#frBtn .frn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#e8412c;color:#fff;font:700 11px/18px Ubuntu,sans-serif;text-align:center;border:2px solid #101820}
+#frOv .frwin{max-width:400px;width:calc(100vw - 24px)}#frOv .pbody{max-height:min(62vh,520px);overflow:auto}
+.frseg{display:flex;gap:6px;margin-bottom:10px}.frseg button{flex:1;padding:8px;border-radius:10px;border:2px solid #b9cfe3;background:#fff;font:700 13px Ubuntu,sans-serif;color:#34506a}.frseg button.on{background:#1fb9c2;border-color:#0f8f97;color:#fff}
+.frseg button i{font-style:normal;background:#e8412c;color:#fff;border-radius:8px;padding:0 5px;margin-left:4px;font-size:11px}
+.frrow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#fff;border:2px solid #dbe7f4;margin-bottom:6px;cursor:pointer}
+.frrow img{width:38px;height:38px;object-fit:cover;object-position:50% 14%;border-radius:8px;background:#cfe3f5}
+.frrow div{flex:1;min-width:0}.frrow b{display:block;font:700 14px Ubuntu,sans-serif;color:#13203a;overflow:hidden;text-overflow:ellipsis}.frrow small{font:500 12px Ubuntu,sans-serif;color:#6b8296}
+.frrow small.on{color:#14a05a}.frrow small.on::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c46e;margin-right:5px}
+.frrow .frun{background:#e8412c;color:#fff;border-radius:9px;padding:1px 7px;font:700 12px Ubuntu,sans-serif}
+.frrow button{padding:6px 10px;border-radius:9px;border:2px solid #0f8f97;background:#1fb9c2;color:#fff;font:700 12px Ubuntu,sans-serif}.frrow button.no{background:#fff;color:#7a2a20;border-color:#d9a69e}
+.fradd{display:flex;gap:6px;margin:4px 0 10px}.fradd input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:2px solid #b9cfe3;font:500 14px Ubuntu,sans-serif}.fradd button{padding:0 12px;border-radius:10px;border:2px solid #0f8f97;background:#1fb9c2;color:#fff;font:700 13px Ubuntu,sans-serif}
+.frnone{text-align:center;color:#6b8296;font:500 13px Ubuntu,sans-serif;padding:14px 6px}
+.dmlog{display:flex;flex-direction:column;gap:6px;min-height:180px;max-height:min(46vh,380px);overflow:auto;padding:4px 2px}
+.dmm{max-width:78%;padding:7px 10px;border-radius:12px;font:500 14px/1.3 Ubuntu,sans-serif;word-wrap:break-word;background:#fff;border:2px solid #dbe7f4;color:#13203a;align-self:flex-start}
+.dmm.me{align-self:flex-end;background:#1fb9c2;border-color:#0f8f97;color:#fff}.dmm small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.dmin{display:flex;gap:6px;margin-top:8px}.dmin input{flex:1;min-width:0;padding:10px;border-radius:10px;border:2px solid #b9cfe3;font:500 14px Ubuntu,sans-serif}.dmin button{padding:0 14px;border-radius:10px;border:2px solid #0f8f97;background:#1fb9c2;color:#fff;font:700 14px Ubuntu,sans-serif}
+.dmback{border:0;background:none;color:#fff;font:700 20px Ubuntu,sans-serif;padding:0 8px;cursor:pointer}
+.frpbtns{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}.frpbtns button{padding:7px 12px;border-radius:10px;border:2px solid #0f8f97;background:#1fb9c2;color:#fff;font:700 13px Ubuntu,sans-serif}.frpbtns button[disabled]{opacity:.6}`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ const count=()=>F.list.reduce((a,f)=>a+(f.status==='in'?1:0)+(f.unread||0),0);
+ function badge(){const b=document.getElementById('frBtn');if(!b)return;const n=count();let e=b.querySelector('.frn');
+  if(n>0){if(!e){e=document.createElement('span');e.className='frn';b.appendChild(e);}e.textContent=n>9?'9+':n;}else if(e)e.remove();
+  b.hidden=!(N.authed);}
+ // top bar button
+ function addBtn(){if(document.getElementById('frBtn'))return;const cp=document.getElementById('crownPill');if(!cp)return;
+  const b=document.createElement('button');b.id='frBtn';b.className='gearbtn';b.setAttribute('aria-label','Friends');
+  b.innerHTML='<svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><path fill="#58e4ff" d="M4 2h3v1h1v3H7v1H4V6H3V3h1zM10 3h2v1h1v2h-1v1h-2V6H9V4h1zM2 9h7v1h1v4H1v-4h1zM11 9h3v1h1v3h-4v-3h0z"/></svg>';
+  b.onclick=()=>open();cp.parentNode.insertBefore(b,cp);badge();}
+ setInterval(addBtn,1000);
+ function esc2(t){return typeof esc==='function'?esc(t):String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+ const img=f=>typeof cimg==='function'?cimg(f.char,f.skin):'';
+ function open(tab){if(!N.authed){toast2(fi()?'Ei yhteyttä palvelimeen':'No connection to the server');return;}if(tab)F.tab=tab;F.chat=null;
+  let w=document.getElementById('frOv');if(!w){w=document.createElement('div');w.id='frOv';w.className='mmq';document.body.appendChild(w);}
+  w.hidden=false;render();N.send({h:'f_list'});}
+ F.open=open;
+ function close(){const w=document.getElementById('frOv');if(w)w.remove();F.chat=null;}
+ function render(){const w=document.getElementById('frOv');if(!w)return;const f=fi();
+  if(F.chat){const fr=F.list.find(x=>x.id===F.chat)||{name:'?',char:'ruska',skin:'perus'};const h=F.hist.get(F.chat)||[];
+   const keep=w.querySelector('#dmText');const draft=keep?keep.value:'';
+   w.innerHTML=`<div class="mmwin pwin frwin"><div class="mmbar"><button class="dmback" data-f="back" aria-label="Back">‹</button><b>${esc2(fr.name)}</b><button class="xbtn2" data-f="close" aria-label="Close"><img src="ui/x.png" alt=""></button></div>
+   <div class="mmbody pbody"><div class="dmlog">${h.length?h.map(m=>`<div class="dmm${m.from===N.you?' me':''}">${esc2(m.text)}<small>${new Date(m.at).toLocaleTimeString(f?'fi-FI':'en-GB',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):`<div class="frnone">${f?'Ei vielä viestejä. Sano moi!':'No messages yet. Say hi!'}</div>`}</div>
+   <div class="dmin"><input id="dmText" maxlength="300" autocomplete="off" placeholder="${f?'Kirjoita viesti…':'Write a message…'}"><button data-f="send">${f?'Lähetä':'Send'}</button></div>
+   <div class="frnone" style="padding:6px 0 0;font-size:11px">${f?'Älä koskaan kerro salasanaasi tai henkilötietojasi.':'Never share your password or personal details.'}</div></div></div>`;
+   const inp=w.querySelector('#dmText');inp.value=draft;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendDm();}});
+   const lg=w.querySelector('.dmlog');lg.scrollTop=lg.scrollHeight;if(!('ontouchstart' in window))inp.focus();return;}
+  const reqs=F.list.filter(x=>x.status==='in'),fr=F.list.filter(x=>x.status==='ok').sort((a,b)=>(b.on-a.on)||(b.unread-a.unread)||a.name.localeCompare(b.name)),out=F.list.filter(x=>x.status==='out');
+  const row=x=>`<div class="frrow" data-f="chat" data-id="${x.id}"><img src="${img(x)}" alt=""><div><b>${esc2(x.name)}</b><small class="${x.on?'on':''}">${x.on?(f?'Paikalla':'Online'):(f?'Poissa':'Offline')}</small></div>${x.unread?`<span class="frun">${x.unread}</span>`:''}<button class="no" data-f="del" data-id="${x.id}" aria-label="Remove">✕</button></div>`;
+  const body=F.tab==='req'
+   ?(reqs.length?reqs.map(x=>`<div class="frrow"><img src="${img(x)}" alt=""><div><b>${esc2(x.name)}</b><small>${f?'haluaa olla kaverisi':'wants to be your friend'}</small></div><button data-f="acc" data-id="${x.id}">${f?'Hyväksy':'Accept'}</button><button class="no" data-f="del" data-id="${x.id}">${f?'Ei':'No'}</button></div>`).join(''):`<div class="frnone">${f?'Ei uusia kaveripyyntöjä.':'No friend requests.'}</div>`)
+     +(out.length?`<div class="ph">${f?'Lähetetyt':'Sent'}</div>`+out.map(x=>`<div class="frrow"><img src="${img(x)}" alt=""><div><b>${esc2(x.name)}</b><small>${f?'odottaa vastausta':'waiting for an answer'}</small></div><button class="no" data-f="del" data-id="${x.id}">${f?'Peru':'Cancel'}</button></div>`).join(''):'')
+   :`<div class="fradd"><input id="frName" maxlength="14" placeholder="${f?'Lisää kaveri nimellä':'Add a friend by name'}"><button data-f="add">+</button></div>`+(fr.length?fr.map(row).join(''):`<div class="frnone">${f?'Ei vielä kavereita. Lisää kaveri nimellä tai pelaajan profiilista.':'No friends yet. Add one by name or from a player\'s profile.'}</div>`);
+  w.innerHTML=`<div class="mmwin pwin frwin"><div class="mmbar"><b>${f?'Kaverit':'Friends'}</b><button class="xbtn2" data-f="close" aria-label="Close"><img src="ui/x.png" alt=""></button></div>
+  <div class="mmbody pbody"><div class="frseg"><button data-f="tab" data-t="friends" class="${F.tab!=='req'?'on':''}">${f?'Kaverit':'Friends'} ${fr.length}</button><button data-f="tab" data-t="req" class="${F.tab==='req'?'on':''}">${f?'Pyynnöt':'Requests'}${reqs.length?`<i>${reqs.length}</i>`:''}</button></div>${body}</div></div>`;
+  const ni=w.querySelector('#frName');if(ni)ni.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addByName();}});}
+ function addByName(){const i=document.getElementById('frName');const n=i&&i.value.trim();if(!n)return;N.send({h:'f_add',name:n});i.value='';}
+ function sendDm(){const i=document.getElementById('dmText');const t=i&&i.value.trim();if(!t||!F.chat)return;N.send({h:'dm_send',to:F.chat,text:t});i.value='';}
+ function openChat(id){F.chat=id;const fr=F.list.find(x=>x.id===id);if(fr)fr.unread=0;badge();render();N.send({h:'dm_hist',with:id});}
+ F.chatWith=id=>{open();openChat(id);};
+ document.addEventListener('click',e=>{const b=e.target.closest('#frOv [data-f]');const w=document.getElementById('frOv');
+  if(!b){if(w&&e.target===w)close();return;}
+  e.stopPropagation();const a=b.dataset.f,id=Number(b.dataset.id);
+  if(a==='close')close();else if(a==='back'){F.chat=null;render();}
+  else if(a==='tab'){F.tab=b.dataset.t;render();}
+  else if(a==='add')addByName();
+  else if(a==='acc')N.send({h:'f_accept',id});
+  else if(a==='del'){const x=F.list.find(y=>y.id===id);if(x&&x.status==='ok'&&!confirm((fi()?'Poistetaanko kaveri ':'Remove friend ')+x.name+'?'))return;N.send({h:'f_del',id});}
+  else if(a==='chat')openChat(id);
+  else if(a==='send')sendDm();},true);
+ // profile buttons (lobby / ranks profile card)
+ F.btns=function(name){if(!N.authed||!name)return'';const f=fi(),fr=F.list.find(x=>x.name.toLowerCase()===String(name).toLowerCase());
+  if(fr&&fr.status==='ok')return `<div class="frpbtns"><button data-frp="msg" data-id="${fr.id}">💬 ${f?'Viesti':'Message'}</button></div>`;
+  if(fr)return `<div class="frpbtns"><button disabled>${fr.status==='out'?(f?'Kaveripyyntö lähetetty':'Request sent'):(f?'Odottaa hyväksyntääsi':'Waiting for you')}</button></div>`;
+  return `<div class="frpbtns"><button data-frp="add" data-n="${esc2(name)}">➕ ${f?'Lisää kaveriksi':'Add friend'}</button></div>`;};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-frp]');if(!b)return;e.stopPropagation();
+  if(b.dataset.frp==='add'){N.send({h:'f_add',name:b.dataset.n});b.disabled=true;b.textContent=fi()?'Kaveripyyntö lähetetty':'Request sent';}
+  else{try{closeLobbyProfile();}catch(_){}const lp=document.getElementById('lbPro');if(lp)lp.remove();F.chatWith(Number(b.dataset.id));}},true);
+ // ---------- server ----------
+ N.exts.push(function(m){const f=fi();switch(m.h){
+  case 'f_list':F.list=m.list||[];badge();if(!F.chat)render();return true;
+  case 'f_req':toast2(f?`🤝 ${m.from.name} haluaa olla kaverisi`:`🤝 ${m.from.name} wants to be your friend`);N.send({h:'f_list'});return true;
+  case 'f_new':toast2(f?`🤝 ${m.name} on nyt kaverisi!`:`🤝 ${m.name} is your friend now!`);return true;
+  case 'f_on':{const x=F.list.find(y=>y.id===m.id);if(x){x.on=m.on;if(m.on)toast2(f?`🟢 ${x.name} tuli paikalle`:`🟢 ${x.name} is online`);if(!F.chat)render();}return true;}
+  case 'dm_hist':F.hist.set(m.with,m.list||[]);if(F.chat===m.with)render();return true;
+  case 'dm':{const d=m.m,other=d.from===N.you?d.to:d.from;const h=F.hist.get(other)||[];if(!h.some(x=>x.id===d.id))h.push(d);F.hist.set(other,h.slice(-80));
+   if(F.chat===other&&document.getElementById('frOv')){render();if(d.from!==N.you)N.send({h:'dm_read',from:other});}
+   else if(d.from!==N.you){const x=F.list.find(y=>y.id===other);if(x)x.unread=(x.unread||0)+1;badge();toast2(`💬 ${m.name}: ${d.text.length>40?d.text.slice(0,40)+'…':d.text}`);}
+   return true;}}
+  return false;});
+ setInterval(badge,1500);
+ // ---------- real profile cards for real players ----------
+ const PUB=window.NETPUB=new Map(),asked=new Map();
+ window.pubData=function(name){if(!N.authed||!name)return null;const k=String(name).toLowerCase(),d=PUB.get(k);
+  if((!d||Date.now()-d.at>60000)&&Date.now()-(asked.get(k)||0)>5000){asked.set(k,Date.now());N.send({h:'pub',name:String(name)});}
+  return d?d.p:null;};
+ window.pubBadges=function(name){const p=window.pubData(name);if(!p)return null;const earned={};for(const id of p.earned||[])earned[id]=1;return {earned,fav:p.fav};};
+ N.exts.push(function(m){if(m.h!=='pub')return false;PUB.set(m.p.name.toLowerCase(),{p:m.p,at:Date.now()});
+  try{const el=document.getElementById('lobPro');if(el&&!el.hidden&&el.innerHTML.includes(m.p.name)&&N.players){const o=[...N.players.values()].find(x=>x.name===m.p.name);if(o)openLobbyProfile(o);}
+   else if(typeof LB_PRO!=='undefined'&&LB_PRO===m.p.name)buildMenu();}catch(e){}
+  return true;});
+})();</script>
 <script>// ===== Automatic update: every push to GitHub reaches all open games =====
 // Vercel gives every version of the page its own ETag. The game asks for it every 20 s; when it changes, a new version
 // is live: everyone sees the "GAME UPDATE" window with a countdown and a filling bar, then the game reloads by itself.
