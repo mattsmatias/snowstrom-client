@@ -5271,6 +5271,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  try{const q=new URLSearchParams(location.search).get('server');if(q){localStorage.setItem('snowstorm.server',q);}url=localStorage.getItem('snowstorm.server')||DEFAULT_SERVER;}catch(e){}
  const N=window.SNET={url,ws:null,on:false,everOn:false,restarting:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
   status(){return this.on?'online':'offline';}};
+ const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
+  chat_slow:['Hidasta vähän!','Slow down!']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
 
@@ -5286,8 +5288,9 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 
  function onMsg(m){
   switch(m.h){
-   case 'welcome':{const S=(typeof SESSION!=='undefined'&&SESSION)||null;send({h:'login_guest',name:(S&&!S.guest&&S.name)||undefined,char:SAVE.char,skin:SAVE.skin[SAVE.char]});break;}
-   case 'auth_ok':{const me=LOBBY.me;send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});break;}
+   case 'welcome':{const S=(typeof SESSION!=='undefined'&&SESSION)||null;let mk;try{mk=localStorage.getItem('snowstorm.modkey')||undefined;}catch(e){}
+    send({h:'login_guest',name:(S&&!S.guest&&S.name)||undefined,char:SAVE.char,skin:SAVE.skin[SAVE.char],modKey:mk});break;}
+   case 'auth_ok':{N.mod=!!(m.user&&m.user.mod);const me=LOBBY.me;send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});break;}
    case 'auth_fail':console.warn('[net] login refused',m.why);break;
    case 'room':{
     N.you=m.you;N.on=true;N.everOn=true;N.restarting=false;N.tries=0;gate();
@@ -5309,7 +5312,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
     break;}
    case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
    case 'looked':{const o=N.players.get(m.id);if(o){o.ch=m.char;o.skin=m.skin;}break;}
-   case 'notice':try{toast2(m.key);}catch(e){}break;
+   case 'notice':try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
+   case 'restart_soon':if(window.AUTOUPD&&AUTOUPD.restart)AUTOUPD.restart(m.inSec,m.by);break;
    case 'restart':N.restarting=true;break;
    case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
    case 'error':console.warn('[net]',m.why);break;
@@ -5380,7 +5384,13 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const UL=window.updateLobby;
  window.updateLobby=function(dt){if(N.on)for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;}const r=UL.apply(this,arguments);netTick();return r;};
  const SC=window.sendChat;
- window.sendChat=function(txt){const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
+ // chat commands start with "/": they never show as a bubble
+ function command(txt){const [c,...a]=txt.trim().slice(1).split(/\s+/),k=(c||'').toLowerCase();
+  if(k==='restart'){if(!N.on){toast2(fi()?'Ei yhteyttä palvelimeen.':'Not connected.');return;}const sec=parseInt(a[0],10);send({h:'cmd',c:'restart',sec:sec>=5&&sec<=600?sec:undefined});return;}
+  if(k==='modkey'){try{if(a[0])localStorage.setItem('snowstorm.modkey',a[0]);else localStorage.removeItem('snowstorm.modkey');}catch(e){}
+   toast2(a[0]?(fi()?'Modiavain tallennettu – yhdistetään uudelleen…':'Mod key saved – reconnecting…'):(fi()?'Modiavain poistettu.':'Mod key removed.'));if(N.ws)N.ws.close();return;}
+  toast2((fi()?'Tuntematon komento: /':'Unknown command: /')+k);}
+ window.sendChat=function(txt){if(/^\/\S/.test(String(txt||'').trim())){if(LOBBY.me)LOBBY.me.typing=0;command(String(txt));return true;}const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
  if(window.spawnLobbyBot)window.spawnLobbyBot=function(){};   // no bots in the lobby, ever
  setInterval(netBadge,1000);
  // start once the lobby exists (after log-in)
@@ -5438,16 +5448,17 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 .gupd[hidden],.gupdchip[hidden],.gupddim[hidden]{display:none!important}
 .gupddim{position:fixed;inset:0;z-index:93;background:rgba(6,18,44,.55);backdrop-filter:saturate(.6) blur(1.5px);-webkit-backdrop-filter:saturate(.6) blur(1.5px);animation:fade .3s both;cursor:pointer}
 @keyframes gupdIn{from{transform:translate(-50%,-50%) scale(.8);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
-.gupd .t,.gupd .s{position:absolute;left:33.8%;width:50.3%;text-align:center;white-space:nowrap;font-family:Ubuntu,system-ui,sans-serif;transform:translateY(-50%)}
-.gupd .t{top:39.7%;font-size:4.5cqw;font-weight:700;color:#fff;letter-spacing:.01em;
+.gupd .gu-t,.gupd .gu-s{position:absolute;left:33.8%;width:50.3%;display:flex;justify-content:center;white-space:nowrap;font-family:Ubuntu,system-ui,sans-serif;transform:translateY(-50%);margin:0;padding:0}
+.gupd .gu-t.long{font-size:3.5cqw}
+.gupd .gu-t{top:39.7%;font-size:4.5cqw;font-weight:700;color:#fff;letter-spacing:.01em;
  text-shadow:0 .25cqw 0 #08204a,.2cqw 0 0 #08204a,-.2cqw 0 0 #08204a,0 -.2cqw 0 #08204a,0 .45cqw .3cqw rgba(0,10,40,.5)}
-.gupd .s{top:48.9%;font-size:2.6cqw;font-weight:600;color:#cdeeff;text-shadow:0 .2cqw 0 #08204a}
-.gupd .cd{position:absolute;left:53.7%;width:17.8%;top:62.8%;transform:translateY(-50%);text-align:center;font:700 5.6cqw/1 Ubuntu,system-ui,sans-serif;
+.gupd .gu-s{top:48.9%;font-size:2.6cqw;font-weight:600;color:#cdeeff;text-shadow:0 .2cqw 0 #08204a}
+.gupd .gu-cd{position:absolute;left:53.7%;width:17.8%;top:62.8%;transform:translateY(-50%);text-align:center;font:700 5.6cqw/1 Ubuntu,system-ui,sans-serif;
  color:#bff7ff;letter-spacing:.03em;text-shadow:0 0 1.2cqw rgba(80,230,255,.55),0 .25cqw 0 #031634;font-variant-numeric:tabular-nums}
-.gupd.soon .cd{color:#fff;animation:gupdPulse 1s ease-in-out infinite}
+.gupd.soon .gu-cd{color:#fff;animation:gupdPulse 1s ease-in-out infinite}
 @keyframes gupdPulse{50%{transform:translateY(-50%) scale(1.08)}}
-.gupd .bar{position:absolute;left:33.82%;top:75.76%;width:45.1%;height:7.215%;background:url(ui/upd_fill.png) left top/100% 100% no-repeat;transition:clip-path .35s ease-out}
-.gupd .x{position:absolute;left:88.6%;top:14.4%;width:7.9%;height:15.8%;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.gupd .gu-bar{position:absolute;display:block;margin:0;padding:0;border:0;transform:none;left:33.82%;top:75.76%;width:45.1%;height:7.215%;background:url(ui/upd_fill.png) left top/100% 100% no-repeat;transition:clip-path .35s ease-out}
+.gupd .gu-x{position:absolute;left:88.6%;top:14.4%;width:7.9%;height:15.8%;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 .gupdchip{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 96px);transform:translateX(-50%);z-index:94;display:flex;align-items:center;gap:7px;
  padding:5px 12px 5px 9px;border-radius:999px;background:#071a38;border:2px solid #5fd9ff;box-shadow:0 0 0 2px #03102a,0 4px 10px rgba(0,0,0,.35);
  font:700 14px Ubuntu,system-ui,sans-serif;color:#bff7ff;cursor:pointer;animation:fade .25s both;font-variant-numeric:tabular-nums}
@@ -5455,12 +5466,12 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 `;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const box=document.createElement('div');box.className='gupd';box.hidden=true;box.setAttribute('role','status');
- box.innerHTML='<b class="t"></b><span class="s"></span><span class="cd"></span><span class="bar"></span><button class="x" aria-label="Close"></button>';
+ box.innerHTML='<b class="gu-t"></b><span class="gu-s"></span><span class="gu-cd"></span><span class="gu-bar"></span><button class="gu-x" aria-label="Close"></button>';
  const chip=document.createElement('div');chip.className='gupdchip';chip.hidden=true;chip.innerHTML='<i></i><span></span>';
  const dim=document.createElement('div');dim.className='gupddim';dim.hidden=true;
  document.body.append(dim,box,chip);
  dim.addEventListener('click',()=>{A.folded=true;tick();});   // tapping the faded game folds the window
- box.querySelector('.x').addEventListener('click',e=>{e.stopPropagation();A.folded=true;tick();});
+ box.querySelector('.gu-x').addEventListener('click',e=>{e.stopPropagation();A.folded=true;tick();});
  chip.addEventListener('click',()=>{A.folded=false;A.autoFold=0;tick();});
 
  async function tag(){try{const r=await fetch('/',{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return r.headers.get('etag')||r.headers.get('last-modified');}catch(e){return null;}}
@@ -5473,25 +5484,28 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  }
  function start(){A.waiting=inMatch();if(A.waiting)A.autoFold=Date.now()+4000;else{A.total=LOBBY_S*1000;A.at=Date.now()+A.total;}tick();}
  A.start=t=>{A.newTag=t||'manual';start();};   // for testing
+ // a moderator's /restart: the server restarts, every game counts down and reloads (also in a match)
+ A.restart=(sec,by)=>{A.newTag=A.newTag||'restart';A.mode='restart';A.waiting=false;A.folded=false;A.autoFold=0;A.total=Math.max(1,sec)*1000;A.at=Date.now()+A.total;A.by=by||'';tick();};
  const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
- function setBar(k){const end=k<=0?600:SEG_END[Math.min(SEGS,k)-1],w=(end-600)/800;box.querySelector('.bar').style.clipPath=`inset(0 ${((1-w)*100).toFixed(2)}% 0 0)`;}
+ function setBar(k){const end=k<=0?600:SEG_END[Math.min(SEGS,k)-1],w=(end-600)/800;box.querySelector('.gu-bar').style.clipPath=`inset(0 ${((1-w)*100).toFixed(2)}% 0 0)`;}
  function tick(){if(!A.newTag)return;
   const ov=document.getElementById('updOv'),old=document.getElementById('updBox');if(old)old.hidden=true;
   dim.hidden=true;
-  box.querySelector('.t').textContent=fi()?'Snowstorm päivittyy!':'Snowstorm is updating!';
+  {const tt=box.querySelector('.gu-t');tt.classList.toggle('long',A.mode==='restart'&&fi());}
+  box.querySelector('.gu-t').textContent=A.mode==='restart'?(fi()?'Snowstorm käynnistyy uudelleen!':'Snowstorm is restarting!'):(fi()?'Snowstorm päivittyy!':'Snowstorm is updating!');
   if(A.waiting){
    if(inMatch()){
     if(A.autoFold&&Date.now()>A.autoFold){A.folded=true;A.autoFold=0;}
-    box.querySelector('.s').textContent=fi()?'Peli päivittyy, kun ottelu loppuu.':'The game updates when this match ends.';
-    box.querySelector('.cd').textContent='--:--';setBar(0);box.classList.remove('soon');
+    box.querySelector('.gu-s').textContent=fi()?'Peli päivittyy, kun ottelu loppuu.':'The game updates when this match ends.';
+    box.querySelector('.gu-cd').textContent='--:--';setBar(0);box.classList.remove('soon');
     chip.querySelector('span').textContent=fi()?'Päivitys ottelun jälkeen':'Update after the match';
     box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;return;}
    A.waiting=false;A.folded=false;A.total=AFTER_MATCH_S*1000;A.at=Date.now()+A.total;}
   const left=Math.max(0,A.at-Date.now()),s=Math.ceil(left/1000);
   if(left<=0){box.hidden=true;chip.hidden=true;if(ov){ov.hidden=false;$('updOvT').textContent=tl('Update ready!');$('updOvS').textContent=tl('Restarting Snowstorm…');}
    if(!A.going){A.going=true;setTimeout(()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.toString());},1200);}return;}
-  box.querySelector('.s').textContent=fi()?'Peli käynnistyy uudelleen automaattisesti.':'The game will restart automatically.';
-  box.querySelector('.cd').textContent=mmss(s);chip.querySelector('span').textContent=mmss(s);
+  box.querySelector('.gu-s').textContent=fi()?'Peli käynnistyy uudelleen automaattisesti.':'The game will restart automatically.';
+  box.querySelector('.gu-cd').textContent=mmss(s);chip.querySelector('span').textContent=mmss(s);
   setBar(Math.min(SEGS,Math.max(1,Math.ceil((1-left/A.total)*SEGS))));
   box.classList.toggle('soon',left<10e3);
   box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;
@@ -5503,5 +5517,3 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 </script>
 </body>
 </html>
-
-<!-- build 20261206-191740 -->
