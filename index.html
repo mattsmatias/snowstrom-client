@@ -2296,7 +2296,7 @@ function heroSync(){const s=bdg();let ch=false;for(const c of CHARS)if(heroLocke
 function buyHero(id){const c=CHARS.find(x=>x.id===id),fi=LANG==='fi';if(!c||heroOwned(id))return false;const cost=heroValue(c);
  if(!heroBuyable(c)){toast2(fi?'Tämä rajoitetun ajan sankari ei ole enää saatavilla':'This limited-time hero is no longer available');return false;}
  if(SAVE.crowns<cost){toast2(fi?`Tarvitset ${cost} kruunua – sinulla on ${SAVE.crowns}`:`You need ${cost} crowns – you have ${SAVE.crowns}`);return false;}
- SAVE.crowns-=cost;SAVE.unlocked.push('hero:'+id);const old=cimg(SAVE.char,SAVE.skin[SAVE.char]);SAVE.char=id;HPREV=null;persist();
+ SAVE.crowns-=cost;SAVE.unlocked.push('hero:'+id);if(window.netBuy)netBuy('hero',id);const old=cimg(SAVE.char,SAVE.skin[SAVE.char]);SAVE.char=id;HPREV=null;persist();
  const s=bdg();s['own_'+id]=1;const fresh=badgeUnlock(s);persist();buildMenu();try{koppiFx(old);}catch(e){}
  toast2(fi?`${c.name} avattu!`:`${c.name} unlocked!`);if(fresh.length)badgeNotify();return true;}
 // ---------- avatar effects (cosmetic, bought with crowns, shown in the lobby) ----------
@@ -2316,7 +2316,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fx]');if
  if(id==='none'){SAVE.fxOn=null;persist();buildMenu();return;}
  const e=EFFECTS.find(x=>x.id===id);if(!e)return;
  if(!fxOwned(id)){if(SAVE.crowns<e.cost){toast2(fi?`Tarvitset ${e.cost} kruunua – sinulla on ${SAVE.crowns}`:`You need ${e.cost} crowns – you have ${SAVE.crowns}`);return;}
-  SAVE.crowns-=e.cost;SAVE.fx=[...(SAVE.fx||[]),id];SAVE.fxOn=id;persist();buildMenu();toast2(fi?`✨ ${e.fi} ostettu ja käytössä!`:`✨ ${e.en} unlocked and equipped!`);return;}
+  SAVE.crowns-=e.cost;SAVE.fx=[...(SAVE.fx||[]),id];SAVE.fxOn=id;persist();if(window.netBuy)netBuy('fx',id);buildMenu();toast2(fi?`✨ ${e.fi} ostettu ja käytössä!`:`✨ ${e.en} unlocked and equipped!`);return;}
  SAVE.fxOn=SAVE.fxOn===id?null:id;persist();buildMenu();},true);
 function charFx(c){return c.me?(SAVE.fxOn||null):(c.efx||null);}
 const FXW={hiutale:0.5,tahti:0.62,revontuli:0.95,pyorre:0.72};
@@ -3999,7 +3999,7 @@ function closeVend(){const w=$('vendOv');if(w)w.remove();}
 document.addEventListener('click',e=>{const b=e.target.closest('#vendOv [data-v]');if(!b)return;
  if(b.dataset.v==='close'){closeVend();return;}
  const it=VEND_ITEMS.find(i=>i.id===b.dataset.id);if(!it||SAVE.crowns<it.cost||(SAVE.ballBoost||0)>0)return;   // one pouch at a time
- SAVE.crowns-=it.cost;SAVE.ballBoost=(SAVE.ballBoost||0)+it.n;persist();closeVend();buildMenu();
+ SAVE.crowns-=it.cost;SAVE.ballBoost=(SAVE.ballBoost||0)+it.n;persist();if(window.netBuy)netBuy('pouch',it.id);closeVend();buildMenu();
  VEND.anim=performance.now();
  setTimeout(()=>toast2(LANG==='fi'?`❄ Lumipallopussi! 5 palloa ${it.n===1?'seuraavassa ottelussa':`seuraavissa ${it.n} ottelussa`}`:`❄ Snowball pouch! 5 balls for your next ${it.n===1?'match':it.n+' matches'}`),900);});
 // ---------- hot cocoa machine: walk up, tap, the cup is poured and you carry it for 30 seconds ----------
@@ -5269,12 +5269,12 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const PROTOCOL=1;
  let url=DEFAULT_SERVER;
  try{const q=new URLSearchParams(location.search).get('server');if(q){localStorage.setItem('snowstorm.server',q);}url=localStorage.getItem('snowstorm.server')||DEFAULT_SERVER;}catch(e){}
- const N=window.SNET={url,ws:null,on:false,everOn:false,restarting:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
+ const N=window.SNET={exts:[],url,ws:null,on:false,everOn:false,restarting:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
   status(){return this.on?'online':'offline';}};
  const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
   chat_slow:['Hidasta vähän!','Slow down!'],mod_ok:['🛡️ Olet nyt modi.','🛡️ You are now a moderator.'],mod_bad:['Väärä modiavain.','Wrong mod key.'],
   mod_off:['Palvelimella ei ole modiavainta (MOD_KEY puuttuu Fly.io:sta).','The server has no mod key set (MOD_KEY missing on Fly.io).'],
-  done:['Tehty.','Done.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
+  done:['Tehty.','Done.'],buy_no_crowns:['Kruunut eivät riitä.','Not enough crowns.'],buy_owned:['Sinulla on jo tämä.','You already own this.'],buy_not_for_sale:['Ei enää myynnissä.','No longer for sale.'],buy_bad_item:['Tuotetta ei löydy.','Item not found.'],buy_error:['Osto epäonnistui – kruunuja ei veloitettu.','Purchase failed – no crowns were taken.'],not_owned:['Sinulla ei ole tätä hahmoa.','You do not own this hero.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
   room_locked:['Moderaattori on mykistänyt huoneen hetkeksi.','A moderator has muted the room for a moment.']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
@@ -5295,14 +5295,15 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
 
  function onMsg(m){
-  if(N.ext&&N.ext(m))return;   // online matches (netmatch.js)
+  for(const f of N.exts)if(f(m))return;   // accounts (account.js), online matches (netmatch.js)
   switch(m.h){
-   case 'welcome':{const S=(typeof SESSION!=='undefined'&&SESSION)||null;let mk;try{mk=localStorage.getItem('snowstorm.modkey')||undefined;}catch(e){}
-    send({h:'login_guest',name:(S&&!S.guest&&S.name)||undefined,char:SAVE.char,skin:SAVE.skin[SAVE.char],modKey:mk});break;}
-   case 'auth_ok':{N.mod=!!(m.user&&m.user.mod);N.myName=m.user&&m.user.name;N.kicked=null;try{SAVE.mod=N.mod;}catch(e){}const me=LOBBY.me;send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});break;}
-   case 'auth_fail':console.warn('[net] login refused',m.why);break;
+   case 'welcome':N.authed=false;N.entering=false;if(N.onWelcome)N.onWelcome();break;   // account.js logs in (token) or waits for the login form
+   case 'auth_ok':{N.mod=!!(m.user&&m.user.mod);N.myName=m.user&&m.user.name;N.kicked=null;N.authed=true;N.entering=false;
+    {let mk;try{mk=localStorage.getItem('snowstorm.modkey');}catch(e){}if(mk&&!N.mod)send({h:'mod_auth',key:mk});}
+    break;}
+   case 'auth_fail':break;   // account.js shows the reason
    case 'room':{
-    N.you=m.you;N.on=true;N.everOn=true;N.restarting=false;N.tries=0;gate();
+    N.you=m.you;N.on=true;N.entering=false;N.everOn=true;N.restarting=false;N.tries=0;gate();
     // the real lobby (also a re-sync): update who is here in place, drop who left
     {const ids=new Set();for(const p of m.players)if(p.id!==N.you){ids.add(p.id);addPlayer(p);}
      for(const id of [...N.players.keys()])if(!ids.has(id))dropPlayer(id);}
@@ -5350,7 +5351,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   N.ws=ws;
   ws.onopen=()=>send({h:'hello',v:PROTOCOL});
   ws.onmessage=e=>{try{onMsg(JSON.parse(e.data));}catch(err){console.warn('[net] bad message',err);}};
-  ws.onclose=()=>{const was=N.on;N.ws=null;N.on=false;
+  ws.onclose=()=>{const was=N.on;N.ws=null;N.on=false;N.authed=false;N.welcomed=false;N.entering=false;
    if(was)clearPlayers();
    netBadge();gate();retry();};
   ws.onerror=()=>{};
@@ -5517,7 +5518,95 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  if(window.spawnLobbyBot)window.spawnLobbyBot=function(){};   // no bots in the lobby, ever
  setInterval(netBadge,1000);
  // start once the lobby exists (after log-in)
- const wait=setInterval(()=>{if(typeof LOBBY!=='undefined'&&LOBBY.me){clearInterval(wait);connect();}},500);
+ // connect at once: logging in needs the server
+ connect();
+ // into the lobby room once logged in and the lobby exists (also after a reconnect)
+ setInterval(()=>{if(N.authed&&!N.on&&!N.entering&&!N.inMatch&&!N.kicked&&N.ws&&N.ws.readyState===1&&typeof LOBBY!=='undefined'&&LOBBY.me){N.entering=true;const me=LOBBY.me;send({h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)});}},200);
+})();
+</script>
+<script>// ===== Accounts on the server =====
+// No guest play: you log in or create an account; the server keeps it in the database.
+// Valuable things (crowns, heroes, effects, pouches, wins, scores) come only from the server ("prof" message);
+// this device keeps a cached copy so the game can draw them, and the server's copy always wins.
+(function(){
+ const N=window.SNET;if(!N)return;
+ const TOKEN='snowstorm.token';
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const tok=()=>{try{return localStorage.getItem(TOKEN)||'';}catch(e){return '';}};
+ const PROTECTED=['crowns','unlocked','fx','fxOn','ballBoost','wins','matches','score','best','mod','char','skin','lastAwarded','gift20','gift50'];
+
+ // ---------- no guest play ----------
+ const gb=document.getElementById('guestBtn');if(gb)gb.style.display='none';
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-agplay]')){e.preventDefault();e.stopImmediatePropagation();const o=document.getElementById('aGuideOv');if(o)o.hidden=true;authMode('signup');}},true);
+ function toAuth(){try{LS.del('snowstorm.session');}catch(e){}SESSION=null;if(!document.getElementById('auth').classList.contains('on')){authMode('login');show('auth');}}
+
+ // ---------- log in / sign up through the server ----------
+ const ERR={wrong_login:['Väärä sähköposti tai salasana.','Wrong email or password.'],email_taken:['Tällä sähköpostilla on jo tili.','An account with this email already exists.'],
+  name_taken:['Pelaajanimi on jo käytössä.','That player name is taken.'],bad_name:['Pelaajanimi: 3–16 kirjainta, numeroa, välilyöntiä, - tai _.','Player name: 3–16 letters, numbers, spaces, - or _.'],
+  bad_email:['Anna kelvollinen sähköpostiosoite.','Enter a valid email address.'],short_pass:['Salasanassa pitää olla vähintään 6 merkkiä.','Password must be at least 6 characters.'],
+  slow_down:['Liian monta yritystä – odota hetki.','Too many tries – wait a moment.'],banned:['Tili on bannattu.','This account is banned.'],
+  offline:['Ei yhteyttä palvelimeen – yritä hetken päästä.','No connection to the server – try again in a moment.'],error:['Jokin meni vikaan – yritä uudelleen.','Something went wrong – try again.']};
+ const msg=k=>(ERR[k]||ERR.error)[fi()?0:1];
+ let pending=null;
+ function busy(on){document.querySelectorAll('#loginForm button[type=submit],#signupForm button[type=submit]').forEach(b=>b.disabled=on);}
+ function ready(){return N.ws&&N.ws.readyState===1&&N.welcomed;}
+ document.addEventListener('submit',e=>{const f=e.target;if(!f||(f.id!=='loginForm'&&f.id!=='signupForm'))return;e.preventDefault();e.stopImmediatePropagation();
+  if(f.id==='loginForm'){authMode('login');const em=$('liEmail').value.trim().toLowerCase(),pw=$('liPass').value;
+   if(!EMAIL_RE.test(em))return bad('liEmail','liErr',msg('bad_email'));if(!pw)return bad('liPass','liErr',fi()?'Anna salasana.':'Enter your password.');
+   if(!ready())return bad('liPass','liErr',msg('offline'));
+   pending={form:'login'};busy(true);N.send({h:'acc_login',email:em,pass:pw});}
+  else{authMode('signup');const name=$('suName').value.trim(),em=$('suEmail').value.trim().toLowerCase(),pw=$('suPass').value;
+   if(!/^[A-Za-z0-9_ -]{3,16}$/.test(name))return bad('suName','suErr',msg('bad_name'));
+   if(!EMAIL_RE.test(em))return bad('suEmail','suErr',msg('bad_email'));if(pw.length<6)return bad('suPass','suErr',msg('short_pass'));
+   if(!ready())return bad('suPass','suErr',msg('offline'));
+   let st='ruska';try{st=LS.get('snowstorm.starter')==='usva'?'usva':'ruska';}catch(e){}
+   pending={form:'signup'};busy(true);N.send({h:'acc_register',name,email:em,pass:pw,char:st});}},true);
+ N.onWelcome=()=>{N.welcomed=true;const t=tok();if(t){pending={form:'resume'};N.send({h:'acc_resume',token:t});}else if(typeof SESSION!=='undefined'&&SESSION)toAuth();};
+
+ // ---------- the server's values into the game ----------
+ function crit(d,p){d.crowns=p.crowns;d.unlocked=(p.unlocked||[]).slice();d.fx=(p.fx||[]).slice();d.fxOn=p.fxOn||null;d.ballBoost=p.ballBoost||0;
+  d.wins=Object.assign({},d.wins||{},p.wins||{});d.matches=p.matches||0;d.score=p.score||{all:0,week:0,wk:weekKey()};d.best=p.best||0;d.mod=!!p.mod||!!N.mod;
+  d.char=p.char||d.char;d.skin=Object.assign({},d.skin||{},p.skin||{});return d;}
+ function onAuth(m){busy(false);const kind=pending&&pending.form;pending=null;
+  if(m.token)try{localStorage.setItem(TOKEN,m.token);}catch(e){}
+  const sess={id:'p'+m.user.id,name:m.user.name,guest:false};
+  const d=crit(Object.assign(defaultSave(),m.save||{}),m.prof||{});
+  try{LS.set('snowstorm.save.'+sess.id,JSON.stringify(d));}catch(e){}
+  N.lastSave=null;
+  if(!SESSION||SESSION.id!==sess.id||!document.getElementById('menu').classList.contains('on')){setSession(sess);try{$('liPass').value='';$('suPass').value='';}catch(e){}
+   if(kind==='login')toast2((fi()?'Tervetuloa takaisin, ':'Welcome back, ')+m.user.name+'!');else if(kind==='signup')toast2((fi()?'Tervetuloa Snowstormiin, ':'Welcome to Snowstorm, ')+m.user.name+'!');}
+  else{SAVE=d;persist();try{buildMenu();}catch(e){}}}
+ function onFail(m){busy(false);const kind=pending&&pending.form;pending=null;
+  if(kind==='resume'||!kind){try{localStorage.removeItem(TOKEN);}catch(e){}toAuth();return;}
+  if(kind==='login')bad('liPass','liErr',msg(m.why));else bad(m.why==='name_taken'||m.why==='bad_name'?'suName':m.why==='email_taken'||m.why==='bad_email'?'suEmail':'suPass','suErr',msg(m.why));}
+ function onProf(p){if(typeof SAVE==='undefined')return;crit(SAVE,p);persist();
+  if(LOBBY&&LOBBY.me&&LOBBY.me.ch!==SAVE.char){/* the server refused a hero change: the menu shows the right one */}
+  try{if(document.getElementById('menu').classList.contains('on')&&!document.querySelector('#mmq,#vendOv'))buildMenu();}catch(e){}}
+ N.exts.push(m=>{if(m.h==='auth_ok'){onAuth(m);return false;}if(m.h==='auth_fail'){onFail(m);return false;}if(m.h==='prof'){onProf(m.p);return true;}if(m.h==='top'){onTop(m);return true;}return false;});
+
+ // ---------- the shop: the server takes the crowns and gives the item ----------
+ const rid=()=>{try{return crypto.randomUUID().replace(/-/g,'');}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,12);}};
+ window.netBuy=(kind,id)=>{if(N.on||N.authed)N.send({h:'buy',kind,id,ref:rid()});};
+
+ // ---------- the rest of the save (badges, settings) is kept on the server too ----------
+ setInterval(()=>{if(!N.authed||typeof SAVE==='undefined')return;const d={};for(const k in SAVE)if(!PROTECTED.includes(k))d[k]=SAVE[k];
+  const s=JSON.stringify(d);if(s===N.lastSave||s.length>55000)return;N.lastSave=s;N.send({h:'save',data:d});},5000);
+
+ // ---------- log out: the server forgets this device ----------
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act=logout],[data-act=logout2]');if(!t)return;
+  try{localStorage.removeItem(TOKEN);}catch(e){}if(N.ws&&N.ws.readyState===1)N.send({h:'acc_logout'});N.authed=false;},true);
+
+ // ---------- Ranks: real players from the server ----------
+ const TOP={all:null,week:null,at:{all:0,week:0}};
+ function onTop(m){TOP[m.kind]=m.rows;TOP.at[m.kind]=Date.now();try{if(typeof TAB!=='undefined'&&TAB==='ranks')buildMenu();}catch(e){}}
+ const LE=window.lbEntries;
+ window.lbEntries=function(tab){const k=tab==='week'?'week':'all';
+  if(Date.now()-TOP.at[k]>30000&&N.authed){TOP.at[k]=Date.now();N.send({h:'top',kind:k});}
+  const rows=TOP[k]||[],me=N.myName,out=rows.map(r=>({name:r.name,ch:r.char||'ruska',skin:'perus',pts:r.score,me:r.name===me}));
+  if(me&&!out.some(e=>e.me)){const sc=SAVE.score||{all:0,week:0};out.push({name:me,ch:SAVE.char,skin:SAVE.skin[SAVE.char],pts:k==='week'?sc.week:sc.all,me:true});}
+  out.sort((a,b)=>b.pts-a.pts||(a.me?-1:b.me?1:0));out.forEach((e,i)=>e.rank=i+1);return out;};
+ // weekly prizes come from the server later; no local crowns
+ if(window.settleWeek)window.settleWeek=function(){};
 })();
 </script>
 <script>// ===== Habbo-style rising chat =====
@@ -5590,7 +5679,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const mates=[],foes=[];for(const s of m.slots)(s.team===0?mates:foes)[s.slot]=s.ch;
   const keep=SAVE.arena;SAVE.arena=m.arena;startGame({mates,foes,size:m.size});SAVE.arena=keep;
   if(!G)return;
-  if(G.boost){SAVE.ballBoost=(SAVE.ballBoost||0)+1;persist();G.boost=false;}   // pouches are not used online yet: give it back
+  G.boost=false;   // the pouch is the server's: it gives the 5 balls (snapshot) and takes it from the account
   G.net={id:m.id};G.bots=false;G.time=m.time;
   for(const c of G.chars){const s=m.slots.find(x=>x.team===c.team&&x.slot===c.slot);if(!s)continue;
    c.ch=s.ch;c.skin=s.skin;c.name=s.name;c.uid=s.uid;c.isPlayer=c.team===m.you.team&&c.slot===m.you.slot;c.maxB=MAX_BALLS;c.balls=MAX_BALLS;}
@@ -5679,7 +5768,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  setInterval(()=>{if(N.inMatch&&!M.starting&&(!G||!G.net||G.net.id!==N.inMatch)){N.inMatch=null;M.id=null;
   const me=LOBBY.me;N.send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});}},400);
 
- N.ext=function(m){switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;};
+ N.exts.push(function(m){switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
 })();
 </script>
 <script>// ===== Automatic update: every push to GitHub reaches all open games =====
