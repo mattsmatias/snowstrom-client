@@ -1410,7 +1410,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
     <div class="agcard agwhat">
       <h3><img class="agi" src="ui/g_info.png?v=1" alt="">What is Snowstorm?</h3>
       <p>A pixel snowball fight for your phone browser. Pick a hero, team up and knock out the other team with snowballs.</p>
-      <div class="agmodes"><div class="on"><b>3v3</b><small>Arena</small></div><div class="on"><b>5v5</b><small>Arena</small></div><div><b>🏆</b><small>Tournament · soon</small></div></div>
+      <div class="agmodes"><div class="on"><b>3v3</b><small>Arena</small></div><div class="on"><b>5v5</b><small>Arena</small></div><div class="on"><b>🏆</b><small>Tournament</small></div></div>
     </div>
     <div class="agcard">
       <h3><img class="agi" src="ui/g_pad.png?v=1" alt="">How to play</h3>
@@ -5679,6 +5679,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const mates=[],foes=[];for(const s of m.slots)(s.team===0?mates:foes)[s.slot]=s.ch;
   const keep=SAVE.arena;SAVE.arena=m.arena;startGame({mates,foes,size:m.size});SAVE.arena=keep;
   if(!G)return;
+  if(m.mode==='tour'){G.tour=true;G.thits=[0,0];if(window.NETT)NETT.started(m);}
   G.boost=false;   // the pouch is the server's: it gives the 5 balls (snapshot) and takes it from the account
   G.net={id:m.id};G.bots=false;G.time=m.time;
   for(const c of G.chars){const s=m.slots.find(x=>x.team===c.team&&x.slot===c.slot);if(!s)continue;
@@ -5713,6 +5714,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    if(e[2]===me.id){G.my.hits++;G.stats.hits++;if(e[0]==='ko'){G.my.kos++;if(!G.firstKoDone)G.my.firstKo=true;}}
    if(e[1]===me.id)G.my.taken=(G.my.taken||0)+1;
    if(e[0]==='ko')G.firstKoDone=true;}
+  else if(e[0]==='ot'){G.ot=true;bigText(fi()?'JATKOAIKA!':'OVERTIME!');setTimeout(()=>bigText(''),1400);toast(fi()?'Tasapeli – seuraava pudotus voittaa!':'Draw – next knockout wins!');}
   else if(e[0]==='pick'&&e[1]===me.id){toast('+1 snowball ('+me.balls+'/'+me.maxB+')');}}
 
  // ---------- every frame: glide everyone to where the server has them ----------
@@ -5762,13 +5764,46 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // ---------- end: the server's score decides ----------
  function onEnd(m){if(!G||!G.net||G.net.id!==m.id){N.inMatch=null;return;}
   G.score=m.sc;G.time=0;for(const c of G.chars){if(c.tx!=null){c.x=c.tx;c.y=c.ty;}c.path=[];}
-  G.balls=[];M.balls.clear();bigText('');endMatch();}
+  G.balls=[];M.balls.clear();bigText('');
+  if(G.tour&&m.sc[0]===m.sc[1]&&m.win>=0){const my=G.player.team;G.thits=[0,0];G.thits[m.win]=1;}   // decided on hits: the server's call
+  endMatch();}
 
  // back in the lobby (results closed, quit): the server puts me back in the lobby room
  setInterval(()=>{if(N.inMatch&&!M.starting&&(!G||!G.net||G.net.id!==N.inMatch)){N.inMatch=null;M.id=null;
   const me=LOBBY.me;N.send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});}},400);
 
  N.exts.push(function(m){switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
+})();
+</script>
+<script>// ===== Online tournament: the server keeps the bracket and plays my matches =====
+// Opening the TOURNAMENT gate asks the server for my bracket. "Play" asks the server for the next match, which then
+// starts like any online match (door walk, server snapshots). After the match the server sends the decided bracket
+// and the bonus crowns it paid; the crowns themselves arrive in my profile from the database.
+(function(){
+ const N=window.SNET;if(!N)return;
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const T=window.NETT={last:null,wantOpen:false,bonus:0};
+ // server view -> the shape the bracket screen uses (team objects, same object for the same team)
+ function build(v){const L=fi()?'fi':'en';
+  const teams=v.teams.map(x=>({name:x.n<0?(fi()?'Oma joukkue':'Your team'):TOUR_NAMES[L][x.n],me:x.n<0,chars:x.chars.slice(),str:0}));
+  const tm=i=>i===null||i===undefined?null:teams[i];
+  return {net:true,id:v.id,teams,round:v.round,out:v.out,done:v.done,place:v.place,lastBonus:v.bonus||0,
+   rounds:v.rounds.map(r=>r.map(m=>({a:tm(m.a),b:tm(m.b),w:tm(m.w),sc:m.sc})))};}
+ function onState(m){T.last=m.t;TOUR=build(m.t);
+  if(m.match){T.bonus=m.bonus||0;return;}   // after a match: endMatch() picks it up
+  if(T.wantOpen){T.wantOpen=false;OPEN();}else if(document.getElementById('tourOv'))OPEN();}
+ const OPEN=window.openTour;
+ window.openTour=function(){if(MMQ)return;if(!N.on||!N.authed){toast2(fi()?'Ei yhteyttä palvelimeen':'No connection to the server');return;}
+  T.wantOpen=true;N.send({h:'t_get'});};
+ window.newTour=function(){N.send({h:'t_new'});T.wantOpen=true;return TOUR;};
+ // my match's result: the server already decided the round
+ window.tourResolve=function(){const b=T.bonus;T.bonus=0;if(TOUR)TOUR.lastBonus=b;return b;};
+ T.started=function(m){const L=fi()?'fi':'en';const nm=m.opp!=null?TOUR_NAMES[L][m.opp]:'';toast(`${TOUR_RNAME[L][m.round||0]}: vs ${nm}`);};
+ // Play / New buttons: the server decides
+ document.addEventListener('click',e=>{const b=e.target.closest('#tourOv [data-t]');if(!b)return;const a=b.dataset.t;
+  if(a==='play'){e.stopImmediatePropagation();e.preventDefault();if(N.inMatch)return;closeTour();N.send({h:'t_play'});}
+  else if(a==='new'){e.stopImmediatePropagation();e.preventDefault();N.send({h:'t_new'});T.wantOpen=true;}},true);
+ N.exts.push(function(m){if(m.h==='t_state'){onState(m);return true;}return false;});
 })();
 </script>
 <script>// ===== Automatic update: every push to GitHub reaches all open games =====
