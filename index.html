@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#cfe9f7">
 <title>Snowstorm</title>
 <link rel="preload" href="ui/ld_frame.png?v=79f218c4" as="image">
-<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ubuntu-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 @font-face{font-family:'Ubuntu';font-style:normal;font-weight:300 450;font-display:swap;src:url(fonts/ubuntu-latin-400-normal.woff2) format('woff2')}
@@ -1316,15 +1316,14 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
 @media (min-width:900px) and (hover:hover){.nav{border-radius:16px!important}}
 </style>
 <style id="sslFont">
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:block;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
-.ssl-txt{font:700 calc(var(--u)*74) 'Barlow Condensed',system-ui,sans-serif!important;font-synthesis:none;letter-spacing:.015em}
-.ssl-dots{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:700;font-size:1.45em;line-height:0;margin-left:calc(var(--u)*6);letter-spacing:calc(var(--u)*2);-webkit-text-stroke-width:calc(var(--u)*9)}
+.ssl-txt{font-size:calc(var(--u)*72)!important;font-weight:400!important;font-family:'Ubuntu Condensed','Ubuntu',system-ui,sans-serif!important;font-synthesis:none;letter-spacing:.01em}
+.ssl-dots{font-family:'Ubuntu Condensed','Ubuntu',system-ui,sans-serif!important;font-weight:400;font-size:1.45em;line-height:0;margin-left:calc(var(--u)*6);letter-spacing:calc(var(--u)*2);-webkit-text-stroke-width:calc(var(--u)*9)}
 .ssl-dots i{animation-name:sslDot2!important}@keyframes sslDot2{0%,60%,100%{opacity:.7;transform:translateY(0)}30%{opacity:1;transform:translateY(-22%)}}
-.ssl-pct{font:700 calc(var(--u)*64) 'Barlow Condensed',system-ui,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ssl-pct{font-size:calc(var(--u)*62)!important;font-weight:400!important;font-family:'Ubuntu Condensed','Ubuntu',system-ui,sans-serif!important;font-synthesis:none;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #ssLoad:not(.fok) .ssl-txt,#ssLoad:not(.fok) .ssl-pct{visibility:hidden}
 </style>
 <script>(function(){const ok=()=>{const e=document.getElementById('ssLoad');if(e)e.classList.add('fok');else setTimeout(ok,30);};
- try{Promise.all([document.fonts.load("700 40px 'Barlow Condensed'")]).then(ok,ok);}catch(e){ok();}setTimeout(ok,1500);})();</script>
+ try{Promise.all([document.fonts.load("400 40px 'Ubuntu Condensed'")]).then(ok,ok);}catch(e){ok();}setTimeout(ok,1500);})();</script>
 </head>
 <body>
 <div id="ssLoad" aria-live="polite"><div class="ssl-box">
