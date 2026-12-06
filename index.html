@@ -1301,6 +1301,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
  .panel .ndetail .bbtn.img{display:none}
 }
 </style>
+<style>.pinvwin{max-width:360px}.pinvrow{margin:4px 0 10px}.pinvbar{height:6px;border-radius:4px;background:#dbe7f4;overflow:hidden}.pinvbar i{display:block;height:100%;width:100%;background:#1fb9c2;animation:pinvT 19s linear forwards}@keyframes pinvT{to{width:0}}</style>
 </head>
 <body>
 <div id="ssLoad" aria-live="polite"><div class="ssl-box">
@@ -4371,7 +4372,7 @@ function updateParty(dt){const me=LOBBY.me;if(!me)return;
    const t=hallNearest(tx,ty);const p=t&&hallPath(o.x,o.y,t[0],t[1]);if(p&&p.length)o.path=p;}
   if(!o.path.length&&d<120&&Math.random()<dt*0.4){o.dir=dirFromVec(me.x-o.x,me.y-o.y);if(Math.abs(me.x-o.x)>2)o.faceX=me.x>o.x?1:-1;}});
  // pill in the top bar
- const pl=$('partyPill');if(pl){const show=PARTY.members.length>0&&lobbyActive();if(pl.hidden===show)pl.hidden=!show;
+ const pl=$('partyPill');if(pl&&window.NETP&&SNET.on&&SNET.authed){NETP.pill(pl);}else if(pl){const show=PARTY.members.length>0&&lobbyActive();if(pl.hidden===show)pl.hidden=!show;
   if(show){const N=PARTY.mode==='5v5'?5:3,k=PARTY.members.map(m=>m.name).join('|')+PARTY.mode+LANG;if(pl._k!==k){pl._k=k;pl.innerHTML=`<span class="pav"><img src="${cimg(SAVE.char,SAVE.skin[SAVE.char])}" alt="">${PARTY.members.map(m=>`<img src="${cimg(m.ch,m.skin)}" alt="">`).join('')}</span>${LANG==='fi'?'Ryhmä':'Party'} <i>${PARTY.members.length+1}/${N}</i>`;}}}
  if($('partyOv')&&((PARTY._rt=(PARTY._rt||0)+dt)>1)){PARTY._rt=0;const c=partyCands().map(o=>o.name+(o.afk?1:0)).sort().join();if(c!==PARTY._lc){PARTY._lc=c;partyRender();}}}
 $('partyPill').onclick=()=>openParty();
@@ -5274,7 +5275,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
   chat_slow:['Hidasta vähän!','Slow down!'],mod_ok:['🛡️ Olet nyt modi.','🛡️ You are now a moderator.'],mod_bad:['Väärä modiavain.','Wrong mod key.'],
   mod_off:['Palvelimella ei ole modiavainta (MOD_KEY puuttuu Fly.io:sta).','The server has no mod key set (MOD_KEY missing on Fly.io).'],
-  done:['Tehty.','Done.'],buy_no_crowns:['Kruunut eivät riitä.','Not enough crowns.'],buy_owned:['Sinulla on jo tämä.','You already own this.'],buy_not_for_sale:['Ei enää myynnissä.','No longer for sale.'],buy_bad_item:['Tuotetta ei löydy.','Item not found.'],buy_error:['Osto epäonnistui – kruunuja ei veloitettu.','Purchase failed – no crowns were taken.'],not_owned:['Sinulla ei ole tätä hahmoa.','You do not own this hero.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
+  done:['Tehty.','Done.'],p_not_leader:['Vain ryhmän johtaja voi kutsua.','Only the party leader can invite.'],p_unavailable:['Pelaaja ei ole nyt aulassa.','That player is not in the lobby right now.'],p_in_party:['Pelaaja on jo toisessa ryhmässä.','That player is already in a party.'],p_expired:['Kutsu ei ole enää voimassa.','The invite has expired.'],p_full:['Ryhmä on jo täynnä.','The party is already full.'],p_too_many:['Ryhmässä on liikaa pelaajia tähän tilaan.','Too many players in the party for this mode.'],p_wait_members:['Odota, että kaikki ryhmäläiset ovat aulassa.','Wait until everyone in the party is back in the lobby.'],buy_no_crowns:['Kruunut eivät riitä.','Not enough crowns.'],buy_owned:['Sinulla on jo tämä.','You already own this.'],buy_not_for_sale:['Ei enää myynnissä.','No longer for sale.'],buy_bad_item:['Tuotetta ei löydy.','Item not found.'],buy_error:['Osto epäonnistui – kruunuja ei veloitettu.','Purchase failed – no crowns were taken.'],not_owned:['Sinulla ei ole tätä hahmoa.','You do not own this hero.'],no_new_matches:['Uusia otteluita ei aloiteta – palvelin käynnistyy kohta uudelleen.','No new matches – the server restarts soon.'],not_here:['Pelaaja ei ole aulassa.','That player is not in the lobby.'],you_muted:['Sinut on vaiennettu – et voi kirjoittaa chattiin.','You are muted – you cannot chat.'],
   room_locked:['Moderaattori on mykistänyt huoneen hetkeksi.','A moderator has muted the room for a moment.']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
@@ -5662,10 +5663,16 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const q=MMQ;setTimeout(()=>{if(MMQ===q&&!q.answered){mmqClose();toast2(fi()?'Palvelin ei vielä tue online-otteluita – pelataan botteja vastaan.':'The server does not support online matches yet – playing against bots.');QM(mode);}},4000);};
  const MC=window.mmqCancel;
  window.mmqCancel=function(){if(MMQ&&MMQ.net){N.send({h:'q_leave'});mmqClose();return;}return MC.apply(this,arguments);};
- function onQueue(m){const q=MMQ;if(!q||!q.net||m.mode!==q.mode)return;q.answered=true;
+ function onQueue(m){
+  // my party leader queued the party: open the same window for me
+  if(!MMQ&&m.startIn>=0&&typeof G!=='undefined'&&!G){const n=m.mode==='5v5'?5:3;closeParty&&closeParty();
+   MMQ={net:true,N:n,mode:m.mode,slots:[mySlot()],done:false,t0:performance.now(),mates:[],foes:[],answered:true};
+   const w=document.createElement('div');w.id='mmq';w.className='mmq';document.body.appendChild(w);}
+  const q=MMQ;if(!q||!q.net||m.mode!==q.mode)return;q.answered=true;
   if(m.startIn<0){mmqClose();return;}
   const me=N.you,others=m.players.filter(p=>p.id!==me);
-  q.slots=[mySlot(),...others.map(p=>({in:true,ch:p.ch,skin:p.skin,name:p.name})),...Array.from({length:Math.max(0,q.N*2-1-others.length)},()=>({in:false}))];
+  const mine=m.players.find(p=>p.id===me),pid=mine&&mine.party;
+  q.slots=[mySlot(),...others.map(p=>({in:true,ch:p.ch,skin:p.skin,name:p.name,party:!!(pid&&p.party===pid)})),...Array.from({length:Math.max(0,q.N*2-1-others.length)},()=>({in:false}))];
   q._shown=q.slots.map(()=>null);mmqRender();}
 
  // ---------- match start ----------
@@ -5685,6 +5692,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   for(const c of G.chars){const s=m.slots.find(x=>x.team===c.team&&x.slot===c.slot);if(!s)continue;
    c.ch=s.ch;c.skin=s.skin;c.name=s.name;c.uid=s.uid;c.isPlayer=c.team===m.you.team&&c.slot===m.you.slot;c.maxB=MAX_BALLS;c.balls=MAX_BALLS;}
   G.player=G.chars.find(c=>c.isPlayer)||G.chars[0];cam.x=G.player.x;cam.y=G.player.y;
+  G.partyN=window.NETP?m.slots.filter(s=>s.uid&&s.uid!==N.you&&s.team===m.you.team&&NETP.has(s.uid)).length:0;   // badges: played with my party
   if(M.snap)apply(M.snap,true);}
 
  // ---------- snapshots ----------
@@ -5804,6 +5812,93 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(a==='play'){e.stopImmediatePropagation();e.preventDefault();if(N.inMatch)return;closeTour();N.send({h:'t_play'});}
   else if(a==='new'){e.stopImmediatePropagation();e.preventDefault();N.send({h:'t_new'});T.wantOpen=true;}},true);
  N.exts.push(function(m){if(m.h==='t_state'){onState(m);return true;}return false;});
+})();
+</script>
+<script>// ===== Online party (Party Beacon): real players, kept by the server =====
+// The leader invites players who are in the lobby; they get a window to say yes or no. Everyone in the party sees the
+// same members. The leader queues and the whole party goes into the queue and onto the same team.
+(function(){
+ const N=window.SNET;if(!N)return;
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const P=window.NETP={p:null,inv:null,decl:new Map()};
+ const me=()=>N.you;
+ const isLead=()=>!P.p||P.p.leader===me();
+ const inParty=()=>!!(P.p&&P.p.members.length>1);
+ const others=()=>P.p?P.p.members.filter(m=>m.id!==me()):[];
+ P.mode=()=>P.p?P.p.mode:(PARTY.mode||'3v3');
+ P.has=id=>!!(P.p&&P.p.members.some(m=>m.id===id));
+ // players in the lobby I could invite (real players only), nearest first
+ function cands(){const L=LOBBY.me;if(!L)return[];
+  return [...N.players.entries()].map(([id,o])=>({id,o})).filter(x=>x.o&&!x.o.gone&&!P.has(x.id)&&LOBBY.others.includes(x.o))
+   .sort((a,b)=>Math.hypot(a.o.x-L.x,a.o.y-L.y)-Math.hypot(b.o.x-L.x,b.o.y-L.y)).slice(0,8);}
+ function render(force){const w=document.getElementById('partyOv');if(!w)return;const f=fi(),mode=P.mode(),n=mode==='5v5'?5:3,lead=isLead();
+  const sc=w.querySelector('.pbody'),st=sc?sc.scrollTop:0;
+  const leaderId=P.p?P.p.leader:me();
+  const mem=P.p?P.p.members:[{id:me(),name:(LOBBY.me&&LOBBY.me.name)||(f?'Sinä':'You'),ch:SAVE.char,skin:SAVE.skin[SAVE.char]}];
+  const pend=P.p?P.p.pending:[];
+  const slots=mem.map(m=>`<div class="psl ${m.id===me()?'me':'mem'}">${m.id===leaderId?'<img class="plead" src="ui/crown.png" alt="">':''}<img src="${cimg(m.ch,m.skin)}" alt=""><b>${esc(m.name)}${m.id===me()?(f?' (sinä)':' (you)'):''}</b>${lead&&m.id!==me()?`<button class="pkick" data-q="kick" data-id="${m.id}"><span>✕</span>${f?'Poista':'Remove'}</button>`:''}</div>`);
+  for(const id of pend){if(slots.length>=n)break;const o=N.players.get(id);slots.push(`<div class="psl wait"><i></i><b>${esc(o?o.name:'…')}</b></div>`);}
+  while(slots.length<n)slots.push(`<div class="psl empty" data-q="add"></div>`);
+  const full=mem.length+pend.length>=n,c=cands();
+  const rows=c.length?c.map(({id,o})=>{const pe=pend.includes(id),dec=P.decl.has(id)&&performance.now()-P.decl.get(id)<6000;
+    const btn=!lead||o.afk||(full&&!pe)?'':`<button class="pinv${dec?' no':''}" data-q="inv" data-id="${id}"${pe||dec?' disabled':''}>${pe?`<span>${f?'Kutsuttu':'Invited'}</span><span class="pdots"><i></i><i></i><i></i></span>`:dec?`<span>${f?'Ei nyt':'Not now'}</span>`:`<i class="pplus">+</i><span>${f?'Kutsu':'Invite'}</span>`}</button>`;
+    return `<div class="prow"><img src="${cimg(o.ch,o.skin)}" alt=""><div><b>${esc(o.name)}</b><small class="${o.afk?'afk':''}">${o.afk?'AFK':f?'Aulassa':'In lobby'}</small></div>${btn}</div>`;}).join('')
+   :`<div class="pnone">${f?'Aulassa ei ole muita pelaajia juuri nyt.':'No other players in the lobby right now.'}</div>`;
+  const info=!lead?(f?'Ryhmän johtaja aloittaa jonon. Kaikki pääsevät samaan joukkueeseen.':'The party leader starts the queue. Everyone plays on the same team.'):full&&!pend.length?(mode==='3v3'?(f?'Ryhmä täynnä. Lisää tilaa vaihtamalla 5v5-tilaan.':'Party full. Switch to 5v5 for more room.'):(f?'Ryhmä täynnä.':'Party full.')):'';
+  w.innerHTML=`<div class="mmwin pwin${force?'':' still'}"><div class="mmbar"><img class="pbic" src="ui/beacon_ic.png" alt=""><b>${f?'Ryhmämajakka':'Party Beacon'}</b><button class="xbtn2" data-q="close" aria-label="Close"><img src="ui/x.png" alt=""></button></div>
+  <div class="mmbody pbody"><div class="pseg"><button data-q="mode" data-m="3v3" class="${mode==='3v3'?'on':''}"${!lead||mem.length+pend.length>3?' disabled':''}>3v3</button><button data-q="mode" data-m="5v5" class="${mode==='5v5'?'on':''}"${!lead?' disabled':''}>5v5</button></div>
+  <div class="ph cnt">${f?'Oma ryhmä':'Your party'}<span class="pcnt">${mem.length}/${n}</span></div>
+  <div class="pslots${n===5?' g5':''}" style="--n:${n}">${slots.join('')}</div>
+  ${info?`<div class="pinfo"><i>i</i><span>${info}</span></div>`:''}
+  <div class="ph">${f?'Pelaajat aulassa':'Players in lobby'}</div><div class="plist">${rows}</div>
+  </div><div class="pfoot">${lead?`<button class="pq" data-q="queue">${inParty()?(f?'Jonota yhdessä':'Queue together'):(f?'Jonota':'Queue')}</button>`:`<button class="pq" disabled>${f?'Odotetaan johtajaa…':'Waiting for the leader…'}</button>`}
+  ${inParty()?`<button class="pdis" data-q="leave">${lead?(f?'Hajota ryhmä':'Disband party'):(f?'Poistu ryhmästä':'Leave party')}</button>`:''}</div></div>`;
+  const s2=w.querySelector('.pbody');if(s2&&!force)s2.scrollTop=st;}
+ P.render=render;
+ const OPEN=window.openParty;
+ window.openParty=function(){if(!N.on||!N.authed)return OPEN.apply(this,arguments);
+  let w=document.getElementById('partyOv');if(!w){w=document.createElement('div');w.id='partyOv';w.className='mmq';document.body.appendChild(w);}
+  w.hidden=false;render(true);N.send({h:'p_get'});};
+ window.partyRender=function(force){if(N.on&&N.authed)return render(force);};
+ document.addEventListener('click',e=>{if(!N.on||!N.authed)return;const b=e.target.closest('#partyOv [data-q]');
+  if(!b){if(e.target.id==='partyOv'){closeParty();}return;}
+  e.stopImmediatePropagation();const a=b.dataset.q,id=Number(b.dataset.id);
+  if(a==='close')closeParty();
+  else if(a==='mode'){if(!b.disabled){if(!P.p)PARTY.mode=b.dataset.m;N.send({h:'p_mode',mode:b.dataset.m});render();}}
+  else if(a==='inv'){N.send({h:'p_invite',to:id});}
+  else if(a==='kick'){N.send({h:'p_kick',who:id});}
+  else if(a==='add'){const l=document.querySelector('#partyOv .plist');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(a==='leave'){N.send({h:'p_leave'});}
+  else if(a==='queue'){closeParty();queueMatch(P.mode());}},true);
+ // ---------- an invite to me ----------
+ function showInvite(m){P.inv=m;let w=document.getElementById('pinvOv');if(!w){w=document.createElement('div');w.id='pinvOv';w.className='mmq';document.body.appendChild(w);}
+  const f=fi();w.hidden=false;
+  w.innerHTML=`<div class="mmwin pwin pinvwin"><div class="mmbar"><img class="pbic" src="ui/beacon_ic.png" alt=""><b>${f?'Ryhmäkutsu':'Party invite'}</b></div>
+  <div class="mmbody pbody"><div class="prow pinvrow"><img src="${cimg(m.from.ch,m.from.skin)}" alt=""><div><b>${esc(m.from.name)}</b><small>${f?'kutsuu sinut ryhmäänsä':'invites you to their party'} · ${esc(m.mode)}</small></div></div>
+  <div class="pinvbar"><i></i></div></div>
+  <div class="pfoot"><button class="pq" data-iv="yes">${f?'Liity':'Join'}</button><button class="pdis" data-iv="no">${f?'Ei kiitos':'No thanks'}</button></div></div>`;
+  clearTimeout(P.invT);P.invT=setTimeout(()=>closeInvite(),19000);}
+ function closeInvite(){P.inv=null;const w=document.getElementById('pinvOv');if(w)w.remove();}
+ document.addEventListener('click',e=>{const b=e.target.closest('#pinvOv [data-iv]');if(!b||!P.inv)return;
+  N.send({h:'p_answer',from:P.inv.from.id,yes:b.dataset.iv==='yes'});closeInvite();});
+ // ---------- server packets ----------
+ function onState(m){const was=P.p,f=fi();P.p=m.p&&m.p.members.length?m.p:null;
+  if(!P.p&&was&&was.members.length>1)toast2(m.why==='kicked'?(f?'Sinut poistettiin ryhmästä':'You were removed from the party'):m.why==='alone'?(f?'Ryhmä hajosi – olet taas yksin':'The party broke up'):(f?'Poistuit ryhmästä':'You left the party'));
+  else if(P.p&&was){const old=new Set(was.members.map(x=>x.id));for(const x of P.p.members)if(!old.has(x.id)&&x.id!==me())toast2(f?`🔔 ${x.name} liittyi ryhmään`:`🔔 ${x.name} joined the party`);
+   const now=new Set(P.p.members.map(x=>x.id));for(const x of was.members)if(!now.has(x.id))toast2(f?`${x.name} lähti ryhmästä`:`${x.name} left the party`);}
+  else if(P.p&&!was&&P.p.members.length>1&&P.p.leader!==me())toast2(f?'🔔 Liityit ryhmään':'🔔 You joined the party');
+  if(P.p&&P.p.mode)PARTY.mode=P.p.mode;
+  if(P.p&&P.p.members.length>1)try{BEACON.useT=performance.now()/1000;}catch(e){}
+  render();}
+ function onAns(m){if(!m.yes){P.decl.set(m.who,performance.now());const o=N.players.get(m.who),f=fi();
+   toast2(m.why==='timeout'?(f?`${o?o.name:'Pelaaja'} ei vastannut kutsuun`:`${o?o.name:'Player'} did not answer`):(f?`${o?o.name:'Pelaaja'} ei voi nyt liittyä`:`${o?o.name:'Player'} can't join right now`));}
+  render();}
+ // the party pill at the top
+ P.pill=function(pl){const show=inParty()&&lobbyActive();if(pl.hidden===show)pl.hidden=!show;if(!show)return;
+  const n=P.p.mode==='5v5'?5:3,k=P.p.members.map(m=>m.id+m.ch+m.skin).join('|')+P.p.mode+LANG;if(pl._k===k)return;pl._k=k;
+  pl.innerHTML=`<span class="pav">${P.p.members.map(m=>`<img src="${cimg(m.ch,m.skin)}" alt="">`).join('')}</span>${fi()?'Ryhmä':'Party'} <i>${P.p.members.length}/${n}</i>`;};
+ setInterval(()=>{if(document.getElementById('partyOv')&&N.on&&N.authed){const k=cands().map(x=>x.id+(x.o.afk?'a':'')).join();if(k!==P._lc){P._lc=k;render();}}},1000);
+ N.exts.push(function(m){switch(m.h){case 'p_state':onState(m);return true;case 'p_inv':showInvite(m);return true;case 'p_ans':onAns(m);return true;}return false;});
 })();
 </script>
 <script>// ===== Automatic update: every push to GitHub reaches all open games =====
