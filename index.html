@@ -1509,10 +1509,10 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
   <nav class="nav" id="nav">
     <button data-tab="aula"><img src="ui/nav_aula2.png" alt="" style="--k:.94"><span>Lobby</span></button>
     <button data-tab="hahmot"><img src="ui/nav_hahmot2.png" alt="" style="--k:1.11"><span>Heroes</span></button>
+    <button id="navFr" type="button"><img src="ui/nav_friends.png?v=c95d8ed9" alt="" style="--k:1.05"><span>Friends</span><b class="frn" hidden></b></button>
     <button data-tab="skinit"><img src="ui/nav_cosm.png" alt="" style="--k:1.12"><span>Collection</span></button>
     <button data-tab="ranks"><img src="ui/nav_ranks2.png" alt="" style="--k:.94"><span>Ranks</span></button>
     <button data-tab="news"><img src="ui/nav_news2.png" alt=""><span>News</span><img class="nbadge" id="newsDot" hidden alt=""></button>
-    <button id="navFr" type="button"><img src="ui/nav_friends.png?v=c7b71ff1" alt="" style="--k:1.02"><span>Friends</span><b class="frn" hidden></b></button>
   </nav>
 </div>
 
@@ -5942,7 +5942,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const N=window.SNET;if(!N)return;
  const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
  const F=window.NETF={list:[],chat:null,hist:new Map(),tab:'friends'};
- const css=`#navFr .frn{position:absolute;top:4px;right:6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#e8412c;color:#fff;font:700 11px/18px Ubuntu,sans-serif;text-align:center;border:2px solid #101820}
+ const css=`#navFr img{max-width:112%!important}#navFr .frn{position:absolute;top:4px;right:6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#e8412c;color:#fff;font:700 11px/18px Ubuntu,sans-serif;text-align:center;border:2px solid #101820}
 #frOv .frwin{max-width:420px;width:calc(100vw - 24px)}#frOv .mmbar{justify-content:center;gap:10px;position:relative}#frOv .mmbar .xbtn2{position:absolute;right:8px}
 #frOv .frtitle{display:flex;align-items:center;gap:10px}#frOv .frtitle svg{width:30px;height:30px}
 #frOv .pbody{max-height:min(62vh,540px);overflow:auto;background:#e6f2fb}
