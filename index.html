@@ -5334,6 +5334,9 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(!N.on||!LOBBY.me)return;
   const me=LOBBY.me;
   for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;o.hold=0;}   // no bot brain for real players
+  // online the lobby holds only real players: drop bots that walked in (refill, after a match, a party) and bring back missing players
+  if(LOBBY.others.some(o=>!o.net)||LOBBY.others.length!==N.players.size){LOBBY.others=LOBBY.others.filter(o=>o.net&&N.players.has(o.net));for(const o of N.players.values())if(!LOBBY.others.includes(o))LOBBY.others.push(o);}
+  LOBBY.refill=0;LOBBY.refillT=0;
   const p=me.path,last=p&&p.length?p[p.length-1]:null;
   if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];send({h:'walk',x:Math.round(last[0]),y:Math.round(last[1])});}
   if(!last)N.sentDest=null;
@@ -5354,6 +5357,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  window.updateLobby=function(dt){if(N.on)for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;}const r=UL.apply(this,arguments);netTick();return r;};
  const SC=window.sendChat;
  window.sendChat=function(txt){const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
+ const SB=window.spawnLobbyBot;if(SB)window.spawnLobbyBot=function(){if(N.on)return;return SB.apply(this,arguments);};   // no new bots while online
  setInterval(netBadge,1000);
  // start once the lobby exists (after log-in)
  const wait=setInterval(()=>{if(typeof LOBBY!=='undefined'&&LOBBY.me){clearInterval(wait);connect();}},500);
