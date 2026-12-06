@@ -2132,7 +2132,7 @@ const FI={
 'Send':'Lähetä','Say something…':'Sano jotain…','Chat message':'Chat-viesti','Close':'Sulje','Pause':'Tauko','Profile and arena':'Profiili ja areena','Back to news':'Takaisin uutisiin',
 'Default':'Perus','Night Shift':'Yövuoro','Captain':'Kapteeni','Pirate Radio':'Merirosvoradio','Aurora':'Revontuli','Elf Hat':'Tonttulakki','Silver Diver':'Hopeasukeltaja','Autumn Leaf':'Syyslehti','Basalt':'Basaltti','Polar Night':'Kaamos','Dawn Glow':'Aamurusko','Selected':'Valittu','Forest Courier':'Metsälähetti','Holiday Red':'Joulupunainen','Mint Radio':'Minttuvastaanotin','Christmas Tune':'Joulusävel','Frost Moss':'Kuurasammal','Golden Pine':'Kultakuusi','Copper Diver':'Kuparisukeltaja','Deep Sea':'Syvänne','Cherry Blossom':'Kirsikankukka','Snow Bunny':'Lumipupu','Lava Stone':'Laavakivi','Glacier':'Jäätikkö','Silver Runner':'Hopeajuoksija','Northern Lights':'Revontulet','Midnight':'Keskiyö','Golden Moth':'Kultakoi',
 'Courier in a teal jacket':'Turkoositakkinen lähetti','Starter hero with orange earmuffs':'Aloitushahmo oransseissa korvalapuissa','Starter hero with blue earmuffs':'Aloitushahmo sinisissä korvalapuissa','Starter hero':'Aloitushahmo','Choose your starter hero':'Valitse aloitushahmosi','You can change it later in the Wardrobe.':'Voit vaihtaa sen myöhemmin Pukukopissa.','Seal in a yellow beanie':'Keltapipoinen norppa','Old radio robot':'Vanha radiorobotti','Blue ice spirit':'Sininen jäähenki','Cheerful forest goblin':'Iloinen metsäpeikko','Old-school deep-sea diver':'Vanhan ajan syvänmeren sukeltaja','Leaf-eared spring bunny':'Lehtikorvainen kevätpupu','Stone golem in a fur parka':'Turkisparkainen kivijätti','Aurora-visored night runner':'Revontulivisiirinen yöjuoksija','Aurora-winged night moth':'Revontulisiipinen yöperhonen',
-'Owned':'Omistettu','Select':'Valitse','Arena':'Areena','Frozen Creek':'Jääuoma','Classic Creek':'Klassinen uoma','New':'Uusi','Original':'Alkuperäinen',
+'Owned':'Omistettu','Online':'Online','Offline':'Offline','Offline – reconnecting…':'Yhteys katkesi – yhdistetään…','Server restarting…':'Palvelin käynnistyy uudelleen…','The lobby is full':'Aula on täynnä','Select':'Valitse','Arena':'Areena','Frozen Creek':'Jääuoma','Classic Creek':'Klassinen uoma','New':'Uusi','Original':'Alkuperäinen',
 'crowns':'kruunua','matches':'ottelua','wins':'voittoa','Playing as ':'Pelaat ','guest':'vieraana','Signed in as ':'Kirjautuneena: ',
 'Skins unlocked with wins cost no crowns. You earn one crown for every match you win.':'Voitoilla avautuva skini ei kuluta kruunuja. Saat kruunun jokaisesta voitetusta ottelusta.',
 'No snowballs! Collect snow.':'Ei lumipalloja! Kerää lunta.','No snow on the bridge':'Sillalla ei ole lunta','Back in the game!':'Takaisin peliin!',
@@ -5257,6 +5257,106 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(!desk.matches||!e.target.closest('[data-tab=news]'))return;
   setTimeout(()=>{try{if(typeof NEWS!=='undefined'&&NEWS.length&&!NEWS_OPEN)openNews(NEWS[0].id);}catch(_){}},60);
  });
+})();
+</script>
+<script>// ===== Online lobby: connects the client to the Snowstorm Emulator =====
+// When the server answers, the lobby's bots leave and the real players come in; walking, chat, typing bubbles and
+// hero changes go through the server. If the server can't be reached the game keeps working offline as before.
+// Server address: ?server=wss://… in the page address (saved), else the built-in one.
+(function(){
+ const DEFAULT_SERVER='wss://snowstorm-emu.fly.dev/ws';
+ const PROTOCOL=1;
+ let url=DEFAULT_SERVER;
+ try{const q=new URLSearchParams(location.search).get('server');if(q){localStorage.setItem('snowstorm.server',q);}url=localStorage.getItem('snowstorm.server')||DEFAULT_SERVER;}catch(e){}
+ const N=window.SNET={url,ws:null,on:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
+  status(){return this.on?'online':'offline';}};
+ const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
+ N.send=send;
+
+ // a remote player looks and moves like the lobby's other characters; the bot brain is switched off for them
+ function addPlayer(p){
+  if(p.id===N.you)return;
+  let o=N.players.get(p.id);
+  if(!o){o=lobbyChar(p.char,p.skin,p.name,p.x,p.y,false);o.net=p.id;o.efx=null;o.hold=0;o.walkIn=null;N.players.set(p.id,o);LOBBY.others.push(o);}
+  o.x=p.x;o.y=p.y;o.path=(p.path||[]).map(q=>[q[0],q[1]]);o.mod=!!p.mod;o.typing=p.typing?performance.now():0;
+ }
+ function dropPlayer(id){const o=N.players.get(id);if(!o)return;N.players.delete(id);const i=LOBBY.others.indexOf(o);if(i>=0)LOBBY.others.splice(i,1);}
+ function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
+
+ function onMsg(m){
+  switch(m.h){
+   case 'welcome':{const S=(typeof SESSION!=='undefined'&&SESSION)||null;send({h:'login_guest',name:(S&&!S.guest&&S.name)||undefined,char:SAVE.char,skin:SAVE.skin[SAVE.char]});break;}
+   case 'auth_ok':{const me=LOBBY.me;send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});break;}
+   case 'auth_fail':console.warn('[net] login refused',m.why);break;
+   case 'room':{
+    N.you=m.you;N.on=true;N.tries=0;
+    // the real lobby replaces the bots
+    LOBBY.others=[];N.players.clear();
+    for(const p of m.players)if(p.id!==N.you)addPlayer(p);
+    N.sentDest=null;N.sentLook='';
+    try{toast2(tl('Online')+' · '+m.players.length);}catch(e){}
+    netBadge();break;}
+   case 'player_in':addPlayer(m.p);netBadge();break;
+   case 'player_out':dropPlayer(m.id);netBadge();break;
+   case 'moved':{const o=N.players.get(m.id);if(!o)break;
+    // small differences: keep walking from where we are; big ones: jump to the server's place
+    if(Math.hypot(o.x-m.x,o.y-m.y)>48){o.x=m.x;o.y=m.y;}
+    o.path=m.path.map(q=>[q[0],q[1]]);o.afk=null;break;}
+   case 'said':{if(m.id===N.you)break;const o=N.players.get(m.id);if(!o)break;
+    if(typeof isMuted==='function'&&isMuted(o.name))break;
+    o.say=m.text;o._typed=m.text;o._held=null;o.sayT=Math.min(7,3+m.text.length*0.08);o.typing=0;
+    try{const e=emoOf(m.text);if(e){o.emo=e;o.emoAt=performance.now();}}catch(_){}
+    break;}
+   case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
+   case 'looked':{const o=N.players.get(m.id);if(o){o.ch=m.char;o.skin=m.skin;}break;}
+   case 'notice':try{toast2(m.key);}catch(e){}break;
+   case 'restart':try{toast2(tl('Server restarting…'));}catch(e){}break;
+   case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
+   case 'error':console.warn('[net]',m.why);break;
+  }
+ }
+
+ function connect(){
+  if(N.ws)return;
+  let ws;try{ws=new WebSocket(N.url);}catch(e){retry();return;}
+  N.ws=ws;
+  ws.onopen=()=>send({h:'hello',v:PROTOCOL});
+  ws.onmessage=e=>{try{onMsg(JSON.parse(e.data));}catch(err){console.warn('[net] bad message',err);}};
+  ws.onclose=()=>{const was=N.on;N.ws=null;N.on=false;
+   if(was){clearPlayers();try{toast2(tl('Offline – reconnecting…'));}catch(e){}if(LOBBY.me&&!LOBBY.others.length)LOBBY.me=null;}   // the bots come back via initLobby
+   netBadge();retry();};
+  ws.onerror=()=>{};
+ }
+ function retry(){N.tries++;setTimeout(connect,Math.min(30000,2000*Math.pow(1.6,N.tries)));}
+
+ // every frame after the lobby update: tell the server where I go, if I'm typing, and my hero
+ function netTick(){
+  if(!N.on||!LOBBY.me)return;
+  const me=LOBBY.me;
+  for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;o.hold=0;}   // no bot brain for real players
+  const p=me.path,last=p&&p.length?p[p.length-1]:null;
+  if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];send({h:'walk',x:Math.round(last[0]),y:Math.round(last[1])});}
+  if(!last)N.sentDest=null;
+  const ty=!!me.typing;if(ty!==N.sentTyping){N.sentTyping=ty;send({h:'typing',on:ty});}
+  const look=me.ch+':'+me.skin;if(look!==N.sentLook){if(N.sentLook)send({h:'look',char:me.ch,skin:me.skin});N.sentLook=look;}
+  const now=performance.now();if(now-N.pingT>10000){N.pingT=now;send({h:'ping',t:now});}
+ }
+
+ // small "Online · N" badge under the crowns
+ function netBadge(){let b=document.getElementById('netBadge');
+  if(!b){b=document.createElement('div');b.id='netBadge';b.style.cssText='position:fixed;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:30;font:600 12px Ubuntu,system-ui,sans-serif;color:#fff;background:#13203acc;border:2px solid #0d1318;border-radius:9px;padding:3px 8px;pointer-events:none;display:flex;align-items:center;gap:6px';document.body.appendChild(b);}
+  const show=typeof lobbyActive==='function'&&lobbyActive();b.style.display=show?'flex':'none';
+  b.innerHTML=N.on?`<i style="width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 6px #3ddc84"></i>${tl('Online')} · ${N.players.size+1}`:`<i style="width:8px;height:8px;border-radius:50%;background:#8a97a8"></i>${tl('Offline')}`;}
+ N.badge=netBadge;
+
+ // hook in: after each lobby update, and the local chat goes out too
+ const UL=window.updateLobby;
+ window.updateLobby=function(dt){if(N.on)for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;}const r=UL.apply(this,arguments);netTick();return r;};
+ const SC=window.sendChat;
+ window.sendChat=function(txt){const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
+ setInterval(netBadge,1000);
+ // start once the lobby exists (after log-in)
+ const wait=setInterval(()=>{if(typeof LOBBY!=='undefined'&&LOBBY.me){clearInterval(wait);connect();}},500);
 })();
 </script>
 </body>
