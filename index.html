@@ -2734,7 +2734,7 @@ async function pollUpdate(){
 function updTxt(k){const d=UPD.data||{};const n=d.note&&(d.note[LANG]||d.note.en);return k==='note'?n:null;}
 function updTick(){if(window.AUTOUPD&&AUTOUPD.newTag)return;   // an automatic update is running
  const d=UPD.data;const box=$('updBox'),ov=$('updOv');
- if(!d||!d.id||!d.at){box.hidden=true;ov.hidden=true;return;}
+ if(!d||!d.id||!d.at||!(window.SNET&&SNET.authed)){box.hidden=true;ov.hidden=true;return;}
  const at=Date.parse(d.at),now=Date.now(),left=at-now;
  // finished: the new version is live
  if(d.live===d.id){box.hidden=true;
@@ -6142,9 +6142,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const t=await tag();if(!t)return;
   if(!A.tag0){A.tag0=t;return;}
   if(t!==A.tag0){
-   // online the server announces new versions to everyone at the same moment; wait for it, start alone only if it stays quiet
-   if(window.SNET&&SNET.on){if(!A.pending){A.pending=setTimeout(()=>{A.pending=null;if(!A.newTag){A.newTag=t;start();}},25000);}return;}
-   A.newTag=t;start();}
+   // the update window comes only while the game server is running: it announces new versions to everyone at the same
+   // moment; if it stays quiet for 25 s (older server) the game starts the countdown itself. Server off: no window at all.
+   if(!(window.SNET&&SNET.authed)){return;}
+   if(!A.pending){A.pending=setTimeout(()=>{A.pending=null;if(!A.newTag&&window.SNET&&SNET.authed){A.newTag=t;start();}},25000);}}
  }
  function start(){A.waiting=inMatch();if(A.waiting)A.autoFold=Date.now()+4000;else{A.total=LOBBY_S*1000;A.at=Date.now()+A.total;}tick();}
  A.start=t=>{A.newTag=t||'manual';start();};   // for testing
@@ -6155,7 +6156,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  A.restart=(sec,by)=>{A.newTag=A.newTag||'restart';A.mode='restart';A.waiting=false;A.folded=false;A.autoFold=0;A.total=Math.max(1,sec)*1000;A.at=Date.now()+A.total;A.by=by||'';tick();};
  const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
  function setBar(k){const end=k<=0?600:SEG_END[Math.min(SEGS,k)-1],w=(end-600)/800;box.querySelector('.gu-bar').style.clipPath=`inset(0 ${((1-w)*100).toFixed(2)}% 0 0)`;}
- function tick(){if(!A.newTag)return;
+ function tick(){if(!A.newTag){box.hidden=true;dim.hidden=true;chip.hidden=true;return;}
   const ov=document.getElementById('updOv'),old=document.getElementById('updBox');if(old)old.hidden=true;
   dim.hidden=true;
   {const tt=box.querySelector('.gu-t');tt.classList.toggle('long',A.mode==='restart'&&fi());}
@@ -6177,6 +6178,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   box.classList.toggle('soon',left<10e3);
   box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;
  }
+ // server gone (not a restart it announced): no update / restart window
+ setInterval(()=>{const N=window.SNET;if(!N||N.authed||N.restarting||!A.newTag||A.going)return;if(N.tries>=2||!N.everOn){A.newTag=null;A.mode=null;A.at=0;A.waiting=false;clearTimeout(A.pending);A.pending=null;tick();}},1000);
  poll();setInterval(poll,POLL_MS);setInterval(tick,250);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
  window.addEventListener('online',poll);
