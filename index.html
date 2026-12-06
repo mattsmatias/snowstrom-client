@@ -1314,6 +1314,14 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
 /* chat bar: the same navy */
 .chatbar{background:linear-gradient(#1d3157ee,#172848ee)!important;border-color:#0b1730!important;box-shadow:inset 0 0 0 2px #2d4a7a!important}
 @media (min-width:900px) and (hover:hover){.nav{border-radius:16px!important}}
+/* phones: six buttons must fit – smaller gaps and labels, the longest label (Collection / Kokoelma) stays inside its button */
+@media (max-width:560px){
+ .nav{gap:4px!important;padding:6px 5px calc(10px + env(safe-area-inset-bottom))!important}
+ .nav button{min-width:0;padding:4px 1px 5px!important;border-width:2px!important;border-radius:10px!important;gap:1px!important;overflow:hidden}
+ .nav button span{display:block;max-width:100%;font-size:clamp(11px,3.55vw,15px)!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+ .nav button img{max-width:86%!important}
+ .nav button.on{box-shadow:0 0 0 1px #0b1730,0 0 8px rgba(80,230,255,.7),inset 0 0 8px rgba(120,240,255,.3)!important}
+}
 </style>
 <style id="sslFont">
 .ssl-txt{font-size:clamp(18px,calc(var(--u)*62),30px)!important;font-weight:400!important;font-family:'Ubuntu Condensed','Ubuntu',system-ui,sans-serif!important;font-synthesis:none;letter-spacing:.01em;-webkit-text-stroke:0!important;paint-order:normal!important;color:#13203a!important;text-shadow:0 1px 0 rgba(255,255,255,.7)}
