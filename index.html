@@ -5965,21 +5965,28 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 .frrow button{padding:8px 12px;border-radius:10px;border:3px solid #0b6f83;background:#18b6c8;color:#fff;font:700 13px Ubuntu,sans-serif}
 .frrow button.frx{width:42px;height:38px;padding:0;background:#fff;border-color:#c43a2d;color:#d8382a;font:900 22px/1 Ubuntu,sans-serif;box-shadow:0 2px 0 #e0b0aa}
 .frnone{text-align:center;color:#6b8296;font:500 13px Ubuntu,sans-serif;padding:14px 6px}
-.dmbody{background:#e6f2fb}
-.dmlog{display:flex;flex-direction:column;gap:12px;min-height:220px;max-height:min(50vh,420px);overflow:auto;padding:8px 4px}
-.dmr{display:flex;align-items:flex-start;gap:10px}.dmr.me{flex-direction:row-reverse}
-.dmr .frav{width:48px;height:48px}.dmr.them .frav{--avbg:linear-gradient(#f2d3e6,#d6a6c4)}
-.dmm{position:relative;max-width:68%;padding:8px 14px 6px;border-radius:12px;font:700 15px/1.3 Ubuntu,sans-serif;word-wrap:break-word;background:#f7f9fb;border:3px solid #3c4c5e;color:#13203a}
-.dmm::before{content:'';position:absolute;top:14px;left:-11px;border:8px solid transparent;border-right:9px solid #3c4c5e;border-left:0}
-.dmm::after{content:'';position:absolute;top:17px;left:-6px;border:5px solid transparent;border-right:6px solid #f7f9fb;border-left:0}
-.dmr.me .dmm{background:#bfe7fa}
-.dmr.me .dmm::before{left:auto;right:-11px;border-right:0;border-left:9px solid #3c4c5e}
-.dmr.me .dmm::after{left:auto;right:-6px;border-right:0;border-left:6px solid #bfe7fa}
-.dmm small{display:block;text-align:right;font:700 12px Ubuntu,sans-serif;color:#6b7c8e;margin-top:2px}
-.dmin{display:flex;gap:10px;margin-top:10px;padding-top:12px;border-top:2px solid #c9dbec}
-.dmin input{flex:1;min-width:0;padding:12px;border-radius:12px;border:3px solid #b5cbe0;font:500 15px Ubuntu,sans-serif}
-.dmin button{padding:0 18px;border-radius:12px;border:3px solid #0b6f83;background:#18b6c8;color:#fff;font:700 16px Ubuntu,sans-serif;box-shadow:0 3px 0 #0b6f83}
-.dmback{border:0;background:none;color:#fff;font:900 26px/1 Ubuntu,sans-serif;padding:0 6px;cursor:pointer}
+.dmwin{border-radius:18px}
+.dmbar{justify-content:flex-start!important;gap:12px;padding:8px 12px!important;background:linear-gradient(#2f6fd6,#1d4fb4)!important}
+.dmback{width:46px;height:42px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:3px solid #13203a;background:linear-gradient(#3fd0dc,#13a8b8);box-shadow:inset 0 -4px 0 #0c8494,inset 0 2px 0 #8ff0f6;cursor:pointer}
+.dmback svg{width:26px;height:26px}
+.dmname{font:700 20px 'Ubuntu Condensed',Ubuntu,sans-serif;color:#fff;text-shadow:0 2px 0 #13203a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmbody{background:linear-gradient(#e3f0fc,#cfe4f8)}
+.dmlog{display:flex;flex-direction:column;gap:12px;min-height:240px;max-height:min(50vh,430px);overflow:auto;padding:10px 14px}
+.dmr{display:flex}.dmr.me{justify-content:flex-end}
+.dmm{position:relative;max-width:72%;min-width:90px;padding:9px 16px 7px;border-radius:14px;font:700 15px/1.3 Ubuntu,sans-serif;word-wrap:break-word;color:#13203a;border:3px solid #13203a;
+ background:#f2f4f8;box-shadow:inset 0 -4px 0 #cdd5e0,inset 0 3px 0 #fff}
+.dmr.me .dmm{background:#a8e1f8;box-shadow:inset 0 -4px 0 #7cc7ea,inset 0 3px 0 #d4f2fd}
+.dmm::before,.dmm::after{content:'';position:absolute;top:13px;width:0;height:0;border-style:solid}
+.dmr.them .dmm::before{left:-13px;border-width:8px 12px 8px 0;border-color:transparent #13203a transparent transparent}
+.dmr.them .dmm::after{left:-7px;top:16px;border-width:5px 8px 5px 0;border-color:transparent #f2f4f8 transparent transparent}
+.dmr.me .dmm::before{right:-13px;border-width:8px 0 8px 12px;border-color:transparent transparent transparent #13203a}
+.dmr.me .dmm::after{right:-7px;top:16px;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #a8e1f8}
+.dmm small{display:block;text-align:right;font:700 11px Ubuntu,sans-serif;color:#5d7186;margin-top:1px}
+.dmin{display:flex;gap:10px;margin:8px -12px 0;padding:12px;border-top:3px solid #a9c3dc;background:#dcebf9}
+.dmin input{flex:1;min-width:0;height:48px;box-sizing:border-box;padding:0 14px;border-radius:12px;border:3px solid #13203a;background:#fff;box-shadow:inset 0 3px 0 #e3ebf3;font:500 15px Ubuntu,sans-serif;outline:0}
+.dmin button{width:66px;height:48px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0;border-radius:12px;border:3px solid #13203a;background:linear-gradient(#3fd0dc,#13a8b8);box-shadow:inset 0 -4px 0 #0c8494,inset 0 2px 0 #8ff0f6;cursor:pointer}
+.dmin button svg{width:30px;height:30px}
+.dmwarn{text-align:center;color:#6b8296;font:500 11px Ubuntu,sans-serif;margin:0 -12px -12px;padding:0 8px 10px;background:#dcebf9}
 .frpbtns{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}.frpbtns button{padding:7px 12px;border-radius:10px;border:2px solid #0f8f97;background:#1fb9c2;color:#fff;font:700 13px Ubuntu,sans-serif}.frpbtns button[disabled]{opacity:.6}`;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const count=()=>F.list.reduce((a,f)=>a+(f.status==='in'?1:0)+(f.unread||0),0);
@@ -6006,10 +6013,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function render(){const w=document.getElementById('frOv');if(!w)return;const f=fi();
   if(F.chat){const fr=F.list.find(x=>x.id===F.chat)||{name:'?',char:'ruska',skin:'perus'};const h=F.hist.get(F.chat)||[];
    const keep=w.querySelector('#dmText');const draft=keep?keep.value:'';
-   w.innerHTML=`<div class="mmwin pwin frwin"><div class="mmbar"><button class="dmback" data-f="back" aria-label="Back">‹</button><b>${esc2(fr.name)}</b><button class="xbtn2" data-f="close" aria-label="Close"><img src="ui/x.png" alt=""></button></div>
-   <div class="mmbody pbody dmbody"><div class="dmlog">${h.length?h.map(m=>{const mine=m.from===N.you,who=mine?{char:SAVE.char,skin:SAVE.skin[SAVE.char]}:fr;return `<div class="dmr ${mine?'me':'them'}">${av(who)}<div class="dmm">${esc2(m.text)}<small>${new Date(m.at).toLocaleTimeString(f?'fi-FI':'en-GB',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`;}).join(''):`<div class="frnone">${f?'Ei vielä viestejä. Sano moi!':'No messages yet. Say hi!'}</div>`}</div>
-   <div class="dmin"><input id="dmText" maxlength="300" autocomplete="off" placeholder="${f?'Kirjoita viesti…':'Write a message…'}"><button data-f="send">${f?'Lähetä':'Send'}</button></div>
-   <div class="frnone" style="padding:6px 0 0;font-size:11px">${f?'Älä koskaan kerro salasanaasi tai henkilötietojasi.':'Never share your password or personal details.'}</div></div></div>`;
+   w.innerHTML=`<div class="mmwin pwin frwin dmwin"><div class="mmbar dmbar"><button class="dmback" data-f="back" aria-label="Back"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#13203a" d="M9 2h3v2h-1v1h-1v1H9v1H8v2h1v1h1v1h1v1h1v2H9v-1H8v-1H7v-1H6v-1H5V9H4V7h1V6h1V5h1V4h1V3h1z"/><path fill="#fff" d="M9 3h2v1h-1v1H9v1H8v1H7v2h1v1h1v1h1v1h1v1H9v-1H8v-1H7v-1H6V9H5V7h1V6h1V5h1V4h1z"/></svg></button><b class="dmname">${esc2(fr.name)}</b></div>
+   <div class="mmbody pbody dmbody"><div class="dmlog">${h.length?h.map(m=>{const mine=m.from===N.you;return `<div class="dmr ${mine?'me':'them'}"><div class="dmm">${esc2(m.text)}<small>${new Date(m.at).toLocaleTimeString(f?'fi-FI':'en-GB',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`;}).join(''):`<div class="frnone">${f?'Ei vielä viestejä. Sano moi!':'No messages yet. Say hi!'}</div>`}</div>
+   <div class="dmin"><input id="dmText" maxlength="300" autocomplete="off" placeholder="${f?'Kirjoita viesti…':'Write a message…'}"><button data-f="send" aria-label="${f?'Lähetä':'Send'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z" fill="#fff" stroke="#13203a" stroke-width="2" stroke-linejoin="round"/><path d="M11.3 13.7 21 3" stroke="#13203a" stroke-width="2"/></svg></button></div>
+   <div class="dmwarn">${f?'Älä koskaan kerro salasanaasi tai henkilötietojasi.':'Never share your password or personal details.'}</div></div></div>`;
    const inp=w.querySelector('#dmText');inp.value=draft;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendDm();}});
    const lg=w.querySelector('.dmlog');lg.scrollTop=lg.scrollHeight;if(!('ontouchstart' in window))inp.focus();return;}
   const reqs=F.list.filter(x=>x.status==='in'),fr=F.list.filter(x=>x.status==='ok').sort((a,b)=>(b.on-a.on)||(b.unread-a.unread)||a.name.localeCompare(b.name)),out=F.list.filter(x=>x.status==='out');
