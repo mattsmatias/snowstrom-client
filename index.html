@@ -2719,7 +2719,7 @@ async function pollUpdate(){
  updTick();
 }
 function updTxt(k){const d=UPD.data||{};const n=d.note&&(d.note[LANG]||d.note.en);return k==='note'?n:null;}
-function updTick(){
+function updTick(){if(window.AUTOUPD&&AUTOUPD.newTag)return;   // an automatic update is running
  const d=UPD.data;const box=$('updBox'),ov=$('updOv');
  if(!d||!d.id||!d.at){box.hidden=true;ov.hidden=true;return;}
  const at=Date.parse(d.at),now=Date.now(),left=at-now;
@@ -5392,6 +5392,46 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    r.e.out=Math.max(0,Math.min(1,(r.y-TOP)/(rowH*1.2)));   // fades out as it reaches the top
    drawBubble(r.e,l2s(r.wx,0)[0],r.y,r.row===0);}
  };
+})();
+</script>
+<script>// ===== Automatic update: every push to GitHub reaches all open games =====
+// Vercel gives every version of the page its own ETag. The game asks for it every 20 s; when it changes, a new version
+// is live: everyone sees the "Update incoming!" box with a countdown, then the game reloads by itself.
+// In the middle of a match the reload waits until the match is over (then a short countdown).
+(function(){
+ const POLL_MS=20000,LOBBY_S=30,AFTER_MATCH_S=10;
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const A=window.AUTOUPD={tag0:null,newTag:null,at:0,waiting:false};
+ if(!/^https?:$/.test(location.protocol)||/claude|claudeusercontent/.test(location.hostname))return;   // only on the real site
+ async function tag(){try{const r=await fetch('/',{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return r.headers.get('etag')||r.headers.get('last-modified');}catch(e){return null;}}
+ const inMatch=()=>{const h=document.getElementById('hud');return !!(h&&h.classList.contains('on'));};
+ async function poll(){
+  if(A.newTag)return;
+  const t=await tag();if(!t)return;
+  if(!A.tag0){A.tag0=t;return;}
+  if(t!==A.tag0){A.newTag=t;start();}
+ }
+ function start(){A.waiting=inMatch();if(!A.waiting)A.at=Date.now()+LOBBY_S*1000;tick();}
+ function tick(){if(!A.newTag)return;
+  const box=$('updBox'),ov=$('updOv');if(!box)return;
+  if(A.waiting){
+   if(inMatch()){box.hidden=false;ov.hidden=true;$('updTitle').textContent=tl('Update incoming!');
+    $('updMsg').textContent=fi()?'Uusi versio on valmis. Peli päivittyy, kun ottelu loppuu.':'A new version is ready. The game updates when this match ends.';
+    $('updNote').hidden=true;$('updCd').textContent='⏳';$('updMini').textContent='⏳';return;}
+   A.waiting=false;A.at=Date.now()+AFTER_MATCH_S*1000;}
+  const left=Math.max(0,A.at-Date.now()),s=Math.ceil(left/1000);
+  if(left<=0){box.hidden=true;ov.hidden=false;$('updOvT').textContent=tl('Update ready!');$('updOvS').textContent=tl('Restarting Snowstorm…');
+   if(!A.going){A.going=true;setTimeout(()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.toString());},1200);}return;}
+  ov.hidden=true;box.hidden=false;
+  $('updTitle').textContent=tl('Update incoming!');
+  $('updMsg').textContent=fi()?`Snowstorm päivittyy ${s} sekunnin kuluttua. Peli latautuu uudelleen itsestään.`:`Snowstorm updates in ${s} seconds. The game reloads by itself.`;
+  $('updNote').hidden=true;
+  const cd=`0:${String(s).padStart(2,'0')}`;$('updCd').textContent=cd;$('updMini').textContent=cd;
+  box.classList.toggle('soon',left<10e3);
+ }
+ poll();setInterval(poll,POLL_MS);setInterval(tick,500);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+ window.addEventListener('online',poll);
 })();
 </script>
 </body>
