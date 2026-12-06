@@ -5315,7 +5315,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function onMsg(m){
   for(const f of N.exts)if(f(m))return;   // accounts (account.js), online matches (netmatch.js)
   switch(m.h){
-   case 'welcome':N.authed=false;N.entering=false;if(N.onWelcome)N.onWelcome();break;   // account.js logs in (token) or waits for the login form
+   case 'welcome':N.authed=false;N.entering=false;
+    // the server came back as a new version (the emulator was updated): the update window, then the game reloads
+    if(m.ver){if(N.srvVer&&N.srvVer!==m.ver&&window.AUTOUPD&&AUTOUPD.serverUpdate){N.srvUpdated=true;AUTOUPD.serverUpdate(10);}N.srvVer=N.srvVer||m.ver;}
+    if(N.onWelcome)N.onWelcome();break;   // account.js logs in (token) or waits for the login form
    case 'auth_ok':{N.mod=!!(m.user&&m.user.mod);N.myName=m.user&&m.user.name;N.kicked=null;N.authed=true;N.entering=false;
     try{localStorage.removeItem('snowstorm.modkey');}catch(e){}   // rights come from the account's rank, never from a key kept in the browser
     break;}
@@ -6138,6 +6141,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  async function tag(){try{const r=await fetch('/',{method:'HEAD',cache:'no-store'});if(!r.ok)return null;return r.headers.get('etag')||r.headers.get('last-modified');}catch(e){return null;}}
  const inMatch=()=>{const h=document.getElementById('hud');return !!(h&&h.classList.contains('on'));};
  async function poll(){
+  return;   // a new website version alone shows nothing: the update window comes only when the game server is updated (net.js)
   if(A.newTag||!LIVE)return;
   const t=await tag();if(!t)return;
   if(!A.tag0){A.tag0=t;return;}
@@ -6179,7 +6183,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;
  }
  // server gone (not a restart it announced): no update / restart window
- setInterval(()=>{const N=window.SNET;if(!N||N.authed||N.restarting||!A.newTag||A.going)return;if(N.tries>=2||!N.everOn){A.newTag=null;A.mode=null;A.at=0;A.waiting=false;clearTimeout(A.pending);A.pending=null;tick();}},1000);
+ setInterval(()=>{const N=window.SNET;if(!N||N.authed||N.restarting||N.srvUpdated||!A.newTag||A.going)return;if(N.tries>=2||!N.everOn){A.newTag=null;A.mode=null;A.at=0;A.waiting=false;clearTimeout(A.pending);A.pending=null;tick();}},1000);
  poll();setInterval(poll,POLL_MS);setInterval(tick,250);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
  window.addEventListener('online',poll);
