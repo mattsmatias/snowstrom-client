@@ -3329,7 +3329,7 @@ const lodgeBg=new Image();const BG_S=1.39,BG_X=789-768*BG_S,BG_Y=-60-90*BG_S;
 const depthImg=new Image();depthImg.onload=()=>{const c=document.createElement('canvas');c.width=HALL_W;c.height=HALL_H;const g=c.getContext('2d');g.drawImage(depthImg,0,0);const d=g.getImageData(0,0,HALL_W,HALL_H).data;
  LOBBY.db=new Uint16Array(HALL_W*HALL_H);for(let i=0,j=0;i<LOBBY.db.length;i++,j+=4)LOBBY.db[i]=d[j+3]>127?((d[j]<<8)|d[j+1]):0;};depthImg.src='hall_depth14.png?v=f2f2b031';
 function hallNearest(x,y){if(hWP(x,y))return[x,y];const gx=Math.floor(x/HT),gy=Math.floor(y/HT);let best=null,bd=1e9;for(let r=1;r<40&&!best;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r||!hW(gx+dx,gy+dy))continue;const cx=(gx+dx)*HT+HT/2,cy=(gy+dy)*HT+HT/2,d=Math.hypot(cx-x,cy-y);if(d<bd){bd=d;best=[cx,cy];}}return best;}
-function hSeg(x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(L/3));for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,y=y1+(y2-y1)*i/n;if(!hWP(x,y))return false;}return true;}
+function hSeg(x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.ceil(L/2));for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,y=y1+(y2-y1)*i/n;if(!hWP(x,y))return false;}return true;}
 // Lobby path finding without per-call allocations (the old one made new arrays every call and checked every
 // path point against every other when straightening: up to ~13 ms and garbage-collection hitches while walking).
 const HP={N:0,gs:null,came:null,stamp:null,gen:0,hI:null,hF:null,hn:0};
