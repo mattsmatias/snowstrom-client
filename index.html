@@ -5312,8 +5312,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
     break;}
    case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
    case 'looked':{const o=N.players.get(m.id);if(o){o.ch=m.char;o.skin=m.skin;}break;}
-   case 'notice':try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
-   case 'restart_soon':if(window.AUTOUPD&&AUTOUPD.restart)AUTOUPD.restart(m.inSec,m.by);break;
+   case 'notice':clearTimeout(N.cmdWait);try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
+   case 'restart_soon':clearTimeout(N.cmdWait);if(window.AUTOUPD&&AUTOUPD.restart)AUTOUPD.restart(m.inSec,m.by);break;
    case 'restart':N.restarting=true;break;
    case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
    case 'error':console.warn('[net]',m.why);break;
@@ -5386,7 +5386,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const SC=window.sendChat;
  // chat commands start with "/": they never show as a bubble
  function command(txt){const [c,...a]=txt.trim().slice(1).split(/\s+/),k=(c||'').toLowerCase();
-  if(k==='restart'){if(!N.on){toast2(fi()?'Ei yhteyttä palvelimeen.':'Not connected.');return;}const sec=parseInt(a[0],10);send({h:'cmd',c:'restart',sec:sec>=5&&sec<=600?sec:undefined});return;}
+  if(k==='restart'){if(!N.on){toast2(fi()?'Ei yhteyttä palvelimeen.':'Not connected.');return;}const sec=parseInt(a[0],10);send({h:'cmd',c:'restart',sec:sec>=5&&sec<=600?sec:undefined});N.cmdWait=setTimeout(()=>toast2(fi()?'Palvelin ei vastannut komentoon (palvelimen versio on vanha).':'The server did not answer (old server version).'),3000);return;}
   if(k==='modkey'){try{if(a[0])localStorage.setItem('snowstorm.modkey',a[0]);else localStorage.removeItem('snowstorm.modkey');}catch(e){}
    toast2(a[0]?(fi()?'Modiavain tallennettu – yhdistetään uudelleen…':'Mod key saved – reconnecting…'):(fi()?'Modiavain poistettu.':'Mod key removed.'));if(N.ws)N.ws.close();return;}
   toast2((fi()?'Tuntematon komento: /':'Unknown command: /')+k);}
