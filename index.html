@@ -5699,8 +5699,13 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    M.snap=null;M.prev=null;M.balls.clear();startNet(m);toast2(fi()?'Palasit kesken olevaan otteluun':'You are back in your match');return;}
   const q=MMQ;if(q)q.answered=true;if(q&&q.net){q.slots=m.slots.map(s=>({in:true,ch:s.ch,skin:s.skin,name:s.name,me:s.uid===N.you}));q._shown=q.slots.map(()=>null);q.done=true;mmqRender();}
   M.id=m.id;M.snap=null;M.prev=null;M.balls.clear();N.inMatch=m.id;M.starting=true;
+  // tab in the background: the browser stops animations there, so no door walk – straight into the match
+  if(document.hidden){mmqClose();startNet(m);return;}
   setTimeout(()=>{mmqClose();
+   if(document.hidden){startNet(m);return;}
    onMatchConfirmed({id:'net-'+m.id,mode:m.mode,players:[LOBBY.me],onArena:()=>startNet(m)});},700);}
+ // left the tab during the door walk: finish it at once, so the match starts without waiting for the tab
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;try{for(const s of Object.values(DOORSEQ))if(s.go&&s.go.length)finishDoor(s,false);}catch(e){}});
  function startNet(m){
   M.starting=false;if(M.id!==m.id)return;
   const mates=[],foes=[];for(const s of m.slots)(s.team===0?mates:foes)[s.slot]=s.ch;
