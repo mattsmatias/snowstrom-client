@@ -1330,6 +1330,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
  <img class="ssl-p" id="ssl_isl" src="ui/ld_isl.png?v=1" alt="">
  <img class="ssl-p" id="ssl_bar" src="ui/ld_bar.png?v=1" alt="">
  <div class="ssl-fillw" id="ssl_fw"><i id="sslFill"></i></div>
+ <img class="ssl-p" id="ssl_frame" src="ui/ld_frame.png?v=f1667a23" alt="">
  <b class="ssl-pct" id="ssl_pct"><span id="sslPct">0%</span></b>
  <div class="ssl-txt" id="ssl_txt"><span id="sslTxt"></span></div>
  <img class="ssl-p ssl-sp" id="ssl_sp1" src="ui/ld_sp1.png?v=1" alt="">
@@ -1340,9 +1341,9 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
 #ssLoad{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .45s;
  background:linear-gradient(#8cc6ff 0%,#a9d2ff 30%,#cfe5ff 60%,#e6f2ff 85%,#f2f8ff 100%)}
 #ssLoad.out{opacity:0;pointer-events:none}
-.ssl-box{position:relative;flex:none;width:min(94vw,104vh);aspect-ratio:1400/1200;container-type:inline-size;--u:calc(100cqw/1400)}#ssl_isl{left:2.357%;top:12.500%;width:95.286%;height:53.583%}#ssl_bar{left:10.286%;top:74.333%;width:79.357%;height:10.333%}#ssl_fw{left:12.071%;top:76.5%;width:75.786%;height:5.8%}#ssl_pct{left:73.643%;top:76.417%;width:14.286%;height:5.917%}#ssl_txt{left:0.000%;top:66.500%;width:100.000%;height:8.000%}#ssl_sp1{left:40.000%;top:88.750%;width:4.286%;height:5.250%}#ssl_fl{left:45.714%;top:86.667%;width:8.571%;height:11.500%}#ssl_sp2{left:55.857%;top:89.167%;width:4.143%;height:5.000%}#ssl_beta{left:40.357%;top:0%;width:19.286%;height:12.500%}
+.ssl-box{position:relative;flex:none;width:min(94vw,104vh);aspect-ratio:1400/1200;container-type:inline-size;--u:calc(100cqw/1400)}#ssl_isl{left:2.357%;top:12.500%;width:95.286%;height:53.583%}#ssl_bar{left:10.286%;top:74.333%;width:79.357%;height:10.333%}#ssl_fw{left:11.5%;top:76.1%;width:77%;height:6.5%}#ssl_frame{left:10.286%;top:74.333%;width:79.357%;height:10.333%;z-index:1}#ssl_pct{left:73.643%;top:76.417%;width:14.286%;height:5.917%}#ssl_txt{left:0.000%;top:66.500%;width:100.000%;height:8.000%}#ssl_sp1{left:40.000%;top:88.750%;width:4.286%;height:5.250%}#ssl_fl{left:45.714%;top:86.667%;width:8.571%;height:11.500%}#ssl_sp2{left:55.857%;top:89.167%;width:4.143%;height:5.000%}#ssl_beta{left:40.357%;top:0%;width:19.286%;height:12.500%}
 .ssl-p{position:absolute;display:block;image-rendering:auto}
-.ssl-fillw{position:absolute;overflow:hidden;clip-path:polygon(2.3% 0,97.7% 0,100% 35%,100% 66%,97.9% 100%,2.1% 100%,0 66%,0 35%)}
+.ssl-fillw{position:absolute;overflow:hidden;clip-path:polygon(3% 0,97% 0,100% 30%,100% 70%,97% 100%,3% 100%,0 70%,0 30%)}
 .ssl-fillw i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(120deg,#35d4ff 0 calc(var(--u)*39),#62e6ff calc(var(--u)*39) calc(var(--u)*78));box-shadow:inset 0 calc(var(--u)*10) 0 rgba(255,255,255,.35),inset 0 calc(var(--u)*-10) 0 rgba(0,90,160,.35);transition:width .25s ease-out;animation:sslMove .9s linear infinite}
 @keyframes sslMove{to{background-position:calc(var(--u)*90) 0}}
 .ssl-pct{position:absolute;display:flex;align-items:center;justify-content:flex-end;z-index:2;padding-right:calc(var(--u)*24);box-sizing:border-box;color:#fff;font:700 calc(var(--u)*54) 'Ubuntu',system-ui,sans-serif;-webkit-text-stroke:calc(var(--u)*8) #0a1a4a;paint-order:stroke fill}
