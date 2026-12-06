@@ -5264,7 +5264,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 // hero changes go through the server. If the server can't be reached the game keeps working offline as before.
 // Server address: ?server=wss://… in the page address (saved), else the built-in one.
 (function(){
- const DEFAULT_SERVER='wss://snowstorm-emu.fly.dev/ws';
+ const DEFAULT_SERVER='wss://snowstrom.fly.dev/ws';
  const PROTOCOL=1;
  let url=DEFAULT_SERVER;
  try{const q=new URLSearchParams(location.search).get('server');if(q){localStorage.setItem('snowstorm.server',q);}url=localStorage.getItem('snowstorm.server')||DEFAULT_SERVER;}catch(e){}
