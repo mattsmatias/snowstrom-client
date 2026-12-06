@@ -5359,5 +5359,36 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const wait=setInterval(()=>{if(typeof LOBBY!=='undefined'&&LOBBY.me){clearInterval(wait);connect();}},500);
 })();
 </script>
+<script>// ===== Habbo-style rising chat =====
+// A new message appears on the chat line at the speaker's spot. Every new message pushes the older ones up one row,
+// and when it is quiet the whole stack still drifts up a row every few seconds, until the bubbles leave at the top.
+(function(){
+ const ROLL=[];let lastShift=performance.now();
+ const IDLE_MS=5500,TOP=96,MAXN=40;
+ window.CHATROLL=ROLL;
+ window.placeBubbles=function(){
+  const now=performance.now();
+  // new messages from this frame's speakers
+  for(const q of BUBQ){const c=q.e.c,t=c.sayT||0;
+   const fresh=c._rollSay!==q.e.say||t>(c._rollT||0)+0.2;c._rollT=t;
+   if(!fresh)continue;c._rollSay=q.e.say;
+   for(const r of ROLL)r.row++;
+   const m=drawBubble({...q.e,measure:true},0,0,true);
+   ROLL.push({e:{c,say:q.e.say,bold:q.e.bold,born:now,out:1},wx:c.x,row:0,y:null,h:m.bh});lastShift=now;
+   if(ROLL.length>MAXN)ROLL.shift();}
+  if(!ROLL.length)return;
+  // quiet room: the stack keeps rising
+  if(now-lastShift>IDLE_MS){for(const r of ROLL)r.row++;lastShift=now;}
+  const base=Math.round(Math.max(TOP+60,VH*0.36)),rowH=Math.round(ROLL[ROLL.length-1].h*BUB_K)+3;
+  const dt=Math.min(0.05,(now-(ROLL._t||now))/1000);ROLL._t=now;const ease=1-Math.pow(0.0005,dt);   // ~same speed on every screen refresh rate
+  for(let i=ROLL.length-1;i>=0;i--){const r=ROLL[i],ty=base-r.row*rowH;r.y=r.y==null?ty:r.y+(ty-r.y)*ease;
+   if(r.y<TOP-rowH*0.5)ROLL.splice(i,1);}
+  for(const r of ROLL){
+   const muted=!r.e.c.me&&typeof isMuted==='function'&&isMuted(r.e.c.name);if(muted)continue;
+   r.e.out=Math.max(0,Math.min(1,(r.y-TOP)/(rowH*1.2)));   // fades out as it reaches the top
+   drawBubble(r.e,l2s(r.wx,0)[0],r.y,r.row===0);}
+ };
+})();
+</script>
 </body>
 </html>
