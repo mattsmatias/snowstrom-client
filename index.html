@@ -5300,9 +5300,9 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    case 'auth_fail':console.warn('[net] login refused',m.why);break;
    case 'room':{
     N.you=m.you;N.on=true;N.everOn=true;N.restarting=false;N.tries=0;gate();
-    // the real lobby replaces the bots
-    LOBBY.others=[];N.players.clear();
-    for(const p of m.players)if(p.id!==N.you)addPlayer(p);
+    // the real lobby (also a re-sync): update who is here in place, drop who left
+    {const ids=new Set();for(const p of m.players)if(p.id!==N.you){ids.add(p.id);addPlayer(p);}
+     for(const id of [...N.players.keys()])if(!ids.has(id))dropPlayer(id);}
     // furni stand where the server says; after a server start the first moderator's own layout restores it
     {const L=m.layout||{},mine=(typeof SAVE!=='undefined'&&SAVE.lobbyLayoutV===3&&SAVE.lobbyLayout)||{};
      if(!Object.keys(L).length&&Object.keys(mine).length&&N.mod)send({h:'layout',L:mine});else applyLayout(L);}
@@ -5324,6 +5324,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
    case 'looked':{const o=N.players.get(m.id);if(o){const old={ch:o.ch,skin:o.skin};o.ch=m.char;o.skin=m.skin;try{skinFx(o,old);}catch(e){}}break;}
    case 'notice':clearTimeout(N.cmdWait);if(m.key==='mod_ok')N.mod=true;try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
+   case 'update':if(window.AUTOUPD&&AUTOUPD.serverUpdate)AUTOUPD.serverUpdate(m.inSec);break;
    case 'restart_soon':clearTimeout(N.cmdWait);if(window.AUTOUPD&&AUTOUPD.restart)AUTOUPD.restart(m.inSec,m.by);break;
    case 'restart':N.restarting=true;break;
    case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
@@ -5366,6 +5367,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   g.querySelector('#ngSpin').style.display=failing&&!conn&&!N.restarting?'none':'';
  }
  N.gate=gate;setInterval(gate,250);
+ // back from another tab / app: the game was paused there, so take everyone's real place from the server at once
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N.on)send({h:'sync'});});
 
  // ---- shared furni layout ----
  function applyLayout(L){
@@ -5510,10 +5513,16 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(A.newTag||!LIVE)return;
   const t=await tag();if(!t)return;
   if(!A.tag0){A.tag0=t;return;}
-  if(t!==A.tag0){A.newTag=t;start();}
+  if(t!==A.tag0){
+   // online the server announces new versions to everyone at the same moment; wait for it, start alone only if it stays quiet
+   if(window.SNET&&SNET.on){if(!A.pending){A.pending=setTimeout(()=>{A.pending=null;if(!A.newTag){A.newTag=t;start();}},25000);}return;}
+   A.newTag=t;start();}
  }
  function start(){A.waiting=inMatch();if(A.waiting)A.autoFold=Date.now()+4000;else{A.total=LOBBY_S*1000;A.at=Date.now()+A.total;}tick();}
  A.start=t=>{A.newTag=t||'manual';start();};   // for testing
+ // the server saw the new version: same countdown on every screen
+ A.serverUpdate=sec=>{if(A.going)return;clearTimeout(A.pending);A.pending=null;if(A.newTag&&A.mode!=='restart'&&A.at)return;
+  A.newTag='server';A.mode='update';A.waiting=inMatch();A.folded=false;A.total=Math.max(5,sec||30)*1000;if(A.waiting)A.autoFold=Date.now()+4000;else A.at=Date.now()+A.total;tick();};
  // a moderator's /restart: the server restarts, every game counts down and reloads (also in a match)
  A.restart=(sec,by)=>{A.newTag=A.newTag||'restart';A.mode='restart';A.waiting=false;A.folded=false;A.autoFold=0;A.total=Math.max(1,sec)*1000;A.at=Date.now()+A.total;A.by=by||'';tick();};
  const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
