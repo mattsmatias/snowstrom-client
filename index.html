@@ -5260,15 +5260,16 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 })();
 </script>
 <script>// ===== Online lobby: connects the client to the Snowstorm Emulator =====
-// When the server answers, the lobby's bots leave and the real players come in; walking, chat, typing bubbles and
-// hero changes go through the server. If the server can't be reached the game keeps working offline as before.
+// Like Habbo there is no offline play: without the server nobody gets in. A full-screen gate shows "connecting",
+// "can't reach the server" or "connection lost" and keeps retrying; it lifts as soon as the lobby answers.
+// The lobby holds only real players (no bots); walking, chat, typing bubbles and hero changes go through the server.
 // Server address: ?server=wss://… in the page address (saved), else the built-in one.
 (function(){
  const DEFAULT_SERVER='wss://snowstrom.fly.dev/ws';
  const PROTOCOL=1;
  let url=DEFAULT_SERVER;
  try{const q=new URLSearchParams(location.search).get('server');if(q){localStorage.setItem('snowstorm.server',q);}url=localStorage.getItem('snowstorm.server')||DEFAULT_SERVER;}catch(e){}
- const N=window.SNET={url,ws:null,on:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
+ const N=window.SNET={url,ws:null,on:false,everOn:false,restarting:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
   status(){return this.on?'online':'offline';}};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
@@ -5289,12 +5290,11 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    case 'auth_ok':{const me=LOBBY.me;send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});break;}
    case 'auth_fail':console.warn('[net] login refused',m.why);break;
    case 'room':{
-    N.you=m.you;N.on=true;N.tries=0;
+    N.you=m.you;N.on=true;N.everOn=true;N.restarting=false;N.tries=0;gate();
     // the real lobby replaces the bots
     LOBBY.others=[];N.players.clear();
     for(const p of m.players)if(p.id!==N.you)addPlayer(p);
     N.sentDest=null;N.sentLook='';
-    try{toast2(tl('Online')+' · '+m.players.length);}catch(e){}
     netBadge();break;}
    case 'player_in':addPlayer(m.p);netBadge();break;
    case 'player_out':dropPlayer(m.id);netBadge();break;
@@ -5310,7 +5310,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
    case 'looked':{const o=N.players.get(m.id);if(o){o.ch=m.char;o.skin=m.skin;}break;}
    case 'notice':try{toast2(m.key);}catch(e){}break;
-   case 'restart':try{toast2(tl('Server restarting…'));}catch(e){}break;
+   case 'restart':N.restarting=true;break;
    case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
    case 'error':console.warn('[net]',m.why);break;
   }
@@ -5323,20 +5323,44 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   ws.onopen=()=>send({h:'hello',v:PROTOCOL});
   ws.onmessage=e=>{try{onMsg(JSON.parse(e.data));}catch(err){console.warn('[net] bad message',err);}};
   ws.onclose=()=>{const was=N.on;N.ws=null;N.on=false;
-   if(was){clearPlayers();try{toast2(tl('Offline – reconnecting…'));}catch(e){}if(LOBBY.me&&!LOBBY.others.length)LOBBY.me=null;}   // the bots come back via initLobby
-   netBadge();retry();};
+   if(was)clearPlayers();
+   netBadge();gate();retry();};
   ws.onerror=()=>{};
  }
- function retry(){N.tries++;setTimeout(connect,Math.min(30000,2000*Math.pow(1.6,N.tries)));}
+ function retry(){N.tries++;clearTimeout(N.rt);N.nextAt=Date.now()+Math.min(8000,1500*Math.pow(1.5,N.tries));N.rt=setTimeout(connect,N.nextAt-Date.now());}
+ N.retryNow=()=>{N.tries=0;clearTimeout(N.rt);N.nextAt=0;connect();gate();};
+
+ // ---- the gate: no server, no game ----
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const playing=()=>['menu','results'].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains('on');})||!!document.getElementById('hud')?.classList.contains('on');
+ function gate(){
+  let g=document.getElementById('netGate');
+  if(!g){g=document.createElement('div');g.id='netGate';g.className='updov';g.style.zIndex='96';
+   g.innerHTML='<div class="updovc"><div class="updspin" id="ngSpin"></div><b id="ngT"></b><span id="ngS"></span><button class="btn" id="ngBtn" style="margin-top:10px;min-width:180px" hidden></button><img src="ui/logo.png" alt="Snowstorm"></div>';
+   document.body.appendChild(g);g.querySelector('#ngBtn').addEventListener('click',N.retryNow);}
+  const need=!N.on&&playing();g.hidden=!need;if(!need)return;
+  const conn=N.ws&&N.ws.readyState===0,failing=N.tries>=2,lost=N.everOn;
+  let t,sub;
+  if(N.restarting){t=fi()?'Palvelin käynnistyy uudelleen':'Server restarting';sub=fi()?'Snowstorm päivittyy. Pääset takaisin hetken päästä.':'Snowstorm is updating. You will be back in a moment.';}
+  else if(!failing){t=fi()?(lost?'Yhdistetään uudelleen…':'Yhdistetään palvelimeen…'):(lost?'Reconnecting…':'Connecting to the server…');sub='';}
+  else{t=fi()?(lost?'Yhteys katkesi':'Palvelimeen ei saada yhteyttä'):(lost?'Connection lost':'Can’t reach the server');
+   const s=Math.max(0,Math.ceil(((N.nextAt||0)-Date.now())/1000));
+   sub=(fi()?'Snowstorm on suljettu tai huoltokatkolla. Yritetään uudelleen ':'Snowstorm is closed or under maintenance. Trying again ')+(conn?(fi()?'nyt…':'now…'):(fi()?`${s} s kuluttua.`:`in ${s} s.`));}
+  g.querySelector('#ngT').textContent=t;g.querySelector('#ngS').textContent=sub;g.querySelector('#ngS').hidden=!sub;
+  const b=g.querySelector('#ngBtn');b.hidden=!failing||N.restarting;b.textContent=fi()?'Yritä nyt':'Try now';b.disabled=!!conn;
+  g.querySelector('#ngSpin').style.display=failing&&!conn&&!N.restarting?'none':'';
+ }
+ N.gate=gate;setInterval(gate,250);
 
  // every frame after the lobby update: tell the server where I go, if I'm typing, and my hero
  function netTick(){
-  if(!N.on||!LOBBY.me)return;
+  if(!LOBBY.me)return;
+  // the lobby holds only real players: drop every bot (start, refill, after a match, a party) and bring back missing players
+  LOBBY.refill=0;LOBBY.refillT=0;
+  if(!N.on){if(LOBBY.others.length)LOBBY.others=[];return;}
   const me=LOBBY.me;
   for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;o.hold=0;}   // no bot brain for real players
-  // online the lobby holds only real players: drop bots that walked in (refill, after a match, a party) and bring back missing players
   if(LOBBY.others.some(o=>!o.net)||LOBBY.others.length!==N.players.size){LOBBY.others=LOBBY.others.filter(o=>o.net&&N.players.has(o.net));for(const o of N.players.values())if(!LOBBY.others.includes(o))LOBBY.others.push(o);}
-  LOBBY.refill=0;LOBBY.refillT=0;
   const p=me.path,last=p&&p.length?p[p.length-1]:null;
   if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];send({h:'walk',x:Math.round(last[0]),y:Math.round(last[1])});}
   if(!last)N.sentDest=null;
@@ -5348,7 +5372,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  // small "Online · N" badge under the crowns
  function netBadge(){let b=document.getElementById('netBadge');
   if(!b){b=document.createElement('div');b.id='netBadge';b.style.cssText='position:fixed;right:12px;top:calc(62px + env(safe-area-inset-top));z-index:30;font:600 12px Ubuntu,system-ui,sans-serif;color:#fff;background:#13203acc;border:2px solid #0d1318;border-radius:9px;padding:3px 8px;pointer-events:none;display:flex;align-items:center;gap:6px';document.body.appendChild(b);}
-  const show=typeof lobbyActive==='function'&&lobbyActive();b.style.display=show?'flex':'none';
+  const show=N.on&&typeof lobbyActive==='function'&&lobbyActive();b.style.display=show?'flex':'none';
   b.innerHTML=N.on?`<i style="width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 6px #3ddc84"></i>${tl('Online')} · ${N.players.size+1}`:`<i style="width:8px;height:8px;border-radius:50%;background:#8a97a8"></i>${tl('Offline')}`;}
  N.badge=netBadge;
 
@@ -5357,7 +5381,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  window.updateLobby=function(dt){if(N.on)for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;}const r=UL.apply(this,arguments);netTick();return r;};
  const SC=window.sendChat;
  window.sendChat=function(txt){const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
- const SB=window.spawnLobbyBot;if(SB)window.spawnLobbyBot=function(){if(N.on)return;return SB.apply(this,arguments);};   // no new bots while online
+ if(window.spawnLobbyBot)window.spawnLobbyBot=function(){};   // no bots in the lobby, ever
  setInterval(netBadge,1000);
  // start once the lobby exists (after log-in)
  const wait=setInterval(()=>{if(typeof LOBBY!=='undefined'&&LOBBY.me){clearInterval(wait);connect();}},500);
