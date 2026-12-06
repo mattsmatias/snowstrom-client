@@ -5747,6 +5747,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
    if(e[2]===me.id){G.my.hits++;G.stats.hits++;if(e[0]==='ko'){G.my.kos++;if(!G.firstKoDone)G.my.firstKo=true;}}
    if(e[1]===me.id)G.my.taken=(G.my.taken||0)+1;
    if(e[0]==='ko')G.firstKoDone=true;}
+  else if(e[0]==='gone'){const c=G.chars.find(x=>x.id===e[1]);if(c&&c!==G.player){G.chars=G.chars.filter(x=>x!==c);puff(c.x,c.y-20,12);toast(fi()?`${c.name} poistui ottelusta`:`${c.name} left the match`);}}
   else if(e[0]==='ot'){G.ot=true;bigText(fi()?'JATKOAIKA!':'OVERTIME!');setTimeout(()=>bigText(''),1400);toast(fi()?'Tasapeli – seuraava pudotus voittaa!':'Draw – next knockout wins!');}
   else if(e[0]==='pick'&&e[1]===me.id){toast('+1 snowball ('+me.balls+'/'+me.maxB+')');}}
 
@@ -5807,7 +5808,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 
  // after a login: my match ended while I was away
  function onNone(){if(G&&G.net&&!G.over){G=null;M.id=null;M.balls.clear();bigText('');try{show('menu');TAB='aula';buildMenu();}catch(e){}
-  toast2(fi()?'Ottelu päättyi yhteyskatkon aikana':'The match ended while you were offline');}}
+  toast2(fi()?'Putosit ottelusta yhteyskatkon takia':'You dropped out of the match when the connection was lost');}}
  // Match Board: the server's real queue numbers; tournaments start any time
  const BD={q3:0,q5:0,m:0,got:false},BDF=window.boardData;
  window.boardData=function(){if(!BD.got||!N.authed)return BDF.apply(this,arguments);const f=fi();return{q3:BD.q3,q5:BD.q5,hh:f?'Avoin':'Open',mins:0};};
