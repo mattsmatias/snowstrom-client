@@ -3472,7 +3472,7 @@ function updateLobby(dt){
  LOBBY.pulse=(LOBBY.pulse||0)+dt;
  for(const o of LOBBY.others){if(o.say&&(modMuted(o.name)||roomLocked()))o.say=null;   // MOD mute / room chat locked
   if(o.hold>0){o.hold-=dt;if(o.hold<=0&&o.walkIn){const t_=o.walkIn[o.walkIn.length-1];o.path=hallPath(o.x,o.y,t_[0],t_[1])||[];o.walkIn=null;}/* plan now: objects may block the grid */else continue;}
-  lobbyStep(o,dt,o.leaving?LOBBY_SPEED*1.15:o.party?(Math.hypot(o.x-me.x,o.y-me.y)>110?LOBBY_SPEED*1.25:LOBBY_SPEED):58);if(o.enter){o.enter.t+=dt;if(o.enter.t>1)o.enter=null;}
+  lobbyStep(o,dt,o.leaving?LOBBY_SPEED*1.15:o.party?(Math.hypot(o.x-me.x,o.y-me.y)>110?LOBBY_SPEED*1.25:LOBBY_SPEED):o.net?LOBBY_SPEED:58);if(o.enter){o.enter.t+=dt;if(o.enter.t>1)o.enter=null;}
   if(o.afk){o.afk.t+=dt;if(o.afk.t>o.afk.dur){o.afk=null;o.idle=rnd(.5,2);}}
   if(!o.party&&o.state==='idle'&&!o.afk&&!o.path.length&&o.idle>0.4&&crowded(o,o.x,o.y))o.idle=0.3;
   if(o.state==='idle'&&!o.afk&&!o.leaving&&!o.party&&!o.act&&!o.goSnow){o.idle-=dt;if(o.idle<=0){o.idle=rnd(1.5,6);if(!botSnow(o))for(let i=0;i<20;i++){const tx=o.x+rnd(-260,260),ty=o.y+rnd(-170,170);if(hWP(tx,ty)&&!crowded(o,tx,ty)){const p=hallPath(o.x,o.y,tx,ty);if(p){o.path=p;break;}}}}}
@@ -5272,7 +5272,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const N=window.SNET={url,ws:null,on:false,everOn:false,restarting:false,you:0,players:new Map(),tries:0,sentDest:null,sentTyping:false,sentLook:'',pingT:0,rtt:0,
   status(){return this.on?'online':'offline';}};
  const NOTICE={no_rights:['Sinulla ei ole oikeuksia tähän komentoon.','You are not allowed to use this command.'],restart_running:['Uudelleenkäynnistys on jo käynnissä.','A restart is already running.'],
-  chat_slow:['Hidasta vähän!','Slow down!']};
+  chat_slow:['Hidasta vähän!','Slow down!'],mod_ok:['🛡️ Olet nyt modi.','🛡️ You are now a moderator.'],mod_bad:['Väärä modiavain.','Wrong mod key.'],
+  mod_off:['Palvelimella ei ole modiavainta (MOD_KEY puuttuu Fly.io:sta).','The server has no mod key set (MOD_KEY missing on Fly.io).']};
  const send=o=>{if(N.ws&&N.ws.readyState===1)N.ws.send(JSON.stringify(o));};
  N.send=send;
 
@@ -5281,8 +5282,12 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   if(p.id===N.you)return;
   let o=N.players.get(p.id);
   if(!o){o=lobbyChar(p.char,p.skin,p.name,p.x,p.y,false);o.net=p.id;o.efx=null;o.hold=0;o.walkIn=null;N.players.set(p.id,o);LOBBY.others.push(o);}
-  o.x=p.x;o.y=p.y;o.path=(p.path||[]).map(q=>[q[0],q[1]]);o.mod=!!p.mod;o.typing=p.typing?performance.now():0;
+  o.x=p.x;o.y=p.y;o.path=(p.path||[]).map(q=>[q[0],q[1]]);o.mod=!!p.mod;o.typing=p.typing?performance.now():0;applySt(o,p.st||{});
  }
+ // what others see on a player besides walking: worn effect, afk, cocoa cup
+ function applySt(o,s){if('efx' in s)o.efx=s.efx||null;
+  if('afk' in s){if(s.afk&&!o.afk)goAfk(o);else if(!s.afk&&o.afk)o.afk=null;}
+  if('cocoa' in s){if(s.cocoa&&!(o.cocoa&&o.cocoa.until>Date.now()))o.cocoa={until:Date.now()+3600e3,got:performance.now(),sip:performance.now()+4000+Math.random()*3000};else if(!s.cocoa)o.cocoa=null;}}
  function dropPlayer(id){const o=N.players.get(id);if(!o)return;N.players.delete(id);const i=LOBBY.others.indexOf(o);if(i>=0)LOBBY.others.splice(i,1);}
  function clearPlayers(){for(const id of [...N.players.keys()])dropPlayer(id);}
 
@@ -5297,22 +5302,23 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
     // the real lobby replaces the bots
     LOBBY.others=[];N.players.clear();
     for(const p of m.players)if(p.id!==N.you)addPlayer(p);
-    N.sentDest=null;N.sentLook='';
+    N.sentDest=null;N.sentLook='';N.sentSt='';
     netBadge();break;}
-   case 'player_in':addPlayer(m.p);netBadge();break;
+   case 'player_in':{addPlayer(m.p);const o=N.players.get(m.p.id);if(o)o.enter={t:0};netBadge();break;}
+   case 'st':{const o=N.players.get(m.id);if(o)applySt(o,m.s||{});break;}
    case 'player_out':dropPlayer(m.id);netBadge();break;
    case 'moved':{const o=N.players.get(m.id);if(!o)break;
     // small differences: keep walking from where we are; big ones: jump to the server's place
     if(Math.hypot(o.x-m.x,o.y-m.y)>48){o.x=m.x;o.y=m.y;}
-    o.path=m.path.map(q=>[q[0],q[1]]);o.afk=null;break;}
+    o.path=m.path.map(q=>[q[0],q[1]]);if(o.path.length)o.state='walk';o.afk=null;break;}
    case 'said':{if(m.id===N.you)break;const o=N.players.get(m.id);if(!o)break;
     if(typeof isMuted==='function'&&isMuted(o.name))break;
     o.say=m.text;o._typed=m.text;o._held=null;o.sayT=Math.min(7,3+m.text.length*0.08);o.typing=0;
     try{const e=emoOf(m.text);if(e){o.emo=e;o.emoAt=performance.now();}}catch(_){}
     break;}
    case 'typing':{const o=N.players.get(m.id);if(o)o.typing=m.on?performance.now():0;break;}
-   case 'looked':{const o=N.players.get(m.id);if(o){o.ch=m.char;o.skin=m.skin;}break;}
-   case 'notice':clearTimeout(N.cmdWait);try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
+   case 'looked':{const o=N.players.get(m.id);if(o){const old={ch:o.ch,skin:o.skin};o.ch=m.char;o.skin=m.skin;try{skinFx(o,old);}catch(e){}}break;}
+   case 'notice':clearTimeout(N.cmdWait);if(m.key==='mod_ok')N.mod=true;try{toast2(NOTICE[m.key]?NOTICE[m.key][fi()?0:1]:m.key);}catch(e){}break;
    case 'restart_soon':clearTimeout(N.cmdWait);if(window.AUTOUPD&&AUTOUPD.restart)AUTOUPD.restart(m.inSec,m.by);break;
    case 'restart':N.restarting=true;break;
    case 'pong':N.rtt=Math.round(performance.now()-m.t);break;
@@ -5366,10 +5372,14 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   for(const o of N.players.values()){o.idle=1e9;o.sayCd=1e9;o.hold=0;}   // no bot brain for real players
   if(LOBBY.others.some(o=>!o.net)||LOBBY.others.length!==N.players.size){LOBBY.others=LOBBY.others.filter(o=>o.net&&N.players.has(o.net));for(const o of N.players.values())if(!LOBBY.others.includes(o))LOBBY.others.push(o);}
   const p=me.path,last=p&&p.length?p[p.length-1]:null;
-  if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];send({h:'walk',x:Math.round(last[0]),y:Math.round(last[1])});}
+  if(last&&(!N.sentDest||Math.hypot(last[0]-N.sentDest[0],last[1]-N.sentDest[1])>2)){N.sentDest=[last[0],last[1]];
+   // the exact route this screen walks, so every other screen walks the very same one
+   let pts=[[me.x,me.y],...p];if(pts.length>80){const k=(pts.length-1)/79;pts=Array.from({length:80},(_,i)=>pts[Math.round(i*k)]);}
+   send({h:'walk',x:Math.round(last[0]),y:Math.round(last[1]),path:pts.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10])});}
   if(!last)N.sentDest=null;
   const ty=!!me.typing;if(ty!==N.sentTyping){N.sentTyping=ty;send({h:'typing',on:ty});}
   const look=me.ch+':'+me.skin;if(look!==N.sentLook){if(N.sentLook)send({h:'look',char:me.ch,skin:me.skin});N.sentLook=look;}
+  {const st={efx:(typeof SAVE!=='undefined'&&SAVE.fxOn)||null,afk:!!me.afk,cocoa:!!(me.cocoa&&me.cocoa.until>Date.now())},k=JSON.stringify(st);if(k!==N.sentSt){N.sentSt=k;send({h:'st',s:st});}}
   const now=performance.now();if(now-N.pingT>10000){N.pingT=now;send({h:'ping',t:now});}
  }
 
@@ -5388,7 +5398,8 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function command(txt){const [c,...a]=txt.trim().slice(1).split(/\s+/),k=(c||'').toLowerCase();
   if(k==='restart'){if(!N.on){toast2(fi()?'Ei yhteyttä palvelimeen.':'Not connected.');return;}const sec=parseInt(a[0],10);send({h:'cmd',c:'restart',sec:sec>=5&&sec<=600?sec:undefined});N.cmdWait=setTimeout(()=>toast2(fi()?'Palvelin ei vastannut komentoon (palvelimen versio on vanha).':'The server did not answer (old server version).'),3000);return;}
   if(k==='modkey'){try{if(a[0])localStorage.setItem('snowstorm.modkey',a[0]);else localStorage.removeItem('snowstorm.modkey');}catch(e){}
-   toast2(a[0]?(fi()?'Modiavain tallennettu – yhdistetään uudelleen…':'Mod key saved – reconnecting…'):(fi()?'Modiavain poistettu.':'Mod key removed.'));if(N.ws)N.ws.close();return;}
+   if(a[0]){if(N.on)send({h:'mod_auth',key:a[0]});else toast2(fi()?'Avain tallennettu – se lähetetään, kun yhteys palaa.':'Key saved – sent when the connection is back.');}
+   else toast2(fi()?'Modiavain poistettu tältä laitteelta.':'Mod key removed from this device.');return;}
   toast2((fi()?'Tuntematon komento: /':'Unknown command: /')+k);}
  window.sendChat=function(txt){if(/^\/\S/.test(String(txt||'').trim())){if(LOBBY.me)LOBBY.me.typing=0;command(String(txt));return true;}const ok=SC.apply(this,arguments);if(ok&&N.on&&LOBBY.me&&LOBBY.me.say)send({h:'chat',text:LOBBY.me.say});return ok;};
  if(window.spawnLobbyBot)window.spawnLobbyBot=function(){};   // no bots in the lobby, ever
