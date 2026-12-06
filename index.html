@@ -522,8 +522,8 @@ h1{font-size:34px;letter-spacing:2px;margin:10px 0 2px;color:#fff;text-shadow:3p
 #menu.scene.prof::before{opacity:1}
 
 /* typing: hide the bottom nav and dock the chat bar right above the keyboard */
-body.typing #menu.scene .nav,body.typing .ghint,body.typing .portal{display:none!important}
-body.typing .chatbar{position:fixed;bottom:auto;top:var(--kbTop,auto);z-index:40}
+@media (pointer:coarse){body.typing #menu.scene .nav,body.typing .ghint,body.typing .portal{display:none!important}}
+@media (pointer:coarse){body.typing .chatbar{position:fixed;bottom:auto;top:var(--kbTop,auto);z-index:40}}
 
 /* Habbo-style: Ubuntu Condensed for headings, labels, buttons and numbers; Ubuntu for body text */
 h1,h2,h3,h4,.phead,.shead b,.ptitle,.nav button,.nav button span,.gplay,.abtn,.aghost,.pbtn,.bbtn,.gtop,.gtop b,#timer,.cpill,.cc,.cc span,.srow .sn,.sech,.ntag,.res .big,.res .score,.reward,.portal b,.chatbar button,.ghint button,.gcollect,.srowb b,.langrow b,.seg button,.stat b,.ac span,#toast,.btn,.alink,.sic.buy,.sic.pick,.acct button{font-family:'Ubuntu Condensed','Ubuntu',system-ui,sans-serif!important;font-weight:400!important;font-synthesis:none}
