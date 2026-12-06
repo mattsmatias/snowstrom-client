@@ -5574,6 +5574,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const d=crit(Object.assign(defaultSave(),m.save||{}),m.prof||{});
   try{LS.set('snowstorm.save.'+sess.id,JSON.stringify(d));}catch(e){}
   N.lastSave=null;
+  if(typeof G!=='undefined'&&G&&G.net&&!G.over){crit(SAVE,m.prof||{});persist();return;}   // reconnected in the middle of a match: stay in it
   if(!SESSION||SESSION.id!==sess.id||!document.getElementById('menu').classList.contains('on')){setSession(sess);try{$('liPass').value='';$('suPass').value='';}catch(e){}
    if(kind==='login')toast2((fi()?'Tervetuloa takaisin, ':'Welcome back, ')+m.user.name+'!');else if(kind==='signup')toast2((fi()?'Tervetuloa Snowstormiin, ':'Welcome to Snowstorm, ')+m.user.name+'!');}
   else{SAVE=d;persist();try{buildMenu();}catch(e){}}}
@@ -5677,6 +5678,11 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 
  // ---------- match start ----------
  function onStart(m){
+  if(m.rejoin){   // back after a dropped connection (or a reload): straight into the running match
+   M.id=m.id;N.inMatch=m.id;M.starting=false;N.on=true;try{N.gate();}catch(e){}
+   if(G&&G.net&&G.net.id===m.id){toast2(fi()?'Yhteys palautui – ottelu jatkuu!':'Back online – the match goes on!');return;}
+   if(MMQ)mmqClose();try{closeParty();closeTour();}catch(e){}
+   M.snap=null;M.prev=null;M.balls.clear();startNet(m);toast2(fi()?'Palasit kesken olevaan otteluun':'You are back in your match');return;}
   const q=MMQ;if(q)q.answered=true;if(q&&q.net){q.slots=m.slots.map(s=>({in:true,ch:s.ch,skin:s.skin,name:s.name,me:s.uid===N.you}));q._shown=q.slots.map(()=>null);q.done=true;mmqRender();}
   M.id=m.id;M.snap=null;M.prev=null;M.balls.clear();N.inMatch=m.id;M.starting=true;
   setTimeout(()=>{mmqClose();
@@ -5780,7 +5786,10 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  setInterval(()=>{if(N.inMatch&&!M.starting&&(!G||!G.net||G.net.id!==N.inMatch)){N.inMatch=null;M.id=null;
   const me=LOBBY.me;N.send(me?{h:'room_enter',room:'lobby',x:Math.round(me.x),y:Math.round(me.y)}:{h:'room_enter',room:'lobby'});}},400);
 
- N.exts.push(function(m){switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
+ // after a login: my match ended while I was away
+ function onNone(){if(G&&G.net&&!G.over){G=null;M.id=null;M.balls.clear();bigText('');try{show('menu');TAB='aula';buildMenu();}catch(e){}
+  toast2(fi()?'Ottelu päättyi yhteyskatkon aikana':'The match ended while you were offline');}}
+ N.exts.push(function(m){if(m.h==='m_none'){onNone();return true;}switch(m.h){case 'q':onQueue(m);return true;case 'm_start':onStart(m);return true;case 'ms':onSnap(m);return true;case 'm_end':onEnd(m);return true;}return false;});
 })();
 </script>
 <script>// ===== Online tournament: the server keeps the bracket and plays my matches =====
