@@ -5563,14 +5563,17 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 
  // ---------- queue: the same window as before, filled by the server ----------
  function mySlot(){const S=(typeof SESSION!=='undefined'&&SESSION)||null;return{t:0,ch:SAVE.char,skin:SAVE.skin[SAVE.char],name:N.myName||((S&&!S.guest)?S.name:tl('You')),me:true,in:true};}
+ const QM=window.queueMatch;
  window.queueMatch=function(mode){
   if(MMQ||!N.on)return;const n=mode==='5v5'?5:3;
   MMQ={net:true,N:n,mode:n===5?'5v5':'3v3',slots:[mySlot(),...Array.from({length:n*2-1},()=>({in:false}))],done:false,t0:performance.now(),mates:[],foes:[]};
   const w=document.createElement('div');w.id='mmq';w.className='mmq';document.body.appendChild(w);
-  mmqRender();N.send({h:'q_join',mode:MMQ.mode});};
+  mmqRender();N.send({h:'q_join',mode:MMQ.mode});
+  // an older server without online matches does not answer: say so and play the old way meanwhile
+  const q=MMQ;setTimeout(()=>{if(MMQ===q&&!q.answered){mmqClose();toast2(fi()?'Palvelin ei vielä tue online-otteluita – pelataan botteja vastaan.':'The server does not support online matches yet – playing against bots.');QM(mode);}},4000);};
  const MC=window.mmqCancel;
  window.mmqCancel=function(){if(MMQ&&MMQ.net){N.send({h:'q_leave'});mmqClose();return;}return MC.apply(this,arguments);};
- function onQueue(m){const q=MMQ;if(!q||!q.net||m.mode!==q.mode)return;
+ function onQueue(m){const q=MMQ;if(!q||!q.net||m.mode!==q.mode)return;q.answered=true;
   if(m.startIn<0){mmqClose();return;}
   const me=N.you,others=m.players.filter(p=>p.id!==me);
   q.slots=[mySlot(),...others.map(p=>({in:true,ch:p.ch,skin:p.skin,name:p.name})),...Array.from({length:Math.max(0,q.N*2-1-others.length)},()=>({in:false}))];
@@ -5578,7 +5581,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 
  // ---------- match start ----------
  function onStart(m){
-  const q=MMQ;if(q&&q.net){q.slots=m.slots.map(s=>({in:true,ch:s.ch,skin:s.skin,name:s.name,me:s.uid===N.you}));q._shown=q.slots.map(()=>null);q.done=true;mmqRender();}
+  const q=MMQ;if(q)q.answered=true;if(q&&q.net){q.slots=m.slots.map(s=>({in:true,ch:s.ch,skin:s.skin,name:s.name,me:s.uid===N.you}));q._shown=q.slots.map(()=>null);q.done=true;mmqRender();}
   M.id=m.id;M.snap=null;M.prev=null;M.balls.clear();N.inMatch=m.id;M.starting=true;
   setTimeout(()=>{mmqClose();
    onMatchConfirmed({id:'net-'+m.id,mode:m.mode,players:[LOBBY.me],onArena:()=>startNet(m)});},700);}
