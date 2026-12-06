@@ -5432,11 +5432,12 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const LIVE=/^https?:$/.test(location.protocol)&&!/claude|claudeusercontent/.test(location.hostname);   // only on the real site
 
  const css=`
-.gupd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);width:min(94vw,600px);aspect-ratio:1774/887;transform:translateX(-50%);z-index:94;
+.gupd{position:fixed;left:50%;top:46%;width:min(94vw,600px);aspect-ratio:1774/887;transform:translate(-50%,-50%);z-index:94;
  container-type:inline-size;background:url(ui/upd_box.webp) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(5,15,40,.45));
  animation:gupdIn .45s cubic-bezier(.2,1.5,.4,1) both;user-select:none;-webkit-user-select:none}
-.gupd[hidden],.gupdchip[hidden]{display:none!important}
-@keyframes gupdIn{from{transform:translateX(-50%) translateY(-24px) scale(.85);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.gupd[hidden],.gupdchip[hidden],.gupddim[hidden]{display:none!important}
+.gupddim{position:fixed;inset:0;z-index:93;background:rgba(6,18,44,.55);backdrop-filter:saturate(.6) blur(1.5px);-webkit-backdrop-filter:saturate(.6) blur(1.5px);animation:fade .3s both;cursor:pointer}
+@keyframes gupdIn{from{transform:translate(-50%,-50%) scale(.8);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
 .gupd .t,.gupd .s{position:absolute;left:33.8%;width:50.3%;text-align:center;white-space:nowrap;font-family:Ubuntu,system-ui,sans-serif;transform:translateY(-50%)}
 .gupd .t{top:39.7%;font-size:4.5cqw;font-weight:700;color:#fff;letter-spacing:.01em;
  text-shadow:0 .25cqw 0 #08204a,.2cqw 0 0 #08204a,-.2cqw 0 0 #08204a,0 -.2cqw 0 #08204a,0 .45cqw .3cqw rgba(0,10,40,.5)}
@@ -5456,7 +5457,9 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  const box=document.createElement('div');box.className='gupd';box.hidden=true;box.setAttribute('role','status');
  box.innerHTML='<b class="t"></b><span class="s"></span><span class="cd"></span><span class="bar"></span><button class="x" aria-label="Close"></button>';
  const chip=document.createElement('div');chip.className='gupdchip';chip.hidden=true;chip.innerHTML='<i></i><span></span>';
- document.body.append(box,chip);
+ const dim=document.createElement('div');dim.className='gupddim';dim.hidden=true;
+ document.body.append(dim,box,chip);
+ dim.addEventListener('click',()=>{A.folded=true;tick();});   // tapping the faded game folds the window
  box.querySelector('.x').addEventListener('click',e=>{e.stopPropagation();A.folded=true;tick();});
  chip.addEventListener('click',()=>{A.folded=false;A.autoFold=0;tick();});
 
@@ -5474,6 +5477,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  function setBar(k){const end=k<=0?600:SEG_END[Math.min(SEGS,k)-1],w=(end-600)/800;box.querySelector('.bar').style.clipPath=`inset(0 ${((1-w)*100).toFixed(2)}% 0 0)`;}
  function tick(){if(!A.newTag)return;
   const ov=document.getElementById('updOv'),old=document.getElementById('updBox');if(old)old.hidden=true;
+  dim.hidden=true;
   box.querySelector('.t').textContent=fi()?'Snowstorm päivittyy!':'Snowstorm is updating!';
   if(A.waiting){
    if(inMatch()){
@@ -5481,7 +5485,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
     box.querySelector('.s').textContent=fi()?'Peli päivittyy, kun ottelu loppuu.':'The game updates when this match ends.';
     box.querySelector('.cd').textContent='--:--';setBar(0);box.classList.remove('soon');
     chip.querySelector('span').textContent=fi()?'Päivitys ottelun jälkeen':'Update after the match';
-    box.hidden=A.folded;chip.hidden=!A.folded;return;}
+    box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;return;}
    A.waiting=false;A.folded=false;A.total=AFTER_MATCH_S*1000;A.at=Date.now()+A.total;}
   const left=Math.max(0,A.at-Date.now()),s=Math.ceil(left/1000);
   if(left<=0){box.hidden=true;chip.hidden=true;if(ov){ov.hidden=false;$('updOvT').textContent=tl('Update ready!');$('updOvS').textContent=tl('Restarting Snowstorm…');}
@@ -5490,7 +5494,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   box.querySelector('.cd').textContent=mmss(s);chip.querySelector('span').textContent=mmss(s);
   setBar(Math.min(SEGS,Math.max(1,Math.ceil((1-left/A.total)*SEGS))));
   box.classList.toggle('soon',left<10e3);
-  box.hidden=A.folded;chip.hidden=!A.folded;
+  box.hidden=A.folded;chip.hidden=!A.folded;dim.hidden=A.folded;
  }
  poll();setInterval(poll,POLL_MS);setInterval(tick,250);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
