@@ -1,8 +1,8 @@
 /* Snowstorm Avatar Engine (SAE) – modular pixel-art avatars, our own graphics only.
  * Isolated: nothing in the game calls this yet. The Avatar Studio (studio.js) uses it for testing.
  *
- * Canvas:      96 × 110 px per avatar frame, transparent (96 wide so lying / arms-out frames of the base figure fit).
- * Ground:      the feet stand on FOOT = (48, 104). A standing avatar is 81 px tall (head top at y = 23).
+ * Canvas:      64 × 110 px per avatar frame, transparent (lying frames of the base figure: 96 × 110, see runtime.js).
+ * Ground:      the feet stand on FOOT = (32, 104). A standing avatar is 81 px tall (head top at y = 23).
  * Directions:  0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SW, 6 W, 7 NW (same order as the hero sheets' columns).
  * Layers:      shadow, body, legs, shoes, torso, arms, gloves, head, hair, hat, accessory (+ held object).
  *              Arms and gloves are split into the far and the near side automatically, so they can go behind or
@@ -18,7 +18,7 @@
  */
 (function () {
   'use strict';
-  const W = 96, H = 110, FOOT = { x: 48, y: 104 }, STAND_H = 81, HEAD_TOP = FOOT.y - STAND_H;   // 23
+  const W = 64, H = 110, FOOT = { x: 32, y: 104 }, STAND_H = 81, HEAD_TOP = FOOT.y - STAND_H;   // 23
   const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   // facing vector on screen for each direction (x right, y down); y is squashed a little for the lobby's top-down look
   const FACE = DIRS.map((_, i) => { const a = (i * 45 - 90) * Math.PI / 180; return [Math.round(Math.cos(a) * 1000) / 1000, Math.round(Math.sin(a) * 1000) / 1000]; });
@@ -133,7 +133,7 @@
     hair:  ['#e8e0d0', '#bfae94', '#8c7a60', '#5a4a36'],
   };
   const SKIN = {
-    base:      ['#fdc896', '#f8b882', '#d79e70', '#aa7d5c'],   // the base figure's own drawn skin
+    base:      ['#ffceac', '#fbb78d', '#f0a274', '#d68a5e'],   // the base figure's own drawn skin (user drawings)
     porcelain: ['#ffe9d8', '#f8d0b6', '#e2aa8c', '#b57a62'],
     light:     ['#ffe0c4', '#f2c29b', '#d9997a', '#a8674f'],
     warm:      ['#f6caa0', '#e3a675', '#c47f52', '#8f5636'],
@@ -379,7 +379,7 @@
 
   // ---------------- checks (used by the Studio's self-test) ----------------
   function measure(cv) {
-    const d = cv.getContext('2d').getImageData(0, 0, W, H).data;
+    const W = cv.width, H = cv.height, d = cv.getContext('2d').getImageData(0, 0, W, H).data;
     let x0 = W, y0 = H, x1 = -1, y1 = -1, semi = 0, solid = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const a = d[(y * W + x) * 4 + 3]; if (!a) continue;

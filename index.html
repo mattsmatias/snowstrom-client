@@ -1559,7 +1559,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
     <button class="srowb" data-act="news2"><span class="sic2"><img src="ui/set_news.png" alt=""></span><span><b>News</b><small>Latest updates</small></span><i>›</i></button>
     <button class="srowb" data-act="fb"><span class="sic2"><img src="ui/set_fb.png" alt=""></span><span><b>Report a bug / Feedback</b><small>Tell us what's broken or what to improve</small></span><i>›</i></button>
     <button class="srowb modrow" data-act="modpanel" id="modRow" hidden><span class="sic2"><img src="ui/mt_ic_mod.png?v=1" alt=""></span><span><b>Moderaattorin työkalut</b><small id="modRowSub">Huone, chatloki, käyttäjät ja tiketit</small></span><i>›</i></button>
-    <button class="srowb" data-act="avstudio" id="avStudioRow"><span class="sic2"><img src="ui/mt_ic_user.png?v=1" alt=""></span><span><b>Avatar Studio</b><small>Test the new avatar engine</small></span><i>›</i></button>
+    <button class="srowb modrow" data-act="avstudio" id="avStudioRow" hidden><span class="sic2"><img src="ui/mt_ic_user.png?v=1" alt=""></span><span><b>Avatar Studio</b><small>Test the new avatar engine</small></span><i>›</i></button>
     <button class="srowb modrow" data-act="roomed" id="roomRow" hidden><span class="sic2"><img src="ui/mt_ic_mod.png?v=1" alt=""></span><span><b>Room Editor</b><small>Build floors with the new Room Engine</small></span><i>›</i></button>
     <button class="srowb danger" data-act="logout2"><span class="sic2"><img src="ui/set_logout.png" alt=""></span><span><b id="logoutLbl">Log out</b><small id="logoutSub">Return to the sign-in screen</small></span><i>›</i></button>
     <div class="sver">Snowstorm prototype · v0.16</div>
@@ -2139,7 +2139,7 @@ const $=id=>document.getElementById(id);
 // ---------- language (English default, Finnish second) ----------
 let LANG=(()=>{try{return localStorage.getItem('snowstorm.lang')||'en';}catch(e){return 'en';}})();
 const FI={
-'Lobby':'Aula','Heroes':'Hahmot','Skins':'Skinit','Locker':'Locker','Cosmetics':'Kosmetiikka','Collection':'Kokoelma','News':'Uutiset','Friends':'Kaverit','Test the new avatar engine':'Testaa uutta hahmomoottoria','Help':'Ohjeet','Settings':'Asetukset','Profile':'Profiili','Wardrobe':'Pukukoppi',
+'Lobby':'Aula','Heroes':'Hahmot','Skins':'Skinit','Locker':'Locker','Cosmetics':'Kosmetiikka','Collection':'Kokoelma','News':'Uutiset','Friends':'Kaverit','Test the new avatar engine':'Kehittäjätyökalu: hahmomoottori','Help':'Ohjeet','Settings':'Asetukset','Profile':'Profiili','Wardrobe':'Pukukoppi',
 'Collect snow':'Kerää lunta','Collecting…':'Kerätään…','No snow here':'Ei lunta','Paused':'Tauko','Resume':'Jatka peliä','Quit match':'Lopeta ottelu',
 'Quitting a match earns no crown.':'Keskeytetystä ottelusta ei saa kruunua.',
 'MATCH OVER':'OTTELU OHI','New match':'Uusi ottelu','VICTORY!':'VOITTO!','DEFEAT':'TAPPIO','DRAW':'TASAPELI',
@@ -2725,7 +2725,7 @@ function closeNews(){NEWS_OPEN=null;const d=$('nDetail');if(d)d.classList.remove
 function openSettings(){const w=$('settings');w.hidden=false;zoomUI();$('helpSheet').hidden=true;$('fbSheet').hidden=true;w.querySelector('.sheet').hidden=false;
  const g=!SESSION||SESSION.guest;$('sAcct').innerHTML=`<img src="${pimg(SAVE.char,SAVE.skin[SAVE.char])}" alt=""><span>${g?'Playing as <b>guest</b>':`Signed in as <b>${esc(SESSION.name)}</b>`}<small><img class="scrown" src="ui/crown.png" alt="">${SAVE.crowns} ${tl('crowns')} · ${SAVE.matches} ${tl('matches')}</small></span>`;
  $('logoutLbl').textContent=g?'Leave guest mode':'Log out';$('logoutSub').textContent=g?'Back to sign in / create account':'Return to the sign-in screen';
- {const rr=$('roomRow');if(rr){rr.hidden=!SAVE.mod;rr.querySelector('small').textContent=LANG==='fi'?'Rakenna lattioita uudella Room Enginellä':'Build floors with the new Room Engine';}}
+ {const ar=$('avStudioRow');if(ar)ar.hidden=!SAVE.mod;}{const rr=$('roomRow');if(rr){rr.hidden=!SAVE.mod;rr.querySelector('small').textContent=LANG==='fi'?'Rakenna lattioita uudella Room Enginellä':'Build floors with the new Room Engine';}}
  const mr=$('modRow');if(mr){mr.hidden=!SAVE.mod;mr.querySelector('b').textContent=LANG==='fi'?'Moderaattorin työkalut':'Moderator tools';const n=modOpenReports().length;$('modRowSub').textContent=LANG==='fi'?(n?`${n} avointa tikettiä`:'Huone, chatloki, käyttäjät ja tiketit'):(n?`${n} open tickets`:'Room, chat log, users and tickets');}
  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));}
 function closeSettings(){const w=$('settings');w.classList.remove('open');setTimeout(()=>{if(!w.classList.contains('open'))w.hidden=true;},330);}
@@ -6213,7 +6213,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 <script>// Avatar Studio: loads the isolated Avatar Engine and the studio on demand
 function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(window.SAESTUDIO)return go();
  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
- load('avatar/engine.js?v=8b4c2f4e').then(()=>load('avatar/studio.js?v=2f8d149e')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
+ load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=0d8d70da')).then(()=>load('avatar/studio.js?v=e5f433bf')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
 </script>
 </body>
 </html>

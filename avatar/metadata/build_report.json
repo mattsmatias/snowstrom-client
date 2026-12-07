@@ -1,0 +1,505 @@
+{
+ "frames": [
+  {
+   "anim": "idle",
+   "dir": "s",
+   "frame": 0,
+   "source": "02.png",
+   "h": 81,
+   "w": 36
+  },
+  {
+   "anim": "idle",
+   "dir": "se",
+   "frame": 0,
+   "source": "01.png",
+   "h": 81,
+   "w": 29
+  },
+  {
+   "anim": "idle",
+   "dir": "e",
+   "frame": 0,
+   "source": "04.png",
+   "h": 81,
+   "w": 30
+  },
+  {
+   "anim": "idle",
+   "dir": "ne",
+   "frame": 0,
+   "source": "05.png",
+   "h": 81,
+   "w": 27
+  },
+  {
+   "anim": "idle",
+   "dir": "n",
+   "frame": 0,
+   "source": "06.png",
+   "h": 81,
+   "w": 30
+  },
+  {
+   "anim": "idle",
+   "dir": "nw",
+   "frame": 0,
+   "source": "07.png",
+   "h": 81,
+   "w": 29
+  },
+  {
+   "anim": "idle",
+   "dir": "w",
+   "frame": 0,
+   "source": "09.png",
+   "h": 81,
+   "w": 28
+  },
+  {
+   "anim": "idle",
+   "dir": "sw",
+   "frame": 0,
+   "source": "03.png",
+   "h": 81,
+   "w": 29
+  },
+  {
+   "anim": "walk",
+   "dir": "e",
+   "frame": 0,
+   "source": "11.png",
+   "h": 77,
+   "w": 39
+  },
+  {
+   "anim": "walk",
+   "dir": "e",
+   "frame": 1,
+   "source": "12.png",
+   "h": 75,
+   "w": 35
+  },
+  {
+   "anim": "walk",
+   "dir": "e",
+   "frame": 2,
+   "source": "13.png",
+   "h": 75,
+   "w": 34
+  },
+  {
+   "anim": "walk",
+   "dir": "e",
+   "frame": 3,
+   "source": "14.png",
+   "h": 77,
+   "w": 36
+  },
+  {
+   "anim": "walk",
+   "dir": "e",
+   "frame": 4,
+   "source": "15.png",
+   "h": 76,
+   "w": 34
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 0,
+   "source": "16.png",
+   "h": 74,
+   "w": 35
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 1,
+   "source": "17.png",
+   "h": 74,
+   "w": 36
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 2,
+   "source": "18.png",
+   "h": 75,
+   "w": 39
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 3,
+   "source": "19.png",
+   "h": 75,
+   "w": 42
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 4,
+   "source": "20.png",
+   "h": 76,
+   "w": 41
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 5,
+   "source": "21.png",
+   "h": 76,
+   "w": 41
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 6,
+   "source": "22.png",
+   "h": 76,
+   "w": 41
+  },
+  {
+   "anim": "run",
+   "dir": "e",
+   "frame": 7,
+   "source": "23.png",
+   "h": 76,
+   "w": 41
+  },
+  {
+   "anim": "snow_aim",
+   "dir": "e",
+   "frame": 0,
+   "source": "24.png",
+   "h": 78,
+   "w": 57
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 0,
+   "source": "24.png",
+   "h": 78,
+   "w": 57
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "source": "25.png",
+   "h": 73,
+   "w": 50
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "source": "26.png",
+   "h": 46,
+   "w": 59
+  },
+  {
+   "anim": "cocoa_drink",
+   "dir": "e",
+   "frame": 0,
+   "source": "29.png",
+   "h": 76,
+   "w": 33
+  },
+  {
+   "anim": "victory",
+   "dir": "s",
+   "frame": 0,
+   "source": "27.png",
+   "h": 79,
+   "w": 54
+  },
+  {
+   "anim": "snow_pickup",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 81
+  },
+  {
+   "anim": "snow_pickup",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 77
+  },
+  {
+   "anim": "snow_pickup",
+   "dir": "e",
+   "frame": 2,
+   "source": "sheet1",
+   "h": 71
+  },
+  {
+   "anim": "snow_pickup",
+   "dir": "e",
+   "frame": 3,
+   "source": "sheet1",
+   "h": 67
+  },
+  {
+   "anim": "snow_hold",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 80
+  },
+  {
+   "anim": "snow_hold",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 81
+  },
+  {
+   "anim": "basketball_hold",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 81
+  },
+  {
+   "anim": "basketball_hold",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 80
+  },
+  {
+   "anim": "basketball_hold",
+   "dir": "e",
+   "frame": 2,
+   "source": "sheet1",
+   "h": 83
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 84
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 84
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 2,
+   "source": "sheet1",
+   "h": 83
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 3,
+   "source": "sheet1",
+   "h": 83
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 4,
+   "source": "sheet1",
+   "h": 82
+  },
+  {
+   "anim": "fall",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 74
+  },
+  {
+   "anim": "fall",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 54
+  },
+  {
+   "anim": "knocked_out",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 34
+  },
+  {
+   "anim": "knocked_out",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 30
+  },
+  {
+   "anim": "getup",
+   "dir": "e",
+   "frame": 0,
+   "source": "sheet1",
+   "h": 64
+  },
+  {
+   "anim": "getup",
+   "dir": "e",
+   "frame": 1,
+   "source": "sheet1",
+   "h": 66
+  },
+  {
+   "anim": "getup",
+   "dir": "e",
+   "frame": 2,
+   "source": "sheet1",
+   "h": 82
+  }
+ ],
+ "effects": [
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "snowball",
+   "source": "25.png"
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "trail",
+   "source": "25.png"
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "trail",
+   "source": "25.png"
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "trail",
+   "source": "25.png"
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "trail",
+   "source": "25.png"
+  },
+  {
+   "anim": "snow_throw",
+   "dir": "e",
+   "frame": 1,
+   "type": "trail",
+   "source": "25.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "impact",
+   "source": "26.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "impact",
+   "source": "26.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "impact",
+   "source": "26.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "snowball",
+   "source": "26.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "impact",
+   "source": "26.png"
+  },
+  {
+   "anim": "hit",
+   "dir": "e",
+   "frame": 0,
+   "type": "impact",
+   "source": "26.png"
+  },
+  {
+   "anim": "cocoa_drink",
+   "dir": "e",
+   "frame": 0,
+   "type": "steam",
+   "source": "29.png"
+  },
+  {
+   "anim": "cocoa_drink",
+   "dir": "e",
+   "frame": 0,
+   "type": "steam",
+   "source": "29.png"
+  },
+  {
+   "anim": "victory",
+   "dir": "s",
+   "frame": 0,
+   "type": "sparkle",
+   "source": "27.png"
+  },
+  {
+   "anim": "victory",
+   "dir": "s",
+   "frame": 0,
+   "type": "sparkle",
+   "source": "27.png"
+  },
+  {
+   "anim": "victory",
+   "dir": "s",
+   "frame": 0,
+   "type": "sparkle",
+   "source": "27.png"
+  },
+  {
+   "anim": "victory",
+   "dir": "s",
+   "frame": 0,
+   "type": "sparkle",
+   "source": "27.png"
+  },
+  {
+   "anim": "basketball_shoot",
+   "dir": "e",
+   "frame": 4,
+   "type": "basketball",
+   "source": "sheet1"
+  }
+ ],
+ "stray": {
+  "07": 298
+ }
+}
