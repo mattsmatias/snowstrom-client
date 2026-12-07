@@ -94,13 +94,16 @@
   // ================= studio state =================
   const HEROES = typeof SPR !== 'undefined' ? Object.keys(SPR.chars) : [];
   const st = {
-    src: 'mannequin', hero: HEROES.includes('ruska') ? 'ruska' : HEROES[0], skin: 'perus',
+    src: 'base', hero: HEROES.includes('ruska') ? 'ruska' : HEROES[0], skin: 'perus',
     anim: 'idle', dir: 4, frame: 0, headOff: 0, headMax: 1, play: true, zoom: 4,
     object: 'auto', grid: false, anchors: true, bounds: true, guides: true, checker: true,
     hidden: new Set(),
     look: { parts: { shadow: 'default', body: 'default', legs: 'pants', shoes: 'boots', torso: 'jacket', arms: 'default', gloves: 'mittens', head: 'default', hair: 'short', hat: 'beanie', accessory: 'scarf' },
             colors: { legs: 'navy', shoes: 'brown', torso: 'red', gloves: 'yellow', hat: 'teal' }, colors2: { accessory: 'snow', torso: 'snow' }, skin: 'light', hair: 'brown' },
+    // the base figure (avatar/base): whole body drawn as one, clothing off by default
+    baseLook: { parts: { shadow: 'default', body: 'base' }, colors: { legs: 'navy', shoes: 'brown', torso: 'red', gloves: 'yellow', hat: 'teal' }, colors2: { accessory: 'snow', torso: 'snow' }, skin: 'base', hair: 'brown' },
   };
+  S.BASE.onready = () => { if (ov) draw(); };
   const OPTS = { legs: ['pants', ''], shoes: ['boots', ''], torso: ['jacket', 'stripes', ''], gloves: ['mittens', ''], hair: ['short', 'long', ''], hat: ['beanie', 'cap', ''], accessory: ['scarf', ''] };
 
   // ================= UI =================
@@ -145,7 +148,7 @@
     const sw = (k, pal, cur) => `<div class="sae-row">${Object.keys(pal).map(n => `<span class="sae-sw${n === cur ? ' on' : ''}" title="${n}" data-sw="${k}" data-v="${n}" style="background:${pal[n][1]}"></span>`).join('')}</div>`;
     s.innerHTML = `
       <h4>${T('Lähde', 'Source')}</h4>
-      <div class="sae-row"><button data-src="mannequin" class="${st.src === 'mannequin' ? 'on' : ''}">${T('Testirunko (osat)', 'Test mannequin (parts)')}</button><button data-src="hero" class="${st.src === 'hero' ? 'on' : ''}">${T('Pelin sankari', 'Game hero')}</button></div>
+      <div class="sae-row"><button data-src="base" class="${st.src === 'base' ? 'on' : ''}">${T('Perushahmo', 'Base figure')}</button><button data-src="mannequin" class="${st.src === 'mannequin' ? 'on' : ''}">${T('Testirunko (osat)', 'Test mannequin (parts)')}</button><button data-src="hero" class="${st.src === 'hero' ? 'on' : ''}">${T('Pelin sankari', 'Game hero')}</button></div>
       ${st.src === 'hero' ? sel('hero', HEROES, st.hero, T('Sankari', 'Hero')) : ''}
       <h4>${T('Animaatio', 'Animation')}</h4>
       ${sel('anim', Object.keys(S.ANIMS), st.anim, '')}
@@ -158,27 +161,28 @@
       <label><input type="checkbox" data-k="grid"${st.grid ? ' checked' : ''}> ${T('Kaikki 8 suuntaa rinnakkain', 'All 8 directions side by side')}</label>
       <h4>${T('Esine', 'Object')}</h4>
       ${sel('object', ['auto', '', 'snowball', 'hoopball', 'cocoa'], st.object, '')}
-      ${st.src === 'mannequin' ? `
+      ${st.src !== 'hero' ? `
       <h4>${T('Kerrokset näkyvissä', 'Visible layers')}</h4>
       <div class="sae-row">${S.LAYERS.concat(['object']).map(l => `<button data-layer="${l}" class="${st.hidden.has(l) ? '' : 'on'}">${l}</button>`).join('')}</div>
       <h4>${T('Varusteet', 'Equipment')}</h4>
-      ${Object.keys(OPTS).map(l => sel('part:' + l, OPTS[l], st.look.parts[l] || '', l)).join('')}
-      <h4>${T('Iho', 'Skin tone')}</h4>${sw('skin', S.SKIN, st.look.skin)}
-      <h4>${T('Hiukset', 'Hair colour')}</h4>${sw('hair', S.HAIR, st.look.hair)}
+      ${st.src === 'base' ? `<small style="color:#8fa6c8">${T('Testirungon vaatteet eivät ole piirretty perushahmon asentoihin – vain kerrostestiin.', 'The mannequin clothes are not drawn for the base figure poses – layer test only.')}</small>` : ''}
+      ${Object.keys(OPTS).map(l => sel('part:' + l, OPTS[l], look().parts[l] || '', l)).join('')}
+      <h4>${T('Iho', 'Skin tone')}</h4>${sw('skin', S.SKIN, look().skin)}
+      <h4>${T('Hiukset', 'Hair colour')}</h4>${sw('hair', S.HAIR, look().hair)}
       <h4>${T('Vaatteiden värit', 'Clothing colours')}</h4>
-      ${['torso', 'legs', 'shoes', 'gloves', 'hat'].map(l => `<div style="margin:3px 0"><small>${l}</small>${sw('c:' + l, S.CLOTH, st.look.colors[l])}</div>`).join('')}
-      <div style="margin:3px 0"><small>accessory / ${T('raidat', 'stripes')}</small>${sw('c2:accessory', S.CLOTH, st.look.colors2.accessory)}</div>` : ''}
+      ${['torso', 'legs', 'shoes', 'gloves', 'hat'].map(l => `<div style="margin:3px 0"><small>${l}</small>${sw('c:' + l, S.CLOTH, look().colors[l])}</div>`).join('')}
+      <div style="margin:3px 0"><small>accessory / ${T('raidat', 'stripes')}</small>${sw('c2:accessory', S.CLOTH, look().colors2.accessory)}</div>` : ''}
       <h4>${T('Näkymä', 'View')}</h4>
       <label>Zoom <select data-k="zoom">${[1, 2, 3, 4, 5, 6, 8].map(z => `<option value="${z}"${z === st.zoom ? ' selected' : ''}>${z}×</option>`).join('')}</select></label>
       <label><input type="checkbox" data-k="anchors"${st.anchors ? ' checked' : ''}> ${T('Kiinnityspisteet', 'Attachment points')}</label>
-      <label><input type="checkbox" data-k="bounds"${st.bounds ? ' checked' : ''}> ${T('Kanvaasin rajat 64×110', 'Canvas bounds 64×110')}</label>
+      <label><input type="checkbox" data-k="bounds"${st.bounds ? ' checked' : ''}> ${T('Kanvaasin rajat', 'Canvas bounds')} ${W}×${H}</label>
       <label><input type="checkbox" data-k="guides"${st.guides ? ' checked' : ''}> ${T('Apuviivat: jalat ja 81 px', 'Guides: feet and 81 px')}</label>
       <label><input type="checkbox" data-k="checker"${st.checker ? ' checked' : ''}> ${T('Läpinäkyvyysruudukko', 'Transparency checker')}</label>
       <h4>${T('Testit', 'Tests')}</h4>
       <div class="sae-row"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
   }
 
-  function look() { return st.look; }
+  function look() { return st.src === 'base' ? st.baseLook : st.look; }
   function headDir() { return (st.dir + st.headOff + 8) % 8; }
   function renderOne(dir, frame) {
     const o = { anim: st.anim, dir, frame, headDir: (dir + st.headOff + 8) % 8, headMax: st.headMax, hidden: st.hidden };
@@ -213,7 +217,7 @@
     const lines = [
       `${T('Kanvaasi', 'Canvas')}      ${m.w} × ${m.h} px`,
       `${T('Kuvio', 'Bounding box')}  ${m.bbox ? `x ${m.bbox[0]}–${m.bbox[2]}, y ${m.bbox[1]}–${m.bbox[3]}` : '–'}`,
-      `${T('Korkeus', 'Height')}       ${m.height} px  (${T('tavoite', 'target')} ${S.STAND_H}${st.src === 'mannequin' && !st.hidden.has('hat') && st.look.parts.hat ? T(', + hattu', ', + hat') : ''})`,
+      `${T('Korkeus', 'Height')}       ${m.height} px  (${T('tavoite', 'target')} ${S.STAND_H}${st.src !== 'hero' && !st.hidden.has('hat') && look().parts.hat ? T(', + hattu', ', + hat') : ''})`,
       `${T('Jalat', 'Feet')}         y ${m.bbox ? m.bbox[3] : '–'}  (${T('maa', 'ground')} y ${S.FOOT.y})`,
       `${T('Läpinäkyvyys', 'Transparency')}  ${m.corners ? T('kulmat tyhjät ✓', 'corners empty ✓') : T('KULMISSA KUVAA ✗', 'PIXELS IN CORNERS ✗')}, ${T('puoliläpinäkyviä', 'semi-transparent')} ${m.semi}${st.src === 'hero' ? T(' (sankarin skaalaus)', ' (hero scaling)') : ''}`,
       `${T('Reunat', 'Edges')}        ${m.touchesEdge ? T('KOSKEE REUNAAN ✗', 'TOUCHES THE EDGE ✗') : T('ei kosketa ✓', 'clear ✓')}`,
@@ -222,6 +226,9 @@
       `${T('Kerrosjärjestys', 'Layer order')}  ${(info.order || []).join(' › ')}`,
       `${T('Piirretty', 'Drawn')}       ${(info.drawn || []).join(', ')}`,
       info.note ? `${T('Huom', 'Note')}          ${info.note}` : '',
+      info.cell != null ? `${T('Atlasruutu', 'Atlas cell')}    #${info.cell}${info.mirrored ? T(' (peilattu)', ' (mirrored)') : ''}${info.baked ? T(' · pallo piirretty kuvaan', ' · ball drawn in the art') : ''}` : '',
+      info.pending ? T('Perushahmo latautuu…', 'Base figure loading…') : '',
+      st.src === 'base' ? T('Pään suunta: perushahmon pää on piirretty vartaloon kiinni (ei erikseen käännettävä).', 'Head direction: the base figure\'s head is drawn with the body (not turnable on its own).') : '',
       info.key ? `${T('Sankarikuva', 'Hero frame')}    ${info.key}${info.flip ? T(' (peilattu)', ' (mirrored)') : ''}` : '',
       `${T('Välimuisti', 'Cache')}    ${S.cache.size} ${T('kpl', 'frames')} · ${T('osumat', 'hits')} ${S.cache.stats.hits} / ${T('ohi', 'misses')} ${S.cache.stats.misses}`,
       st.src === 'mannequin' ? T('\nTestirunko on koodilla piirretty testikuva vain studiota varten.\nOikeat osakuvat puuttuvat vielä (ks. raportti).', '\nThe test mannequin is drawn by code for the studio only.\nThe real part art is still missing (see the report).') : '',
@@ -256,13 +263,13 @@
     if (b.tagName === 'FIGURE' && b.dataset.dir != null) st.dir = +b.dataset.dir;
     if (b.tagName === 'FIGURE' && b.dataset.frame != null) { st.play = false; st.frame = +b.dataset.frame; }
     if (b.dataset.layer) { const l = b.dataset.layer; st.hidden.has(l) ? st.hidden.delete(l) : st.hidden.add(l); }
-    if (b.dataset.sw) { const k = b.dataset.sw, v = b.dataset.v; if (k === 'skin') st.look.skin = v; else if (k === 'hair') st.look.hair = v; else if (k.startsWith('c2:')) st.look.colors2[k.slice(3)] = v, st.look.colors2.torso = v; else st.look.colors[k.slice(2)] = v; }
+    if (b.dataset.sw) { const k = b.dataset.sw, v = b.dataset.v; const L = look(); if (k === 'skin') L.skin = v; else if (k === 'hair') L.hair = v; else if (k.startsWith('c2:')) L.colors2[k.slice(3)] = v, L.colors2.torso = v; else L.colors[k.slice(2)] = v; }
     side(); draw();
   }
   function onChange(e) {
     const k = e.target.dataset.k; if (!k) return;
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    if (k.startsWith('part:')) { const l = k.slice(5); if (v) st.look.parts[l] = v; else delete st.look.parts[l]; }
+    if (k.startsWith('part:')) { const l = k.slice(5); if (v) look().parts[l] = v; else delete look().parts[l]; }
     else if (k === 'frame') { st.play = false; st.frame = +v; }
     else if (k === 'anim') { st.anim = v; st.frame = 0; }
     else if (k === 'zoom' || k === 'headOff' || k === 'headMax') st[k] = +v;
@@ -279,9 +286,9 @@
     let n = 0, bad = 0, edge = 0, semi = 0, corners = 0;
     for (const a in S.ANIMS) for (let d = 0; d < 8; d++) for (let f = 0; f < S.ANIMS[a].frames; f++) {
       const cv = S.render(st.look, { anim: a, dir: d, frame: f, noCache: true }), m = S.measure(cv); n++;
-      if (m.w !== 64 || m.h !== 110) bad++; if (m.touchesEdge) edge++; if (m.semi) semi++; if (!m.corners) corners++;
+      if (m.w !== W || m.h !== H) bad++; if (m.touchesEdge) edge++; if (m.semi) semi++; if (!m.corners) corners++;
     }
-    chk(bad === 0, `${n} ${T('ruutua (11 animaatiota × 8 suuntaa × ruudut) – kaikki 64 × 110 px', 'frames (11 animations × 8 directions × frames) – all 64 × 110 px')}`);
+    chk(bad === 0, `${n} ${T('testirungon ruutua (11 animaatiota × 8 suuntaa × ruudut) – kaikki', 'mannequin frames (11 animations × 8 directions × frames) – all')} ${W} × ${H} px`);
     chk(corners === 0, T('läpinäkyvä tausta: kulmat tyhjiä kaikissa ruuduissa', 'transparent background: corners empty in every frame'));
     chk(semi === 0, T('ei puoliläpinäkyviä pikseleitä osissa (pikselitarkka)', 'no semi-transparent pixels in parts (pixel-perfect)'));
     chk(edge === 0, T('mikään ruutu ei koske kanvaasin reunaan', 'no frame touches the canvas edge'));
@@ -323,7 +330,27 @@
       const hv = hh.map(s => +s.split(' ')[1]); if (hv.length) chk(hv.every(h => Math.abs(h - 81) <= 4), `${T('sankarit skaalautuvat samaan 81 px korkeuteen ±4', 'heroes scale to the same 81 px height ±4')} (${hh.join(', ')})`);
       notes.forEach(warn);
     }
-    warn(T('Oikeat osakuvat (avatar/parts/…) puuttuvat: testit ajettiin koodilla piirretyllä testirungolla.', 'The real part art (avatar/parts/…) is missing: the tests ran on the code-drawn test mannequin.'));
+    // 10) the base figure (avatar/base)
+    if (!S.BASE.ready) warn(T('perushahmo latautuu vielä – aja testi uudelleen', 'the base figure is still loading – run again'));
+    else {
+      const BL = st.baseLook; let miss = 0, bn = 0, bsemi = 0, bedge = 0, bcor = 0, bsize = 0, bakedBad = 0;
+      for (const a in S.ANIMS) for (let d = 0; d < 8; d++) for (let f = 0; f < S.ANIMS[a].frames; f++) {
+        if (!S.baseCell(a, d, f)) { miss++; continue; }
+        const cv = S.render({ parts: { body: 'base' }, skin: 'base' }, { anim: a, dir: d, frame: f, hidden: new Set(['shadow']), noCache: true }), m = S.measure(cv); bn++;
+        if (m.semi) bsemi++; if (m.touchesEdge) bedge++; if (!m.corners) bcor++; if (m.w !== W || m.h !== H) bsize++;
+        if (cv._info.baked && cv._info.drawn.includes('object')) bakedBad++;
+      }
+      chk(miss === 0, `${T('perushahmo: ruutu jokaiselle animaatiolle, suunnalle ja ruudulle', 'base figure: a frame for every animation, direction and frame')} (${bn} ${T('ruutua', 'frames')}, ${S.BASE.json.cols ? Math.max(...Object.values(S.BASE.json.frames)) + 1 : 0} ${T('piirrettyä atlasruutua', 'drawn atlas cells')})`);
+      chk(bsize === 0 && bcor === 0 && bsemi === 0 && bedge === 0, `${T('perushahmo: kaikki', 'base figure: all')} ${W}×${H}, ${T('kulmat tyhjät, ei puoliläpinäkyviä, ei reunakosketusta', 'corners empty, no semi-transparent pixels, clear of the edges')} (${bsize}/${bcor}/${bsemi}/${bedge})`);
+      const bh = []; for (let d = 0; d < 8; d++) { const m = S.measure(S.render({ parts: { body: 'base' }, skin: 'base' }, { anim: 'idle', dir: d, frame: 0, hidden: new Set(['shadow']), noCache: true })); bh.push([m.height, m.bbox && m.bbox[3]]); }
+      chk(bh.every(h => Math.abs(h[0] - 81) <= 1), `${T('perushahmo: seisova korkeus 81 px (±1) kaikissa suunnissa', 'base figure: standing height 81 px (±1) in every direction')} (${bh.map(h => h[0]).join(', ')})`);
+      chk(bh.every(h => h[1] === S.FOOT.y - 1), `${T('perushahmo: jalat maaviivalla y', 'base figure: feet on the ground line y')} ${S.FOOT.y - 1} (${bh.map(h => h[1]).join(', ')})`);
+      const cd = S.render({ parts: { body: 'base' }, skin: 'deep' }, { anim: 'idle', dir: 4, frame: 0, noCache: true }).getContext('2d').getImageData(0, 0, W, H).data; let kl = 0, dp = 0;
+      const ks = new Set(S.KEY.skin.map(hx)); for (let i = 0; i < cd.length; i += 4) { if (!cd[i + 3]) continue; const c = '#' + [cd[i], cd[i + 1], cd[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); if (ks.has(c)) kl++; if (S.SKIN.deep.includes(c)) dp++; }
+      chk(kl === 0 && dp > 100, `${T('perushahmo: ihonvärin vaihto täsmällinen', 'base figure: skin tone swap exact')} (${T('tumma iho', 'deep skin')} ${dp} px)`);
+      chk(bakedBad === 0, T('perushahmo: kuvaan piirretyn pallon päälle ei piirretä toista palloa', 'base figure: no second ball on frames with a drawn ball'));
+    }
+    warn(T('Vaatekerrosten osakuvat (avatar/parts/…) puuttuvat: vaatteiden testit ajettiin koodilla piirretyllä testirungolla.', 'Clothing part art (avatar/parts/…) is missing: the clothing tests ran on the code-drawn test mannequin.'));
     const html = `<b>${T('Itsetesti', 'Self-test')}: ${pass} ${T('ok', 'passed')}, ${fail} ${T('virhettä', 'failed')}</b>\n` + out.map(([c, t]) => `<span class="${c}">${t.replace(/</g, '&lt;')}</span>`).join('\n');
     return { pass, fail, lines: out, html };
   }

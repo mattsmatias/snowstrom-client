@@ -1,8 +1,8 @@
 /* Snowstorm Avatar Engine (SAE) – modular pixel-art avatars, our own graphics only.
  * Isolated: nothing in the game calls this yet. The Avatar Studio (studio.js) uses it for testing.
  *
- * Canvas:      64 × 110 px per avatar frame, transparent.
- * Ground:      the feet stand on FOOT = (32, 104). A standing avatar is 81 px tall (head top at y = 23).
+ * Canvas:      96 × 110 px per avatar frame, transparent (96 wide so lying / arms-out frames of the base figure fit).
+ * Ground:      the feet stand on FOOT = (48, 104). A standing avatar is 81 px tall (head top at y = 23).
  * Directions:  0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SW, 6 W, 7 NW (same order as the hero sheets' columns).
  * Layers:      shadow, body, legs, shoes, torso, arms, gloves, head, hair, hat, accessory (+ held object).
  *              Arms and gloves are split into the far and the near side automatically, so they can go behind or
@@ -18,7 +18,7 @@
  */
 (function () {
   'use strict';
-  const W = 64, H = 110, FOOT = { x: 32, y: 104 }, STAND_H = 81, HEAD_TOP = FOOT.y - STAND_H;   // 23
+  const W = 96, H = 110, FOOT = { x: 48, y: 104 }, STAND_H = 81, HEAD_TOP = FOOT.y - STAND_H;   // 23
   const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   // facing vector on screen for each direction (x right, y down); y is squashed a little for the lobby's top-down look
   const FACE = DIRS.map((_, i) => { const a = (i * 45 - 90) * Math.PI / 180; return [Math.round(Math.cos(a) * 1000) / 1000, Math.round(Math.sin(a) * 1000) / 1000]; });
@@ -29,14 +29,14 @@
   // frames: how many; fps; loop; object: what the hands hold by default
   const ANIMS = {
     idle:    { frames: 4, fps: 3,  loop: true },
-    walk:    { frames: 4, fps: 8,  loop: true },
+    walk:    { frames: 8, fps: 10, loop: true },
     pickup:  { frames: 4, fps: 9,  loop: false, object: 'snowball', objectFrom: 2 },
     hold:    { frames: 2, fps: 2,  loop: true,  object: 'snowball' },
     aim:     { frames: 2, fps: 4,  loop: true,  object: 'snowball' },
     throw:   { frames: 4, fps: 12, loop: false, object: 'snowball', objectUntil: 2 },
-    shoot:   { frames: 4, fps: 8,  loop: false, object: 'hoopball', objectUntil: 3 },
+    shoot:   { frames: 8, fps: 10, loop: false, object: 'hoopball', objectUntil: 6 },
     fall:    { frames: 4, fps: 8,  loop: false },
-    getup:   { frames: 2, fps: 5,  loop: false },
+    getup:   { frames: 3, fps: 5,  loop: false },
     drink:   { frames: 6, fps: 5,  loop: true,  object: 'cocoa' },
     victory: { frames: 4, fps: 6,  loop: true },
   };
@@ -51,11 +51,14 @@
   }
   // pose per anim frame: values are body-space offsets in px
   function pose(anim, f) {
+    const n = ANIMS[anim] ? ANIMS[anim].frames : 4;
+    if (anim === 'shoot') f = Math.min(3, Math.floor(f * 4 / n));   // skeleton keys were made for 4 frames
+    if (anim === 'getup') f = Math.min(1, Math.floor(f * 2 / n));
     const p = { bob: 0, lean: 0, hipZ: 36, step: 0, armL: [0, 0, 0], armR: [0, 0, 0], down: 0, headZ: 0 };
     // arm = [forward, up, out] offsets of the hand from its rest point (rest: beside the hip)
     switch (anim) {
       case 'idle': p.bob = [0, 0, -1, 0][f % 4]; break;
-      case 'walk': p.step = [3, 0, -3, 0][f % 4]; p.bob = [0, -1, 0, -1][f % 4]; p.armL = [p.step, 0, 0]; p.armR = [-p.step, 0, 0]; break;
+      case 'walk': p.step = [3, 2, 0, -2, -3, -2, 0, 2][f % 8]; p.bob = [0, 0, -1, 0, 0, 0, -1, 0][f % 8]; p.armL = [p.step, 0, 0]; p.armR = [-p.step, 0, 0]; break;
       case 'pickup': { const k = [0, 1, 2, 1][f]; p.down = [0, 9, 16, 8][f]; p.lean = [0, 3, 5, 2][f]; p.armR = [k * 4, -k * 7, 0]; p.armL = [k * 3, -k * 6, 0]; break; }
       case 'hold': p.bob = [0, -1][f % 2]; p.armR = [6, 9, 1]; p.armL = [3, 4, 0]; break;
       case 'aim': p.armR = [-4, 22 + f, 3]; p.armL = [8, 14, 0]; p.lean = -1; break;
@@ -94,7 +97,7 @@
     const A = anchors(anim, dir, f), back = FACE[dir][1] < -0.1;              // N, NE, NW: we see the back
     const rNear = A.handR.d >= A.handL.d;                                    // right hand nearer the viewer?
     const near = rNear ? 'R' : 'L', far = rNear ? 'L' : 'R';
-    const armAboveHead = (anim === 'throw' && f <= 1) || anim === 'aim' || anim === 'victory' || (anim === 'shoot' && f >= 2);
+    const armAboveHead = (anim === 'throw' && f <= 1) || anim === 'aim' || anim === 'victory' || (anim === 'shoot' && f >= 4);
     const handAtFace = anim === 'drink' && f >= 1 && f <= 4;
     let L = ['shadow', 'arms' + far, 'gloves' + far, 'legs', 'shoes', 'body', 'torso', 'head', 'hair', 'hat', 'accessory', 'arms' + near, 'gloves' + near];
     if (back) {   // seen from behind: both arms are in front of the body only when raised; the face side is hidden
@@ -126,6 +129,7 @@
     hair:  ['#e8e0d0', '#bfae94', '#8c7a60', '#5a4a36'],
   };
   const SKIN = {
+    base:      ['#fdc896', '#f8b882', '#d79e70', '#aa7d5c'],   // the base figure's own drawn skin
     porcelain: ['#ffe9d8', '#f8d0b6', '#e2aa8c', '#b57a62'],
     light:     ['#ffe0c4', '#f2c29b', '#d9997a', '#a8674f'],
     warm:      ['#f6caa0', '#e3a675', '#c47f52', '#8f5636'],
@@ -170,7 +174,25 @@
   // or are drawn by a function (the Studio's test mannequin). Missing west-side directions are mirrored from the east.
   const PARTS = new Map();   // `${layer}/${item}` -> { layer, item, draw?(g, ctx) , images?: Map, mirror: true }
   function registerPart(layer, item, def) { PARTS.set(layer + '/' + item, Object.assign({ layer, item, mirror: true }, def)); }
-  const MIRROR = { 5: 3, 6: 2, 7: 1 };   // SW ← SE, W ← E, NW ← NE
+  const MIRROR = { 5: 3, 6: 2, 7: 1 };
+  registerPart('body', 'base', { base: true });   // the base figure (whole body, all layers drawn in one)   // SW ← SE, W ← E, NW ← NE
+  // the base figure: one atlas (avatar/base/base.png + base.json) holding whole-figure frames (W×H cells, already aligned).
+  // frames: "<anim>_<DIR>_<f>" -> cell index (N, NE, E, SE, S; the west side is mirrored). bakedObject: frames whose
+  // ball is drawn in the art, so the engine draws no separate object.
+  const BASE = { json: null, img: null, ready: false, failed: false };
+  function loadBase(path = 'avatar/base/base') {
+    if (BASE.json || BASE.failed) return BASE;
+    BASE.json = {}; const im = new Image(); im.src = path + '.png?v=2';
+    fetch(path + '.json?v=2').then(r => r.json()).then(j => { BASE.json = j; BASE.baked = new Set(j.bakedObject || []); im.decode().then(() => { BASE.img = im; BASE.ready = true; CACHE.clear(); if (BASE.onready) BASE.onready(); }); })
+      .catch(() => { BASE.failed = true; });
+    return BASE;
+  }
+  function baseCell(anim, dir, f) {
+    const fr = BASE.json && BASE.json.frames; if (!fr) return null;
+    let k = fr[`${anim}_${DIRS[dir]}_${f}`], mir = false;
+    if (k == null && MIRROR[dir] != null) { k = fr[`${anim}_${DIRS[MIRROR[dir]]}_${f}`]; mir = true; }
+    return k == null ? null : { k, mir };
+  }
   const IMG = new Map();
   function partImage(layer, item, anim, dir, f) {
     const k = `avatar/parts/${layer}/${item}/${anim}_${DIRS[dir]}_${f}.png`;
@@ -225,16 +247,21 @@
   function render(look, opts = {}) {
     const anim = ANIMS[opts.anim] ? opts.anim : 'idle', dir = ((opts.dir ?? 4) + 8) % 8, f = Math.max(0, Math.min(ANIMS[anim].frames - 1, opts.frame | 0));
     const headDir = clampHead(dir, opts.headDir, opts.headMax ?? 1);
-    const object = opts.object === undefined ? defaultObject(anim, f) : opts.object;
+    const isBase = look.parts && look.parts.body === 'base';
+    if (isBase) loadBase();
+    const baked = isBase && BASE.baked && BASE.baked.has(anim + '_' + f);
+    const object = baked ? null : opts.object === undefined ? defaultObject(anim, f) : opts.object;
     const hidden = opts.hidden ? [...opts.hidden].sort().join(',') : '';
-    const key = JSON.stringify([look, anim, dir, f, headDir, object, hidden]);
+    const key = JSON.stringify([look, anim, dir, f, headDir, object, hidden, isBase && BASE.ready]);
     const hit = opts.noCache ? null : cacheGet(key); if (hit) return hit;
     const cv = newCanvas(), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
-    const A = anchors(anim, dir, f), L = order(anim, dir, f, headDir), Ah = anchors(anim, headDir, f);
+    const A = anchors(anim, dir, f), Ah = anchors(anim, headDir, f);
+    let L = order(anim, dir, f, headDir);
+    if (isBase) L = ['shadow', 'body'].concat(L.filter(x => x !== 'shadow' && x !== 'body'));   // the base figure is the bottom layer; clothing goes on top
     const drawn = [];
     for (const slot of L) {
       if (opts.hidden && opts.hidden.has(slot.replace(/[LR]$/, ''))) continue;
-      if (slot === 'object') { drawObject(g, object, A, anim); drawn.push('object'); continue; }
+      if (slot === 'object') { if (object) { drawObject(g, object, A, anim); drawn.push('object'); } continue; }
       const layer = slot.replace(/[LR]$/, ''), side = slot.length > layer.length ? slot.slice(-1) : '';
       const item = look.parts && look.parts[layer]; if (!item && layer !== 'shadow') continue;
       const part = PARTS.get(layer + '/' + (item || 'default')); if (!part) continue;
@@ -242,7 +269,12 @@
       const d = (layer === 'head' || layer === 'hair' || layer === 'hat') ? headDir : dir;
       const pal = paletteFor(look, layer);
       const pc = newCanvas(), pg = pc.getContext('2d'); pg.imageSmoothingEnabled = false;
-      if (part.draw) part.draw(pg, { anim, dir: d, bodyDir: dir, frame: f, A: d === dir ? A : Object.assign({}, A, { head: Ah.head, headTop: Ah.headTop, hat: Ah.hat, mouth: Ah.mouth }), side, look });
+      if (part.base) {
+        if (!BASE.ready) { loadBase(); continue; }
+        const c = baseCell(anim, dir, f); if (!c) continue;
+        const cols = BASE.json.cols, sx = (c.k % cols) * W, sy = Math.floor(c.k / cols) * H;
+        pg.save(); if (c.mir) { pg.translate(W, 0); pg.scale(-1, 1); } pg.drawImage(BASE.img, sx, sy, W, H, 0, 0, W, H); pg.restore();
+      } else if (part.draw) part.draw(pg, { anim, dir: d, bodyDir: dir, frame: f, A: d === dir ? A : Object.assign({}, A, { head: Ah.head, headTop: Ah.headTop, hat: Ah.hat, mouth: Ah.mouth }), side, look });
       else {
         let sd = d, mir = false; let im = partImage(layer, item, anim, sd, f);
         if ((im._missing || !im.complete) && part.mirror && MIRROR[d] != null) { sd = MIRROR[d]; mir = true; im = partImage(layer, item, anim, sd, f); }
@@ -253,6 +285,8 @@
       g.drawImage(pc, 0, 0); drawn.push(slot);
     }
     cv._info = { anim, dir, frame: f, headDir, order: L, drawn, anchors: A };
+    if (isBase && !L.some(x => x !== 'shadow' && x !== 'body' && x !== 'object' && look.parts[x.replace(/[LR]$/, '')])) cv._info.anchors = { foot: A.foot };   // the base art has no skeleton of its own
+    if (isBase) { cv._info.pending = !BASE.ready; cv._info.baked = baked; cv._info.note = BASE.json && BASE.json.notes ? BASE.json.notes[anim] || '' : ''; const c = BASE.ready && baseCell(anim, dir, f); if (c) { cv._info.cell = c.k; cv._info.mirrored = c.mir; } }
     if (!opts.noCache) cachePut(key, cv);
     return cv;
   }
@@ -277,14 +311,14 @@
   // are drawn from the side and mirrored for the west side, as in the game.
   const HERO_MAP = {
     idle:    (d, f) => ['1,' + d],
-    walk:    (d, f) => [[0, 1, 2, 1][f % 4] + ',' + d],
+    walk:    (d, f) => [[0, 1, 2, 1][Math.floor(f / 2) % 4] + ',' + d],
     pickup:  (d, f) => ['3,' + f, true],
     hold:    (d, f) => ['1,' + d],
     aim:     (d, f) => ['4,0', true],
     throw:   (d, f) => ['4,' + f, true],
-    shoot:   (d, f) => ['4,' + [0, 1, 2, 3][f], true],
+    shoot:   (d, f) => ['4,' + Math.min(3, Math.floor(f / 2)), true],
     fall:    (d, f) => [['5,1', '5,2', '5,3', '6,0'][f], true],
-    getup:   (d, f) => [['6,2', '6,3'][f], true],
+    getup:   (d, f) => [['6,2', '6,2', '6,3'][f], true],
     drink:   (d, f) => ['1,' + d],
     victory: (d, f) => ['4,1', true, f % 2 ? -6 : 0],
   };
@@ -325,7 +359,8 @@
     g.translate(FOOT.x, FOOT.y + yo); if (flip) g.scale(-1, 1);
     g.drawImage(src, sx, sy, w, h, -ax * sc, -ay * sc, w * sc, h * sc); g.restore();
     if (!objBack && anim !== 'drink') drawObject(g, object, A, anim);
-    cv._info.drawn = ['shadow', 'hero'].concat(object ? ['object'] : []); cv._info.anchors = { foot: A.foot, handL: A.handL, handR: A.handR };   // hero art has no skeleton: only the ground point and the (estimated) hands cv._info.key = k; cv._info.flip = flip;
+    cv._info.drawn = ['shadow', 'hero'].concat(object ? ['object'] : []); cv._info.anchors = { foot: A.foot, handL: A.handL, handR: A.handR };   // hero art has no skeleton: only the ground point and the (estimated) hands
+    cv._info.key = k; cv._info.flip = flip;
     if (!opts.noCache) cachePut(key, cv);
     return cv;
   }
@@ -345,6 +380,7 @@
 
   window.SAE = {
     version: '1.0', W, H, FOOT, STAND_H, HEAD_TOP, DIRS, FACE, LAYERS, OBJECTS, ANIMS, KEY, SKIN, CLOTH, HAIR, HERO_MAP, HERO_NOTE,
+    BASE, loadBase, baseCell,
     anchors, order, pose, clampHead, recolor, registerPart, PARTS, render, renderHero, heroInfo, measure, drawObject, drawSnowball, drawHoopBall,
     cache: { stats: STATS, clear() { CACHE.clear(); STATS.hits = 0; STATS.misses = 0; }, get size() { return CACHE.size; } },
   };

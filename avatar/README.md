@@ -9,6 +9,8 @@ A modular pixel-art avatar renderer built on layered parts (like Habbo's avatar 
 avatar/
   engine.js          the engine (window.SAE)
   studio.js          Avatar Studio test bench (window.SAESTUDIO) + the code-drawn test mannequin
+  base/base.png      the base figure: atlas of 96×110 cells (user-drawn sheet, sliced)
+  base/base.json     frame table "<anim>_<DIR>_<f>" → cell, frames with a drawn ball, notes, own skin tones
   README.md          this file
   parts/             part art (empty – see "Missing graphics")
     <layer>/<item>/<anim>_<DIR>_<frame>.png
@@ -18,8 +20,8 @@ avatar/
 
 | | |
 |---|---|
-| Frame canvas | 64 × 110 px, transparent |
-| Ground point (FOOT) | x 32, y 104 – the feet's last pixel row is y 103 |
+| Frame canvas | 96 × 110 px, transparent (96 wide: lying and arms-out frames of the base figure do not fit in 64) |
+| Ground point (FOOT) | x 48, y 104 – the feet's last pixel row is y 103 |
 | Standing height | 81 px (y 23 – 103), without a hat |
 | Head | centre y 33, radius 9 + 1 px outline |
 | Directions | 0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SW, 6 W, 7 NW (same order as the hero sheet columns) |
@@ -54,14 +56,14 @@ the anchors of the **head direction**.
 | Animation | Frames | fps | Loop | Object |
 |---|---|---|---|---|
 | idle | 4 | 3 | yes | – |
-| walk | 4 | 8 | yes | – |
+| walk | 8 | 10 | yes | – |
 | pickup | 4 | 9 | no | snowball from frame 3 |
 | hold | 2 | 2 | yes | snowball |
 | aim | 2 | 4 | yes | snowball |
 | throw | 4 | 12 | no | snowball until frame 3 |
-| shoot (basketball) | 4 | 8 | no | hoop ball |
+| shoot (basketball) | 8 | 10 | no | basketball (drawn in the base art) |
 | fall | 4 | 8 | no | – |
-| getup | 2 | 5 | no | – |
+| getup | 3 | 5 | no | – |
 | drink (cocoa) | 6 | 5 | yes | cocoa cup |
 | victory | 4 | 6 | yes | – |
 
@@ -90,6 +92,26 @@ Drawn separately at the hand anchor: **snowball** (the match snowball's colours)
 Finished frames are cached by their full description (look, animation, direction, frame, head direction, object,
 hidden layers). LRU, 800 frames. `SAE.cache.stats` = hits / misses.
 
+## Base figure
+
+`avatar/base/` holds the base figure drawn by the user (bald figure in white shorts). The sheet was sliced by
+`build_base.py` (rows of 7–8 sprites → 44 cells), scaled per row to 81 px standing height, aligned on the ground line and
+the shorts' centre, hard alpha, colours reduced to 10 and the skin put on the `skin` key ramp so every skin tone works.
+`look = { parts: { body: 'base' }, skin: 'base' }` draws it; clothing layers go on top of it.
+
+| Animation | Drawn frames used |
+|---|---|
+| idle | standing S, SE, E, NE, N (west mirrored) |
+| walk | 8-frame side walk for E/SE/NE (+ west mirrored); N and S use the standing frame |
+| pickup, hold | row 3 (6 frames) |
+| aim, throw | throw row (2 + 4 frames, snowball drawn in) |
+| shoot | basketball row (8 frames, ball drawn in) |
+| fall, getup | fall row (4 + 3 frames) |
+| victory | cheer row (4 frames) |
+| drink | no drawing – standing frame |
+
+Action rows are side views, used for every direction and mirrored for the west (as with the heroes).
+
 ## Existing heroes
 
 `SAE.renderHero(hero, skin, opts)` draws the existing full-body hero sheets (`spr_<hero>_<skin>.png`, `sprites.json`)
@@ -109,14 +131,15 @@ avatar/parts/<layer>/<item>/<anim>_<DIR>_<frame>.png
 Example: avatar/parts/hat/beanie/walk_SE_2.png
 ```
 
-Every file is a full 64 × 110 px transparent PNG, already aligned to the anchors above (draw the part where it belongs on
+Every file is a full 96 × 110 px transparent PNG, already aligned to the anchors above (draw the part where it belongs on
 the canvas). Only the key ramps and the outline colour; no semi-transparent pixels.
 `arms` and `gloves`: one file per side, `…/<anim>_<DIR>_<frame>_L.png` and `_R.png` (planned; the test mannequin
 already draws them per side).
 
 ## Missing graphics
 
-None of the modular part art exists yet. Needed for a first wearable set:
+Base figure: walk towards the viewer (S) and away (N), idle breathing frames, 3/4 and front/back frames for the actions,
+cocoa drinking frames, and its own head as a separate turnable layer. None of the clothing part art exists yet. Needed for a first wearable set:
 
 | Layer | Needed | Frames (8 dirs, 5 drawn + 3 mirrored) |
 |---|---|---|
