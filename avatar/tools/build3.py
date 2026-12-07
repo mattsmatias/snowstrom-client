@@ -18,7 +18,7 @@ from PIL import Image
 import numpy as np, json, os, hashlib
 from scipy import ndimage
 
-OUTROOT = '/home/claude/game/avatar'
+OUTROOT = os.environ.get('AVATAR_OUT', '/home/claude/game/avatar')
 DIRS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']
 GW, GH, GFX, GFY = 64, 110, 32, 104          # game canvas + ground anchor (feet's last row is y 103)
 WIDE = 96                                    # lying frames
@@ -90,6 +90,16 @@ def to_game(a, s):
     for i in range(1, 5): col[sk == i] = KEYS[i - 1]
     out = np.zeros((nh, nw, 4), np.uint8); out[..., :3] = col; out[..., 3] = np.where(opaque, 255, 0)
     return out, (x0, y0)      # piece + its master-space origin
+
+def despeck(G, keep=6):
+    """remove loose pixel islands left by the downscale (or by an effect that touched the body): everything not joined to the
+    figure and smaller than `keep` px"""
+    m = G[:, :, 3] > 0; lab, n = ndimage.label(m, structure=np.ones((3, 3)))
+    if n <= 1: return G, 0
+    sz = ndimage.sum(m, lab, range(1, n + 1)); big = int(np.argmax(sz)) + 1; removed = 0
+    for i in range(1, n + 1):
+        if i != big and sz[i - 1] < keep: G[lab == i] = 0; removed += int(sz[i - 1])
+    return G, removed
 
 def paste(canvas, piece, ox, oy):
     h, w = piece.shape[:2]; H, W = canvas.shape[:2]
@@ -222,6 +232,8 @@ def main():
         if l < 1: ox += 1 - l
         if r > cw - 2: ox -= r - (cw - 2)
         G = paste(np.zeros((GH, cw, 4), np.uint8), g, ox, oy)
+        G, islands = despeck(G)
+        if islands: report.setdefault('islandsRemoved', {})[f'{anim}_{d}_{f:02d}'] = islands
         gp = f'base/game/{anim}/{d}/{anim}_{d}_{f:02d}.png'; save(G, f'{OUTROOT}/{gp}')
         cells.append(('base', f'{anim}_{d}_{f:02d}', G))
         # effects: same transform
@@ -240,7 +252,8 @@ def main():
             effs.append({'type': t, 'file': gp2, 'master': ep, 'atlas': f'{anim}_{d}_{f:02d}_{t}{i}'})
             report['effects'].append({'anim': anim, 'dir': d, 'frame': f, 'type': t, 'source': src})
         A = anchors_of(G, fxg, GFY)
-        rec = {'file': gp, 'master': mp, 'atlas': f'{anim}_{d}_{f:02d}', 'source': src, 'masterScale': round(1 / s, 3),
+        hh = (A['neck'][1] - A['hat'][1]) if 'neck' in A and 'hat' in A else None
+        rec = {'headH': hh, 'file': gp, 'master': mp, 'atlas': f'{anim}_{d}_{f:02d}', 'source': src, 'masterScale': round(1 / s, 3),
                'canvas': [cw, GH], 'ground': [fxg, GFY], 'anchors': A, 'effects': effs,
                'bakedItem': BAKED.get(anim, {}).get(f), 'masterNote': master_scale_note}
         report['frames'].append({'anim': anim, 'dir': d, 'frame': f, 'source': src, 'h': int(np.ptp(gys) + 1), 'w': int(np.ptp(gxs) + 1)})
@@ -258,50 +271,31 @@ def main():
                 recs.append(frame_out(anim, d, f, b, fx, s, f'{n:02d}.png', 'original drawing'))
             AM['directions'][d] = {'source': 'own', 'frames': recs}
         AM['frames'] = max(len(v['frames']) for v in AM['directions'].values())
-    # ---- first sheet (already quantised at game size by build_base.py; master = the sheet crop at the sheet's own size)
-    fr = np.load('/home/claude/basework/frames.npy'); T0 = json.load(open('/home/claude/basework/table.json'))['T']
+    # ---- first sheet: same pipeline as the new drawings, scaled so the head matches the new base figure's head
     boxes = json.load(open('/home/claude/basework/boxes.json')); sheet = np.array(Image.open('/home/claude/basework/sheet.png').convert('RGBA'))
+    def head_w(a):
+        m = a[:, :, 3] > 0; ys = np.where(m.any(1))[0]; y0 = ys.min(); H = ys.max() - y0
+        return max((np.ptp(np.where(m[y])[0]) + 1) for y in range(y0, y0 + int(H * .22)) if m[y].any())
+    def sheet_body(ri, fi):
+        y0, y1, x0, x1 = boxes[ri][fi]
+        crop = clean_rgba(sheet[y0 - 3:y1 + 3, x0 - 3:x1 + 3])
+        big = np.zeros((1536, 1024, 4), np.uint8); big[400:400 + crop.shape[0], 400:400 + crop.shape[1]] = crop
+        return split(big, minfx=60)
+    # target: the head width of the new side-view drawings at game size (walk/run east, median)
+    TARGET_HEAD = 29
+    row_scale = {}
+    for ri in (2, 4, 5):
+        b, _, _ = sheet_body(ri, 0); row_scale[ri] = TARGET_HEAD / head_w(b)
+    report['sheet1RowScale'] = {str(k): round(v, 4) for k, v in row_scale.items()}
     for anim, lst in OLD.items():
         Tm, loop = TIMING[anim]
         recs = []
         for f, (oa, of, (ri, fi)) in enumerate(lst):
-            y0, y1, x0, x1 = boxes[ri][fi]
-            crop = clean_rgba(sheet[y0 - 3:y1 + 3, x0 - 3:x1 + 3])
-            big = np.zeros((1536, 1024, 4), np.uint8); big[:crop.shape[0], :crop.shape[1]] = crop
-            b, fx, st = split(big, minfx=60)
-            cell = fr[T0[f'{oa}_E_{of}']]      # 96×110, ground (48,104)
-            wide = anim in LYING
-            cb, _, _ = split(cell, minfx=20); cxs = np.where(cb[:, :, 3] > 0)[1]
-            if wide or np.ptp(cxs) + 1 > GW - 2: G = cell.copy(); cw, fxg = WIDE, WIDE // 2; wide = True
-            else:
-                sh = -16
-                if cxs.min() + sh < 1: sh = 1 - cxs.min()
-                if cxs.max() + sh > GW - 2: sh = GW - 2 - cxs.max()
-                G = np.zeros((GH, GW, 4), np.uint8); src = cell[:, max(0, -sh):]; G[:, max(0, sh):max(0, sh) + min(GW, src.shape[1])] = src[:, :GW - max(0, sh)]
-                cw, fxg = GW, GFX
-            # split detached ball in the game cell too
-            gb, gfx, _ = split(G, minfx=20)
-            ys, xs = np.where(b[:, :, 3] > 0); hx = hip_x(b) if True else 0
-            mox, moy = int(round(MFX - hx)), int((MFY - 1) - ys.max())
-            M = np.zeros((MH, MW, 4), np.uint8); bys, bxs = np.where(b[:, :, 3] > 0); M[bys + moy, bxs + mox] = b[bys, bxs]
-            mp = f'base/master/{anim}/e/{anim}_e_{f:02d}.png'; save(M, f'{OUTROOT}/{mp}')
-            gp = f'base/game/{anim}/e/{anim}_e_{f:02d}.png'; save(gb, f'{OUTROOT}/{gp}')
-            cells.append(('base', f'{anim}_e_{f:02d}', gb))
-            effs = []
-            for i, (e, eg) in enumerate(zip(fx, gfx)):
-                t = 'basketball' if anim.startswith('basketball') else fx_type(e)
-                em = np.zeros((MH, MW, 4), np.uint8); eys, exs = np.where(e[:, :, 3] > 0); em[eys + moy, exs + mox] = e[eys, exs]
-                ep = f'effects/{anim}/master/e/{anim}_e_{f:02d}_{t}{i}.png'; save(em, f'{OUTROOT}/{ep}')
-                gp2 = f'effects/{anim}/game/e/{anim}_e_{f:02d}_{t}{i}.png'; save(eg, f'{OUTROOT}/{gp2}')
-                cells.append(('fx', f'{anim}_e_{f:02d}_{t}{i}', eg))
-                effs.append({'type': t, 'file': gp2, 'master': ep, 'atlas': f'{anim}_e_{f:02d}_{t}{i}'})
-                report['effects'].append({'anim': anim, 'dir': 'e', 'frame': f, 'type': t, 'source': 'sheet1'})
-            A = anchors_of(gb, fxg, GFY)
-            recs.append({'file': gp, 'master': mp, 'atlas': f'{anim}_e_{f:02d}', 'source': f'sheet1 r{ri + 1} #{fi + 1}', 'masterScale': None,
-                         'canvas': [cw, GH], 'ground': [fxg, GFY], 'anchors': A, 'effects': effs, 'bakedItem': BAKED.get(anim, {}).get(f),
-                         'masterNote': 'first sheet at its own size (≈2.4× game size)'})
-            gys = np.where(gb[:, :, 3] > 0)[0]
-            report['frames'].append({'anim': anim, 'dir': 'e', 'frame': f, 'source': 'sheet1', 'h': int(np.ptp(gys) + 1)})
+            b, fx, st = sheet_body(ri, fi)
+            if anim.startswith('basketball'): pass
+            r = frame_out(anim, 'e', f, b, fx, row_scale[ri], f'sheet1 r{ri + 1} #{fi + 1}', 'first sheet at its own size')
+            r['masterScale'] = None
+            recs.append(r)
         meta['animations'][anim] = {'frameMs': Tm, 'loop': loop, 'events': EVENTS.get(anim, []), 'frames': len(recs),
                                     'directions': {'e': {'source': 'own', 'frames': recs}}}
     # ---- direction fallbacks: east-facing art serves e/se/ne (+ mirrored w/sw/nw); n and s use the idle frame of that direction
@@ -319,6 +313,16 @@ def main():
         AM['releaseFrame'] = next((e['frame'] for e in AM['events'] if e['event'] == 'release'), None)
         AM['layerOrder'] = 'engine.order()'
         AM['requiredClothing'] = ['torso', 'arms', 'legs', 'shoes', 'gloves', 'hat', 'hair'] if anim != 'idle' else []
+    # ---- visual review (done by eye in the Studio; the automatic check cannot see these)
+    meta['review'] = {
+        'idle_ne_00': 'eyebrow edge visible from behind-right (drawing 05) – check whether it should show',
+        'idle_w_00': 'hand over the shorts turns into a dark patch at game size (drawing 09)',
+        'run_e_04': 'nearly identical to run_e_05..07 (drawings 20–23)', 'run_e_05': 'nearly identical to run_e_04', 'run_e_06': 'nearly identical to run_e_04', 'run_e_07': 'nearly identical to run_e_04',
+    }
+    for a_, AM in meta['animations'].items():
+        for d_, D in AM['directions'].items():
+            for r in D.get('frames') or []:
+                if r['source'].startswith('sheet1'): meta['review'].setdefault(r['atlas'], 'first sheet: older drawing style (thicker outline) – redraw on the new base figure')
     # ---- atlas (base + effects)
     pack(cells, 'atlas/base.png', meta)
     os.makedirs(f'{OUTROOT}/metadata', exist_ok=True); json.dump(report, open(f'{OUTROOT}/metadata/build_report.json', 'w'), indent=1)

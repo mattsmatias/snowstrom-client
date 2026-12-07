@@ -5,7 +5,7 @@ from PIL import Image
 import numpy as np, json, os
 from scipy import ndimage
 import fit
-from build3 import MW, MH, MFX, MFY, GW, GH, GFX, GFY, OUT, KEYS, save, OUTROOT
+from build3 import MW, MH, MFX, MFY, GW, GH, GFX, GFY, OUT, KEYS, save, OUTROOT, despeck
 
 ITEMS = {   # item id → slot (engine layer), file folder, display name
     'beanie_navy': ('hat', 'hats', 'hat', 'Navy beanie'),
@@ -17,16 +17,18 @@ ITEMS = {   # item id → slot (engine layer), file folder, display name
 }
 SLOTORDER = ['legs', 'shoes', 'torso', 'gloves', 'hair', 'hat']
 
+DIR_NOW = ['s']
 def stubs_to_skin(p):
     """the parka's sleeve ends hold dark hand stubs: paint them with the skin key ramp so bare hands show without mittens
     (outline kept). Mittens cover them when worn."""
-    p = p.copy(); a = p.astype(int); h = p.shape[0]
+    p = p.copy(); a = p.astype(int)
     lum = a[:, :, :3] @ [.299, .587, .114]
-    dk = (p[:, :, 3] > 0) & (lum > 25) & (lum < 95) & (np.abs(a[:, :, 2] - a[:, :, 0]) < 40); dk[:int(h * .85)] = False
-    lab, n = ndimage.label(dk); sz = ndimage.sum(dk, lab, range(1, n + 1))
-    for i, s in enumerate(sz):
-        if s <= 60: continue
-        mm = lab == i + 1; l = lum[mm]
+    for _, small in fit.jacket_hands(DIR_NOW[0]):
+        if small.shape != p.shape[:2]:       # mask is in sheet-piece pixels: scale to this piece
+            small = np.array(Image.fromarray((small * 255).astype(np.uint8)).resize((p.shape[1], p.shape[0]), Image.NEAREST)) > 0
+        mm = small & (p[:, :, 3] > 0) & (lum > 25) & (lum < 95)
+        if not mm.any(): continue
+        l = lum[mm]
         cut = np.median(l)
         cols = np.where((l >= cut)[:, None], np.array(KEYS[1]), np.array(KEYS[2]))
         p[mm, :3] = cols
@@ -80,7 +82,7 @@ def main():
     for d in fit.DIRS:
         b = np.array(Image.open(f'{OUTROOT}/base/master/idle/{d}/idle_{d}_00.png')); A = fit.anchors(b)
         s = 1 / base_meta['animations']['idle']['directions'][d]['frames'][0]['masterScale']
-        k = fit.kc(); jx = jy = None; layers = {}
+        k = fit.kc(); jx = jy = None; layers = {}; DIR_NOW[0] = d
         for iid, (slot, folder, piece, name) in ITEMS.items():
             if piece == 'gloves': continue
             q, x, y = fit.place(piece, d, A)
@@ -115,6 +117,7 @@ def main():
             g, (x0, y0) = to_game_cloth(L, s, skin=(iid == 'parka_white'))
             gx, gy = master_to_game(x0, y0, s)
             G = np.zeros((GH, GW, 4), np.uint8); fit.put(G, g, gx, gy)
+            G, _ = despeck(G, keep=4)
             gp = f'clothing/{folder}/{iid}/game/idle/{d}/idle_{d}_00.png'; save(G, f'{OUTROOT}/{gp}')
             key = f'{iid}_idle_{d}_00'; cells.append((key, G))
             rec = {'file': gp, 'master': mp, 'atlas': key}

@@ -220,148 +220,169 @@
    "anim": "snow_pickup",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 81
+   "source": "sheet1 r3 #1",
+   "h": 69,
+   "w": 29
   },
   {
    "anim": "snow_pickup",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 77
+   "source": "sheet1 r3 #2",
+   "h": 66,
+   "w": 39
   },
   {
    "anim": "snow_pickup",
    "dir": "e",
    "frame": 2,
-   "source": "sheet1",
-   "h": 71
+   "source": "sheet1 r3 #3",
+   "h": 60,
+   "w": 46
   },
   {
    "anim": "snow_pickup",
    "dir": "e",
    "frame": 3,
-   "source": "sheet1",
-   "h": 67
+   "source": "sheet1 r3 #4",
+   "h": 57,
+   "w": 44
   },
   {
    "anim": "snow_hold",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 80
+   "source": "sheet1 r3 #5",
+   "h": 68,
+   "w": 35
   },
   {
    "anim": "snow_hold",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 81
+   "source": "sheet1 r3 #6",
+   "h": 69,
+   "w": 35
   },
   {
    "anim": "basketball_hold",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 81
+   "source": "sheet1 r5 #1",
+   "h": 67,
+   "w": 35
   },
   {
    "anim": "basketball_hold",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 80
+   "source": "sheet1 r5 #2",
+   "h": 67,
+   "w": 35
   },
   {
    "anim": "basketball_hold",
    "dir": "e",
    "frame": 2,
-   "source": "sheet1",
-   "h": 83
+   "source": "sheet1 r5 #3",
+   "h": 68,
+   "w": 38
   },
   {
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 84
+   "source": "sheet1 r5 #4",
+   "h": 70,
+   "w": 40
   },
   {
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 84
+   "source": "sheet1 r5 #5",
+   "h": 69,
+   "w": 44
   },
   {
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 2,
-   "source": "sheet1",
-   "h": 83
+   "source": "sheet1 r5 #6",
+   "h": 68,
+   "w": 44
   },
   {
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 3,
-   "source": "sheet1",
-   "h": 83
+   "source": "sheet1 r5 #7",
+   "h": 68,
+   "w": 40
   },
   {
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 4,
-   "source": "sheet1",
-   "h": 82
+   "source": "sheet1 r5 #8",
+   "h": 68,
+   "w": 35
   },
   {
    "anim": "fall",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 74
+   "source": "sheet1 r6 #2",
+   "h": 62,
+   "w": 39
   },
   {
    "anim": "fall",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 54
+   "source": "sheet1 r6 #3",
+   "h": 45,
+   "w": 62
   },
   {
    "anim": "knocked_out",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 34
+   "source": "sheet1 r6 #4",
+   "h": 28,
+   "w": 68
   },
   {
    "anim": "knocked_out",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 30
+   "source": "sheet1 r6 #5",
+   "h": 25,
+   "w": 69
   },
   {
    "anim": "getup",
    "dir": "e",
    "frame": 0,
-   "source": "sheet1",
-   "h": 64
+   "source": "sheet1 r6 #6",
+   "h": 54,
+   "w": 43
   },
   {
    "anim": "getup",
    "dir": "e",
    "frame": 1,
-   "source": "sheet1",
-   "h": 66
+   "source": "sheet1 r6 #7",
+   "h": 54,
+   "w": 45
   },
   {
    "anim": "getup",
    "dir": "e",
    "frame": 2,
-   "source": "sheet1",
-   "h": 82
+   "source": "sheet1 r6 #8",
+   "h": 69,
+   "w": 32
   }
  ],
  "effects": [
@@ -495,11 +516,16 @@
    "anim": "basketball_shoot",
    "dir": "e",
    "frame": 4,
-   "type": "basketball",
-   "source": "sheet1"
+   "type": "impact",
+   "source": "sheet1 r5 #8"
   }
  ],
  "stray": {
   "07": 298
+ },
+ "sheet1RowScale": {
+  "2": 0.4143,
+  "4": 0.4143,
+  "5": 0.4203
  }
 }

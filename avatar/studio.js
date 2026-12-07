@@ -217,7 +217,7 @@
       <label><input type="checkbox" data-k="guides"${st.guides ? ' checked' : ''}> ${T('Apuviivat: maa ja 81 px', 'Guides: ground and 81 px')}</label>
       <label><input type="checkbox" data-k="checker"${st.checker ? ' checked' : ''}> ${T('Läpinäkyvyysruudukko', 'Transparency checker')}</label>
       <h4>${T('Työkalut', 'Tools')}</h4>
-      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button>` : ''}</div>
+      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
       <div class="sae-row" style="margin-top:4px"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
     s.innerHTML = h;
   }
@@ -261,7 +261,8 @@
     const L = [
       `${T('Kanvaasi', 'Canvas')}      ${cv.width} × ${cv.height} px`,
       `${T('Kuvio', 'Bounding box')}  ${m.bbox ? `x ${m.bbox[0]}–${m.bbox[2]}, y ${m.bbox[1]}–${m.bbox[3]}` : '–'}`,
-      `${T('Korkeus', 'Height')}       ${m.height} px${isBase() && st.view === 'master' ? '' : `  (${T('seisova tavoite', 'standing target')} ${S.STAND_H})`}`,
+      isBase() && st.view === 'game' && V() && V().R.ready ? (() => { const hh = V().heights(st.outfit, st.anim, st.dir, st.frame); return `${T('Korkeus', 'Height')}       ${T('paljas hahmopohja', 'bare base figure')} ${hh.bare} px${st.anim === 'idle' ? ` (${T('vaatimus', 'spec')} ${S.STAND_H})` : ''} · ${T('puettuna', 'dressed')} ${hh.dressed} px`; })()
+        : `${T('Korkeus', 'Height')}       ${m.height} px${isBase() && st.view === 'master' ? '' : `  (${T('seisova tavoite', 'standing target')} ${S.STAND_H})`}`,
       `${T('Läpinäkyvyys', 'Transparency')}  ${m.corners ? T('kulmat tyhjät ✓', 'corners empty ✓') : T('KULMISSA KUVAA ✗', 'PIXELS IN CORNERS ✗')}, ${T('puoliläpinäkyviä', 'semi-transparent')} ${m.semi}`,
       `${T('Reunat', 'Edges')}        ${m.touchesEdge ? T('KOSKEE REUNAAN ✗', 'TOUCHES THE EDGE ✗') : T('ei kosketa ✓', 'clear ✓')}`,
       `${T('Suunta', 'Direction')}       ${DIRS[info.dir ?? st.dir]}${info.source ? '   ' + T('lähde', 'source') + ' ' + info.source : ''}${info.flip ? T(' (peilattu)', ' (mirrored)') : ''}`,
@@ -275,6 +276,8 @@
       if (info.effects && info.effects.length) L.push(`${T('Efektit', 'Effects')}       ${info.effects.join(', ')}`);
       const ev = (V().animInfo(st.anim).events || []).filter(e => e.frame === info.frame); if (ev.length) L.push(`${T('Tapahtuma', 'Event')}     ${ev.map(e => e.event + (e.item ? ' (' + e.item + ')' : '')).join(', ')}`);
       if (info.missingClothing.length) L.push(`${T('PUUTTUU', 'MISSING')}       ${T('vaatevariantti tälle asennolle', 'clothing variant for this pose')}: ${info.missingClothing.map(s => fi() ? SLOT_FI[s] : s).join(', ')}`);
+      if (info.review) L.push(`${T('TARKISTA', 'REVIEW')}      ${info.review}`);
+      if (info.imported) L.push(T('Tuotu sprite (tallessa tässä selaimessa)', 'Imported sprite (kept in this browser)'));
       if (info.baked) L.push(`${T('VIRHE', 'ERROR')}         ${info.baked} ${T('on piirretty hahmon kuvaan (pitää olla oma kerros)', 'is drawn into the body art (must be its own layer)')}`);
       if (info.pending) L.push(T('Ladataan alkuperäistä kuvaa…', 'Loading the original…'));
       if (st.view === 'master' && !info.rec.masterScale) L.push(T('Kiinnityspisteet: alkuperäisen mittakaava tuntematon (1. arkki)', 'Anchors: original scale unknown (first sheet)'));
@@ -344,6 +347,8 @@
     if (a === 'qa') st.testOut = qaHtml();
     if (a === 'export') exportPng();
     if (a === 'outfittest') st.outfitTest = !st.outfitTest;
+    if (a === 'table' && window.SAEIMPORT) return SAEIMPORT.openTable();
+    if (a === 'import' && window.SAEIMPORT) return SAEIMPORT.openImport({ kind: 'base', anim: st.anim, dir: st.dir, frame: st.frame });
     if (a === 'dress') st.outfit.items = Object.assign({}, TESTSET);
     if (a === 'undress') st.outfit.items = {};
     if (a === 'clearcache') { S.cache.clear(); if (V()) V().cache.clear(); }
@@ -381,7 +386,14 @@
       chk(errs(/semi-transparent/).length === 0, T('ei puoliläpinäkyviä pikseleitä (ei antialiasointia)', 'no semi-transparent pixels (no anti-aliasing)'));
       chk(errs(/touch the canvas edge|empty frame/).length === 0, T('mikään ruutu ei ole tyhjä eikä koske reunaan', 'no frame is empty or touches the edge'));
       chk(errs(/feet at y/).length === 0, T('seisovissa animaatioissa jalat maaviivalla', 'feet on the ground line in standing animations'));
-      chk(errs(/standing height/).length === 0, T('seisova korkeus 81 px kaikissa 8 suunnassa', 'standing height 81 px in all 8 directions'));
+      chk(errs(/standing height/).length === 0, T('paljas hahmopohja 81 px kaikissa 8 suunnassa (vaatteet eivät kuulu tähän mittaan)', 'bare base figure 81 px in all 8 directions (clothing not part of this measure)'));
+      const dh = DIRS.map((_, d) => Vx.heights({ skin: 'base', items: TESTSET }, 'idle', d, 0).dressed);
+      ok(true, `${T('puettuna kokonaiskorkeus (pipo mukana)', 'dressed total height (with beanie)')}: ${dh.join(', ')} px`);
+      chk(errs(/loose pixels/).length === 0, T('hahmospriteissä ei irrallisia (efekti)pikseleitä', 'no loose (effect) pixels in the figure sprites'));
+      chk(errs(/proportions differ/).length === 0, T('hahmopohjan mittasuhteet (pään koko) yhtenäiset kaikissa animaatioissa', 'base figure proportions (head size) consistent in every animation'));
+      // front view: exactly two mittens
+      { const c = Vx.render({ skin: 'base', items: { gloves: 'mittens_black' } }, { anim: 'idle', dir: 4, frame: 0, noCache: true, hidden: new Set(['base']) }); const a2 = Vx.analyse(c.getContext('2d').getImageData(0, 0, c.width, c.height)); chk(a2.parts === 2, `${T('edestä: tasan kaksi hanskaa', 'front view: exactly two mittens')} (${a2.parts})`); }
+      { let okc = true; for (let d = 0; d < 8; d++) { const c = Vx.render({ skin: 'base', items: { gloves: 'mittens_black' } }, { anim: 'idle', dir: d, frame: 0, noCache: true, hidden: new Set(['base']) }); const a2 = Vx.analyse(c.getContext('2d').getImageData(0, 0, c.width, c.height)); if (a2.parts < 1 || a2.parts > 2) okc = false; } chk(okc, T('hanskoja 1–2 joka suunnassa', '1–2 mittens in every direction')); }
       chk(errs(/anchor .* outside/).length === 0, T('kiinnityspisteet kokonaislukuja ja kanvaasin sisällä', 'anchors are whole pixels inside the canvas'));
       chk(errs(/file name/).length === 0, T('tiedostonimet muotoa <animaatio>_<suunta>_<nn>.png', 'file names follow <anim>_<dir>_<nn>.png'));
       chk(errs(/frame duration|release frame|event/).length === 0, T('metadata kunnossa (kestot, release-ruutu, tapahtumat)', 'metadata valid (durations, release frame, events)'));
@@ -447,5 +459,5 @@
     return { pass, fail, lines: out, html };
   }
 
-  window.SAESTUDIO = { open, close, selfTest, state: st, exportPng, qa: () => V() && V().qa() };
+  window.SAESTUDIO = { open, close, selfTest, state: st, exportPng, qa: () => V() && V().qa(), refresh: () => { if (ov) { side(); draw(); } }, ANIM_FI };
 })();

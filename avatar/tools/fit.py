@@ -51,7 +51,14 @@ def jacket_hands(d):
     p=piece('jacket',d).astype(int); h,w=p.shape[:2]; rgb=p[:,:,:3]; lum=rgb@[.299,.587,.114]
     dk=(p[:,:,3]>0)&(lum>25)&(lum<95)&(np.abs(rgb[:,:,2]-rgb[:,:,0])<40); dk[:int(h*.85)]=False
     lab,n=ndimage.label(dk); sz=ndimage.sum(dk,lab,range(1,n+1))
-    return [(ndimage.center_of_mass(dk,lab,i+1),lab==i+1) for i,s_ in enumerate(sz) if s_>60]
+    out=[]
+    for i,s_ in enumerate(sz):
+        if s_<=60: continue
+        cy,cx=ndimage.center_of_mass(dk,lab,i+1)
+        out.append(((cy,cx),lab==i+1,s_))
+    if len(out)>2:      # e.g. the zipper pull between the hands in the front view: keep the two outermost blobs
+        out.sort(key=lambda t:t[0][1]); out=[out[0],out[-1]]
+    return [(c,m) for c,m,_ in out]
 def place(it,d,A,k=None):
     k=k or kc(); p=piece(it,d); dx,dy,km=tw(it,d); q=scaled(p,k*km)
     if it=='hat': x=A['headCx']-q.shape[1]/2; y=A['top']+A['headH']*.56-q.shape[0]
