@@ -20,8 +20,8 @@
     const v = (window.SAV_V ? '?v=' + window.SAV_V : '?v=' + Date.now().toString(36));
     const get = n => fetch('avatar/data/' + n + '.json' + v).then(r => r.ok ? r.json() : null);
     const atl = fetch('avatar/metadata/parts_atlas.json' + v).then(r => r.ok ? r.json() : null).catch(() => null);
-    X.p = Promise.all(['BodyParts', 'PartLibrary', 'GarmentParts', 'Poses', 'PartPlan'].map(get).concat([atl])).then(([b, l, g, p, plan, at]) => {
-      X.atlas = at; X.body = b; X.plan = plan; X.lib = l; X.garments = g; X.poses = p;
+    X.p = Promise.all(['BodyParts', 'PartLibrary', 'GarmentParts', 'Poses', 'PartPlan', 'GarmentTemplates'].map(get).concat([atl])).then(([b, l, g, p, plan, tpl, at]) => {
+      X.atlas = at; X.templates = tpl || { templates: {}, patterns: {}, logos: {} }; X.body = b; X.plan = plan; X.lib = l; X.garments = g; X.poses = p;
       X.pub = clone({ lib: l, garments: g, poses: p });
       try {
         const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
@@ -195,7 +195,7 @@
     const cover = slot => ((X.body.garments[slot] || {}).covers) || [];
     const rules = X.body.depthRules || [];
     for (const [slot, GL, part] of layers) {
-      const lc = canvas(w, h), lg = lc.getContext('2d'); let any = false, anyRegion = false;
+      const lc = canvas(w, h), lg = lc.getContext('2d'); let any = false, anyRegion = false, decals = null;
       const rc = canvas(w, h), rg = rc.getContext('2d');
       for (const it of L) {        // garment back-fills behind the pieces of this layer
         if (it.missing || (only && !only.has(it.part))) continue;
@@ -216,12 +216,15 @@
         const im = pic(pc[mode], it.flip || pc.flip); if (!ok(im)) { info.pending = true; continue; }
         const p0 = pc[mode].pivot, px = (it.flip || pc.flip) ? pc[mode].size[0] - 1 - p0[0] : p0[0];
         lg.drawImage(im, it.joint[0] - px, it.joint[1] - p0[1]); any = true;
+        if (mode === 'game' && (part.pattern || part.logo)) {      // template layers: pattern tile and logo, in the piece's own pixel grid
+          const dc = decal(pc, (it.v && it.v.mirrorFrom) || it.id, part.pattern, part.logo, it.flip || pc.flip, part.lib); if (dc) { decals = decals || canvas(w, h); decals.getContext('2d').drawImage(dc, it.joint[0] - px, it.joint[1] - p0[1]); }
+        }
         const rgn = pc.regions && pc.regions[mode];
         if (rgn) { const rim = pic(rgn, it.flip || pc.flip); if (ok(rim)) { rg.drawImage(rim, it.joint[0] - px, it.joint[1] - p0[1]); anyRegion = true; } else info.pending = true; }
       }
       if (any) {
         const cols = part.colors || [part.color];
-        if (part.regions && anyRegion) { if (cols.some(c => c && c.hex)) tintRegions(lc, rc, cols, part.regions, GL.regionRefs || {}); info.regions = true; }
+        if (part.regions && anyRegion) { if (cols.some(c => c && c.hex) || decals) tintRegions(lc, rc, cols, part.regions, GL.regionRefs || {}, decals); info.regions = true; if (decals) info.templateLayers = (info.templateLayers || []).concat(slot); }
         else if (part.color && part.color.hex && part.region) V().tint(lc, part.region, part.color.hex);
         if (mode === 'game') S().recolor(lc, pal);
         g.drawImage(lc, 0, 0); info.drawn.push(slot);
@@ -243,16 +246,35 @@
     return cv;
   }
 
+  /** template decal for one piece: pattern tile (alpha 255) repeated in the piece's own grid, logo (alpha 254) at its badge anchor */
+  const DECAL = new Map();
+  function decal(pc, id, patId, logoId, flip, lib) {
+    const T = X.templates || {}, pat = patId && (T.patterns || {})[patId], logo = logoId && (T.logos || {})[logoId];
+    const key = [lib, id, patId, logoId, flip].join('|');
+    if (DECAL.has(key)) return DECAL.get(key);
+    const e = pc.game; if (!e) return null; const c = canvas(e.size[0], e.size[1]), g = c.getContext('2d'), im = g.createImageData(c.width, c.height), d = im.data;
+    if (pat) for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (pat.tile[y % pat.h][x % pat.w] === 'x') { const i = (y * c.width + (flip ? c.width - 1 - x : x)) * 4; d[i + 3] = 255; }
+    const tpl = Object.values(T.templates || {}).find(t => t.lib === lib), an = tpl && tpl.logoLayer && tpl.logoLayer.anchors && tpl.logoLayer.anchors[id];
+    if (logo && an) {
+      const ox = an[0] + Math.floor((an[2] - logo.w) / 2), oy = an[1] + Math.floor((an[3] - logo.h) / 2);
+      for (let y = 0; y < logo.h; y++) for (let x = 0; x < logo.w; x++) { const ch = logo.pixels[y][x], col = logo.colors[ch]; if (!col) continue; const xx = ox + x, yy = oy + y; if (xx < 0 || yy < 0 || xx >= c.width || yy >= c.height) continue; const i = (yy * c.width + (flip ? c.width - 1 - xx : xx)) * 4; d[i] = parseInt(col.slice(1, 3), 16); d[i + 1] = parseInt(col.slice(3, 5), 16); d[i + 2] = parseInt(col.slice(5, 7), 16); d[i + 3] = 254; }
+    }
+    g.putImageData(im, 0, 0); DECAL.set(key, c); return c;
+  }
   /** colour regions: mask R = primary, G = secondary, B = protected (never tinted). Each region keeps its shading relative
    *  to the region's reference brightness, like the single-region tint. */
-  function tintRegions(lc, rc, cols, regions, refs) {
+  function tintRegions(lc, rc, cols, regions, refs, decals) {
     const g = lc.getContext('2d'), id = g.getImageData(0, 0, lc.width, lc.height), d = id.data, m = rc.getContext('2d').getImageData(0, 0, rc.width, rc.height).data;
+    const dd = decals ? decals.getContext('2d').getImageData(0, 0, lc.width, lc.height).data : null;
     const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const R = regions.map((r, i) => ({ col: cols[i] && cols[i].hex ? hx(cols[i].hex) : null, ref: r.ref || refs[r.id] || 128 }));
     for (let i = 0; i < d.length; i += 4) {
       if (!d[i + 3] || !m[i + 3]) continue;
-      const ri = m[i] > 127 ? 0 : m[i + 1] > 127 ? 1 : -1; if (ri < 0 || !R[ri] || !R[ri].col) continue;
-      const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2], k = l / R[ri].ref, c = R[ri].col;
+      if (dd && dd[i + 3] === 254 && m[i + 2] > 127 && m[i] < 128 && m[i + 1] < 128 && !(d[i] === 27 && d[i + 1] === 34 && d[i + 2] === 53)) { d[i] = dd[i]; d[i + 1] = dd[i + 1]; d[i + 2] = dd[i + 2]; continue; }   // logo: absolute colour, inside the protected badge
+      const ri = m[i] > 127 ? 0 : m[i + 1] > 127 ? 1 : -1; if (ri < 0) continue;
+      const patt = dd && dd[i + 3] === 255 && ri === 0;            // pattern: primary fabric drawn in the secondary colour, keeping the fabric's shading
+      const R0 = R[ri]; if (!R0 || (!R0.col && !patt)) continue;
+      const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2], k = l / R0.ref, c = patt ? ((R[1] && R[1].col) || [236, 238, 242]) : R0.col;
       d[i] = Math.min(255, Math.round(c[0] * k)); d[i + 1] = Math.min(255, Math.round(c[1] * k)); d[i + 2] = Math.min(255, Math.round(c[2] * k));
     }
     g.putImageData(id, 0, 0);

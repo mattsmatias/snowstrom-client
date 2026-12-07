@@ -457,7 +457,8 @@
    "defaultColors": [
     1,
     1
-   ]
+   ],
+   "template": "tpl_parka"
   },
   "lg-400": {
    "category": "lg",
@@ -573,6 +574,330 @@
    "compat": {
     "excludes": [],
     "requires": []
+   }
+  },
+  "ch-301": {
+   "category": "ch",
+   "name": "Black parka",
+   "nameFi": "Musta parka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "common",
+   "unlock": {
+    "type": "shop",
+    "price": 900,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
+    }
+   ],
+   "id": 301,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   },
+   "defaultColors": [
+    7,
+    7
+   ],
+   "template": "tpl_parka"
+  },
+  "ch-302": {
+   "category": "ch",
+   "name": "Red parka",
+   "nameFi": "Punainen parka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "common",
+   "unlock": {
+    "type": "shop",
+    "price": 900,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
+    }
+   ],
+   "id": 302,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   },
+   "defaultColors": [
+    2,
+    8
+   ],
+   "template": "tpl_parka"
+  },
+  "ch-303": {
+   "category": "ch",
+   "name": "Blue parka",
+   "nameFi": "Sininen parka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "common",
+   "unlock": {
+    "type": "shop",
+    "price": 900,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
+    }
+   ],
+   "id": 303,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   },
+   "defaultColors": [
+    3,
+    8
+   ],
+   "template": "tpl_parka"
+  },
+  "ch-304": {
+   "category": "ch",
+   "name": "Two-tone parka",
+   "nameFi": "Kaksivärinen parka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "rare",
+   "unlock": {
+    "type": "shop",
+    "price": 1400,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
+    }
+   ],
+   "id": 304,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   },
+   "defaultColors": [
+    3,
+    5
+   ],
+   "template": "tpl_parka"
+  },
+  "ch-305": {
+   "category": "ch",
+   "name": "Snowstorm parka",
+   "nameFi": "Snowstorm-parka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "ltd",
+   "unlock": {
+    "type": "event",
+    "event": "snowstorm-launch"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
+    }
+   ],
+   "id": 305,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   },
+   "defaultColors": [
+    3,
+    8
+   ],
+   "template": "tpl_parka",
+   "pattern": "snowstorm_flakes",
+   "logo": "crown",
+   "ltd": {
+    "limit": 500
    }
   }
  },

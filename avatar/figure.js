@@ -90,7 +90,8 @@
         const col = cols[0] || null;
         if (p.category === 'hd') { out.skin = (col && col.value) || 'base'; continue; }
         out.parts.push({ category: p.category, slot: part.slot || cat.slot, set: p.set, lib: part.lib, partType: part.type, palette: palId,
-          color: col, colors: cols, regions: part.regions || null, region: part.region || null, anchor: part.anchor || null, offset: part.offset || null });
+          color: col, colors: cols, regions: part.regions || null, region: part.region || null, anchor: part.anchor || null, offset: part.offset || null,
+          template: set.template || null, pattern: part.pattern || set.pattern || null, logo: part.logo || set.logo || null });
       }
       out.hides.push(...(set.hides || []));
     }

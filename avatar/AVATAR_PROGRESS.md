@@ -45,6 +45,55 @@ Restore point: branch `avatar-restore-2026-12-07` (mattsmatias/snowstrom-client,
   stays on the delivery list (status `drawn`). Game-size PNG is the production asset; no original-size version is needed or claimed.
 - Hand items (cocoa, basketball) are not body parts: Sprite Import.
 
+## Garment templates (2026-12-07)
+`data/GarmentTemplates.json` holds the templates:
+- approved geometry: tpl_parka, tpl_cargo, tpl_mittens, tpl_sneakers, tpl_beanie, tpl_hair_messy
+- planned (new silhouettes, need their own pieces): hoodie, t-shirt, sweater, jeans, shorts, gloves, winter boots, cap
+
+Each template lists:
+- pieces (GarmentParts lib), joints, views and mirrors, pose variants
+- body masks, shading (the drawn luminance) and colour regions
+- pattern layer: a piece-local tile, so it moves with each piece in every view and pose
+- logo layer: an anchor on each piece's own protected badge
+- protected outline
+
+FigureData sets carry `template`, `pattern` and `logo`. Parka variants on tpl_parka, with no new sprites:
+ch-300 white, ch-301 black, ch-302 red, ch-303 blue, ch-304 two-tone (blue/yellow), ch-305 Snowstorm pattern + crown logo (LTD 500).
+The renderer (parts.js) applies the pattern and logo per piece, inside the colour regions; the protected outline stays.
+Tested in S/E/W stand and E aim. Walk and throw miss their body anatomies and show them as missing, with no stand-ins.
+
+## Graphics count (8 views, 2026-12-07)
+| | Approved | Fix | Draft | Missing | Shared | Mirrored |
+|---|---|---|---|---|---|---|
+| Body + face variants | 101 | 2 | 6 | 327 | – | 238 |
+| Garment pieces (test outfit) | 96 | – | 6 | 287 | 10 | 217 |
+| Hand items | 1 | – | – | 4 | – | 2 (+3 hidden) |
+To deliver: **632** = 2 fixes + 333 body/face (6 drafts included) + 293 garment pieces (6 drafts included) + 4 items.
+
+Earlier figures:
+- 631: V2
+- 623: the aim on the idle torso and face
+- 750 in the Nitro study: 5 drawn views only, approved + missing; not a delivery count
+- 632 now: +9 for the far foot of the aim step (footL.*.flat_fwd and its sneaker in 5 views)
+
+## Garment production with templates (own drawings per silhouette, 8 views, mirrors excluded)
+Test outfit, measured: parka 148, cargo 109, mittens 35, sneakers 51, beanie 23, hair 23.
+Planned templates estimated from their closest measured silhouette:
+- hoodie, t-shirt, sweater = 148 each (parka)
+- jeans, shorts = 109 each (cargo)
+- gloves = 45 (mittens without sharing)
+- boots = 51 (sneakers)
+- cap = 23 (beanie)
+All 14 templates: 1170 sprites, average 83.6 per silhouette.
+| Garments | One silhouette each (now) | Templates, all fit the 14 | Templates, +1 silhouette per 10 garments |
+|---|---|---|---|
+| 10 | 836 | 836 (if all 10 differ) | 836 |
+| 50 | 4 179 | 1 170 | 1 588 |
+| 100 | 8 357 | 1 170 | 2 006 |
+| 500 | 41 786 | 1 170 | 5 349 |
+A variant on an existing template needs a FigureData entry only (colours, pattern, logo, rarity, price, unlock, LTD).
+The body parts (333 to deliver) are needed once, whatever the number of garments.
+
 ## Snowball aim, E view (2026-12-07) – drafts, not approved
 - **Pose:** the approved idle head, face, skin and upright torso + pelvis (owner's decision). The aim frames also set
   shoulderL/hipL forward (`joints` in the action frame).

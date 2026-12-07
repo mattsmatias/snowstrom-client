@@ -180,3 +180,8 @@ exact size with the joint, the approved palette, the body / garment / mask layer
 exported as a ZIP and brought into the project with `python3 tools/import_drawn.py <zip>`, then `tools/part_split.py` and
 `tools/part_plan.py`. Drawn parts live in `drawn/` (game size only; `drawn/manifest.json`). Cut edges of approved parts are filled with
 `tools/backfill_rows.py` → `fixes/`.
+
+## Garment templates
+`data/GarmentTemplates.json`: one template per approved silhouette. A FigureData set with `template`, plus optional
+`pattern` and `logo`, makes a new garment from it with no new sprites. Patterns are tiles in each piece's own pixel grid, and
+logos go on the piece's badge anchor, so both follow every view and pose. A new silhouette needs a new template and its own pieces.

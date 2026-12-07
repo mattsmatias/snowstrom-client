@@ -1,0 +1,514 @@
+{
+ "format": "snowstorm-garment-templates",
+ "version": 1,
+ "note": "A garment template is one approved silhouette: its pieces (GarmentParts lib), joints, views, pose variants, body masks, shading (the drawn luminance), colour regions, pattern and logo layers. Garments in FigureData that point to the same template share every sprite; only data changes (colours, pattern, logo, rarity, price, unlock, LTD). A new silhouette = a new template.",
+ "templates": {
+  "tpl_parka": {
+   "name": "Parka Base",
+   "status": "approved geometry (drawn pieces of the test outfit)",
+   "lib": "parka_white",
+   "slot": "torso",
+   "covers": [
+    "torso",
+    "armL",
+    "armR"
+   ],
+   "joints": "the body part joints (same frame and pivot as each body-part variant)",
+   "views": {
+    "drawn": [
+     "s",
+     "se",
+     "e",
+     "ne",
+     "n"
+    ],
+    "mirrored": {
+     "sw": "se",
+     "w": "e",
+     "nw": "ne"
+    }
+   },
+   "poseVariants": [
+    "armL.aim_point",
+    "armL.hang",
+    "armL.hold_front",
+    "armL.lying",
+    "armL.raise_up",
+    "armL.run_back",
+    "armL.run_fwd",
+    "armL.shoot_set",
+    "armL.swing_back",
+    "armL.swing_fwd",
+    "armR.hang",
+    "armR.hold_front",
+    "armR.lying",
+    "armR.mug_to_mouth",
+    "armR.raise_up",
+    "armR.run_back",
+    "armR.run_fwd",
+    "armR.shoot_set",
+    "armR.swing_back",
+    "armR.swing_fwd",
+    "armR.throw_release",
+    "armR.throw_windup",
+    "armR.wave_in",
+    "armR.wave_out",
+    "torso.arms_up",
+    "torso.bend_down",
+    "torso.lean_back",
+    "torso.lean_fwd",
+    "torso.lying_back",
+    "torso.sit",
+    "torso.upright"
+   ],
+   "pieces": {
+    "missing": 122,
+    "ready": 15,
+    "mirror": 16,
+    "drawn": 2
+   },
+   "masks": "GarmentParts.hides (per piece)",
+   "shading": "the drawn luminance of each piece (kept when tinted)",
+   "regions": [
+    "primary",
+    "secondary"
+   ],
+   "patternLayer": "piece-local tile in the primary region (moves with every piece in every view and pose)",
+   "logoLayer": {
+    "anchors": {
+     "torso.s.upright": [
+      7,
+      5,
+      8,
+      4
+     ],
+     "torso.se.upright": [
+      6,
+      14,
+      3,
+      8
+     ],
+     "armR.se.hang": [
+      3,
+      8,
+      4,
+      8
+     ],
+     "torso.e.upright": [
+      14,
+      15,
+      8,
+      9
+     ],
+     "armL.ne.hang": [
+      4,
+      0,
+      3,
+      5
+     ],
+     "armR.ne.hang": [
+      0,
+      8,
+      7,
+      9
+     ],
+     "armL.n.hang": [
+      2,
+      7,
+      3,
+      8
+     ],
+     "armR.n.hang": [
+      2,
+      7,
+      4,
+      7
+     ],
+     "torso.nw.upright": [
+      5,
+      14,
+      2,
+      8
+     ],
+     "armL.nw.hang": [
+      4,
+      10,
+      5,
+      9
+     ],
+     "torso.w.upright": [
+      5,
+      15,
+      4,
+      8
+     ],
+     "armL.w.hang": [
+      2,
+      11,
+      4,
+      8
+     ],
+     "torso.sw.upright": [
+      7,
+      6,
+      6,
+      3
+     ],
+     "armL.sw.hang": [
+      1,
+      9,
+      7,
+      8
+     ]
+    }
+   },
+   "protected": "outline #1b2235 and the protected region (badge, logos) are never tinted"
+  },
+  "tpl_cargo": {
+   "name": "Cargo Pants Base",
+   "status": "approved geometry (drawn pieces of the test outfit)",
+   "lib": "cargo_black",
+   "slot": "legs",
+   "covers": [
+    "pelvis",
+    "legL",
+    "legR"
+   ],
+   "joints": "the body part joints (same frame and pivot as each body-part variant)",
+   "views": {
+    "drawn": [
+     "s",
+     "se",
+     "e",
+     "ne",
+     "n"
+    ],
+    "mirrored": {
+     "sw": "se",
+     "w": "e",
+     "nw": "ne"
+    }
+   },
+   "poseVariants": [
+    "legL.knee_bent",
+    "legL.lying",
+    "legL.passing",
+    "legL.run_back",
+    "legL.sit",
+    "legL.step_back",
+    "legL.step_fwd",
+    "legL.straight",
+    "legR.knee_bent",
+    "legR.kneel",
+    "legR.lying",
+    "legR.passing",
+    "legR.run_back",
+    "legR.sit",
+    "legR.step_back",
+    "legR.step_fwd",
+    "legR.straight",
+    "pelvis.lying",
+    "pelvis.sit",
+    "pelvis.stand"
+   ],
+   "pieces": {
+    "missing": 84,
+    "ready": 15,
+    "drawn": 1
+   },
+   "masks": "GarmentParts.hides (per piece)",
+   "shading": "the drawn luminance of each piece (kept when tinted)",
+   "regions": [
+    "primary"
+   ],
+   "patternLayer": "piece-local tile in the primary region (moves with every piece in every view and pose)",
+   "logoLayer": {
+    "anchors": {}
+   },
+   "protected": "outline #1b2235 and the protected region (badge, logos) are never tinted"
+  },
+  "tpl_mittens": {
+   "name": "Mittens Base",
+   "status": "approved geometry (drawn pieces of the test outfit)",
+   "lib": "mittens_black",
+   "slot": "gloves",
+   "covers": [
+    "handL",
+    "handR"
+   ],
+   "joints": "the body part joints (same frame and pivot as each body-part variant)",
+   "views": {
+    "drawn": [
+     "s",
+     "se",
+     "e",
+     "ne",
+     "n"
+    ],
+    "mirrored": {
+     "sw": "se",
+     "w": "e",
+     "nw": "ne"
+    }
+   },
+   "poseVariants": [
+    "handL.fist",
+    "handL.grip_ball",
+    "handL.open",
+    "handL.relaxed",
+    "handR.fist",
+    "handR.grip_ball",
+    "handR.grip_mug",
+    "handR.open",
+    "handR.relaxed"
+   ],
+   "pieces": {
+    "missing": 17,
+    "shared": 10,
+    "ready": 10,
+    "mirror": 6,
+    "drawn": 2
+   },
+   "masks": "GarmentParts.hides (per piece)",
+   "shading": "the drawn luminance of each piece (kept when tinted)",
+   "regions": [
+    "primary"
+   ],
+   "patternLayer": "piece-local tile in the primary region (moves with every piece in every view and pose)",
+   "logoLayer": {
+    "anchors": {}
+   },
+   "protected": "outline #1b2235 and the protected region (badge, logos) are never tinted"
+  },
+  "tpl_sneakers": {
+   "name": "Sneakers Base",
+   "status": "approved geometry (drawn pieces of the test outfit)",
+   "lib": "sneakers_white",
+   "slot": "shoes",
+   "covers": [
+    "footL",
+    "footR"
+   ],
+   "joints": "the body part joints (same frame and pivot as each body-part variant)",
+   "views": {
+    "drawn": [
+     "s",
+     "se",
+     "e",
+     "ne",
+     "n"
+    ],
+    "mirrored": {
+     "sw": "se",
+     "w": "e",
+     "nw": "ne"
+    }
+   },
+   "poseVariants": [
+    "footL.flat",
+    "footL.flat_fwd",
+    "footL.heel",
+    "footL.lying",
+    "footL.toe",
+    "footR.flat",
+    "footR.heel",
+    "footR.lying",
+    "footR.toe"
+   ],
+   "pieces": {
+    "ready": 10,
+    "missing": 34,
+    "drawn": 1
+   },
+   "masks": "GarmentParts.hides (per piece)",
+   "shading": "the drawn luminance of each piece (kept when tinted)",
+   "regions": [
+    "primary"
+   ],
+   "patternLayer": "piece-local tile in the primary region (moves with every piece in every view and pose)",
+   "logoLayer": {
+    "anchors": {}
+   },
+   "protected": "outline #1b2235 and the protected region (badge, logos) are never tinted"
+  },
+  "tpl_beanie": {
+   "name": "Beanie Base",
+   "status": "approved geometry (drawn pieces of the test outfit)",
+   "lib": "beanie_navy",
+   "slot": "hat",
+   "covers": [
+    "head"
+   ],
+   "joints": "the body part joints (same frame and pivot as each body-part variant)",
+   "views": {
+    "drawn": [
+     "s",
+     "se",
+     "e",
+     "ne",
+     "n"
+    ],
+    "mirrored": {
+     "sw": "se",
+     "w": "e",
+     "nw": "ne"
+    }
+   },
+   "poseVariants": [
+    "head.front",
+    "head.lying",
+    "head.tilt_down",
+    "head.tilt_up"
+   ],
+   "pieces": {
+    "ready": 5,
+    "missing": 15
+   },
+   "masks": "GarmentParts.hides (per piece)",
+   "shading": "the drawn luminance of each piece (kept when tinted)",
+   "regions": [
+    "primary",
+    "secondary"
+   ],
+   "patternLayer": "piece-local tile in the primary region (moves with every piece in every view and pose)",
+   "logoLayer": {
+    "anchors": {
+     "head.s.front": [
+      10,
+      13,
+      9,
+      9
+     ],
+     "head.se.front": [
+      16,
+      12,
+      8,
+      9
+     ],
+     "head.nw.front": [
+      20,
+      14,
+      5,
+      4
+     ],
+     "head.w.front": [
+      20,
+      25,
+      8,
+      9
+     ],
+     "head.sw.front": [
+      8,
+      13,
+      8,
+      9
+     ]
+    }
+   },
+   "protected": "outline #1b2235 and the protected region (badge, logos) are never tinted"
+  },
+  "tpl_hoodie": {
+   "name": "Hoodie Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "torso",
+   "lib": null
+  },
+  "tpl_tshirt": {
+   "name": "T-Shirt Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "torso",
+   "lib": null
+  },
+  "tpl_sweater": {
+   "name": "Sweater Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "torso",
+   "lib": null
+  },
+  "tpl_jeans": {
+   "name": "Jeans Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "legs",
+   "lib": null
+  },
+  "tpl_shorts": {
+   "name": "Shorts Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "legs",
+   "lib": null
+  },
+  "tpl_gloves": {
+   "name": "Gloves Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "gloves",
+   "lib": null
+  },
+  "tpl_boots": {
+   "name": "Winter Boots Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "shoes",
+   "lib": null
+  },
+  "tpl_cap": {
+   "name": "Cap Base",
+   "status": "planned – new silhouette, needs its own drawn pieces",
+   "slot": "hat",
+   "lib": null
+  },
+  "tpl_hair_messy": {
+   "name": "Hair (messy)",
+   "status": "approved geometry",
+   "lib": "hair_messy_black",
+   "slot": "hair",
+   "note": "hair is a template too: colours from the hair palette"
+  }
+ },
+ "patterns": {
+  "snowstorm_flakes": {
+   "fi": "Snowstorm-lumihiutaleet",
+   "w": 6,
+   "h": 6,
+   "tile": [
+    "......",
+    ".x....",
+    "xxx...",
+    ".x..x.",
+    "...xxx",
+    "....x."
+   ],
+   "region": "primary",
+   "color": "secondary",
+   "note": "the tile repeats in each piece's own pixel grid, so it moves with the sleeve / torso piece of every view and pose; drawn with the shading of the fabric under it"
+  },
+  "stripes": {
+   "fi": "raidat",
+   "w": 1,
+   "h": 4,
+   "tile": [
+    "x",
+    ".",
+    ".",
+    "."
+   ],
+   "region": "primary",
+   "color": "secondary"
+  }
+ },
+ "logos": {
+  "crown": {
+   "fi": "kruunu",
+   "w": 5,
+   "h": 4,
+   "pixels": [
+    "x.x.x",
+    "xxxxx",
+    "xxxxx",
+    "....."
+   ],
+   "colors": {
+    "x": "#f2c94c"
+   },
+   "note": "replaces the badge interior (protected region) at each piece's own anchor; pieces without a badge show no logo"
+  }
+ }
+}
