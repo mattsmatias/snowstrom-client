@@ -143,7 +143,7 @@
 
   function side() {
     const s = document.getElementById('saeSide'); if (!s) return;
-    const A = S.ANIMS[st.anim];
+    const A = { frames: FR() };
     const sel = (name, list, cur, lab) => `<label>${lab}<select data-k="${name}">${list.map(v => `<option value="${v}"${v === cur ? ' selected' : ''}>${v || T('– ei –', '– none –')}</option>`).join('')}</select></label>`;
     const sw = (k, pal, cur) => `<div class="sae-row">${Object.keys(pal).map(n => `<span class="sae-sw${n === cur ? ' on' : ''}" title="${n}" data-sw="${k}" data-v="${n}" style="background:${pal[n][1]}"></span>`).join('')}</div>`;
     s.innerHTML = `
@@ -182,6 +182,7 @@
       <div class="sae-row"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
   }
 
+  function FR() { return st.src === 'hero' ? S.ANIMS[st.anim].frames : S.framesOf(st.anim, look()); }
   function look() { return st.src === 'base' ? st.baseLook : st.look; }
   function headDir() { return (st.dir + st.headOff + 8) % 8; }
   function renderOne(dir, frame) {
@@ -222,7 +223,7 @@
       `${T('Läpinäkyvyys', 'Transparency')}  ${m.corners ? T('kulmat tyhjät ✓', 'corners empty ✓') : T('KULMISSA KUVAA ✗', 'PIXELS IN CORNERS ✗')}, ${T('puoliläpinäkyviä', 'semi-transparent')} ${m.semi}${st.src === 'hero' ? T(' (sankarin skaalaus)', ' (hero scaling)') : ''}`,
       `${T('Reunat', 'Edges')}        ${m.touchesEdge ? T('KOSKEE REUNAAN ✗', 'TOUCHES THE EDGE ✗') : T('ei kosketa ✓', 'clear ✓')}`,
       `${T('Suunta', 'Direction')}       ${DIRS[info.dir ?? st.dir]}   ${T('pää', 'head')} ${DIRS[info.headDir ?? st.dir]}`,
-      `${T('Ruutu', 'Frame')}         ${st.anim} ${st.frame + 1}/${S.ANIMS[st.anim].frames}`,
+      `${T('Ruutu', 'Frame')}         ${st.anim} ${st.frame + 1}/${FR()}`,
       `${T('Kerrosjärjestys', 'Layer order')}  ${(info.order || []).join(' › ')}`,
       `${T('Piirretty', 'Drawn')}       ${(info.drawn || []).join(', ')}`,
       info.note ? `${T('Huom', 'Note')}          ${info.note}` : '',
@@ -237,14 +238,14 @@
     s.appendChild(view);
     // all frames of this animation
     const strip = el('<div class="sae-strip"></div>');
-    for (let f = 0; f < S.ANIMS[st.anim].frames; f++) { const fg = el(`<figure class="${f === st.frame ? 'on' : ''}"></figure>`); fg.appendChild(stageCanvas(renderOne(st.dir, f), 2, false)); fg.appendChild(el(`<figcaption>${f + 1}</figcaption>`)); fg.dataset.frame = f; strip.appendChild(fg); }
+    for (let f = 0; f < FR(); f++) { const fg = el(`<figure class="${f === st.frame ? 'on' : ''}"></figure>`); fg.appendChild(stageCanvas(renderOne(st.dir, f), 2, false)); fg.appendChild(el(`<figcaption>${f + 1}</figcaption>`)); fg.dataset.frame = f; strip.appendChild(fg); }
     s.appendChild(el(`<small style="color:#8fa6c8">${T('Kaikki ruudut', 'All frames')} – ${st.anim} ${DIRS[st.dir]}</small>`)); s.appendChild(strip);
     if (st.testOut) { const t = el('<div class="sae-test"></div>'); t.innerHTML = st.testOut; s.appendChild(t); }
   }
   function loop(now) {
     raf = requestAnimationFrame(loop);
     if (!st.play) return;
-    const A = S.ANIMS[st.anim]; acc += (now - last) / 1000; last = now;
+    const A = st.src === 'hero' ? S.ANIMS[st.anim] : S.animOf(st.anim, look()); acc += (now - last) / 1000; last = now;
     if (acc >= 1 / A.fps) { acc = 0; st.frame = (st.frame + 1) % A.frames; const r = ov && ov.querySelector('[data-k="frame"]'); if (r) { r.value = st.frame; r.nextElementSibling && (r.nextElementSibling.textContent = `${st.frame + 1}/${A.frames}`); } draw(); }
   }
   // re-draw when the hero sheet arrives
@@ -254,8 +255,8 @@
     const b = e.target.closest('[data-a],[data-src],[data-dir],[data-layer],[data-sw],figure[data-frame],figure[data-dir]'); if (!b) return;
     if (b.dataset.a === 'close') return close();
     if (b.dataset.a === 'play') st.play = !st.play;
-    if (b.dataset.a === 'prev') { st.play = false; st.frame = (st.frame - 1 + S.ANIMS[st.anim].frames) % S.ANIMS[st.anim].frames; }
-    if (b.dataset.a === 'next') { st.play = false; st.frame = (st.frame + 1) % S.ANIMS[st.anim].frames; }
+    if (b.dataset.a === 'prev') { st.play = false; st.frame = (st.frame - 1 + FR()) % FR(); }
+    if (b.dataset.a === 'next') { st.play = false; st.frame = (st.frame + 1) % FR(); }
     if (b.dataset.a === 'selftest') { st.testOut = selfTest().html; }
     if (b.dataset.a === 'clearcache') S.cache.clear();
     if (b.dataset.src) { st.src = b.dataset.src; st.hidden.clear(); }
@@ -288,7 +289,7 @@
       const cv = S.render(st.look, { anim: a, dir: d, frame: f, noCache: true }), m = S.measure(cv); n++;
       if (m.w !== W || m.h !== H) bad++; if (m.touchesEdge) edge++; if (m.semi) semi++; if (!m.corners) corners++;
     }
-    chk(bad === 0, `${n} ${T('testirungon ruutua (11 animaatiota × 8 suuntaa × ruudut) – kaikki', 'mannequin frames (11 animations × 8 directions × frames) – all')} ${W} × ${H} px`);
+    chk(bad === 0, `${n} ${T('testirungon ruutua (13 animaatiota × 8 suuntaa × ruudut) – kaikki', 'mannequin frames (13 animations × 8 directions × frames) – all')} ${W} × ${H} px`);
     chk(corners === 0, T('läpinäkyvä tausta: kulmat tyhjiä kaikissa ruuduissa', 'transparent background: corners empty in every frame'));
     chk(semi === 0, T('ei puoliläpinäkyviä pikseleitä osissa (pikselitarkka)', 'no semi-transparent pixels in parts (pixel-perfect)'));
     chk(edge === 0, T('mikään ruutu ei koske kanvaasin reunaan', 'no frame touches the canvas edge'));
@@ -334,7 +335,7 @@
     if (!S.BASE.ready) warn(T('perushahmo latautuu vielä – aja testi uudelleen', 'the base figure is still loading – run again'));
     else {
       const BL = st.baseLook; let miss = 0, bn = 0, bsemi = 0, bedge = 0, bcor = 0, bsize = 0, bakedBad = 0;
-      for (const a in S.ANIMS) for (let d = 0; d < 8; d++) for (let f = 0; f < S.ANIMS[a].frames; f++) {
+      for (const a in S.ANIMS) for (let d = 0; d < 8; d++) for (let f = 0; f < S.framesOf(a, BL); f++) {
         if (!S.baseCell(a, d, f)) { miss++; continue; }
         const cv = S.render({ parts: { body: 'base' }, skin: 'base' }, { anim: a, dir: d, frame: f, hidden: new Set(['shadow']), noCache: true }), m = S.measure(cv); bn++;
         if (m.semi) bsemi++; if (m.touchesEdge) bedge++; if (!m.corners) bcor++; if (m.w !== W || m.h !== H) bsize++;

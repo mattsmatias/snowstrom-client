@@ -30,6 +30,7 @@
   const ANIMS = {
     idle:    { frames: 4, fps: 3,  loop: true },
     walk:    { frames: 8, fps: 10, loop: true },
+    run:     { frames: 8, fps: 12, loop: true },
     pickup:  { frames: 4, fps: 9,  loop: false, object: 'snowball', objectFrom: 2 },
     hold:    { frames: 2, fps: 2,  loop: true,  object: 'snowball' },
     aim:     { frames: 2, fps: 4,  loop: true,  object: 'snowball' },
@@ -37,6 +38,7 @@
     shoot:   { frames: 8, fps: 10, loop: false, object: 'hoopball', objectUntil: 6 },
     fall:    { frames: 4, fps: 8,  loop: false },
     getup:   { frames: 3, fps: 5,  loop: false },
+    hit:     { frames: 2, fps: 6,  loop: false },
     drink:   { frames: 6, fps: 5,  loop: true,  object: 'cocoa' },
     victory: { frames: 4, fps: 6,  loop: true },
   };
@@ -54,6 +56,8 @@
     const n = ANIMS[anim] ? ANIMS[anim].frames : 4;
     if (anim === 'shoot') f = Math.min(3, Math.floor(f * 4 / n));   // skeleton keys were made for 4 frames
     if (anim === 'getup') f = Math.min(1, Math.floor(f * 2 / n));
+    if (anim === 'run') { const q = pose('walk', f); q.step *= 1.6; q.bob -= 1; q.lean = 3; q.armL = [q.step, 6, 0]; q.armR = [-q.step, 6, 0]; return q; }
+    if (anim === 'hit') { const q = pose('fall', Math.min(1, f)); return q; }
     const p = { bob: 0, lean: 0, hipZ: 36, step: 0, armL: [0, 0, 0], armR: [0, 0, 0], down: 0, headZ: 0 };
     // arm = [forward, up, out] offsets of the hand from its rest point (rest: beside the hip)
     switch (anim) {
@@ -182,8 +186,8 @@
   const BASE = { json: null, img: null, ready: false, failed: false };
   function loadBase(path = 'avatar/base/base') {
     if (BASE.json || BASE.failed) return BASE;
-    BASE.json = {}; const im = new Image(); im.src = path + '.png?v=2';
-    fetch(path + '.json?v=2').then(r => r.json()).then(j => { BASE.json = j; BASE.baked = new Set(j.bakedObject || []); im.decode().then(() => { BASE.img = im; BASE.ready = true; CACHE.clear(); if (BASE.onready) BASE.onready(); }); })
+    BASE.json = {}; const im = new Image(); im.src = path + '.png?v=3';
+    fetch(path + '.json?v=3').then(r => r.json()).then(j => { BASE.json = j; BASE.baked = new Set(j.bakedObject || []); im.decode().then(() => { BASE.img = im; BASE.ready = true; CACHE.clear(); if (BASE.onready) BASE.onready(); }); })
       .catch(() => { BASE.failed = true; });
     return BASE;
   }
@@ -244,8 +248,14 @@
    * look = { parts: { torso: 'jacket', hat: 'beanie', ... }, colors: { torso: 'red', ... }, skin: 'light', hair: 'brown' }
    * opts = { anim, dir, frame, headDir, object, hidden: Set(layers), headMax }
    */
+  /** frames / fps of an animation for this look: the base figure has its own timeline (base.json "anims") */
+  function animOf(anim, look) {
+    const b = look && look.parts && look.parts.body === 'base' && BASE.json && BASE.json.anims && BASE.json.anims[anim];
+    return b ? Object.assign({}, ANIMS[anim], b) : ANIMS[anim];
+  }
+  function framesOf(anim, look) { return animOf(anim, look).frames; }
   function render(look, opts = {}) {
-    const anim = ANIMS[opts.anim] ? opts.anim : 'idle', dir = ((opts.dir ?? 4) + 8) % 8, f = Math.max(0, Math.min(ANIMS[anim].frames - 1, opts.frame | 0));
+    const anim = ANIMS[opts.anim] ? opts.anim : 'idle', dir = ((opts.dir ?? 4) + 8) % 8, f = Math.max(0, Math.min(framesOf(anim, look) - 1, opts.frame | 0));
     const headDir = clampHead(dir, opts.headDir, opts.headMax ?? 1);
     const isBase = look.parts && look.parts.body === 'base';
     if (isBase) loadBase();
@@ -312,6 +322,8 @@
   const HERO_MAP = {
     idle:    (d, f) => ['1,' + d],
     walk:    (d, f) => [[0, 1, 2, 1][Math.floor(f / 2) % 4] + ',' + d],
+    run:     (d, f) => [[0, 1, 2, 1][Math.floor(f / 2) % 4] + ',' + d],
+    hit:     (d, f) => [['5,0', '5,1'][Math.min(1, f)], true],
     pickup:  (d, f) => ['3,' + f, true],
     hold:    (d, f) => ['1,' + d],
     aim:     (d, f) => ['4,0', true],
@@ -324,7 +336,7 @@
   };
   const HERO_NOTE = {
     pickup: 'side view only (mirrored)', aim: 'uses throw frame 0', throw: 'side view only (mirrored)', shoot: 'no own frames – uses the throw frames',
-    fall: 'side view only (mirrored)', getup: 'side view only (mirrored)', hold: 'no own frames – standing frame + object', victory: 'uses throw frame 1 with a hop',
+    fall: 'side view only (mirrored)', getup: 'side view only (mirrored)', hold: 'no own frames – standing frame + object', victory: 'uses throw frame 1 with a hop', run: 'no run frames – walk frames', hit: 'side view only (mirrored)',
   };
   function heroInfo(ch) { return (typeof SPR !== 'undefined' && SPR.chars && SPR.chars[ch]) || null; }
   function heroAtlas(ch, skin) { return typeof atlas === 'function' ? atlas(ch, skin || 'perus') : null; }
@@ -381,6 +393,7 @@
   window.SAE = {
     version: '1.0', W, H, FOOT, STAND_H, HEAD_TOP, DIRS, FACE, LAYERS, OBJECTS, ANIMS, KEY, SKIN, CLOTH, HAIR, HERO_MAP, HERO_NOTE,
     BASE, loadBase, baseCell,
+    animOf, framesOf,
     anchors, order, pose, clampHead, recolor, registerPart, PARTS, render, renderHero, heroInfo, measure, drawObject, drawSnowball, drawHoopBall,
     cache: { stats: STATS, clear() { CACHE.clear(); STATS.hits = 0; STATS.misses = 0; }, get size() { return CACHE.size; } },
   };

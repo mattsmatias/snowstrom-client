@@ -64,6 +64,8 @@ the anchors of the **head direction**.
 | shoot (basketball) | 8 | 10 | no | basketball (drawn in the base art) |
 | fall | 4 | 8 | no | – |
 | getup | 3 | 5 | no | – |
+| run | 8 | 12 | yes | – |
+| hit | 2 | 6 | no | – |
 | drink (cocoa) | 6 | 5 | yes | cocoa cup |
 | victory | 4 | 6 | yes | – |
 
@@ -94,23 +96,24 @@ hidden layers). LRU, 800 frames. `SAE.cache.stats` = hits / misses.
 
 ## Base figure
 
-`avatar/base/` holds the base figure drawn by the user (bald figure in white shorts). The sheet was sliced by
-`build_base.py` (rows of 7–8 sprites → 44 cells), scaled per row to 81 px standing height, aligned on the ground line and
-the shorts' centre, hard alpha, colours reduced to 10 and the skin put on the `skin` key ramp so every skin tone works.
-`look = { parts: { body: 'base' }, skin: 'base' }` draws it; clothing layers go on top of it.
+`avatar/base/` holds the base figure drawn by the user. `base/build2.py` builds `base.png` + `base.json` from the 29 single
+drawings (1024×1536 each) and the first sheet: shared scale, 81 px standing height, ground line y 103, centred on the shorts,
+pixel colours chosen by majority per cell (outline wins at ~30 %), skin despeckled, skin on the `skin` key ramp (all tones work).
+The base figure has its own timeline (`base.json` → `anims`); `SAE.framesOf(anim, look)` returns it.
 
-| Animation | Drawn frames used |
-|---|---|
-| idle | standing S, SE, E, NE, N (west mirrored) |
-| walk | 8-frame side walk for E/SE/NE (+ west mirrored); N and S use the standing frame |
-| pickup, hold | row 3 (6 frames) |
-| aim, throw | throw row (2 + 4 frames, snowball drawn in) |
-| shoot | basketball row (8 frames, ball drawn in) |
-| fall, getup | fall row (4 + 3 frames) |
-| victory | cheer row (4 frames) |
-| drink | no drawing – standing frame |
+| Animation | Frames | Drawings |
+|---|---|---|
+| idle | 1 | own drawing in all 8 directions (S 02, SE 01, E 04, NE 05, N 06, NW 07, W 09, SW 03) |
+| walk | 5 | 11–15 side view (E/SE/NE, west mirrored); N/S standing |
+| run | 8 | 16–23 side view (E/SE/NE, west mirrored); N/S standing |
+| aim | 1 | 24 wind-up |
+| throw | 2 | 24 → 25 release (ball + trail drawn in) |
+| hit | 1 | 26 hit by a snowball |
+| victory | 2 | 27 cheer + 3 px hop |
+| drink | 1 | 29 cocoa mug |
+| pickup, hold, shoot, fall, getup | 4, 2, 8, 4, 3 | first sheet (side view) |
 
-Action rows are side views, used for every direction and mirrored for the west (as with the heroes).
+Unused: 08 (same as 01), 10 (same as 03), 28 (side standing pose).
 
 ## Existing heroes
 
