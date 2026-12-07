@@ -70,6 +70,204 @@
        745
       ]
      }
+    },
+    "head.e.front": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.e.front.png",
+      "origin": [
+       16,
+       4
+      ],
+      "size": [
+       31,
+       35
+      ],
+      "pivot": [
+       15,
+       52
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.e.front.png",
+      "origin": [
+       272,
+       184
+      ],
+      "size": [
+       455,
+       522
+      ],
+      "pivot": [
+       225,
+       748
+      ]
+     }
+    },
+    "head.ne.front": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.ne.front.png",
+      "origin": [
+       20,
+       4
+      ],
+      "size": [
+       29,
+       35
+      ],
+      "pivot": [
+       13,
+       48
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.ne.front.png",
+      "origin": [
+       334,
+       187
+      ],
+      "size": [
+       424,
+       519
+      ],
+      "pivot": [
+       193,
+       691
+      ]
+     }
+    },
+    "head.n.front": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.n.front.png",
+      "origin": [
+       18,
+       3
+      ],
+      "size": [
+       28,
+       35
+      ],
+      "pivot": [
+       14,
+       50
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.n.front.png",
+      "origin": [
+       302,
+       160
+      ],
+      "size": [
+       420,
+       519
+      ],
+      "pivot": [
+       210,
+       723
+      ]
+     }
+    },
+    "head.nw.front": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.nw.front.png",
+      "origin": [
+       18,
+       4
+      ],
+      "size": [
+       29,
+       35
+      ],
+      "pivot": [
+       16,
+       48
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.nw.front.png",
+      "origin": [
+       298,
+       167
+      ],
+      "size": [
+       424,
+       522
+      ],
+      "pivot": [
+       244,
+       701
+      ]
+     }
+    },
+    "head.w.front": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.w.front.png",
+      "origin": [
+       18,
+       3
+      ],
+      "size": [
+       30,
+       36
+      ],
+      "pivot": [
+       14,
+       50
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.w.front.png",
+      "origin": [
+       312,
+       175
+      ],
+      "size": [
+       445,
+       530
+      ],
+      "pivot": [
+       200,
+       719
+      ]
+     }
+    },
+    "head.sw.front": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/beanie_navy/game/head.sw.front.png",
+      "origin": [
+       18,
+       2
+      ],
+      "size": [
+       32,
+       36
+      ],
+      "pivot": [
+       13,
+       53
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/beanie_navy/master/head.sw.front.png",
+      "origin": [
+       302,
+       120
+      ],
+      "size": [
+       477,
+       547
+      ],
+      "pivot": [
+       195,
+       784
+      ]
+     }
     }
    },
    "hides": {}
@@ -142,6 +340,204 @@
        504
       ]
      }
+    },
+    "head.e.front": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.e.front.png",
+      "origin": [
+       16,
+       20
+      ],
+      "size": [
+       31,
+       28
+      ],
+      "pivot": [
+       15,
+       36
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.e.front.png",
+      "origin": [
+       274,
+       409
+      ],
+      "size": [
+       453,
+       416
+      ],
+      "pivot": [
+       223,
+       523
+      ]
+     }
+    },
+    "head.ne.front": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.ne.front.png",
+      "origin": [
+       20,
+       20
+      ],
+      "size": [
+       29,
+       29
+      ],
+      "pivot": [
+       13,
+       32
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.ne.front.png",
+      "origin": [
+       334,
+       417
+      ],
+      "size": [
+       426,
+       429
+      ],
+      "pivot": [
+       193,
+       461
+      ]
+     }
+    },
+    "head.n.front": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.n.front.png",
+      "origin": [
+       18,
+       20
+      ],
+      "size": [
+       28,
+       30
+      ],
+      "pivot": [
+       14,
+       33
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.n.front.png",
+      "origin": [
+       302,
+       402
+      ],
+      "size": [
+       419,
+       443
+      ],
+      "pivot": [
+       210,
+       481
+      ]
+     }
+    },
+    "head.nw.front": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.nw.front.png",
+      "origin": [
+       17,
+       20
+      ],
+      "size": [
+       30,
+       29
+      ],
+      "pivot": [
+       17,
+       32
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.nw.front.png",
+      "origin": [
+       288,
+       402
+      ],
+      "size": [
+       443,
+       423
+      ],
+      "pivot": [
+       254,
+       466
+      ]
+     }
+    },
+    "head.w.front": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.w.front.png",
+      "origin": [
+       18,
+       20
+      ],
+      "size": [
+       31,
+       28
+      ],
+      "pivot": [
+       14,
+       33
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.w.front.png",
+      "origin": [
+       306,
+       419
+      ],
+      "size": [
+       456,
+       406
+      ],
+      "pivot": [
+       206,
+       475
+      ]
+     }
+    },
+    "head.sw.front": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/hair_messy_black/game/head.sw.front.png",
+      "origin": [
+       19,
+       21
+      ],
+      "size": [
+       30,
+       25
+      ],
+      "pivot": [
+       12,
+       34
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/hair_messy_black/master/head.sw.front.png",
+      "origin": [
+       312,
+       388
+      ],
+      "size": [
+       456,
+       396
+      ],
+      "pivot": [
+       185,
+       516
+      ]
+     }
     }
    },
    "hides": {}
@@ -182,6 +578,39 @@
       ]
      }
     },
+    "armL.s.hang": {
+     "cut": "idle_s_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.s.hang.png",
+      "origin": [
+       41,
+       54
+      ],
+      "size": [
+       6,
+       30
+      ],
+      "pivot": [
+       1,
+       5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.s.hang.png",
+      "origin": [
+       648,
+       883
+      ],
+      "size": [
+       89,
+       469
+      ],
+      "pivot": [
+       15,
+       75
+      ]
+     }
+    },
     "armR.s.hang": {
      "cut": "idle_s_00",
      "game": {
@@ -215,36 +644,696 @@
       ]
      }
     },
-    "armL.s.hang": {
-     "cut": "idle_s_00",
+    "torso.se.upright": {
+     "cut": "idle_se_00",
      "game": {
-      "file": "clothing/parts/parka_white/game/armL.s.hang.png",
+      "file": "clothing/parts/parka_white/game/torso.se.upright.png",
       "origin": [
-       41,
-       54
+       19,
+       49
       ],
       "size": [
-       6,
-       30
+       21,
+       34
       ],
       "pivot": [
-       1,
-       5
+       11,
+       4
       ]
      },
      "master": {
-      "file": "clothing/parts/parka_white/master/armL.s.hang.png",
+      "file": "clothing/parts/parka_white/master/torso.se.upright.png",
       "origin": [
-       648,
+       308,
+       801
+      ],
+      "size": [
+       327,
+       531
+      ],
+      "pivot": [
+       173,
+       43
+      ]
+     }
+    },
+    "armL.se.hang": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.se.hang.png",
+      "origin": [
+       38,
+       55
+      ],
+      "size": [
+       4,
+       26
+      ],
+      "pivot": [
+       2,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.se.hang.png",
+      "origin": [
+       606,
+       875
+      ],
+      "size": [
+       63,
+       429
+      ],
+      "pivot": [
+       31,
+       32
+      ]
+     }
+    },
+    "armR.se.hang": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.se.hang.png",
+      "origin": [
+       18,
+       55
+      ],
+      "size": [
+       9,
+       28
+      ],
+      "pivot": [
+       3,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.se.hang.png",
+      "origin": [
+       288,
+       875
+      ],
+      "size": [
+       146,
+       457
+      ],
+      "pivot": [
+       52,
+       32
+      ]
+     }
+    },
+    "torso.e.upright": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.e.upright.png",
+      "origin": [
+       19,
+       52
+      ],
+      "size": [
+       25,
+       37
+      ],
+      "pivot": [
+       12,
+       4
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.e.upright.png",
+      "origin": [
+       316,
        883
       ],
       "size": [
-       89,
-       469
+       367,
+       539
+      ],
+      "pivot": [
+       181,
+       49
+      ]
+     }
+    },
+    "armL.e.hang": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.e.hang.png",
+      "origin": [
+       24,
+       61
+      ],
+      "size": [
+       2,
+       10
+      ],
+      "pivot": [
+       0,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.e.hang.png",
+      "origin": [
+       394,
+       1006
+      ],
+      "size": [
+       30,
+       148
+      ],
+      "pivot": [
+       0,
+       30
+      ]
+     }
+    },
+    "armR.e.hang": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.e.hang.png",
+      "origin": [
+       26,
+       56
+      ],
+      "size": [
+       10,
+       28
+      ],
+      "pivot": [
+       3,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.e.hang.png",
+      "origin": [
+       424,
+       932
+      ],
+      "size": [
+       147,
+       413
+      ],
+      "pivot": [
+       44,
+       30
+      ]
+     }
+    },
+    "torso.ne.upright": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.ne.upright.png",
+      "origin": [
+       22,
+       51
+      ],
+      "size": [
+       21,
+       36
+      ],
+      "pivot": [
+       11,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.ne.upright.png",
+      "origin": [
+       382,
+       877
+      ],
+      "size": [
+       297,
+       531
+      ],
+      "pivot": [
+       145,
+       1
+      ]
+     }
+    },
+    "armL.ne.hang": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.ne.hang.png",
+      "origin": [
+       20,
+       55
+      ],
+      "size": [
+       7,
+       23
+      ],
+      "pivot": [
+       5,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.ne.hang.png",
+      "origin": [
+       342,
+       922
+      ],
+      "size": [
+       97,
+       337
+      ],
+      "pivot": [
+       67,
+       29
+      ]
+     }
+    },
+    "armR.ne.hang": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.ne.hang.png",
+      "origin": [
+       36,
+       57
+      ],
+      "size": [
+       9,
+       26
+      ],
+      "pivot": [
+       4,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.ne.hang.png",
+      "origin": [
+       571,
+       951
+      ],
+      "size": [
+       133,
+       381
+      ],
+      "pivot": [
+       58,
+       30
+      ]
+     }
+    },
+    "torso.n.upright": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.n.upright.png",
+      "origin": [
+       18,
+       49
+      ],
+      "size": [
+       27,
+       35
+      ],
+      "pivot": [
+       14,
+       4
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.n.upright.png",
+      "origin": [
+       307,
+       843
+      ],
+      "size": [
+       389,
+       514
+      ],
+      "pivot": [
+       205,
+       40
+      ]
+     }
+    },
+    "armL.n.hang": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.n.hang.png",
+      "origin": [
+       17,
+       55
+      ],
+      "size": [
+       8,
+       28
+      ],
+      "pivot": [
+       5,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.n.hang.png",
+      "origin": [
+       290,
+       912
+      ],
+      "size": [
+       118,
+       416
+      ],
+      "pivot": [
+       73,
+       30
+      ]
+     }
+    },
+    "armR.n.hang": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.n.hang.png",
+      "origin": [
+       39,
+       55
+      ],
+      "size": [
+       8,
+       28
+      ],
+      "pivot": [
+       2,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.n.hang.png",
+      "origin": [
+       616,
+       912
+      ],
+      "size": [
+       117,
+       416
+      ],
+      "pivot": [
+       30,
+       30
+      ]
+     }
+    },
+    "torso.nw.upright": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.nw.upright.png",
+      "origin": [
+       23,
+       50
+      ],
+      "size": [
+       21,
+       36
+      ],
+      "pivot": [
+       11,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.nw.upright.png",
+      "origin": [
+       367,
+       859
+      ],
+      "size": [
+       316,
+       534
+      ],
+      "pivot": [
+       175,
+       9
+      ]
+     }
+    },
+    "armL.nw.hang": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.nw.hang.png",
+      "origin": [
+       19,
+       54
+      ],
+      "size": [
+       9,
+       30
+      ],
+      "pivot": [
+       6,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.nw.hang.png",
+      "origin": [
+       316,
+       898
+      ],
+      "size": [
+       137,
+       445
+      ],
+      "pivot": [
+       92,
+       30
+      ]
+     }
+    },
+    "armR.nw.hang": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.nw.hang.png",
+      "origin": [
+       40,
+       58
+      ],
+      "size": [
+       4,
+       21
+      ],
+      "pivot": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.nw.hang.png",
+      "origin": [
+       631,
+       957
+      ],
+      "size": [
+       55,
+       312
       ],
       "pivot": [
        15,
-       75
+       30
+      ]
+     }
+    },
+    "torso.w.upright": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.w.upright.png",
+      "origin": [
+       21,
+       51
+      ],
+      "size": [
+       24,
+       37
+      ],
+      "pivot": [
+       11,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.w.upright.png",
+      "origin": [
+       349,
+       874
+      ],
+      "size": [
+       350,
+       537
+      ],
+      "pivot": [
+       163,
+       20
+      ]
+     }
+    },
+    "armL.w.hang": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.w.hang.png",
+      "origin": [
+       28,
+       55
+      ],
+      "size": [
+       11,
+       30
+      ],
+      "pivot": [
+       6,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.w.hang.png",
+      "origin": [
+       453,
+       923
+      ],
+      "size": [
+       161,
+       439
+      ],
+      "pivot": [
+       88,
+       29
+      ]
+     }
+    },
+    "armR.w.hang": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.w.hang.png",
+      "origin": [
+       38,
+       59
+      ],
+      "size": [
+       1,
+       4
+      ],
+      "pivot": [
+       0,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.w.hang.png",
+      "origin": [
+       600,
+       982
+      ],
+      "size": [
+       14,
+       58
+      ],
+      "pivot": [
+       0,
+       29
+      ]
+     }
+    },
+    "torso.sw.upright": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.sw.upright.png",
+      "origin": [
+       21,
+       49
+      ],
+      "size": [
+       25,
+       36
+      ],
+      "pivot": [
+       10,
+       6
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.sw.upright.png",
+      "origin": [
+       339,
+       833
+      ],
+      "size": [
+       387,
+       534
+      ],
+      "pivot": [
+       158,
+       71
+      ]
+     }
+    },
+    "armL.sw.hang": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.sw.hang.png",
+      "origin": [
+       36,
+       55
+      ],
+      "size": [
+       11,
+       30
+      ],
+      "pivot": [
+       4,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.sw.hang.png",
+      "origin": [
+       572,
+       904
+      ],
+      "size": [
+       171,
+       451
+      ],
+      "pivot": [
+       60,
+       30
+      ]
+     }
+    },
+    "armR.sw.hang": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.sw.hang.png",
+      "origin": [
+       20,
+       57
+      ],
+      "size": [
+       5,
+       22
+      ],
+      "pivot": [
+       3,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.sw.hang.png",
+      "origin": [
+       331,
+       934
+      ],
+      "size": [
+       76,
+       330
+      ],
+      "pivot": [
+       46,
+       30
       ]
      }
     }
@@ -270,7 +1359,7 @@
        1216
       ],
       "size": [
-       134,
+       126,
        151
       ]
      }
@@ -291,11 +1380,11 @@
      "master": {
       "file": "clothing/parts/parka_white/master/handL.s.relaxed_hide.png",
       "origin": [
-       648,
+       657,
        1216
       ],
       "size": [
-       135,
+       126,
        151
       ]
      }
@@ -362,17 +1451,6 @@
        18,
        2
       ]
-     },
-     "master": {
-      "file": "clothing/parts/parka_white/master/pelvis.s.stand_hide.png",
-      "origin": [
-       376,
-       1337
-      ],
-      "size": [
-       272,
-       23
-      ]
      }
     },
     "legR.s.straight": {
@@ -424,12 +1502,1012 @@
        119
       ]
      }
+    },
+    "torso.se.upright": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.se.upright_hide.png",
+      "origin": [
+       18,
+       51
+      ],
+      "size": [
+       24,
+       4
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.se.upright_hide.png",
+      "origin": [
+       313,
+       844
+      ],
+      "size": [
+       343,
+       31
+      ]
+     }
+    },
+    "head.se.front": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/head.se.front_hide.png",
+      "origin": [
+       40,
+       51
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/head.se.front_hide.png",
+      "origin": [
+       331,
+       832
+      ],
+      "size": [
+       308,
+       12
+      ]
+     }
+    },
+    "handR.se.relaxed": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handR.se.relaxed_hide.png",
+      "origin": [
+       16,
+       74
+      ],
+      "size": [
+       8,
+       11
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handR.se.relaxed_hide.png",
+      "origin": [
+       256,
+       1172
+      ],
+      "size": [
+       123,
+       172
+      ]
+     }
+    },
+    "handL.se.relaxed": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handL.se.relaxed_hide.png",
+      "origin": [
+       38,
+       72
+      ],
+      "size": [
+       7,
+       11
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handL.se.relaxed_hide.png",
+      "origin": [
+       614,
+       1141
+      ],
+      "size": [
+       88,
+       171
+      ]
+     }
+    },
+    "armR.se.hang": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.se.hang_hide.png",
+      "origin": [
+       16,
+       55
+      ],
+      "size": [
+       5,
+       19
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.se.hang_hide.png",
+      "origin": [
+       256,
+       876
+      ],
+      "size": [
+       77,
+       296
+      ]
+     }
+    },
+    "armL.se.hang": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.se.hang_hide.png",
+      "origin": [
+       39,
+       55
+      ],
+      "size": [
+       6,
+       17
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.se.hang_hide.png",
+      "origin": [
+       627,
+       875
+      ],
+      "size": [
+       74,
+       266
+      ]
+     }
+    },
+    "pelvis.se.stand": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.se.stand_hide.png",
+      "origin": [
+       21,
+       82
+      ],
+      "size": [
+       18,
+       4
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.se.stand_hide.png",
+      "origin": [
+       345,
+       1312
+      ],
+      "size": [
+       280,
+       47
+      ]
+     }
+    },
+    "legR.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legR.se.straight_hide.png",
+      "origin": [
+       21,
+       86
+      ],
+      "size": [
+       3,
+       6
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/legR.se.straight_hide.png",
+      "origin": [
+       345,
+       1359
+      ],
+      "size": [
+       34,
+       107
+      ]
+     }
+    },
+    "torso.e.upright": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.e.upright_hide.png",
+      "origin": [
+       23,
+       68
+      ],
+      "size": [
+       1,
+       3
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.e.upright_hide.png",
+      "origin": [
+       378,
+       1117
+      ],
+      "size": [
+       14,
+       26
+      ]
+     }
+    },
+    "pelvis.e.stand": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.e.stand_hide.png",
+      "origin": [
+       23,
+       75
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.e.stand_hide.png",
+      "origin": [
+       386,
+       1223
+      ],
+      "size": [
+       6,
+       18
+      ]
+     }
+    },
+    "torso.ne.upright": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.ne.upright_hide.png",
+      "origin": [
+       42,
+       54
+      ],
+      "size": [
+       2,
+       3
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.ne.upright_hide.png",
+      "origin": [
+       400,
+       891
+      ],
+      "size": [
+       280,
+       60
+      ]
+     }
+    },
+    "handL.ne.relaxed": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handL.ne.relaxed_hide.png",
+      "origin": [
+       21,
+       72
+      ],
+      "size": [
+       3,
+       6
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handL.ne.relaxed_hide.png",
+      "origin": [
+       352,
+       1171
+      ],
+      "size": [
+       44,
+       88
+      ]
+     }
+    },
+    "handR.ne.relaxed": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handR.ne.relaxed_hide.png",
+      "origin": [
+       44,
+       74
+      ],
+      "size": [
+       3,
+       6
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handR.ne.relaxed_hide.png",
+      "origin": [
+       679,
+       1200
+      ],
+      "size": [
+       48,
+       131
+      ]
+     }
+    },
+    "armL.ne.hang": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.ne.hang_hide.png",
+      "origin": [
+       21,
+       64
+      ],
+      "size": [
+       4,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.ne.hang_hide.png",
+      "origin": [
+       367,
+       1063
+      ],
+      "size": [
+       37,
+       108
+      ]
+     }
+    },
+    "armR.ne.hang": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.ne.hang_hide.png",
+      "origin": [
+       43,
+       57
+      ],
+      "size": [
+       3,
+       17
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.ne.hang_hide.png",
+      "origin": [
+       673,
+       951
+      ],
+      "size": [
+       38,
+       249
+      ]
+     }
+    },
+    "pelvis.ne.stand": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.ne.stand_hide.png",
+      "origin": [
+       22,
+       78
+      ],
+      "size": [
+       2,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.ne.stand_hide.png",
+      "origin": [
+       368,
+       1259
+      ],
+      "size": [
+       22,
+       16
+      ]
+     }
+    },
+    "legR.ne.straight": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legR.ne.straight_hide.png",
+      "origin": [
+       40,
+       87
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/legR.ne.straight_hide.png",
+      "origin": [
+       624,
+       1405
+      ],
+      "size": [
+       10,
+       24
+      ]
+     }
+    },
+    "handL.n.relaxed": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handL.n.relaxed_hide.png",
+      "origin": [
+       17,
+       72
+      ],
+      "size": [
+       6,
+       11
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handL.n.relaxed_hide.png",
+      "origin": [
+       287,
+       1165
+      ],
+      "size": [
+       28,
+       131
+      ]
+     }
+    },
+    "handR.n.relaxed": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handR.n.relaxed_hide.png",
+      "origin": [
+       45,
+       72
+      ],
+      "size": [
+       2,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handR.n.relaxed_hide.png",
+      "origin": [
+       708,
+       1165
+      ],
+      "size": [
+       30,
+       145
+      ]
+     }
+    },
+    "armL.n.hang": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.n.hang_hide.png",
+      "origin": [
+       17,
+       59
+      ],
+      "size": [
+       3,
+       13
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.n.hang_hide.png",
+      "origin": [
+       287,
+       979
+      ],
+      "size": [
+       40,
+       186
+      ]
+     }
+    },
+    "armR.n.hang": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.n.hang_hide.png",
+      "origin": [
+       43,
+       58
+      ],
+      "size": [
+       4,
+       14
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.n.hang_hide.png",
+      "origin": [
+       685,
+       970
+      ],
+      "size": [
+       53,
+       195
+      ]
+     }
+    },
+    "pelvis.n.stand": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.n.stand_hide.png",
+      "origin": [
+       24,
+       82
+      ],
+      "size": [
+       13,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.n.stand_hide.png",
+      "origin": [
+       362,
+       1340
+      ],
+      "size": [
+       302,
+       13
+      ]
+     }
+    },
+    "torso.nw.upright": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.nw.upright_hide.png",
+      "origin": [
+       25,
+       53
+      ],
+      "size": [
+       15,
+       19
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.nw.upright_hide.png",
+      "origin": [
+       403,
+       873
+      ],
+      "size": [
+       228,
+       322
+      ]
+     }
+    },
+    "handL.nw.relaxed": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handL.nw.relaxed_hide.png",
+      "origin": [
+       19,
+       73
+      ],
+      "size": [
+       4,
+       10
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handL.nw.relaxed_hide.png",
+      "origin": [
+       312,
+       1180
+      ],
+      "size": [
+       55,
+       151
+      ]
+     }
+    },
+    "handR.nw.relaxed": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handR.nw.relaxed_hide.png",
+      "origin": [
+       40,
+       71
+      ],
+      "size": [
+       4,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handR.nw.relaxed_hide.png",
+      "origin": [
+       631,
+       1150
+      ],
+      "size": [
+       45,
+       119
+      ]
+     }
+    },
+    "armL.nw.hang": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.nw.hang_hide.png",
+      "origin": [
+       20,
+       58
+      ],
+      "size": [
+       2,
+       15
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.nw.hang_hide.png",
+      "origin": [
+       327,
+       898
+      ],
+      "size": [
+       77,
+       282
+      ]
+     }
+    },
+    "armR.nw.hang": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.nw.hang_hide.png",
+      "origin": [
+       40,
+       62
+      ],
+      "size": [
+       4,
+       9
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.nw.hang_hide.png",
+      "origin": [
+       631,
+       1045
+      ],
+      "size": [
+       45,
+       105
+      ]
+     }
+    },
+    "pelvis.nw.stand": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.nw.stand_hide.png",
+      "origin": [
+       39,
+       79
+      ],
+      "size": [
+       3,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.nw.stand_hide.png",
+      "origin": [
+       627,
+       1195
+      ],
+      "size": [
+       19,
+       90
+      ]
+     }
+    },
+    "legR.nw.straight": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legR.nw.straight_hide.png",
+      "origin": [
+       39,
+       86
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "torso.w.upright": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/torso.w.upright_hide.png",
+      "origin": [
+       40,
+       72
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/torso.w.upright_hide.png",
+      "origin": [
+       637,
+       1186
+      ],
+      "size": [
+       5,
+       15
+      ]
+     }
+    },
+    "pelvis.w.stand": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.w.stand_hide.png",
+      "origin": [
+       34,
+       85
+      ],
+      "size": [
+       4,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.w.stand_hide.png",
+      "origin": [
+       637,
+       1201
+      ],
+      "size": [
+       5,
+       18
+      ]
+     }
+    },
+    "legL.w.straight": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legL.w.straight_hide.png",
+      "origin": [
+       30,
+       86
+      ],
+      "size": [
+       8,
+       1
+      ]
+     }
+    },
+    "mouth.sw.closed": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/mouth.sw.closed_hide.png",
+      "origin": [
+       24,
+       51
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "handR.sw.relaxed": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handR.sw.relaxed_hide.png",
+      "origin": [
+       20,
+       70
+      ],
+      "size": [
+       1,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handR.sw.relaxed_hide.png",
+      "origin": [
+       335,
+       1129
+      ],
+      "size": [
+       19,
+       52
+      ]
+     }
+    },
+    "handL.sw.relaxed": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/handL.sw.relaxed_hide.png",
+      "origin": [
+       40,
+       75
+      ],
+      "size": [
+       7,
+       10
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/handL.sw.relaxed_hide.png",
+      "origin": [
+       684,
+       1204
+      ],
+      "size": [
+       55,
+       144
+      ]
+     }
+    },
+    "armR.sw.hang": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armR.sw.hang_hide.png",
+      "origin": [
+       20,
+       58
+      ],
+      "size": [
+       3,
+       12
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armR.sw.hang_hide.png",
+      "origin": [
+       335,
+       971
+      ],
+      "size": [
+       38,
+       158
+      ]
+     }
+    },
+    "armL.sw.hang": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/armL.sw.hang_hide.png",
+      "origin": [
+       44,
+       60
+      ],
+      "size": [
+       3,
+       15
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/armL.sw.hang_hide.png",
+      "origin": [
+       692,
+       991
+      ],
+      "size": [
+       48,
+       213
+      ]
+     }
+    },
+    "pelvis.sw.stand": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/pelvis.sw.stand_hide.png",
+      "origin": [
+       24,
+       82
+      ],
+      "size": [
+       17,
+       4
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/pelvis.sw.stand_hide.png",
+      "origin": [
+       401,
+       1333
+      ],
+      "size": [
+       251,
+       37
+      ]
+     }
+    },
+    "legR.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legR.sw.straight_hide.png",
+      "origin": [
+       24,
+       86
+      ],
+      "size": [
+       1,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/legR.sw.straight_hide.png",
+      "origin": [
+       398,
+       1370
+      ],
+      "size": [
+       13,
+       129
+      ]
+     }
+    },
+    "legL.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/parka_white/game/legL.sw.straight_hide.png",
+      "origin": [
+       40,
+       86
+      ],
+      "size": [
+       1,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/parka_white/master/legL.sw.straight_hide.png",
+      "origin": [
+       642,
+       1370
+      ],
+      "size": [
+       10,
+       129
+      ]
+     }
     }
    }
   },
   "mittens_black": {
    "slot": "gloves",
    "pieces": {
+    "handL.s.relaxed": {
+     "cut": "idle_s_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handL.s.relaxed.png",
+      "origin": [
+       37,
+       75
+      ],
+      "size": [
+       10,
+       13
+      ],
+      "pivot": [
+       9,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handL.s.relaxed.png",
+      "origin": [
+       589,
+       1222
+      ],
+      "size": [
+       150,
+       192
+      ],
+      "pivot": [
+       135,
+       -6
+      ]
+     }
+    },
     "handR.s.relaxed": {
      "cut": "idle_s_00",
      "game": {
@@ -463,36 +2541,300 @@
       ]
      }
     },
-    "handL.s.relaxed": {
-     "cut": "idle_s_00",
+    "handR.se.relaxed": {
+     "cut": "idle_se_00",
      "game": {
-      "file": "clothing/parts/mittens_black/game/handL.s.relaxed.png",
+      "file": "clothing/parts/mittens_black/game/handR.se.relaxed.png",
       "origin": [
-       37,
+       19,
        75
+      ],
+      "size": [
+       10,
+       12
+      ],
+      "pivot": [
+       2,
+       -1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handR.se.relaxed.png",
+      "origin": [
+       314,
+       1199
+      ],
+      "size": [
+       153,
+       186
+      ],
+      "pivot": [
+       26,
+       -27
+      ]
+     }
+    },
+    "handR.e.relaxed": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handR.e.relaxed.png",
+      "origin": [
+       32,
+       80
+      ],
+      "size": [
+       9,
+       10
+      ],
+      "pivot": [
+       -2,
+       -5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handR.e.relaxed.png",
+      "origin": [
+       511,
+       1306
+      ],
+      "size": [
+       130,
+       150
+      ],
+      "pivot": [
+       -28,
+       -93
+      ]
+     }
+    },
+    "handR.ne.relaxed": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handR.ne.relaxed.png",
+      "origin": [
+       35,
+       79
+      ],
+      "size": [
+       8,
+       10
+      ],
+      "pivot": [
+       6,
+       -5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handR.ne.relaxed.png",
+      "origin": [
+       549,
+       1291
+      ],
+      "size": [
+       121,
+       147
+      ],
+      "pivot": [
+       95,
+       -91
+      ]
+     }
+    },
+    "handL.n.relaxed": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handL.n.relaxed.png",
+      "origin": [
+       17,
+       74
       ],
       "size": [
        10,
        13
       ],
       "pivot": [
-       9,
-       1
+       3,
+       -2
       ]
      },
      "master": {
-      "file": "clothing/parts/mittens_black/master/handL.s.relaxed.png",
+      "file": "clothing/parts/mittens_black/master/handL.n.relaxed.png",
       "origin": [
-       589,
-       1222
+       283,
+       1212
       ],
       "size": [
-       150,
+       141,
        192
       ],
       "pivot": [
-       135,
-       -6
+       51,
+       -47
+      ]
+     }
+    },
+    "handR.n.relaxed": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handR.n.relaxed.png",
+      "origin": [
+       38,
+       74
+      ],
+      "size": [
+       10,
+       13
+      ],
+      "pivot": [
+       5,
+       -2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handR.n.relaxed.png",
+      "origin": [
+       596,
+       1213
+      ],
+      "size": [
+       141,
+       192
+      ],
+      "pivot": [
+       79,
+       -48
+      ]
+     }
+    },
+    "handL.nw.relaxed": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handL.nw.relaxed.png",
+      "origin": [
+       23,
+       78
+      ],
+      "size": [
+       9,
+       10
+      ],
+      "pivot": [
+       1,
+       -5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handL.nw.relaxed.png",
+      "origin": [
+       372,
+       1275
+      ],
+      "size": [
+       127,
+       150
+      ],
+      "pivot": [
+       21,
+       -95
+      ]
+     }
+    },
+    "handL.w.relaxed": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handL.w.relaxed.png",
+      "origin": [
+       25,
+       79
+      ],
+      "size": [
+       9,
+       10
+      ],
+      "pivot": [
+       8,
+       -5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handL.w.relaxed.png",
+      "origin": [
+       415,
+       1291
+      ],
+      "size": [
+       133,
+       150
+      ],
+      "pivot": [
+       112,
+       -90
+      ]
+     }
+    },
+    "handL.sw.relaxed": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handL.sw.relaxed.png",
+      "origin": [
+       29,
+       76
+      ],
+      "size": [
+       16,
+       12
+      ],
+      "pivot": [
+       11,
+       -1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handL.sw.relaxed.png",
+      "origin": [
+       472,
+       1220
+      ],
+      "size": [
+       237,
+       200
+      ],
+      "pivot": [
+       160,
+       -16
+      ]
+     }
+    },
+    "handR.sw.relaxed": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/mittens_black/game/handR.sw.relaxed.png",
+      "origin": [
+       23,
+       75
+      ],
+      "size": [
+       8,
+       12
+      ],
+      "pivot": [
+       -1,
+       -5
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/mittens_black/master/handR.sw.relaxed.png",
+      "origin": [
+       381,
+       1220
+      ],
+      "size": [
+       113,
+       178
+      ],
+      "pivot": [
+       -19,
+       -91
       ]
      }
     }
@@ -535,6 +2877,39 @@
       ]
      }
     },
+    "legL.s.straight": {
+     "cut": "idle_s_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.s.straight.png",
+      "origin": [
+       32,
+       86
+      ],
+      "size": [
+       12,
+       12
+      ],
+      "pivot": [
+       4,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.s.straight.png",
+      "origin": [
+       512,
+       1367
+      ],
+      "size": [
+       172,
+       208
+      ],
+      "pivot": [
+       61,
+       0
+      ]
+     }
+    },
     "legR.s.straight": {
      "cut": "idle_s_00",
      "game": {
@@ -568,17 +2943,248 @@
       ]
      }
     },
-    "legL.s.straight": {
-     "cut": "idle_s_00",
+    "pelvis.se.stand": {
+     "cut": "idle_se_00",
      "game": {
-      "file": "clothing/parts/cargo_black/game/legL.s.straight.png",
+      "file": "clothing/parts/cargo_black/game/pelvis.se.stand.png",
+      "origin": [
+       21,
+       72
+      ],
+      "size": [
+       20,
+       14
+      ],
+      "pivot": [
+       11,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.se.stand.png",
+      "origin": [
+       336,
+       1154
+      ],
+      "size": [
+       319,
+       205
+      ],
+      "pivot": [
+       176,
+       18
+      ]
+     }
+    },
+    "legL.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.se.straight.png",
+      "origin": [
+       31,
+       86
+      ],
+      "size": [
+       9,
+       10
+      ],
+      "pivot": [
+       3,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.se.straight.png",
+      "origin": [
+       496,
+       1359
+      ],
+      "size": [
+       151,
+       156
+      ],
+      "pivot": [
+       47,
+       0
+      ]
+     }
+    },
+    "legR.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.se.straight.png",
+      "origin": [
+       21,
+       86
+      ],
+      "size": [
+       10,
+       10
+      ],
+      "pivot": [
+       5,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legR.se.straight.png",
+      "origin": [
+       336,
+       1359
+      ],
+      "size": [
+       181,
+       169
+      ],
+      "pivot": [
+       82,
+       0
+      ]
+     }
+    },
+    "pelvis.e.stand": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.e.stand.png",
+      "origin": [
+       22,
+       73
+      ],
+      "size": [
+       19,
+       13
+      ],
+      "pivot": [
+       9,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.e.stand.png",
+      "origin": [
+       366,
+       1198
+      ],
+      "size": [
+       275,
+       177
+      ],
+      "pivot": [
+       131,
+       15
+      ]
+     }
+    },
+    "legR.e.straight": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.e.straight.png",
+      "origin": [
+       22,
+       86
+      ],
+      "size": [
+       18,
+       12
+      ],
+      "pivot": [
+       8,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legR.e.straight.png",
+      "origin": [
+       366,
+       1375
+      ],
+      "size": [
+       267,
+       197
+      ],
+      "pivot": [
+       117,
+       0
+      ]
+     }
+    },
+    "pelvis.ne.stand": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.ne.stand.png",
+      "origin": [
+       23,
+       72
+      ],
+      "size": [
+       20,
+       14
+      ],
+      "pivot": [
+       9,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.ne.stand.png",
+      "origin": [
+       374,
+       1180
+      ],
+      "size": [
+       297,
+       196
+      ],
+      "pivot": [
+       138,
+       20
+      ]
+     }
+    },
+    "legL.ne.straight": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.ne.straight.png",
+      "origin": [
+       23,
+       86
+      ],
+      "size": [
+       9,
+       11
+      ],
+      "pivot": [
+       5,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.ne.straight.png",
+      "origin": [
+       374,
+       1376
+      ],
+      "size": [
+       138,
+       173
+      ],
+      "pivot": [
+       79,
+       0
+      ]
+     }
+    },
+    "legR.ne.straight": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.ne.straight.png",
       "origin": [
        32,
        86
       ],
       "size": [
-       12,
-       12
+       10,
+       11
       ],
       "pivot": [
        4,
@@ -586,17 +3192,380 @@
       ]
      },
      "master": {
-      "file": "clothing/parts/cargo_black/master/legL.s.straight.png",
+      "file": "clothing/parts/cargo_black/master/legR.ne.straight.png",
       "origin": [
        512,
-       1367
+       1376
       ],
       "size": [
-       172,
-       208
+       154,
+       173
       ],
       "pivot": [
-       61,
+       59,
+       0
+      ]
+     }
+    },
+    "pelvis.n.stand": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.n.stand.png",
+      "origin": [
+       21,
+       73
+      ],
+      "size": [
+       23,
+       12
+      ],
+      "pivot": [
+       11,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.n.stand.png",
+      "origin": [
+       344,
+       1198
+      ],
+      "size": [
+       336,
+       160
+      ],
+      "pivot": [
+       168,
+       -4
+      ]
+     }
+    },
+    "legL.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.n.straight.png",
+      "origin": [
+       21,
+       85
+      ],
+      "size": [
+       12,
+       13
+      ],
+      "pivot": [
+       6,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.n.straight.png",
+      "origin": [
+       344,
+       1358
+      ],
+      "size": [
+       183,
+       209
+      ],
+      "pivot": [
+       94,
+       0
+      ]
+     }
+    },
+    "legR.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.n.straight.png",
+      "origin": [
+       33,
+       85
+      ],
+      "size": [
+       11,
+       13
+      ],
+      "pivot": [
+       3,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legR.n.straight.png",
+      "origin": [
+       527,
+       1358
+      ],
+      "size": [
+       150,
+       209
+      ],
+      "pivot": [
+       44,
+       0
+      ]
+     }
+    },
+    "pelvis.nw.stand": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.nw.stand.png",
+      "origin": [
+       21,
+       73
+      ],
+      "size": [
+       20,
+       13
+      ],
+      "pivot": [
+       13,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.nw.stand.png",
+      "origin": [
+       354,
+       1187
+      ],
+      "size": [
+       295,
+       186
+      ],
+      "pivot": [
+       188,
+       8
+      ]
+     }
+    },
+    "legL.nw.straight": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.nw.straight.png",
+      "origin": [
+       21,
+       86
+      ],
+      "size": [
+       12,
+       12
+      ],
+      "pivot": [
+       7,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.nw.straight.png",
+      "origin": [
+       360,
+       1373
+      ],
+      "size": [
+       167,
+       186
+      ],
+      "pivot": [
+       93,
+       0
+      ]
+     }
+    },
+    "legR.nw.straight": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.nw.straight.png",
+      "origin": [
+       33,
+       86
+      ],
+      "size": [
+       8,
+       12
+      ],
+      "pivot": [
+       3,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legR.nw.straight.png",
+      "origin": [
+       527,
+       1373
+      ],
+      "size": [
+       122,
+       186
+      ],
+      "pivot": [
+       44,
+       0
+      ]
+     }
+    },
+    "pelvis.w.stand": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.w.stand.png",
+      "origin": [
+       23,
+       72
+      ],
+      "size": [
+       19,
+       14
+      ],
+      "pivot": [
+       9,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.w.stand.png",
+      "origin": [
+       384,
+       1182
+      ],
+      "size": [
+       284,
+       195
+      ],
+      "pivot": [
+       128,
+       19
+      ]
+     }
+    },
+    "legL.w.straight": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.w.straight.png",
+      "origin": [
+       24,
+       86
+      ],
+      "size": [
+       18,
+       11
+      ],
+      "pivot": [
+       8,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.w.straight.png",
+      "origin": [
+       392,
+       1377
+      ],
+      "size": [
+       276,
+       177
+      ],
+      "pivot": [
+       120,
+       0
+      ]
+     }
+    },
+    "pelvis.sw.stand": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/pelvis.sw.stand.png",
+      "origin": [
+       22,
+       73
+      ],
+      "size": [
+       21,
+       13
+      ],
+      "pivot": [
+       8,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/pelvis.sw.stand.png",
+      "origin": [
+       366,
+       1194
+      ],
+      "size": [
+       319,
+       176
+      ],
+      "pivot": [
+       116,
+       10
+      ]
+     }
+    },
+    "legL.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.sw.straight.png",
+      "origin": [
+       31,
+       86
+      ],
+      "size": [
+       12,
+       12
+      ],
+      "pivot": [
+       5,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.sw.straight.png",
+      "origin": [
+       497,
+       1370
+      ],
+      "size": [
+       188,
+       193
+      ],
+      "pivot": [
+       75,
+       0
+      ]
+     }
+    },
+    "legR.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.sw.straight.png",
+      "origin": [
+       22,
+       86
+      ],
+      "size": [
+       10,
+       11
+      ],
+      "pivot": [
+       6,
+       0
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legR.sw.straight.png",
+      "origin": [
+       366,
+       1370
+      ],
+      "size": [
+       146,
+       171
+      ],
+      "pivot": [
+       86,
        0
       ]
      }
@@ -608,173 +3577,12 @@
      "game": {
       "file": "clothing/parts/cargo_black/game/torso.s.upright_hide.png",
       "origin": [
-       22,
-       74
-      ],
-      "size": [
-       20,
-       2
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/torso.s.upright_hide.png",
-      "origin": [
-       361,
-       1206
-      ],
-      "size": [
-       302,
-       10
-      ]
-     }
-    },
-    "handR.s.relaxed": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/handR.s.relaxed_hide.png",
-      "origin": [
-       20,
-       76
-      ],
-      "size": [
-       2,
-       7
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/handR.s.relaxed_hide.png",
-      "origin": [
-       337,
-       1216
-      ],
-      "size": [
-       39,
-       128
-      ]
-     }
-    },
-    "handL.s.relaxed": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/handL.s.relaxed_hide.png",
-      "origin": [
-       41,
-       76
-      ],
-      "size": [
-       2,
-       7
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/handL.s.relaxed_hide.png",
-      "origin": [
-       648,
-       1216
-      ],
-      "size": [
-       38,
-       128
-      ]
-     }
-    },
-    "armR.s.hang": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/armR.s.hang_hide.png",
-      "origin": [
-       20,
+       40,
        74
       ],
       "size": [
        2,
        2
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/armR.s.hang_hide.png",
-      "origin": [
-       337,
-       1206
-      ],
-      "size": [
-       24,
-       10
-      ]
-     }
-    },
-    "armL.s.hang": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/armL.s.hang_hide.png",
-      "origin": [
-       42,
-       74
-      ],
-      "size": [
-       1,
-       2
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/armL.s.hang_hide.png",
-      "origin": [
-       663,
-       1206
-      ],
-      "size": [
-       23,
-       10
-      ]
-     }
-    },
-    "footR.s.flat": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/footR.s.flat_hide.png",
-      "origin": [
-       20,
-       96
-      ],
-      "size": [
-       12,
-       2
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/footR.s.flat_hide.png",
-      "origin": [
-       337,
-       1519
-      ],
-      "size": [
-       175,
-       56
-      ]
-     }
-    },
-    "footL.s.flat": {
-     "cut": "idle_s_00",
-     "game": {
-      "file": "clothing/parts/cargo_black/game/footL.s.flat_hide.png",
-      "origin": [
-       32,
-       96
-      ],
-      "size": [
-       11,
-       2
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/cargo_black/master/footL.s.flat_hide.png",
-      "origin": [
-       512,
-       1519
-      ],
-      "size": [
-       174,
-       56
       ]
      }
     },
@@ -787,7 +3595,7 @@
        93
       ],
       "size": [
-       2,
+       1,
        3
       ]
      },
@@ -828,17 +3636,193 @@
       ]
      }
     },
-    "pelvis.s.stand": {
-     "cut": "idle_s_00",
-     "master": {
-      "file": "clothing/parts/cargo_black/master/pelvis.s.stand_hide.png",
+    "torso.se.upright": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/torso.se.upright_hide.png",
       "origin": [
-       376,
-       1216
+       25,
+       72
       ],
       "size": [
-       272,
+       1,
        1
+      ]
+     }
+    },
+    "legR.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.se.straight_hide.png",
+      "origin": [
+       22,
+       93
+      ],
+      "size": [
+       9,
+       3
+      ]
+     }
+    },
+    "legL.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.se.straight_hide.png",
+      "origin": [
+       31,
+       93
+      ],
+      "size": [
+       9,
+       3
+      ]
+     }
+    },
+    "torso.e.upright": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/torso.e.upright_hide.png",
+      "origin": [
+       38,
+       73
+      ],
+      "size": [
+       2,
+       1
+      ]
+     }
+    },
+    "legR.e.straight": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.e.straight_hide.png",
+      "origin": [
+       38,
+       95
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legL.ne.straight": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.ne.straight_hide.png",
+      "origin": [
+       26,
+       95
+      ],
+      "size": [
+       4,
+       1
+      ]
+     }
+    },
+    "legR.ne.straight": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.ne.straight_hide.png",
+      "origin": [
+       40,
+       94
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legL.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.n.straight_hide.png",
+      "origin": [
+       21,
+       95
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legR.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.n.straight_hide.png",
+      "origin": [
+       41,
+       95
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legL.nw.straight": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.nw.straight_hide.png",
+      "origin": [
+       22,
+       95
+      ],
+      "size": [
+       1,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.nw.straight_hide.png",
+      "origin": [
+       360,
+       1512
+      ],
+      "size": [
+       13,
+       9
+      ]
+     }
+    },
+    "legL.w.straight": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legL.w.straight_hide.png",
+      "origin": [
+       24,
+       94
+      ],
+      "size": [
+       15,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/cargo_black/master/legL.w.straight_hide.png",
+      "origin": [
+       407,
+       1515
+      ],
+      "size": [
+       10,
+       8
+      ]
+     }
+    },
+    "legR.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/cargo_black/game/legR.sw.straight_hide.png",
+      "origin": [
+       24,
+       94
+      ],
+      "size": [
+       1,
+       2
       ]
      }
     }
@@ -847,6 +3831,39 @@
   "sneakers_white": {
    "slot": "shoes",
    "pieces": {
+    "footL.s.flat": {
+     "cut": "idle_s_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.s.flat.png",
+      "origin": [
+       32,
+       88
+      ],
+      "size": [
+       12,
+       15
+      ],
+      "pivot": [
+       5,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.s.flat.png",
+      "origin": [
+       512,
+       1421
+      ],
+      "size": [
+       185,
+       225
+      ],
+      "pivot": [
+       76,
+       98
+      ]
+     }
+    },
     "footR.s.flat": {
      "cut": "idle_s_00",
      "game": {
@@ -880,36 +3897,399 @@
       ]
      }
     },
-    "footL.s.flat": {
-     "cut": "idle_s_00",
+    "footL.se.flat": {
+     "cut": "idle_se_00",
      "game": {
-      "file": "clothing/parts/sneakers_white/game/footL.s.flat.png",
+      "file": "clothing/parts/sneakers_white/game/footL.se.flat.png",
       "origin": [
-       32,
+       31,
        88
       ],
       "size": [
-       12,
-       15
+       10,
+       14
       ],
       "pivot": [
-       5,
+       6,
        8
       ]
      },
      "master": {
-      "file": "clothing/parts/sneakers_white/master/footL.s.flat.png",
+      "file": "clothing/parts/sneakers_white/master/footL.se.flat.png",
+      "origin": [
+       496,
+       1407
+      ],
+      "size": [
+       170,
+       234
+      ],
+      "pivot": [
+       94,
+       108
+      ]
+     }
+    },
+    "footR.se.flat": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.se.flat.png",
+      "origin": [
+       19,
+       88
+      ],
+      "size": [
+       14,
+       15
+      ],
+      "pivot": [
+       7,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.se.flat.png",
+      "origin": [
+       315,
+       1407
+      ],
+      "size": [
+       213,
+       240
+      ],
+      "pivot": [
+       103,
+       108
+      ]
+     }
+    },
+    "footR.e.flat": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.e.flat.png",
+      "origin": [
+       21,
+       88
+      ],
+      "size": [
+       23,
+       15
+      ],
+      "pivot": [
+       10,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.e.flat.png",
+      "origin": [
+       346,
+       1418
+      ],
+      "size": [
+       336,
+       228
+      ],
+      "pivot": [
+       151,
+       104
+      ]
+     }
+    },
+    "footL.ne.flat": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.ne.flat.png",
+      "origin": [
+       24,
+       89
+      ],
+      "size": [
+       8,
+       14
+      ],
+      "pivot": [
+       4,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.ne.flat.png",
+      "origin": [
+       397,
+       1430
+      ],
+      "size": [
+       115,
+       210
+      ],
+      "pivot": [
+       56,
+       93
+      ]
+     }
+    },
+    "footR.ne.flat": {
+     "cut": "idle_ne_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.ne.flat.png",
+      "origin": [
+       32,
+       89
+      ],
+      "size": [
+       14,
+       15
+      ],
+      "pivot": [
+       5,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.ne.flat.png",
       "origin": [
        512,
-       1421
+       1430
+      ],
+      "size": [
+       209,
+       216
+      ],
+      "pivot": [
+       73,
+       93
+      ]
+     }
+    },
+    "footL.n.flat": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.n.flat.png",
+      "origin": [
+       19,
+       89
+      ],
+      "size": [
+       14,
+       14
+      ],
+      "pivot": [
+       8,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.n.flat.png",
+      "origin": [
+       316,
+       1433
+      ],
+      "size": [
+       211,
+       213
+      ],
+      "pivot": [
+       122,
+       88
+      ]
+     }
+    },
+    "footR.n.flat": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.n.flat.png",
+      "origin": [
+       33,
+       89
+      ],
+      "size": [
+       13,
+       14
+      ],
+      "pivot": [
+       5,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.n.flat.png",
+      "origin": [
+       527,
+       1433
       ],
       "size": [
        185,
-       225
+       213
       ],
       "pivot": [
-       76,
-       98
+       74,
+       88
+      ]
+     }
+    },
+    "footL.nw.flat": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.nw.flat.png",
+      "origin": [
+       18,
+       89
+      ],
+      "size": [
+       15,
+       15
+      ],
+      "pivot": [
+       9,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.nw.flat.png",
+      "origin": [
+       308,
+       1430
+      ],
+      "size": [
+       219,
+       216
+      ],
+      "pivot": [
+       130,
+       91
+      ]
+     }
+    },
+    "footR.nw.flat": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.nw.flat.png",
+      "origin": [
+       33,
+       89
+      ],
+      "size": [
+       8,
+       15
+      ],
+      "pivot": [
+       3,
+       7
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.nw.flat.png",
+      "origin": [
+       527,
+       1430
+      ],
+      "size": [
+       120,
+       216
+      ],
+      "pivot": [
+       44,
+       91
+      ]
+     }
+    },
+    "footL.w.flat": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.w.flat.png",
+      "origin": [
+       20,
+       88
+      ],
+      "size": [
+       23,
+       16
+      ],
+      "pivot": [
+       11,
+       8
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.w.flat.png",
+      "origin": [
+       332,
+       1418
+      ],
+      "size": [
+       339,
+       228
+      ],
+      "pivot": [
+       165,
+       105
+      ]
+     }
+    },
+    "footL.sw.flat": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.sw.flat.png",
+      "origin": [
+       31,
+       87
+      ],
+      "size": [
+       13,
+       16
+      ],
+      "pivot": [
+       5,
+       9
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.sw.flat.png",
+      "origin": [
+       497,
+       1406
+      ],
+      "size": [
+       204,
+       240
+      ],
+      "pivot": [
+       75,
+       114
+      ]
+     }
+    },
+    "footR.sw.flat": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.sw.flat.png",
+      "origin": [
+       20,
+       87
+      ],
+      "size": [
+       12,
+       16
+      ],
+      "pivot": [
+       6,
+       9
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.sw.flat.png",
+      "origin": [
+       338,
+       1406
+      ],
+      "size": [
+       174,
+       240
+      ],
+      "pivot": [
+       84,
+       114
       ]
      }
     }
@@ -924,7 +4304,7 @@
        96
       ],
       "size": [
-       2,
+       1,
        6
       ]
      },
@@ -950,7 +4330,7 @@
       ],
       "size": [
        1,
-       6
+       5
       ]
      },
      "master": {
@@ -970,23 +4350,12 @@
      "game": {
       "file": "clothing/parts/sneakers_white/game/legR.s.straight_hide.png",
       "origin": [
-       21,
+       29,
        88
       ],
       "size": [
-       11,
+       3,
        5
-      ]
-     },
-     "master": {
-      "file": "clothing/parts/sneakers_white/master/legR.s.straight_hide.png",
-      "origin": [
-       354,
-       1418
-      ],
-      "size": [
-       155,
-       75
       ]
      }
     },
@@ -995,23 +4364,266 @@
      "game": {
       "file": "clothing/parts/sneakers_white/game/legL.s.straight_hide.png",
       "origin": [
+       34,
+       88
+      ],
+      "size": [
+       8,
+       3
+      ]
+     }
+    },
+    "footL.se.flat": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.se.flat_hide.png",
+      "origin": [
+       41,
+       97
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.se.flat_hide.png",
+      "origin": [
+       567,
+       1515
+      ],
+      "size": [
+       101,
+       89
+      ]
+     }
+    },
+    "legR.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legR.se.straight_hide.png",
+      "origin": [
+       21,
+       88
+      ],
+      "size": [
+       9,
+       3
+      ]
+     }
+    },
+    "legL.se.straight": {
+     "cut": "idle_se_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legL.se.straight_hide.png",
+      "origin": [
+       38,
+       88
+      ],
+      "size": [
+       1,
+       2
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/legL.se.straight_hide.png",
+      "origin": [
+       666,
+       1505
+      ],
+      "size": [
+       2,
+       10
+      ]
+     }
+    },
+    "footR.se.flat": {
+     "cut": "idle_se_00",
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.se.flat_hide.png",
+      "origin": [
+       371,
+       1620
+      ],
+      "size": [
+       46,
+       20
+      ]
+     }
+    },
+    "legR.e.straight": {
+     "cut": "idle_e_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legR.e.straight_hide.png",
+      "origin": [
+       27,
+       88
+      ],
+      "size": [
+       8,
+       3
+      ]
+     }
+    },
+    "footR.e.flat": {
+     "cut": "idle_e_00",
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footR.e.flat_hide.png",
+      "origin": [
+       565,
+       1634
+      ],
+      "size": [
+       22,
+       6
+      ]
+     }
+    },
+    "legL.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legL.n.straight_hide.png",
+      "origin": [
+       23,
+       89
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legR.n.straight": {
+     "cut": "idle_n_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legR.n.straight_hide.png",
+      "origin": [
+       41,
+       89
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "footL.nw.flat": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footL.nw.flat_hide.png",
+      "origin": [
+       25,
+       102
+      ],
+      "size": [
+       1,
+       1
+      ]
+     },
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.nw.flat_hide.png",
+      "origin": [
+       364,
+       1622
+      ],
+      "size": [
+       55,
+       18
+      ]
+     }
+    },
+    "legL.nw.straight": {
+     "cut": "idle_nw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legL.nw.straight_hide.png",
+      "origin": [
+       29,
+       89
+      ],
+      "size": [
+       1,
+       1
+      ]
+     }
+    },
+    "legL.w.straight": {
+     "cut": "idle_w_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legL.w.straight_hide.png",
+      "origin": [
        32,
        88
       ],
       "size": [
-       10,
-       4
+       1,
+       1
+      ]
+     }
+    },
+    "footR.sw.flat": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/footR.sw.flat_hide.png",
+      "origin": [
+       27,
+       100
+      ],
+      "size": [
+       1,
+       1
       ]
      },
      "master": {
-      "file": "clothing/parts/sneakers_white/master/legL.s.straight_hide.png",
+      "file": "clothing/parts/sneakers_white/master/footR.sw.flat_hide.png",
       "origin": [
-       516,
-       1418
+       370,
+       1589
       ],
       "size": [
-       154,
-       75
+       112,
+       51
+      ]
+     }
+    },
+    "legR.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legR.sw.straight_hide.png",
+      "origin": [
+       25,
+       87
+      ],
+      "size": [
+       3,
+       2
+      ]
+     }
+    },
+    "legL.sw.straight": {
+     "cut": "idle_sw_00",
+     "game": {
+      "file": "clothing/parts/sneakers_white/game/legL.sw.straight_hide.png",
+      "origin": [
+       35,
+       87
+      ],
+      "size": [
+       7,
+       3
+      ]
+     }
+    },
+    "footL.sw.flat": {
+     "cut": "idle_sw_00",
+     "master": {
+      "file": "clothing/parts/sneakers_white/master/footL.sw.flat_hide.png",
+      "origin": [
+       590,
+       1637
+      ],
+      "size": [
+       5,
+       3
       ]
      }
     }

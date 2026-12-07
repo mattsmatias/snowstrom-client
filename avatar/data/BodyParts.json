@@ -12,6 +12,7 @@
   "root": null,
   "hip": "root",
   "neck": "hip",
+  "head": "neck",
   "shoulderL": "neck",
   "shoulderR": "neck",
   "wristL": "shoulderL",
@@ -20,13 +21,13 @@
   "hipR": "hip",
   "ankleL": "hipL",
   "ankleR": "hipR",
-  "eyes": "neck",
-  "brows": "neck",
-  "mouth": "neck"
+  "eyes": "head",
+  "brows": "head",
+  "mouth": "head"
  },
  "parts": {
   "head": {
-   "pivot": "neck",
+   "pivot": "head",
    "group": "head",
    "anchors": [
     "head",
@@ -292,9 +293,9 @@
    "fold": {
     "legL": "footL",
     "legR": "footR",
-    "pelvis": "@side",
-    "torso": "@side",
-    "head": "@side",
+    "pelvis": "@near",
+    "torso": "@near",
+    "head": "@near",
     "armL": "footL",
     "armR": "footR",
     "handL": "footL",
@@ -309,9 +310,9 @@
    "fold": {
     "armL": "handL",
     "armR": "handR",
-    "torso": "@side",
-    "pelvis": "@side",
-    "head": "@side",
+    "torso": "@near",
+    "pelvis": "@near",
+    "head": "@near",
     "legL": "handL",
     "legR": "handR",
     "footL": "handL",
@@ -343,11 +344,44 @@
    "fold": "*:head"
   }
  },
- "garmentNote": "A garment piece belongs to a BODY-PART VARIANT, not to a frame: 'parka_white' has one piece for torso.s.upright, one for armR.s.hang … Any pose that uses those variants gets the parka without new drawings. 'fold' says where pixels outside the covered parts go when an existing whole layer is cut (the collar above the neck line stays with the torso, cuffs past the wrist stay with the sleeve). '@side' = the left or right part by screen side.",
+ "garmentNote": "A garment piece belongs to a BODY-PART VARIANT, not to a frame: 'parka_white' has one piece for torso.s.upright, one for armR.s.hang … Any pose that uses those variants gets the parka without new drawings. 'fold' says where pixels outside the covered parts go when an existing whole layer is cut (the collar above the neck line stays with the torso, cuffs past the wrist stay with the sleeve). '@near' = the nearest covered part under the garment (works in side views where left and right overlap).",
  "rulesFi": {
   "noScaling": "Osat sijoitetaan vain kokonaisiin pikseleihin. Ei skaalausta, ei vapaata pyöritystä, ei pehmennystä. Eri koko tai kulma on eri piirretty variantti.",
   "mirror": "Variantti voi olla toisen vaakapeilaus (häviötön) vain siellä, missä grafiikka sen sallii: koko hahmo W←E, SW←SE, NW←NE (valo tulee edestä, joten koko näkymän peilaus pitää varjostuksen johdonmukaisena). Yksittäinen osa peilataan toiselle puolelle vain, jos sen variantissa on mirrorOk (symmetrinen varjostus).",
   "reuse": "Yhtä varianttia voi käyttää kuinka monessa asennossa ja animaatiossa tahansa, jos kuvakulma, anatomia (esim. 'kyynärpää 90°, kyynärvarsi eteen') ja nivelpisteet täsmäävät. Pose Editor näyttää, missä kukin variantti on käytössä.",
   "occlusion": "Kokonaisesta spritestä leikatulta osalta puuttuvat pikselit, jotka toinen osa peitti. Uudet osat kannattaa piirtää kokonaisina ja 2–3 pelipikseliä nivelen yli, jotta niitä voi käyttää asennoissa, joissa peittävä osa liikkuu."
+ },
+ "jointNote": "'head' is where the head sits on the neck. In the idle poses it is the neck point itself; a head turned to another view may sit 1–2 px lower or higher so the neck closes (found by tools/part_split.py, never scaled). Face parts hang on the head joint.",
+ "depthRules": [
+  {
+   "part": "armL",
+   "above": "legs"
+  },
+  {
+   "part": "armR",
+   "above": "legs"
+  },
+  {
+   "part": "handL",
+   "above": "legs"
+  },
+  {
+   "part": "handR",
+   "above": "legs"
+  }
+ ],
+ "depthRulesNote": "A base part listed here is drawn again right after the garment slot named in 'above' (with the other garments' body masks), so arms and hands hang in FRONT of the trousers instead of being cut by the trousers' mask. Garments drawn later (jacket, gloves) still go over them.",
+ "maskRules": {
+  "noHide": {
+   "legs": [
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+   ]
+  },
+  "note": "Body masks cut from the whole layers are cleaned when split (tools/part_split.py): (1) a hidden body pixel that no garment pixel covers is given back when, in the finished picture, it sits between two visible pixels (a hole under a hem or above a shoe); pixels beside a sleeve stay hidden, otherwise a bare arm pokes out. (2) Tiny pieces of the body (< 6 game px, not hands or feet) left visible and cut off by the garment are hidden (outline crumbs). 'noHide': the trousers never hide the arms, hands or feet – those hang in front of / stick out of the trousers (see depthRules)."
  }
 }

@@ -130,3 +130,20 @@ Whole sprites keep working unchanged. On top of them the figure can be built fro
 
 Test pose `idle_s_look_se`: body S + head SE (head turn, as in Habbo), made of existing drawings only. Self-test:
 idle S from parts = whole sprite with 0 different pixels (bare and dressed, game and original size).
+
+### Finishing round (all 8 idle views, garments, Part Library, templates, QA)
+- `tools/part_cuts.json` v2 – cut regions for all 8 idle views (filters `notshorts`, `interior`, `gameOnly`); joints measured
+  from the cut parts (neck = spine on the shoulder line, `head` = where the head sits). Face parts (eyes, brows, mouth) are
+  separate in S, SE, SW; eyes + brows in E, W (the closed mouth is the profile line); N/NE/NW have none. Hidden parts in side
+  views (far leg / foot / hand) are `empty` variants. Bare split: 0 different pixels in every view, game and original size.
+- Garments: all 6 test pieces split in all 8 views (`@near` fold). Body masks cleaned when split: holes under hems / above
+  shoes given back, outline crumbs hidden, trousers never hide arms/hands/feet; `BodyParts.depthRules` draw arms and hands in
+  front of the trousers. The whole-sprite masks are unchanged.
+- Head turns: `idle_<v>_look_<v±1>` (16), seated by `seat_head`; 2 flagged for review (E+NE, W+SW: front of the neck missing).
+- Mirror rule: `mirror_<sw|w|nw>_from_<se|e|ne>` poses; renderer mirrors variants, garment pieces and masks losslessly.
+- `tools/part_plan.py` → `data/PartPlan.json` (748 variants: view, pose, joint, frame, pivot, used by, reference, status) and
+  `metadata/parts_needed.csv` (the delivery list). `tools/reuse_report.py` → `metadata/reuse_report.json`.
+- Avatar Studio → Body Part / Pose → **Part Library** (filters by view, group, status, priority; template export; import by
+  template – the joint comes from the template size). Templates: `template_<id>.png` (×8 sheet) + `guide_<id>.png` (1:1).
+- `SAVPARTS.qa()` – the quality matrix (bare, dressed, garments alone, skin, hair/hat, seams, head turns, mirror, depth),
+  summarised in the studio self-test.

@@ -1,7 +1,7 @@
 {
  "format": "snowstorm-poses",
- "version": 1,
- "note": "A pose = one view + a variant for every part + joint positions (canvas px, whole pixels). Animations can point a frame at a pose (frameMap); frames without one use the whole sprite as before. Edited in Avatar Studio → Pose Editor (draft in this browser, export Poses.json).",
+ "version": 2,
+ "note": "A pose = one view + a variant for every part + joint positions (canvas px, whole pixels). Animations can point a frame at a pose (frameMap); frames without one use the whole sprite as before. Edited in Avatar Studio → Pose Editor.",
  "poses": {
   "idle_s": {
    "view": "s",
@@ -18,41 +18,45 @@
      32,
      54
     ],
-    "shoulderR": [
-     21,
-     59
+    "head": [
+     32,
+     54
     ],
     "shoulderL": [
      42,
+     59
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "shoulderR": [
+     21,
      59
     ],
     "wristR": [
      17,
      76
     ],
-    "wristL": [
-     46,
-     76
-    ],
-    "hip": [
-     32,
-     76
-    ],
     "hipR": [
      28,
-     86
-    ],
-    "hipL": [
-     36,
      86
     ],
     "ankleR": [
      26,
      96
     ],
-    "ankleL": [
-     37,
-     96
+    "hip": [
+     32,
+     76
     ],
     "eyes": [
      32,
@@ -73,26 +77,595 @@
     "brows": "brows.s.neutral",
     "mouth": "mouth.s.closed",
     "torso": "torso.s.upright",
-    "armR": "armR.s.hang",
     "armL": "armL.s.hang",
-    "handR": "handR.s.relaxed",
+    "armR": "armR.s.hang",
     "handL": "handL.s.relaxed",
+    "handR": "handR.s.relaxed",
     "pelvis": "pelvis.s.stand",
-    "legR": "legR.s.straight",
     "legL": "legL.s.straight",
-    "footR": "footR.s.flat",
-    "footL": "footL.s.flat"
+    "legR": "legR.s.straight",
+    "footL": "footL.s.flat",
+    "footR": "footR.s.flat"
    },
    "compare": {
     "anim": "idle",
     "dir": 4,
     "frame": 0
    },
-   "note": "The S idle frame rebuilt from 14 parts. Must match the whole sprite pixel for pixel (bare and dressed).",
-   "noteFi": "S-suunnan seisoma-asento koottuna 14 osasta. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+   "note": "Idle S rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle S koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
   },
-  "idle_s_look_se": {
+  "idle_se": {
+   "view": "se",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     30,
+     53
+    ],
+    "head": [
+     30,
+     53
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     72
+    ],
+    "hipL": [
+     34,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "shoulderR": [
+     21,
+     57
+    ],
+    "wristR": [
+     21,
+     74
+    ],
+    "hipR": [
+     26,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     35,
+     41
+    ],
+    "brows": [
+     35,
+     37
+    ],
+    "mouth": [
+     36,
+     50
+    ]
+   },
+   "parts": {
+    "head": "head.se.front",
+    "eyes": "eyes.se.open",
+    "brows": "brows.se.neutral",
+    "mouth": "mouth.se.closed",
+    "torso": "torso.se.upright",
+    "armL": "armL.se.hang",
+    "armR": "armR.se.hang",
+    "handL": "handL.se.relaxed",
+    "handR": "handR.se.relaxed",
+    "pelvis": "pelvis.se.stand",
+    "legL": "legL.se.straight",
+    "legR": "legR.se.straight",
+    "footL": "footL.se.flat",
+    "footR": "footR.se.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 3,
+    "frame": 0
+   },
+   "note": "Idle SE rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle SE koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_e": {
+   "view": "e",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     56
+    ],
+    "head": [
+     31,
+     56
+    ],
+    "shoulderL": [
+     24,
+     63
+    ],
+    "shoulderR": [
+     29,
+     58
+    ],
+    "wristR": [
+     30,
+     75
+    ],
+    "hipR": [
+     30,
+     86
+    ],
+    "ankleR": [
+     31,
+     96
+    ],
+    "hip": [
+     31,
+     75
+    ],
+    "eyes": [
+     41,
+     42
+    ],
+    "brows": [
+     39,
+     36
+    ]
+   },
+   "parts": {
+    "head": "head.e.front",
+    "eyes": "eyes.e.open",
+    "brows": "brows.e.neutral",
+    "torso": "torso.e.upright",
+    "pelvis": "pelvis.e.stand",
+    "armL": "armL.e.hang",
+    "armR": "armR.e.hang",
+    "handL": "handL.e.relaxed",
+    "handR": "handR.e.relaxed",
+    "legL": "legL.e.straight",
+    "legR": "legR.e.straight",
+    "footL": "footL.e.flat",
+    "footR": "footR.e.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 2,
+    "frame": 0
+   },
+   "note": "Idle E rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle E koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_ne": {
+   "view": "ne",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     33,
+     52
+    ],
+    "head": [
+     33,
+     52
+    ],
+    "shoulderL": [
+     25,
+     57
+    ],
+    "wristL": [
+     24,
+     72
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     28,
+     96
+    ],
+    "shoulderR": [
+     40,
+     59
+    ],
+    "wristR": [
+     41,
+     74
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     37,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.ne.front",
+    "torso": "torso.ne.upright",
+    "pelvis": "pelvis.ne.stand",
+    "armL": "armL.ne.hang",
+    "armR": "armR.ne.hang",
+    "handL": "handL.ne.relaxed",
+    "handR": "handR.ne.relaxed",
+    "legL": "legL.ne.straight",
+    "legR": "legR.ne.straight",
+    "footL": "footL.ne.flat",
+    "footR": "footR.ne.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 1,
+    "frame": 0
+   },
+   "note": "Idle NE rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle NE koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_n": {
+   "view": "n",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     22,
+     57
+    ],
+    "wristL": [
+     20,
+     72
+    ],
+    "hipL": [
+     27,
+     85
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     57
+    ],
+    "wristR": [
+     43,
+     72
+    ],
+    "hipR": [
+     36,
+     85
+    ],
+    "ankleR": [
+     38,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.n.front",
+    "torso": "torso.n.upright",
+    "pelvis": "pelvis.n.stand",
+    "armL": "armL.n.hang",
+    "armR": "armR.n.hang",
+    "handL": "handL.n.relaxed",
+    "handR": "handR.n.relaxed",
+    "legL": "legL.n.straight",
+    "legR": "legR.n.straight",
+    "footL": "footL.n.flat",
+    "footR": "footR.n.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 0,
+    "frame": 0
+   },
+   "note": "Idle N rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle N koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_nw": {
+   "view": "nw",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     34,
+     52
+    ],
+    "head": [
+     34,
+     52
+    ],
+    "shoulderL": [
+     25,
+     56
+    ],
+    "wristL": [
+     24,
+     73
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     60
+    ],
+    "wristR": [
+     42,
+     71
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     36,
+     96
+    ],
+    "hip": [
+     34,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.nw.front",
+    "torso": "torso.nw.upright",
+    "pelvis": "pelvis.nw.stand",
+    "armL": "armL.nw.hang",
+    "armR": "armR.nw.hang",
+    "handL": "handL.nw.relaxed",
+    "handR": "handR.nw.relaxed",
+    "legL": "legL.nw.straight",
+    "legR": "legR.nw.straight",
+    "footL": "footL.nw.flat",
+    "footR": "footR.nw.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 7,
+    "frame": 0
+   },
+   "note": "Idle NW rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle NW koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_w": {
+   "view": "w",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     34,
+     57
+    ],
+    "wristL": [
+     33,
+     74
+    ],
+    "hipL": [
+     32,
+     86
+    ],
+    "ankleL": [
+     31,
+     96
+    ],
+    "shoulderR": [
+     38,
+     61
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     24,
+     41
+    ],
+    "brows": [
+     25,
+     36
+    ]
+   },
+   "parts": {
+    "head": "head.w.front",
+    "eyes": "eyes.w.open",
+    "brows": "brows.w.neutral",
+    "torso": "torso.w.upright",
+    "pelvis": "pelvis.w.stand",
+    "armL": "armL.w.hang",
+    "armR": "armR.w.hang",
+    "handL": "handL.w.relaxed",
+    "handR": "handR.w.relaxed",
+    "legL": "legL.w.straight",
+    "legR": "legR.w.straight",
+    "footL": "footL.w.flat",
+    "footR": "footR.w.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 6,
+    "frame": 0
+   },
+   "note": "Idle W rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle W koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_sw": {
+   "view": "sw",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     55
+    ],
+    "head": [
+     31,
+     55
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     75
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleL": [
+     36,
+     96
+    ],
+    "shoulderR": [
+     23,
+     59
+    ],
+    "wristR": [
+     22,
+     70
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     30,
+     75
+    ],
+    "eyes": [
+     26,
+     42
+    ],
+    "brows": [
+     27,
+     37
+    ],
+    "mouth": [
+     25,
+     50
+    ]
+   },
+   "parts": {
+    "head": "head.sw.front",
+    "eyes": "eyes.sw.open",
+    "brows": "brows.sw.neutral",
+    "mouth": "mouth.sw.closed",
+    "torso": "torso.sw.upright",
+    "armL": "armL.sw.hang",
+    "armR": "armR.sw.hang",
+    "handL": "handL.sw.relaxed",
+    "handR": "handR.sw.relaxed",
+    "pelvis": "pelvis.sw.stand",
+    "legL": "legL.sw.straight",
+    "legR": "legR.sw.straight",
+    "footL": "footL.sw.flat",
+    "footR": "footR.sw.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 5,
+    "frame": 0
+   },
+   "note": "Idle SW rebuilt from its parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "Idle SW koottuna osistaan. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_s_look_sw": {
    "view": "s",
+   "headView": "sw",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
    "canvas": [
     64,
     110
@@ -106,83 +679,1609 @@
      32,
      54
     ],
-    "shoulderR": [
-     21,
-     59
+    "head": [
+     32,
+     54
     ],
     "shoulderL": [
      42,
+     59
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "shoulderR": [
+     21,
      59
     ],
     "wristR": [
      17,
      76
     ],
-    "wristL": [
-     46,
-     76
-    ],
-    "hip": [
-     32,
-     76
-    ],
     "hipR": [
      28,
-     86
-    ],
-    "hipL": [
-     36,
      86
     ],
     "ankleR": [
      26,
      96
     ],
+    "hip": [
+     32,
+     76
+    ],
+    "eyes": [
+     27,
+     41
+    ],
+    "brows": [
+     28,
+     36
+    ],
+    "mouth": [
+     26,
+     49
+    ]
+   },
+   "parts": {
+    "head": "head.sw.front",
+    "eyes": "eyes.sw.open",
+    "brows": "brows.sw.neutral",
+    "mouth": "mouth.sw.closed",
+    "torso": "torso.s.upright",
+    "armL": "armL.s.hang",
+    "armR": "armR.s.hang",
+    "handL": "handL.s.relaxed",
+    "handR": "handR.s.relaxed",
+    "pelvis": "pelvis.s.stand",
+    "legL": "legL.s.straight",
+    "legR": "legR.s.straight",
+    "footL": "footL.s.flat",
+    "footR": "footR.s.flat"
+   },
+   "note": "Head turn: body S, head SW. No new drawing: the SW head (with its face, hair and hat pieces) on the S body.",
+   "noteFi": "Pään kääntö: vartalo S, pää SW. Ei uutta piirrosta: SW-pää (kasvot, hius- ja pipokappaleet) S-vartalolla."
+  },
+  "idle_s_look_se": {
+   "view": "s",
+   "headView": "se",
+   "seat": 2,
+   "seatNote": "head moved +2 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     54
+    ],
+    "head": [
+     32,
+     56
+    ],
+    "shoulderL": [
+     42,
+     59
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hipL": [
+     36,
+     86
+    ],
     "ankleL": [
      37,
      96
     ],
-    "eyes": [
+    "shoulderR": [
+     21,
+     59
+    ],
+    "wristR": [
+     17,
+     76
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
      32,
-     43
+     76
+    ],
+    "eyes": [
+     37,
+     44
     ],
     "brows": [
-     32,
-     38
+     37,
+     40
     ],
     "mouth": [
-     32,
-     51
+     38,
+     53
     ]
    },
    "parts": {
     "head": "head.se.front",
+    "eyes": "eyes.se.open",
+    "brows": "brows.se.neutral",
+    "mouth": "mouth.se.closed",
+    "torso": "torso.s.upright",
+    "armL": "armL.s.hang",
+    "armR": "armR.s.hang",
+    "handL": "handL.s.relaxed",
+    "handR": "handR.s.relaxed",
+    "pelvis": "pelvis.s.stand",
+    "legL": "legL.s.straight",
+    "legR": "legR.s.straight",
+    "footL": "footL.s.flat",
+    "footR": "footR.s.flat"
+   },
+   "note": "Head turn: body S, head SE. No new drawing: the SE head (with its face, hair and hat pieces) on the S body.",
+   "noteFi": "Pään kääntö: vartalo S, pää SE. Ei uutta piirrosta: SE-pää (kasvot, hius- ja pipokappaleet) S-vartalolla."
+  },
+  "idle_se_look_s": {
+   "view": "se",
+   "headView": "s",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     30,
+     53
+    ],
+    "head": [
+     30,
+     53
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     72
+    ],
+    "hipL": [
+     34,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "shoulderR": [
+     21,
+     57
+    ],
+    "wristR": [
+     21,
+     74
+    ],
+    "hipR": [
+     26,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     30,
+     42
+    ],
+    "brows": [
+     30,
+     37
+    ],
+    "mouth": [
+     30,
+     50
+    ]
+   },
+   "parts": {
+    "head": "head.s.front",
+    "eyes": "eyes.s.open",
+    "brows": "brows.s.neutral",
+    "mouth": "mouth.s.closed",
+    "torso": "torso.se.upright",
+    "armL": "armL.se.hang",
+    "armR": "armR.se.hang",
+    "handL": "handL.se.relaxed",
+    "handR": "handR.se.relaxed",
+    "pelvis": "pelvis.se.stand",
+    "legL": "legL.se.straight",
+    "legR": "legR.se.straight",
+    "footL": "footL.se.flat",
+    "footR": "footR.se.flat"
+   },
+   "note": "Head turn: body SE, head S. No new drawing: the S head (with its face, hair and hat pieces) on the SE body.",
+   "noteFi": "Pään kääntö: vartalo SE, pää S. Ei uutta piirrosta: S-pää (kasvot, hius- ja pipokappaleet) SE-vartalolla."
+  },
+  "idle_se_look_e": {
+   "view": "se",
+   "headView": "e",
+   "seat": 3,
+   "seatNote": "head moved +3 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     30,
+     53
+    ],
+    "head": [
+     30,
+     56
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     72
+    ],
+    "hipL": [
+     34,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "shoulderR": [
+     21,
+     57
+    ],
+    "wristR": [
+     21,
+     74
+    ],
+    "hipR": [
+     26,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     40,
+     42
+    ],
+    "brows": [
+     38,
+     36
+    ],
+    "mouth": [
+     36,
+     50
+    ]
+   },
+   "parts": {
+    "head": "head.e.front",
+    "eyes": "eyes.e.open",
+    "brows": "brows.e.neutral",
+    "mouth": null,
+    "torso": "torso.se.upright",
+    "armL": "armL.se.hang",
+    "armR": "armR.se.hang",
+    "handL": "handL.se.relaxed",
+    "handR": "handR.se.relaxed",
+    "pelvis": "pelvis.se.stand",
+    "legL": "legL.se.straight",
+    "legR": "legR.se.straight",
+    "footL": "footL.se.flat",
+    "footR": "footR.se.flat"
+   },
+   "note": "Head turn: body SE, head E. No new drawing: the E head (with its face, hair and hat pieces) on the SE body.",
+   "noteFi": "Pään kääntö: vartalo SE, pää E. Ei uutta piirrosta: E-pää (kasvot, hius- ja pipokappaleet) SE-vartalolla."
+  },
+  "idle_e_look_se": {
+   "view": "e",
+   "headView": "se",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     56
+    ],
+    "head": [
+     31,
+     56
+    ],
+    "shoulderL": [
+     24,
+     63
+    ],
+    "shoulderR": [
+     29,
+     58
+    ],
+    "wristR": [
+     30,
+     75
+    ],
+    "hipR": [
+     30,
+     86
+    ],
+    "ankleR": [
+     31,
+     96
+    ],
+    "hip": [
+     31,
+     75
+    ],
+    "eyes": [
+     36,
+     44
+    ],
+    "brows": [
+     36,
+     40
+    ],
+    "mouth": [
+     37,
+     53
+    ]
+   },
+   "parts": {
+    "head": "head.se.front",
+    "eyes": "eyes.se.open",
+    "brows": "brows.se.neutral",
+    "torso": "torso.e.upright",
+    "pelvis": "pelvis.e.stand",
+    "armL": "armL.e.hang",
+    "armR": "armR.e.hang",
+    "handL": "handL.e.relaxed",
+    "handR": "handR.e.relaxed",
+    "legL": "legL.e.straight",
+    "legR": "legR.e.straight",
+    "footL": "footL.e.flat",
+    "footR": "footR.e.flat",
+    "mouth": "mouth.se.closed"
+   },
+   "note": "Head turn: body E, head SE. No new drawing: the SE head (with its face, hair and hat pieces) on the E body.",
+   "noteFi": "Pään kääntö: vartalo E, pää SE. Ei uutta piirrosta: SE-pää (kasvot, hius- ja pipokappaleet) E-vartalolla."
+  },
+  "idle_e_look_ne": {
+   "view": "e",
+   "headView": "ne",
+   "seat": 0,
+   "seatNote": "REVIEW: a notch shows between the jaw and the chest (front of the neck missing in the E body) – needs a neck piece or a head drawn for it; hidden by a collar",
+   "status": "review",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     56
+    ],
+    "head": [
+     31,
+     56
+    ],
+    "shoulderL": [
+     24,
+     63
+    ],
+    "shoulderR": [
+     29,
+     58
+    ],
+    "wristR": [
+     30,
+     75
+    ],
+    "hipR": [
+     30,
+     86
+    ],
+    "ankleR": [
+     31,
+     96
+    ],
+    "hip": [
+     31,
+     75
+    ],
+    "eyes": [
+     41,
+     42
+    ],
+    "brows": [
+     39,
+     36
+    ]
+   },
+   "parts": {
+    "head": "head.ne.front",
     "eyes": null,
     "brows": null,
-    "mouth": null,
-    "torso": "torso.s.upright",
-    "armR": "armR.s.hang",
-    "armL": "armL.s.hang",
-    "handR": "handR.s.relaxed",
-    "handL": "handL.s.relaxed",
-    "pelvis": "pelvis.s.stand",
-    "legR": "legR.s.straight",
-    "legL": "legL.s.straight",
-    "footR": "footR.s.flat",
-    "footL": "footL.s.flat"
+    "torso": "torso.e.upright",
+    "pelvis": "pelvis.e.stand",
+    "armL": "armL.e.hang",
+    "armR": "armR.e.hang",
+    "handL": "handL.e.relaxed",
+    "handR": "handR.e.relaxed",
+    "legL": "legL.e.straight",
+    "legR": "legR.e.straight",
+    "footL": "footL.e.flat",
+    "footR": "footR.e.flat",
+    "mouth": null
    },
-   "headView": "se",
-   "note": "TEST POSE: body facing S, head turned to SE (looking at something to the right). No new drawing: the SE head variant + the hair and hat pieces made for it are reused on the S body; the parka, pants, shoes and mittens pieces are the S ones.",
-   "noteFi": "TESTIASENTO: vartalo kohti S, pää kääntyneenä SE (katsoo johonkin oikealle). Ei uutta piirrosta: SE-pään variantti ja sille tehdyt hius- ja pipokappaleet käytetään S-vartalon päällä; takin, housujen, kenkien ja hanskojen kappaleet ovat S-kappaleet. Niska-nivel (30,53) löydetty Pose Editorissa 1 px askelin."
+   "note": "Head turn: body E, head NE. No new drawing: the NE head (with its face, hair and hat pieces) on the E body.",
+   "noteFi": "Pään kääntö: vartalo E, pää NE. Ei uutta piirrosta: NE-pää (kasvot, hius- ja pipokappaleet) E-vartalolla."
+  },
+  "idle_ne_look_e": {
+   "view": "ne",
+   "headView": "e",
+   "seat": 3,
+   "seatNote": "head moved +3 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     33,
+     52
+    ],
+    "head": [
+     33,
+     55
+    ],
+    "shoulderL": [
+     25,
+     57
+    ],
+    "wristL": [
+     24,
+     72
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     28,
+     96
+    ],
+    "shoulderR": [
+     40,
+     59
+    ],
+    "wristR": [
+     41,
+     74
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     37,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     43,
+     41
+    ],
+    "brows": [
+     41,
+     35
+    ]
+   },
+   "parts": {
+    "head": "head.e.front",
+    "torso": "torso.ne.upright",
+    "pelvis": "pelvis.ne.stand",
+    "armL": "armL.ne.hang",
+    "armR": "armR.ne.hang",
+    "handL": "handL.ne.relaxed",
+    "handR": "handR.ne.relaxed",
+    "legL": "legL.ne.straight",
+    "legR": "legR.ne.straight",
+    "footL": "footL.ne.flat",
+    "footR": "footR.ne.flat",
+    "eyes": "eyes.e.open",
+    "brows": "brows.e.neutral",
+    "mouth": null
+   },
+   "note": "Head turn: body NE, head E. No new drawing: the E head (with its face, hair and hat pieces) on the NE body.",
+   "noteFi": "Pään kääntö: vartalo NE, pää E. Ei uutta piirrosta: E-pää (kasvot, hius- ja pipokappaleet) NE-vartalolla."
+  },
+  "idle_ne_look_n": {
+   "view": "ne",
+   "headView": "n",
+   "seat": 1,
+   "seatNote": "head moved +1 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     33,
+     52
+    ],
+    "head": [
+     33,
+     53
+    ],
+    "shoulderL": [
+     25,
+     57
+    ],
+    "wristL": [
+     24,
+     72
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     28,
+     96
+    ],
+    "shoulderR": [
+     40,
+     59
+    ],
+    "wristR": [
+     41,
+     74
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     37,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.n.front",
+    "torso": "torso.ne.upright",
+    "pelvis": "pelvis.ne.stand",
+    "armL": "armL.ne.hang",
+    "armR": "armR.ne.hang",
+    "handL": "handL.ne.relaxed",
+    "handR": "handR.ne.relaxed",
+    "legL": "legL.ne.straight",
+    "legR": "legR.ne.straight",
+    "footL": "footL.ne.flat",
+    "footR": "footR.ne.flat",
+    "eyes": null,
+    "brows": null,
+    "mouth": null
+   },
+   "note": "Head turn: body NE, head N. No new drawing: the N head (with its face, hair and hat pieces) on the NE body.",
+   "noteFi": "Pään kääntö: vartalo NE, pää N. Ei uutta piirrosta: N-pää (kasvot, hius- ja pipokappaleet) NE-vartalolla."
+  },
+  "idle_n_look_ne": {
+   "view": "n",
+   "headView": "ne",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     22,
+     57
+    ],
+    "wristL": [
+     20,
+     72
+    ],
+    "hipL": [
+     27,
+     85
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     57
+    ],
+    "wristR": [
+     43,
+     72
+    ],
+    "hipR": [
+     36,
+     85
+    ],
+    "ankleR": [
+     38,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.ne.front",
+    "torso": "torso.n.upright",
+    "pelvis": "pelvis.n.stand",
+    "armL": "armL.n.hang",
+    "armR": "armR.n.hang",
+    "handL": "handL.n.relaxed",
+    "handR": "handR.n.relaxed",
+    "legL": "legL.n.straight",
+    "legR": "legR.n.straight",
+    "footL": "footL.n.flat",
+    "footR": "footR.n.flat",
+    "eyes": null,
+    "brows": null,
+    "mouth": null
+   },
+   "note": "Head turn: body N, head NE. No new drawing: the NE head (with its face, hair and hat pieces) on the N body.",
+   "noteFi": "Pään kääntö: vartalo N, pää NE. Ei uutta piirrosta: NE-pää (kasvot, hius- ja pipokappaleet) N-vartalolla."
+  },
+  "idle_n_look_nw": {
+   "view": "n",
+   "headView": "nw",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     22,
+     57
+    ],
+    "wristL": [
+     20,
+     72
+    ],
+    "hipL": [
+     27,
+     85
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     57
+    ],
+    "wristR": [
+     43,
+     72
+    ],
+    "hipR": [
+     36,
+     85
+    ],
+    "ankleR": [
+     38,
+     96
+    ],
+    "hip": [
+     32,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.nw.front",
+    "torso": "torso.n.upright",
+    "pelvis": "pelvis.n.stand",
+    "armL": "armL.n.hang",
+    "armR": "armR.n.hang",
+    "handL": "handL.n.relaxed",
+    "handR": "handR.n.relaxed",
+    "legL": "legL.n.straight",
+    "legR": "legR.n.straight",
+    "footL": "footL.n.flat",
+    "footR": "footR.n.flat",
+    "eyes": null,
+    "brows": null,
+    "mouth": null
+   },
+   "note": "Head turn: body N, head NW. No new drawing: the NW head (with its face, hair and hat pieces) on the N body.",
+   "noteFi": "Pään kääntö: vartalo N, pää NW. Ei uutta piirrosta: NW-pää (kasvot, hius- ja pipokappaleet) N-vartalolla."
+  },
+  "idle_nw_look_n": {
+   "view": "nw",
+   "headView": "n",
+   "seat": 1,
+   "seatNote": "head moved +1 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     34,
+     52
+    ],
+    "head": [
+     34,
+     53
+    ],
+    "shoulderL": [
+     25,
+     56
+    ],
+    "wristL": [
+     24,
+     73
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     60
+    ],
+    "wristR": [
+     42,
+     71
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     36,
+     96
+    ],
+    "hip": [
+     34,
+     74
+    ]
+   },
+   "parts": {
+    "head": "head.n.front",
+    "torso": "torso.nw.upright",
+    "pelvis": "pelvis.nw.stand",
+    "armL": "armL.nw.hang",
+    "armR": "armR.nw.hang",
+    "handL": "handL.nw.relaxed",
+    "handR": "handR.nw.relaxed",
+    "legL": "legL.nw.straight",
+    "legR": "legR.nw.straight",
+    "footL": "footL.nw.flat",
+    "footR": "footR.nw.flat",
+    "eyes": null,
+    "brows": null,
+    "mouth": null
+   },
+   "note": "Head turn: body NW, head N. No new drawing: the N head (with its face, hair and hat pieces) on the NW body.",
+   "noteFi": "Pään kääntö: vartalo NW, pää N. Ei uutta piirrosta: N-pää (kasvot, hius- ja pipokappaleet) NW-vartalolla."
+  },
+  "idle_nw_look_w": {
+   "view": "nw",
+   "headView": "w",
+   "seat": 2,
+   "seatNote": "head moved +2 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     34,
+     52
+    ],
+    "head": [
+     34,
+     54
+    ],
+    "shoulderL": [
+     25,
+     56
+    ],
+    "wristL": [
+     24,
+     73
+    ],
+    "hipL": [
+     28,
+     86
+    ],
+    "ankleL": [
+     27,
+     96
+    ],
+    "shoulderR": [
+     41,
+     60
+    ],
+    "wristR": [
+     42,
+     71
+    ],
+    "hipR": [
+     36,
+     86
+    ],
+    "ankleR": [
+     36,
+     96
+    ],
+    "hip": [
+     34,
+     74
+    ],
+    "eyes": [
+     26,
+     42
+    ],
+    "brows": [
+     27,
+     37
+    ]
+   },
+   "parts": {
+    "head": "head.w.front",
+    "torso": "torso.nw.upright",
+    "pelvis": "pelvis.nw.stand",
+    "armL": "armL.nw.hang",
+    "armR": "armR.nw.hang",
+    "handL": "handL.nw.relaxed",
+    "handR": "handR.nw.relaxed",
+    "legL": "legL.nw.straight",
+    "legR": "legR.nw.straight",
+    "footL": "footL.nw.flat",
+    "footR": "footR.nw.flat",
+    "eyes": "eyes.w.open",
+    "brows": "brows.w.neutral",
+    "mouth": null
+   },
+   "note": "Head turn: body NW, head W. No new drawing: the W head (with its face, hair and hat pieces) on the NW body.",
+   "noteFi": "Pään kääntö: vartalo NW, pää W. Ei uutta piirrosta: W-pää (kasvot, hius- ja pipokappaleet) NW-vartalolla."
+  },
+  "idle_w_look_nw": {
+   "view": "w",
+   "headView": "nw",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     34,
+     57
+    ],
+    "wristL": [
+     33,
+     74
+    ],
+    "hipL": [
+     32,
+     86
+    ],
+    "ankleL": [
+     31,
+     96
+    ],
+    "shoulderR": [
+     38,
+     61
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     24,
+     41
+    ],
+    "brows": [
+     25,
+     36
+    ]
+   },
+   "parts": {
+    "head": "head.nw.front",
+    "eyes": null,
+    "brows": null,
+    "torso": "torso.w.upright",
+    "pelvis": "pelvis.w.stand",
+    "armL": "armL.w.hang",
+    "armR": "armR.w.hang",
+    "handL": "handL.w.relaxed",
+    "handR": "handR.w.relaxed",
+    "legL": "legL.w.straight",
+    "legR": "legR.w.straight",
+    "footL": "footL.w.flat",
+    "footR": "footR.w.flat",
+    "mouth": null
+   },
+   "note": "Head turn: body W, head NW. No new drawing: the NW head (with its face, hair and hat pieces) on the W body.",
+   "noteFi": "Pään kääntö: vartalo W, pää NW. Ei uutta piirrosta: NW-pää (kasvot, hius- ja pipokappaleet) W-vartalolla."
+  },
+  "idle_w_look_sw": {
+   "view": "w",
+   "headView": "sw",
+   "seat": 0,
+   "seatNote": "REVIEW: a notch shows between the jaw and the chest (front of the neck missing in the W body) – needs a neck piece or a head drawn for it; hidden by a collar",
+   "status": "review",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     53
+    ],
+    "head": [
+     32,
+     53
+    ],
+    "shoulderL": [
+     34,
+     57
+    ],
+    "wristL": [
+     33,
+     74
+    ],
+    "hipL": [
+     32,
+     86
+    ],
+    "ankleL": [
+     31,
+     96
+    ],
+    "shoulderR": [
+     38,
+     61
+    ],
+    "hip": [
+     32,
+     74
+    ],
+    "eyes": [
+     27,
+     40
+    ],
+    "brows": [
+     28,
+     35
+    ],
+    "mouth": [
+     26,
+     48
+    ]
+   },
+   "parts": {
+    "head": "head.sw.front",
+    "eyes": "eyes.sw.open",
+    "brows": "brows.sw.neutral",
+    "torso": "torso.w.upright",
+    "pelvis": "pelvis.w.stand",
+    "armL": "armL.w.hang",
+    "armR": "armR.w.hang",
+    "handL": "handL.w.relaxed",
+    "handR": "handR.w.relaxed",
+    "legL": "legL.w.straight",
+    "legR": "legR.w.straight",
+    "footL": "footL.w.flat",
+    "footR": "footR.w.flat",
+    "mouth": "mouth.sw.closed"
+   },
+   "note": "Head turn: body W, head SW. No new drawing: the SW head (with its face, hair and hat pieces) on the W body.",
+   "noteFi": "Pään kääntö: vartalo W, pää SW. Ei uutta piirrosta: SW-pää (kasvot, hius- ja pipokappaleet) W-vartalolla."
+  },
+  "idle_sw_look_w": {
+   "view": "sw",
+   "headView": "w",
+   "seat": 2,
+   "seatNote": "head moved +2 px to close the neck",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     55
+    ],
+    "head": [
+     31,
+     57
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     75
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleL": [
+     36,
+     96
+    ],
+    "shoulderR": [
+     23,
+     59
+    ],
+    "wristR": [
+     22,
+     70
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     30,
+     75
+    ],
+    "eyes": [
+     23,
+     45
+    ],
+    "brows": [
+     24,
+     40
+    ],
+    "mouth": [
+     25,
+     50
+    ]
+   },
+   "parts": {
+    "head": "head.w.front",
+    "eyes": "eyes.w.open",
+    "brows": "brows.w.neutral",
+    "mouth": null,
+    "torso": "torso.sw.upright",
+    "armL": "armL.sw.hang",
+    "armR": "armR.sw.hang",
+    "handL": "handL.sw.relaxed",
+    "handR": "handR.sw.relaxed",
+    "pelvis": "pelvis.sw.stand",
+    "legL": "legL.sw.straight",
+    "legR": "legR.sw.straight",
+    "footL": "footL.sw.flat",
+    "footR": "footR.sw.flat"
+   },
+   "note": "Head turn: body SW, head W. No new drawing: the W head (with its face, hair and hat pieces) on the SW body.",
+   "noteFi": "Pään kääntö: vartalo SW, pää W. Ei uutta piirrosta: W-pää (kasvot, hius- ja pipokappaleet) SW-vartalolla."
+  },
+  "idle_sw_look_s": {
+   "view": "sw",
+   "headView": "s",
+   "seat": 0,
+   "seatNote": "fits as is",
+   "status": "ok",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     31,
+     55
+    ],
+    "head": [
+     31,
+     55
+    ],
+    "shoulderL": [
+     40,
+     57
+    ],
+    "wristL": [
+     40,
+     75
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleL": [
+     36,
+     96
+    ],
+    "shoulderR": [
+     23,
+     59
+    ],
+    "wristR": [
+     22,
+     70
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "hip": [
+     30,
+     75
+    ],
+    "eyes": [
+     31,
+     44
+    ],
+    "brows": [
+     31,
+     39
+    ],
+    "mouth": [
+     31,
+     52
+    ]
+   },
+   "parts": {
+    "head": "head.s.front",
+    "eyes": "eyes.s.open",
+    "brows": "brows.s.neutral",
+    "mouth": "mouth.s.closed",
+    "torso": "torso.sw.upright",
+    "armL": "armL.sw.hang",
+    "armR": "armR.sw.hang",
+    "handL": "handL.sw.relaxed",
+    "handR": "handR.sw.relaxed",
+    "pelvis": "pelvis.sw.stand",
+    "legL": "legL.sw.straight",
+    "legR": "legR.sw.straight",
+    "footL": "footL.sw.flat",
+    "footR": "footR.sw.flat"
+   },
+   "note": "Head turn: body SW, head S. No new drawing: the S head (with its face, hair and hat pieces) on the SW body.",
+   "noteFi": "Pään kääntö: vartalo SW, pää S. Ei uutta piirrosta: S-pää (kasvot, hius- ja pipokappaleet) SW-vartalolla."
+  },
+  "mirror_sw_from_se": {
+   "view": "sw",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     33,
+     53
+    ],
+    "head": [
+     33,
+     53
+    ],
+    "shoulderR": [
+     23,
+     57
+    ],
+    "wristR": [
+     23,
+     72
+    ],
+    "hipR": [
+     29,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "shoulderL": [
+     42,
+     57
+    ],
+    "wristL": [
+     42,
+     74
+    ],
+    "hipL": [
+     37,
+     86
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "hip": [
+     31,
+     74
+    ],
+    "eyes": [
+     28,
+     41
+    ],
+    "brows": [
+     28,
+     37
+    ],
+    "mouth": [
+     27,
+     50
+    ]
+   },
+   "parts": {
+    "head": "mirror:head.se.front",
+    "eyes": "mirror:eyes.se.open",
+    "brows": "mirror:brows.se.neutral",
+    "mouth": "mirror:mouth.se.closed",
+    "torso": "mirror:torso.se.upright",
+    "armR": "mirror:armL.se.hang",
+    "armL": "mirror:armR.se.hang",
+    "handR": "mirror:handL.se.relaxed",
+    "handL": "mirror:handR.se.relaxed",
+    "pelvis": "mirror:pelvis.se.stand",
+    "legR": "mirror:legL.se.straight",
+    "legL": "mirror:legR.se.straight",
+    "footR": "mirror:footL.se.flat",
+    "footL": "mirror:footR.se.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 3,
+    "frame": 0,
+    "flip": true
+   },
+   "note": "Mirror rule: SW made from the SE parts (left↔right swapped, flipped without scaling). Must equal the flipped SE whole sprite pixel for pixel. (The approved idle SW is its own drawing.)",
+   "noteFi": "Peilaussääntö: SW tehty SE-osista (vasen↔oikea vaihdettu, peilattu ilman skaalausta). Oltava pikselilleen sama kuin peilattu SE-sprite. (Hyväksytty idle SW on oma piirroksensa.)"
+  },
+  "mirror_w_from_e": {
+   "view": "w",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     56
+    ],
+    "head": [
+     32,
+     56
+    ],
+    "shoulderR": [
+     39,
+     63
+    ],
+    "shoulderL": [
+     34,
+     58
+    ],
+    "wristL": [
+     33,
+     75
+    ],
+    "hipL": [
+     33,
+     86
+    ],
+    "ankleL": [
+     32,
+     96
+    ],
+    "hip": [
+     32,
+     75
+    ],
+    "eyes": [
+     22,
+     42
+    ],
+    "brows": [
+     24,
+     36
+    ]
+   },
+   "parts": {
+    "head": "mirror:head.e.front",
+    "eyes": "mirror:eyes.e.open",
+    "brows": "mirror:brows.e.neutral",
+    "torso": "mirror:torso.e.upright",
+    "pelvis": "mirror:pelvis.e.stand",
+    "armR": "mirror:armL.e.hang",
+    "armL": "mirror:armR.e.hang",
+    "handR": "mirror:handL.e.relaxed",
+    "handL": "mirror:handR.e.relaxed",
+    "legR": "mirror:legL.e.straight",
+    "legL": "mirror:legR.e.straight",
+    "footR": "mirror:footL.e.flat",
+    "footL": "mirror:footR.e.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 2,
+    "frame": 0,
+    "flip": true
+   },
+   "note": "Mirror rule: W made from the E parts (left↔right swapped, flipped without scaling). Must equal the flipped E whole sprite pixel for pixel. (The approved idle W is its own drawing.)",
+   "noteFi": "Peilaussääntö: W tehty E-osista (vasen↔oikea vaihdettu, peilattu ilman skaalausta). Oltava pikselilleen sama kuin peilattu E-sprite. (Hyväksytty idle W on oma piirroksensa.)"
+  },
+  "mirror_nw_from_ne": {
+   "view": "nw",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     30,
+     52
+    ],
+    "head": [
+     30,
+     52
+    ],
+    "shoulderR": [
+     38,
+     57
+    ],
+    "wristR": [
+     39,
+     72
+    ],
+    "hipR": [
+     35,
+     86
+    ],
+    "ankleR": [
+     35,
+     96
+    ],
+    "shoulderL": [
+     23,
+     59
+    ],
+    "wristL": [
+     22,
+     74
+    ],
+    "hipL": [
+     27,
+     86
+    ],
+    "ankleL": [
+     26,
+     96
+    ],
+    "hip": [
+     31,
+     74
+    ]
+   },
+   "parts": {
+    "head": "mirror:head.ne.front",
+    "torso": "mirror:torso.ne.upright",
+    "pelvis": "mirror:pelvis.ne.stand",
+    "armR": "mirror:armL.ne.hang",
+    "armL": "mirror:armR.ne.hang",
+    "handR": "mirror:handL.ne.relaxed",
+    "handL": "mirror:handR.ne.relaxed",
+    "legR": "mirror:legL.ne.straight",
+    "legL": "mirror:legR.ne.straight",
+    "footR": "mirror:footL.ne.flat",
+    "footL": "mirror:footR.ne.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 1,
+    "frame": 0,
+    "flip": true
+   },
+   "note": "Mirror rule: NW made from the NE parts (left↔right swapped, flipped without scaling). Must equal the flipped NE whole sprite pixel for pixel. (The approved idle NW is its own drawing.)",
+   "noteFi": "Peilaussääntö: NW tehty NE-osista (vasen↔oikea vaihdettu, peilattu ilman skaalausta). Oltava pikselilleen sama kuin peilattu NE-sprite. (Hyväksytty idle NW on oma piirroksensa.)"
   }
  },
  "frameMap": {
   "idle": {
    "s": [
     "idle_s"
+   ],
+   "se": [
+    "idle_se"
+   ],
+   "e": [
+    "idle_e"
+   ],
+   "ne": [
+    "idle_ne"
+   ],
+   "n": [
+    "idle_n"
+   ],
+   "nw": [
+    "idle_nw"
+   ],
+   "w": [
+    "idle_w"
+   ],
+   "sw": [
+    "idle_sw"
    ]
   }
  },
+ "frameMapNote": "Studio-only for now: the game keeps drawing whole sprites.",
+ "frameMapNoteFi": "Toistaiseksi vain studiossa: peli piirtää edelleen kokonaiset spritet.",
  "plan": {
   "note": "Planned body-part variants per drawn view, from the 19 actions. Used for the piece-count comparison. It is a plan, not finished art: the real list grows or shrinks as the animations are drawn.",
   "noteFi": "Suunnitellut vartalo-osien variantit piirrettyä kuvakulmaa kohden, johdettu 19 toiminnosta. Käytetään kappalemäärävertailuun. Tämä on suunnitelma, ei valmis grafiikka: lista kasvaa tai pienenee, kun animaatiot piirretään.",
@@ -352,7 +2451,5 @@
     "basketball_hold"
    ]
   }
- },
- "frameMapNote": "Studio-only for now: the game keeps drawing whole sprites.",
- "frameMapNoteFi": "Toistaiseksi vain studiossa: peli piirtää edelleen kokonaiset spritet."
+ }
 }

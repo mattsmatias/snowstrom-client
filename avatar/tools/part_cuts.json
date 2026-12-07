@@ -1,306 +1,1276 @@
 {
-  "format": "snowstorm-part-cuts",
-  "version": 1,
-  "note": "Lossless cut regions for splitting existing whole sprites into body-part variants. Rects are [x0, y0, x1, y1], inclusive, in GAME canvas pixels (64×110, ground 32,104). The first matching region wins; pixels that match nothing go to 'default'. The master (original-size) cut uses the same rects mapped through the frame's masterScale and the common ground point, so both sizes are split along the same lines. Nothing is scaled, rotated or redrawn: every pixel goes to exactly one part, and the parts put back together give the original pixel for pixel. A frame may give 'regionsMaster' when the original drawing needs a different cut line than the game size (same parts, own lines).",
-  "frames": {
-    "idle_s_00": {
-      "anim": "idle",
-      "dir": "s",
-      "frame": 0,
-      "view": "s",
-      "default": "torso",
-      "regions": [
-        [
-          "eyes",
-          [
-            [
-              25,
-              40,
-              29,
-              46
-            ],
-            [
-              34,
-              40,
-              39,
-              46
-            ]
-          ]
-        ],
-        [
-          "brows",
-          [
-            [
-              23,
-              37,
-              30,
-              39
-            ],
-            [
-              34,
-              37,
-              41,
-              39
-            ]
-          ]
-        ],
-        [
-          "mouth",
-          [
-            [
-              30,
-              50,
-              34,
-              52
-            ]
-          ]
-        ],
-        [
-          "head",
-          [
-            [
-              0,
-              0,
-              63,
-              53
-            ]
-          ]
-        ],
-        [
-          "handR",
-          [
-            [
-              0,
-              76,
-              22,
-              85
-            ]
-          ]
-        ],
-        [
-          "handL",
-          [
-            [
-              41,
-              76,
-              63,
-              85
-            ]
-          ]
-        ],
-        [
-          "armR",
-          [
-            [
-              0,
-              54,
-              21,
-              75
-            ]
-          ]
-        ],
-        [
-          "armL",
-          [
-            [
-              42,
-              54,
-              63,
-              75
-            ]
-          ]
-        ],
-        [
-          "pelvis",
-          [
-            [
-              23,
-              76,
-              40,
-              85
-            ]
-          ]
-        ],
-        [
-          "footR",
-          [
-            [
-              0,
-              96,
-              31,
-              109
-            ]
-          ]
-        ],
-        [
-          "footL",
-          [
-            [
-              32,
-              96,
-              63,
-              109
-            ]
-          ]
-        ],
-        [
-          "legR",
-          [
-            [
-              0,
-              86,
-              31,
-              95
-            ]
-          ]
-        ],
-        [
-          "legL",
-          [
-            [
-              32,
-              86,
-              63,
-              95
-            ]
-          ]
-        ]
+ "format": "snowstorm-part-cuts",
+ "version": 2,
+ "note": "Lossless cut regions for splitting whole sprites into body-part variants. Region = [part, rects, opts]; rect [x0,y0,x1,y1] inclusive in GAME px (64×110, ground 32,104); the first region that takes a pixel wins, the rest goes to 'default'. opts.only = filters the pixels a rect may take: 'shorts' / 'notshorts' (the white underwear), 'interior'. opts.gameOnly = the rect is used at game size only (the original drawing has its own line there). Face parts (eyes, brows, mouth) never take skin or the head's silhouette edge. The original-size cut uses the same rects through the frame's masterScale. Joints are measured from the cut parts (top centre of each hanging part) unless given here. Nothing is scaled, rotated or redrawn; the parts put back together give the original pixel for pixel (checked, metadata/parts_report.json).",
+ "frames": {
+  "idle_s_00": {
+   "anim": "idle",
+   "dir": "s",
+   "frame": 0,
+   "view": "s",
+   "default": "torso",
+   "regions": [
+    [
+     "eyes",
+     [
+      [
+       24,
+       40,
+       29,
+       46
       ],
-      "joints": {
-        "neck": [
-          32,
-          54
-        ],
-        "shoulderR": [
-          21,
-          59
-        ],
-        "shoulderL": [
-          42,
-          59
-        ],
-        "wristR": [
-          17,
-          76
-        ],
-        "wristL": [
-          46,
-          76
-        ],
-        "hip": [
-          32,
-          76
-        ],
-        "hipR": [
-          28,
-          86
-        ],
-        "hipL": [
-          36,
-          86
-        ],
-        "ankleR": [
-          26,
-          96
-        ],
-        "ankleL": [
-          37,
-          96
-        ],
-        "eyes": [
-          32,
-          43
-        ],
-        "brows": [
-          32,
-          38
-        ],
-        "mouth": [
-          32,
-          51
-        ]
-      },
-      "variants": {
-        "head": "head.s.front",
-        "eyes": "eyes.s.open",
-        "brows": "brows.s.neutral",
-        "mouth": "mouth.s.closed",
-        "torso": "torso.s.upright",
-        "armR": "armR.s.hang",
-        "armL": "armL.s.hang",
-        "handR": "handR.s.relaxed",
-        "handL": "handL.s.relaxed",
-        "pelvis": "pelvis.s.stand",
-        "legR": "legR.s.straight",
-        "legL": "legL.s.straight",
-        "footR": "footR.s.flat",
-        "footL": "footL.s.flat"
-      },
-      "underpaint": [
-        "eyes",
-        "brows",
-        "mouth"
-      ],
-      "split": "full"
-    },
-    "idle_se_00": {
-      "anim": "idle",
-      "dir": "se",
-      "frame": 0,
-      "view": "se",
-      "default": "rest",
-      "regions": [
-        [
-          "rest",
-          [
-            [
-              0,
-              51,
-              27,
-              52
-            ]
-          ]
-        ],
-        [
-          "head",
-          [
-            [
-              0,
-              0,
-              63,
-              52
-            ]
-          ]
-        ]
-      ],
-      "joints": {
-        "neck": [
-          30,
-          53
-        ]
-      },
-      "variants": {
-        "head": "head.se.front"
-      },
-      "underpaint": [],
-      "split": "head-only",
-      "faceBaked": [
-        "head"
-      ],
-      "note": "Only the head is taken from this frame (for the head-turn test pose). Game size: rows 51–52 left of x 28 are the far shoulder and stay out. Original size: the same rows also hold the jaw line at that resolution, so the whole rows go to the head (regionsMaster) – otherwise the jaw gets a straight cut edge. The neck joint (30, 53) sits on the S body's neck joint (32, 54); found by eye in the Pose Editor, 1 px steps, no scaling.",
-      "regionsMaster": [
-        [
-          "head",
-          [
-            [
-              0,
-              0,
-              63,
-              52
-            ]
-          ]
-        ]
+      [
+       34,
+       40,
+       39,
+       46
       ]
-    }
+     ]
+    ],
+    [
+     "brows",
+     [
+      [
+       23,
+       37,
+       30,
+       39
+      ],
+      [
+       34,
+       37,
+       41,
+       39
+      ]
+     ]
+    ],
+    [
+     "mouth",
+     [
+      [
+       30,
+       50,
+       34,
+       52
+      ]
+     ]
+    ],
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       53
+      ]
+     ]
+    ],
+    [
+     "handR",
+     [
+      [
+       0,
+       76,
+       22,
+       85
+      ]
+     ]
+    ],
+    [
+     "handL",
+     [
+      [
+       41,
+       76,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "armR",
+     [
+      [
+       0,
+       54,
+       21,
+       75
+      ]
+     ]
+    ],
+    [
+     "armL",
+     [
+      [
+       42,
+       54,
+       63,
+       75
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       23,
+       76,
+       40,
+       85
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       0,
+       96,
+       31,
+       109
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       32,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       0,
+       86,
+       31,
+       95
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       32,
+       86,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "joints": {
+    "neck": [
+     32,
+     54
+    ],
+    "shoulderR": [
+     21,
+     59
+    ],
+    "shoulderL": [
+     42,
+     59
+    ],
+    "wristR": [
+     17,
+     76
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hip": [
+     32,
+     76
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "ankleL": [
+     37,
+     96
+    ]
+   }
+  },
+  "idle_se_00": {
+   "anim": "idle",
+   "dir": "se",
+   "frame": 0,
+   "view": "se",
+   "default": "torso",
+   "regions": [
+    [
+     "brows",
+     [
+      [
+       30,
+       37,
+       34,
+       38
+      ],
+      [
+       37,
+       35,
+       41,
+       37
+      ]
+     ]
+    ],
+    [
+     "eyes",
+     [
+      [
+       28,
+       39,
+       35,
+       45
+      ],
+      [
+       37,
+       38,
+       41,
+       44
+      ]
+     ]
+    ],
+    [
+     "mouth",
+     [
+      [
+       34,
+       48,
+       39,
+       51
+      ]
+     ]
+    ],
+    [
+     "torso",
+     [
+      [
+       0,
+       51,
+       27,
+       52
+      ]
+     ],
+     {
+      "gameOnly": true
+     }
+    ],
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       52
+      ]
+     ]
+    ],
+    [
+     "handR",
+     [
+      [
+       0,
+       74,
+       26,
+       84
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "handL",
+     [
+      [
+       38,
+       72,
+       63,
+       82
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armR",
+     [
+      [
+       0,
+       55,
+       24,
+       73
+      ]
+     ]
+    ],
+    [
+     "armL",
+     [
+      [
+       39,
+       55,
+       63,
+       71
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       74,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       0,
+       96,
+       32,
+       109
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       33,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       0,
+       86,
+       30,
+       95
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       31,
+       86,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "notes": {
+    "head": "rows 51–52 left of x 28 are the near shoulder at game size; at original size the same rows hold the jaw line, so they stay with the head there"
+   }
+  },
+  "idle_e_00": {
+   "anim": "idle",
+   "dir": "e",
+   "frame": 0,
+   "view": "e",
+   "default": "torso",
+   "regions": [
+    [
+     "brows",
+     [
+      [
+       35,
+       34,
+       45,
+       38
+      ]
+     ]
+    ],
+    [
+     "eyes",
+     [
+      [
+       35,
+       39,
+       45,
+       46
+      ]
+     ]
+    ],
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       52
+      ],
+      [
+       32,
+       53,
+       63,
+       54
+      ]
+     ]
+    ],
+    [
+     "armL",
+     [
+      [
+       24,
+       61,
+       25,
+       70
+      ]
+     ]
+    ],
+    [
+     "handR",
+     [
+      [
+       26,
+       75,
+       35,
+       83
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armR",
+     [
+      [
+       26,
+       56,
+       32,
+       74
+      ],
+      [
+       33,
+       60,
+       34,
+       62
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       75,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       0,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       0,
+       86,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "parts": [
+    "head",
+    "eyes",
+    "brows",
+    "torso",
+    "pelvis",
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "legL",
+    "legR",
+    "footL",
+    "footR"
+   ],
+   "notes": {
+    "head": "profile: the mouth is part of the head's outline (not a separate part in side views)"
+   }
+  },
+  "idle_ne_00": {
+   "anim": "idle",
+   "dir": "ne",
+   "frame": 0,
+   "view": "ne",
+   "default": "torso",
+   "regions": [
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       51
+      ]
+     ]
+    ],
+    [
+     "handL",
+     [
+      [
+       0,
+       72,
+       26,
+       77
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "handR",
+     [
+      [
+       37,
+       74,
+       63,
+       82
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armL",
+     [
+      [
+       0,
+       55,
+       26,
+       71
+      ]
+     ]
+    ],
+    [
+     "armR",
+     [
+      [
+       36,
+       57,
+       63,
+       73
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       74,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       0,
+       96,
+       31,
+       109
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       32,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       0,
+       85,
+       31,
+       95
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       32,
+       85,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "parts": [
+    "head",
+    "torso",
+    "pelvis",
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "legL",
+    "legR",
+    "footL",
+    "footR"
+   ],
+   "face": "baked",
+   "notes": {
+    "head": "back three-quarter: only the edge of the right eyebrow shows, drawn into the head (review: drawing 05)"
+   }
+  },
+  "idle_n_00": {
+   "anim": "idle",
+   "dir": "n",
+   "frame": 0,
+   "view": "n",
+   "default": "torso",
+   "regions": [
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       51
+      ]
+     ]
+    ],
+    [
+     "handL",
+     [
+      [
+       0,
+       72,
+       23,
+       82
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "handR",
+     [
+      [
+       40,
+       72,
+       63,
+       82
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armL",
+     [
+      [
+       0,
+       55,
+       24,
+       71
+      ]
+     ]
+    ],
+    [
+     "armR",
+     [
+      [
+       39,
+       55,
+       63,
+       71
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       74,
+       63,
+       84
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       0,
+       96,
+       32,
+       109
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       33,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       0,
+       85,
+       32,
+       95
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       33,
+       85,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "parts": [
+    "head",
+    "torso",
+    "pelvis",
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "legL",
+    "legR",
+    "footL",
+    "footR"
+   ],
+   "face": "none"
+  },
+  "idle_nw_00": {
+   "anim": "idle",
+   "dir": "nw",
+   "frame": 0,
+   "view": "nw",
+   "default": "torso",
+   "regions": [
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       51
+      ]
+     ]
+    ],
+    [
+     "handL",
+     [
+      [
+       0,
+       73,
+       27,
+       83
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "handR",
+     [
+      [
+       40,
+       71,
+       63,
+       78
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armL",
+     [
+      [
+       0,
+       54,
+       27,
+       72
+      ]
+     ]
+    ],
+    [
+     "armR",
+     [
+      [
+       40,
+       58,
+       63,
+       70
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       74,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       0,
+       96,
+       32,
+       109
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       33,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       0,
+       85,
+       32,
+       95
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       33,
+       85,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "parts": [
+    "head",
+    "torso",
+    "pelvis",
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "legL",
+    "legR",
+    "footL",
+    "footR"
+   ],
+   "face": "baked",
+   "notes": {
+    "head": "back three-quarter: the ear only, no face features"
+   }
+  },
+  "idle_w_00": {
+   "anim": "idle",
+   "dir": "w",
+   "frame": 0,
+   "view": "w",
+   "default": "torso",
+   "regions": [
+    [
+     "brows",
+     [
+      [
+       19,
+       34,
+       28,
+       37
+      ]
+     ]
+    ],
+    [
+     "eyes",
+     [
+      [
+       19,
+       38,
+       28,
+       44
+      ]
+     ]
+    ],
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       50
+      ],
+      [
+       0,
+       51,
+       29,
+       52
+      ]
+     ]
+    ],
+    [
+     "armR",
+     [
+      [
+       38,
+       59,
+       38,
+       62
+      ]
+     ]
+    ],
+    [
+     "handL",
+     [
+      [
+       28,
+       74,
+       38,
+       84
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armL",
+     [
+      [
+       30,
+       55,
+       37,
+       73
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       74,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       0,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       0,
+       86,
+       63,
+       95
+      ]
+     ]
+    ]
+   ],
+   "parts": [
+    "head",
+    "eyes",
+    "brows",
+    "torso",
+    "pelvis",
+    "armL",
+    "armR",
+    "handL",
+    "handR",
+    "legL",
+    "legR",
+    "footL",
+    "footR"
+   ],
+   "notes": {
+    "head": "profile: the mouth is part of the head's outline",
+    "handL": "review: the hand over the shorts is a dark patch at game size (drawing 09)"
+   }
+  },
+  "idle_sw_00": {
+   "anim": "idle",
+   "dir": "sw",
+   "frame": 0,
+   "view": "sw",
+   "default": "torso",
+   "regions": [
+    [
+     "brows",
+     [
+      [
+       21,
+       35,
+       25,
+       37
+      ],
+      [
+       27,
+       37,
+       33,
+       38
+      ]
+     ]
+    ],
+    [
+     "eyes",
+     [
+      [
+       21,
+       38,
+       24,
+       45
+      ],
+      [
+       27,
+       39,
+       33,
+       46
+      ]
+     ]
+    ],
+    [
+     "mouth",
+     [
+      [
+       23,
+       49,
+       27,
+       51
+      ]
+     ]
+    ],
+    [
+     "head",
+     [
+      [
+       0,
+       0,
+       63,
+       50
+      ],
+      [
+       0,
+       51,
+       35,
+       54
+      ]
+     ]
+    ],
+    [
+     "handR",
+     [
+      [
+       0,
+       70,
+       24,
+       78
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "handL",
+     [
+      [
+       36,
+       75,
+       63,
+       84
+      ]
+     ],
+     {
+      "only": "notshorts"
+     }
+    ],
+    [
+     "armR",
+     [
+      [
+       0,
+       57,
+       24,
+       69
+      ]
+     ]
+    ],
+    [
+     "armL",
+     [
+      [
+       37,
+       55,
+       63,
+       74
+      ]
+     ]
+    ],
+    [
+     "pelvis",
+     [
+      [
+       0,
+       75,
+       63,
+       85
+      ]
+     ]
+    ],
+    [
+     "footR",
+     [
+      [
+       0,
+       96,
+       30,
+       109
+      ]
+     ]
+    ],
+    [
+     "footL",
+     [
+      [
+       31,
+       96,
+       63,
+       109
+      ]
+     ]
+    ],
+    [
+     "legR",
+     [
+      [
+       0,
+       86,
+       31,
+       95
+      ]
+     ]
+    ],
+    [
+     "legL",
+     [
+      [
+       32,
+       86,
+       63,
+       95
+      ]
+     ]
+    ]
+   ]
   }
+ }
 }

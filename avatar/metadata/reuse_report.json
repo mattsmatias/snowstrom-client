@@ -1,0 +1,1834 @@
+{
+ "note": "Which existing animation frames can be split into body-part variants that fit the approved idle part set?\nFor every own (non-idle) frame: the view, the drawing it came from, style (new drawings 01–29 vs the older first sheet), baked hand\nitems, and how far its head / torso / legs are from the idle parts of the same view (best whole-pixel offset, no scaling).\nWrites metadata/reuse_report.json. A region 'fits' only if ≥ 90 % of its pixels match the idle part exactly.",
+ "summary": {
+  "frames": 40,
+  "cut": 0,
+  "poseReference": 40,
+  "oldStyle": 21,
+  "bakedItems": 14
+ },
+ "frames": [
+  {
+   "frame": "walk_e_00",
+   "anim": "walk",
+   "view": "e",
+   "index": 0,
+   "drawing": "11.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.62,
+     "offset": [
+      2,
+      4
+     ]
+    },
+    "torso": {
+     "match": 0.616,
+     "offset": [
+      0,
+      4
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      2,
+      2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.583,
+     "offset": [
+      -10,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "walk_e_01",
+   "anim": "walk",
+   "view": "e",
+   "index": 1,
+   "drawing": "12.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.599,
+     "offset": [
+      2,
+      6
+     ]
+    },
+    "torso": {
+     "match": 0.541,
+     "offset": [
+      0,
+      -2
+     ]
+    },
+    "pelvis": {
+     "match": 0.442,
+     "offset": [
+      0,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.548,
+     "offset": [
+      11,
+      7
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "walk_e_02",
+   "anim": "walk",
+   "view": "e",
+   "index": 2,
+   "drawing": "13.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.657,
+     "offset": [
+      1,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.509,
+     "offset": [
+      0,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.39,
+     "offset": [
+      4,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      -10,
+      3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "walk_e_03",
+   "anim": "walk",
+   "view": "e",
+   "index": 3,
+   "drawing": "14.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.728,
+     "offset": [
+      3,
+      4
+     ]
+    },
+    "torso": {
+     "match": 0.547,
+     "offset": [
+      1,
+      -7
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      5,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      12,
+      6
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "walk_e_04",
+   "anim": "walk",
+   "view": "e",
+   "index": 4,
+   "drawing": "15.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.645,
+     "offset": [
+      3,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.503,
+     "offset": [
+      -1,
+      -9
+     ]
+    },
+    "pelvis": {
+     "match": 0.442,
+     "offset": [
+      3,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.539,
+     "offset": [
+      11,
+      7
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_00",
+   "anim": "run",
+   "view": "e",
+   "index": 0,
+   "drawing": "16.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.617,
+     "offset": [
+      2,
+      7
+     ]
+    },
+    "torso": {
+     "match": 0.491,
+     "offset": [
+      1,
+      4
+     ]
+    },
+    "pelvis": {
+     "match": 0.377,
+     "offset": [
+      0,
+      -5
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.513,
+     "offset": [
+      11,
+      6
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_01",
+   "anim": "run",
+   "view": "e",
+   "index": 1,
+   "drawing": "17.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.704,
+     "offset": [
+      4,
+      7
+     ]
+    },
+    "torso": {
+     "match": 0.541,
+     "offset": [
+      1,
+      -6
+     ]
+    },
+    "pelvis": {
+     "match": 0.39,
+     "offset": [
+      3,
+      0
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.574,
+     "offset": [
+      9,
+      -3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_02",
+   "anim": "run",
+   "view": "e",
+   "index": 2,
+   "drawing": "18.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.71,
+     "offset": [
+      4,
+      6
+     ]
+    },
+    "torso": {
+     "match": 0.516,
+     "offset": [
+      2,
+      -6
+     ]
+    },
+    "pelvis": {
+     "match": 0.377,
+     "offset": [
+      2,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.539,
+     "offset": [
+      10,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_03",
+   "anim": "run",
+   "view": "e",
+   "index": 3,
+   "drawing": "19.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.679,
+     "offset": [
+      4,
+      6
+     ]
+    },
+    "torso": {
+     "match": 0.522,
+     "offset": [
+      1,
+      -8
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      2,
+      2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.496,
+     "offset": [
+      12,
+      -4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_04",
+   "anim": "run",
+   "view": "e",
+   "index": 4,
+   "drawing": "20.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.774,
+     "offset": [
+      4,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.56,
+     "offset": [
+      1,
+      -8
+     ]
+    },
+    "pelvis": {
+     "match": 0.429,
+     "offset": [
+      2,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      12,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "nearly identical to run_e_05..07 (drawings 20–23)",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_05",
+   "anim": "run",
+   "view": "e",
+   "index": 5,
+   "drawing": "21.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.742,
+     "offset": [
+      4,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.553,
+     "offset": [
+      0,
+      -9
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      2,
+      0
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.574,
+     "offset": [
+      11,
+      -4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "nearly identical to run_e_04",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_06",
+   "anim": "run",
+   "view": "e",
+   "index": 6,
+   "drawing": "22.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.71,
+     "offset": [
+      5,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.528,
+     "offset": [
+      0,
+      -9
+     ]
+    },
+    "pelvis": {
+     "match": 0.442,
+     "offset": [
+      1,
+      -3
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.522,
+     "offset": [
+      12,
+      3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "nearly identical to run_e_04",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "run_e_07",
+   "anim": "run",
+   "view": "e",
+   "index": 7,
+   "drawing": "23.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.721,
+     "offset": [
+      5,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      2,
+      -8
+     ]
+    },
+    "pelvis": {
+     "match": 0.468,
+     "offset": [
+      1,
+      -3
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.557,
+     "offset": [
+      11,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "nearly identical to run_e_04",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "snow_aim_e_00",
+   "anim": "snow_aim",
+   "view": "e",
+   "index": 0,
+   "drawing": "24.png",
+   "style": "new",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.732,
+     "offset": [
+      2,
+      3
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      2,
+      -8
+     ]
+    },
+    "pelvis": {
+     "match": 0.403,
+     "offset": [
+      0,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      12,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "snow_throw_e_00",
+   "anim": "snow_throw",
+   "view": "e",
+   "index": 0,
+   "drawing": "24.png",
+   "style": "new",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.732,
+     "offset": [
+      2,
+      3
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      2,
+      -8
+     ]
+    },
+    "pelvis": {
+     "match": 0.403,
+     "offset": [
+      0,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      12,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "snow_throw_e_01",
+   "anim": "snow_throw",
+   "view": "e",
+   "index": 1,
+   "drawing": "25.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.655,
+     "offset": [
+      5,
+      8
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      4,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.403,
+     "offset": [
+      1,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.496,
+     "offset": [
+      10,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "hit_e_00",
+   "anim": "hit",
+   "view": "e",
+   "index": 0,
+   "drawing": "26.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.151,
+     "offset": [
+      -8,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.528,
+     "offset": [
+      -1,
+      -1
+     ]
+    },
+    "pelvis": {
+     "match": 0.286,
+     "offset": [
+      12,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.374,
+     "offset": [
+      -6,
+      -10
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "cocoa_drink_e_00",
+   "anim": "cocoa_drink",
+   "view": "e",
+   "index": 0,
+   "drawing": "29.png",
+   "style": "new",
+   "bakedItem": "cocoa_mug",
+   "match": {
+    "head": {
+     "match": 0.666,
+     "offset": [
+      0,
+      5
+     ]
+    },
+    "torso": {
+     "match": 0.503,
+     "offset": [
+      -1,
+      0
+     ]
+    },
+    "pelvis": {
+     "match": 0.442,
+     "offset": [
+      1,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.565,
+     "offset": [
+      -2,
+      7
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "cocoa_mug drawn into the hands – the hands cannot be reused, the item must be its own layer",
+    "three-quarter angle (both eyes, chest showing) – not the approved idle E profile"
+   ]
+  },
+  {
+   "frame": "victory_s_00",
+   "anim": "victory",
+   "view": "s",
+   "index": 0,
+   "drawing": "27.png",
+   "style": "new",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.634,
+     "offset": [
+      0,
+      1
+     ]
+    },
+    "torso": {
+     "match": 0.489,
+     "offset": [
+      0,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.583,
+     "offset": [
+      -1,
+      -3
+     ]
+    },
+    "legL": {
+     "match": 0.604,
+     "offset": [
+      -1,
+      -5
+     ]
+    },
+    "legR": {
+     "match": 0.555,
+     "offset": [
+      10,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": []
+  },
+  {
+   "frame": "snow_pickup_e_00",
+   "anim": "snow_pickup",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r3 #1",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.537,
+     "offset": [
+      0,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.547,
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "pelvis": {
+     "match": 0.519,
+     "offset": [
+      -4,
+      1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.826,
+     "offset": [
+      -1,
+      0
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "snow_pickup_e_01",
+   "anim": "snow_pickup",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r3 #2",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.457,
+     "offset": [
+      5,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.623,
+     "offset": [
+      0,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.429,
+     "offset": [
+      3,
+      4
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.765,
+     "offset": [
+      1,
+      -9
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "snow_pickup_e_02",
+   "anim": "snow_pickup",
+   "view": "e",
+   "index": 2,
+   "drawing": "sheet1 r3 #3",
+   "style": "old",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.322,
+     "offset": [
+      10,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.61,
+     "offset": [
+      3,
+      -5
+     ]
+    },
+    "pelvis": {
+     "match": 0.481,
+     "offset": [
+      5,
+      8
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.678,
+     "offset": [
+      -11,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "snow_pickup_e_03",
+   "anim": "snow_pickup",
+   "view": "e",
+   "index": 3,
+   "drawing": "sheet1 r3 #4",
+   "style": "old",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.265,
+     "offset": [
+      6,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.642,
+     "offset": [
+      2,
+      -2
+     ]
+    },
+    "pelvis": {
+     "match": 0.403,
+     "offset": [
+      5,
+      10
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.722,
+     "offset": [
+      -10,
+      -2
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "snow_hold_e_00",
+   "anim": "snow_hold",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r3 #5",
+   "style": "old",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.534,
+     "offset": [
+      -3,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      -7,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.455,
+     "offset": [
+      10,
+      -10
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.817,
+     "offset": [
+      -8,
+      0
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "snow_hold_e_01",
+   "anim": "snow_hold",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r3 #6",
+   "style": "old",
+   "bakedItem": "snowball",
+   "match": {
+    "head": {
+     "match": 0.544,
+     "offset": [
+      -2,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.553,
+     "offset": [
+      -6,
+      6
+     ]
+    },
+    "pelvis": {
+     "match": 0.429,
+     "offset": [
+      10,
+      -10
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.774,
+     "offset": [
+      -7,
+      0
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "snowball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_hold_e_00",
+   "anim": "basketball_hold",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r5 #1",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.516,
+     "offset": [
+      -2,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.553,
+     "offset": [
+      -7,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.338,
+     "offset": [
+      -6,
+      -6
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.774,
+     "offset": [
+      -4,
+      2
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_hold_e_01",
+   "anim": "basketball_hold",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r5 #2",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.478,
+     "offset": [
+      -3,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      -8,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.403,
+     "offset": [
+      0,
+      2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.8,
+     "offset": [
+      -5,
+      1
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_hold_e_02",
+   "anim": "basketball_hold",
+   "view": "e",
+   "index": 2,
+   "drawing": "sheet1 r5 #3",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.503,
+     "offset": [
+      -6,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      -10,
+      -10
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      -2,
+      2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.783,
+     "offset": [
+      -6,
+      0
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_shoot_e_00",
+   "anim": "basketball_shoot",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r5 #4",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.495,
+     "offset": [
+      -6,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.579,
+     "offset": [
+      -6,
+      -5
+     ]
+    },
+    "pelvis": {
+     "match": 0.455,
+     "offset": [
+      -4,
+      0
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.722,
+     "offset": [
+      -9,
+      0
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_shoot_e_01",
+   "anim": "basketball_shoot",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r5 #5",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.484,
+     "offset": [
+      -9,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.579,
+     "offset": [
+      -3,
+      -1
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      -3,
+      -2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.748,
+     "offset": [
+      -8,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_shoot_e_02",
+   "anim": "basketball_shoot",
+   "view": "e",
+   "index": 2,
+   "drawing": "sheet1 r5 #6",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.487,
+     "offset": [
+      -9,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.528,
+     "offset": [
+      -6,
+      -2
+     ]
+    },
+    "pelvis": {
+     "match": 0.468,
+     "offset": [
+      -5,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.713,
+     "offset": [
+      -10,
+      -3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_shoot_e_03",
+   "anim": "basketball_shoot",
+   "view": "e",
+   "index": 3,
+   "drawing": "sheet1 r5 #7",
+   "style": "old",
+   "bakedItem": "basketball",
+   "match": {
+    "head": {
+     "match": 0.514,
+     "offset": [
+      -4,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.547,
+     "offset": [
+      -5,
+      0
+     ]
+    },
+    "pelvis": {
+     "match": 0.481,
+     "offset": [
+      -4,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.722,
+     "offset": [
+      -9,
+      -3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure",
+    "basketball drawn into the hands – the hands cannot be reused, the item must be its own layer"
+   ]
+  },
+  {
+   "frame": "basketball_shoot_e_04",
+   "anim": "basketball_shoot",
+   "view": "e",
+   "index": 4,
+   "drawing": "sheet1 r5 #8",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.488,
+     "offset": [
+      -3,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.535,
+     "offset": [
+      -2,
+      -2
+     ]
+    },
+    "pelvis": {
+     "match": 0.442,
+     "offset": [
+      0,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.739,
+     "offset": [
+      -6,
+      -2
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "fall_e_00",
+   "anim": "fall",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r6 #2",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.311,
+     "offset": [
+      8,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.522,
+     "offset": [
+      6,
+      -3
+     ]
+    },
+    "pelvis": {
+     "match": 0.234,
+     "offset": [
+      10,
+      -6
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.391,
+     "offset": [
+      12,
+      -10
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "fall_e_01",
+   "anim": "fall",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r6 #3",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.026,
+     "offset": [
+      -2,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.459,
+     "offset": [
+      -4,
+      8
+     ]
+    },
+    "pelvis": {
+     "match": 0.286,
+     "offset": [
+      6,
+      -2
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.67,
+     "offset": [
+      6,
+      -3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "knocked_out_e_00",
+   "anim": "knocked_out",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r6 #4",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.0,
+     "offset": [
+      -12,
+      -10
+     ]
+    },
+    "torso": {
+     "match": 0.182,
+     "offset": [
+      -12,
+      10
+     ]
+    },
+    "pelvis": {
+     "match": 0.26,
+     "offset": [
+      -10,
+      4
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.678,
+     "offset": [
+      8,
+      -5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "knocked_out_e_01",
+   "anim": "knocked_out",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r6 #5",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.0,
+     "offset": [
+      -12,
+      -10
+     ]
+    },
+    "torso": {
+     "match": 0.101,
+     "offset": [
+      2,
+      10
+     ]
+    },
+    "pelvis": {
+     "match": 0.221,
+     "offset": [
+      -9,
+      4
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.643,
+     "offset": [
+      -10,
+      -3
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "getup_e_00",
+   "anim": "getup",
+   "view": "e",
+   "index": 0,
+   "drawing": "sheet1 r6 #6",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.146,
+     "offset": [
+      12,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.384,
+     "offset": [
+      12,
+      7
+     ]
+    },
+    "pelvis": {
+     "match": 0.377,
+     "offset": [
+      12,
+      6
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.748,
+     "offset": [
+      2,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "getup_e_01",
+   "anim": "getup",
+   "view": "e",
+   "index": 1,
+   "drawing": "sheet1 r6 #7",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.133,
+     "offset": [
+      12,
+      10
+     ]
+    },
+    "torso": {
+     "match": 0.314,
+     "offset": [
+      12,
+      -5
+     ]
+    },
+    "pelvis": {
+     "match": 0.416,
+     "offset": [
+      12,
+      8
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.67,
+     "offset": [
+      2,
+      5
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  },
+  {
+   "frame": "getup_e_02",
+   "anim": "getup",
+   "view": "e",
+   "index": 2,
+   "drawing": "sheet1 r6 #8",
+   "style": "old",
+   "bakedItem": null,
+   "match": {
+    "head": {
+     "match": 0.461,
+     "offset": [
+      12,
+      9
+     ]
+    },
+    "torso": {
+     "match": 0.509,
+     "offset": [
+      12,
+      -9
+     ]
+    },
+    "pelvis": {
+     "match": 0.429,
+     "offset": [
+      10,
+      -1
+     ]
+    },
+    "legL": null,
+    "legR": {
+     "match": 0.583,
+     "offset": [
+      12,
+      4
+     ]
+    }
+   },
+   "fits": [],
+   "verdict": "pose-reference",
+   "notes": [
+    "older drawing style (first sheet) – redraw on the new base figure"
+   ]
+  }
+ ]
+}

@@ -5,8 +5,9 @@
     "base_game": 0,
     "base_master": 0
    },
-   "underpaint_game": 86,
-   "underpaint_master": 17020,
+   "empty": [],
+   "underpaint_game": 87,
+   "underpaint_master": 17141,
    "garments": {
     "beanie_navy": {
      "game": 0,
@@ -18,8 +19,16 @@
     },
     "parka_white": {
      "game": 0,
+     "game_maskfix": {
+      "restored": 23,
+      "crumbsHidden": 6
+     },
      "game_hide": 0,
      "master": 0,
+     "master_maskfix": {
+      "restored": 2850,
+      "crumbsHidden": 818
+     },
      "master_hide": 0
     },
     "mittens_black": {
@@ -28,14 +37,32 @@
     },
     "cargo_black": {
      "game": 0,
+     "game_maskfix": {
+      "restored": 32,
+      "crumbsHidden": 0,
+      "noHide": 16
+     },
      "game_hide": 0,
      "master": 0,
+     "master_maskfix": {
+      "restored": 10089,
+      "crumbsHidden": 0,
+      "noHide": 464
+     },
      "master_hide": 0
     },
     "sneakers_white": {
      "game": 0,
+     "game_maskfix": {
+      "restored": 19,
+      "crumbsHidden": 0
+     },
      "game_hide": 0,
      "master": 0,
+     "master_maskfix": {
+      "restored": 3084,
+      "crumbsHidden": 0
+     },
      "master_hide": 0
     }
    },
@@ -46,6 +73,9 @@
     "base_game": 0,
     "base_master": 0
    },
+   "empty": [],
+   "underpaint_game": 66,
+   "underpaint_master": 10252,
    "garments": {
     "beanie_navy": {
      "game": 0,
@@ -54,6 +84,470 @@
     "hair_messy_black": {
      "game": 0,
      "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 36,
+      "crumbsHidden": 12
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 3190,
+      "crumbsHidden": 655
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 23,
+      "crumbsHidden": 0,
+      "noHide": 2
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 5599,
+      "crumbsHidden": 0,
+      "noHide": 0
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 19,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 4829,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_e_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [
+    "handL",
+    "legL",
+    "footL"
+   ],
+   "underpaint_game": 40,
+   "underpaint_master": 4943,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 15,
+      "crumbsHidden": 5
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2380,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 9,
+      "crumbsHidden": 0,
+      "noHide": 10
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2672,
+      "crumbsHidden": 0,
+      "noHide": 324
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 15,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 3420,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_ne_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [],
+   "underpaint_game": 0,
+   "underpaint_master": 0,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 23,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2553,
+      "crumbsHidden": 397
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 11,
+      "crumbsHidden": 0,
+      "noHide": 2
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2458,
+      "crumbsHidden": 0,
+      "noHide": 0
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 4,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 942,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_n_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [],
+   "underpaint_game": 0,
+   "underpaint_master": 0,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 20,
+      "crumbsHidden": 2
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 3121,
+      "crumbsHidden": 776
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 15,
+      "crumbsHidden": 0,
+      "noHide": 24
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 6151,
+      "crumbsHidden": 0,
+      "noHide": 436
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 4,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 710,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_nw_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [],
+   "underpaint_game": 0,
+   "underpaint_master": 0,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 16,
+      "crumbsHidden": 8
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 3109,
+      "crumbsHidden": 141
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 23,
+      "crumbsHidden": 0,
+      "noHide": 15
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 6170,
+      "crumbsHidden": 0,
+      "noHide": 182
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 10,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2000,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_w_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [
+    "handR",
+    "legR",
+    "footR"
+   ],
+   "underpaint_game": 29,
+   "underpaint_master": 3894,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 0,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 1683,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 8,
+      "crumbsHidden": 0,
+      "noHide": 2
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2200,
+      "crumbsHidden": 0,
+      "noHide": 112
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 9,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2277,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_sw_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "empty": [],
+   "underpaint_game": 74,
+   "underpaint_master": 11193,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 18,
+      "crumbsHidden": 6
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 2668,
+      "crumbsHidden": 601
+     },
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 11,
+      "crumbsHidden": 0,
+      "noHide": 11
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 3990,
+      "crumbsHidden": 0,
+      "noHide": 0
+     },
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_maskfix": {
+      "restored": 19,
+      "crumbsHidden": 0
+     },
+     "game_hide": 0,
+     "master": 0,
+     "master_maskfix": {
+      "restored": 4320,
+      "crumbsHidden": 0
+     },
+     "master_hide": 0
     }
    },
    "lossless": true
@@ -64,6 +558,6 @@
   "game": "atlas/parts_game.png",
   "master": "atlas/parts_master.png"
  },
- "variants": 15,
- "garmentPieces": 14
+ "variants": 101,
+ "garmentPieces": 87
 }
