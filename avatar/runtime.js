@@ -21,11 +21,24 @@
   function decode(src) { const im = new Image(); im.src = src; return im.decode().then(() => im); }
   function load() {
     if (R.p) return R.p;
-    R.p = Promise.all([fetch('avatar/metadata/base.json' + R.v).then(r => r.json()), fetch('avatar/metadata/clothing.json' + R.v).then(r => r.json())])
-      .then(([m, c]) => { R.meta = m; R.cloth = c; return Promise.all([decode('avatar/' + m.atlas.file + R.v), decode('avatar/' + c.atlas.file + R.v)]); })
+    R.p = Promise.all([fetch('avatar/metadata/base.json' + R.v).then(r => r.json()), fetch('avatar/metadata/clothing.json' + R.v).then(r => r.json()),
+      fetch('avatar/metadata/master_atlas.json' + R.v).then(r => r.json()).catch(() => null)])
+      .then(([m, c, ma]) => { R.meta = m; R.cloth = c; R.mat = ma; return Promise.all([decode('avatar/' + m.atlas.file + R.v), decode('avatar/' + c.atlas.file + R.v)]); })
       .then(([a, b]) => { R.atlasBase = a; R.atlasCloth = b; R.ready = true; CACHE.clear(); if (R.onchange) R.onchange(); })
       .catch(e => { R.failed = true; R.error = String(e); if (R.onchange) R.onchange(); });
     return R.p;
+  }
+  /** draw an original-size frame: from its master sheet (atlas/master/*.png) when packed, else from its own file.
+   *  returns false while the image is still loading */
+  function drawMaster(ctx, path) {
+    if (R.mat) {
+      const fr = R.mat.frames[path];
+      if (!fr) return true;                          // nothing drawn in that layer
+      const sh = img(R.mat.sheets[fr[0]], true);
+      if (!(sh.complete && sh.naturalWidth)) return false;
+      ctx.drawImage(sh, fr[1], fr[2], fr[3], fr[4], fr[5], fr[6], fr[3], fr[4]); return true;
+    }
+    const im = img(path); if (im.complete && im.naturalWidth) { ctx.drawImage(im, 0, 0); return true; } return false;
   }
   function img(path) {   // master-size frames, loaded lazily
     let im = R.img.get(path);
@@ -82,7 +95,7 @@
     const drawSrc = (ctx, path, rect, atlas, flip) => {
       ctx.save(); if (flip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
       if (mode === 'game') { const [x, y, rw, rh] = rect; ctx.drawImage(atlas, x, y, rw, rh, 0, 0, rw, rh); }
-      else { const im = img(path); if (im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0); else info.pending = true; }
+      else if (!drawMaster(ctx, path)) info.pending = true;
       ctx.restore();
     };
     // 1) base figure
@@ -105,7 +118,7 @@
       bg.save(); bg.globalCompositeOperation = 'destination-out';
       for (const hd of hides) {
         if (mode === 'game') { const [x, y, rw, rh] = R.cloth.atlas.rects[hd.atlas]; bg.drawImage(R.atlasCloth, x, y, rw, rh, 0, 0, rw, rh); }
-        else { const im = img(hd.master); if (im.complete && im.naturalWidth) bg.drawImage(im, 0, 0); else info.pending = true; }
+        else if (!drawMaster(bg, hd.master)) info.pending = true;
       }
       bg.restore();
     }
