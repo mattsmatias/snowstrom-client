@@ -1559,6 +1559,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
     <button class="srowb" data-act="news2"><span class="sic2"><img src="ui/set_news.png" alt=""></span><span><b>News</b><small>Latest updates</small></span><i>›</i></button>
     <button class="srowb" data-act="fb"><span class="sic2"><img src="ui/set_fb.png" alt=""></span><span><b>Report a bug / Feedback</b><small>Tell us what's broken or what to improve</small></span><i>›</i></button>
     <button class="srowb modrow" data-act="modpanel" id="modRow" hidden><span class="sic2"><img src="ui/mt_ic_mod.png?v=1" alt=""></span><span><b>Moderaattorin työkalut</b><small id="modRowSub">Huone, chatloki, käyttäjät ja tiketit</small></span><i>›</i></button>
+    <button class="srowb" data-act="avstudio" id="avStudioRow"><span class="sic2"><img src="ui/mt_ic_user.png?v=1" alt=""></span><span><b>Avatar Studio</b><small>Test the new avatar engine</small></span><i>›</i></button>
     <button class="srowb modrow" data-act="roomed" id="roomRow" hidden><span class="sic2"><img src="ui/mt_ic_mod.png?v=1" alt=""></span><span><b>Room Editor</b><small>Build floors with the new Room Engine</small></span><i>›</i></button>
     <button class="srowb danger" data-act="logout2"><span class="sic2"><img src="ui/set_logout.png" alt=""></span><span><b id="logoutLbl">Log out</b><small id="logoutSub">Return to the sign-in screen</small></span><i>›</i></button>
     <div class="sver">Snowstorm prototype · v0.16</div>
@@ -2138,7 +2139,7 @@ const $=id=>document.getElementById(id);
 // ---------- language (English default, Finnish second) ----------
 let LANG=(()=>{try{return localStorage.getItem('snowstorm.lang')||'en';}catch(e){return 'en';}})();
 const FI={
-'Lobby':'Aula','Heroes':'Hahmot','Skins':'Skinit','Locker':'Locker','Cosmetics':'Kosmetiikka','Collection':'Kokoelma','News':'Uutiset','Friends':'Kaverit','Help':'Ohjeet','Settings':'Asetukset','Profile':'Profiili','Wardrobe':'Pukukoppi',
+'Lobby':'Aula','Heroes':'Hahmot','Skins':'Skinit','Locker':'Locker','Cosmetics':'Kosmetiikka','Collection':'Kokoelma','News':'Uutiset','Friends':'Kaverit','Test the new avatar engine':'Testaa uutta hahmomoottoria','Help':'Ohjeet','Settings':'Asetukset','Profile':'Profiili','Wardrobe':'Pukukoppi',
 'Collect snow':'Kerää lunta','Collecting…':'Kerätään…','No snow here':'Ei lunta','Paused':'Tauko','Resume':'Jatka peliä','Quit match':'Lopeta ottelu',
 'Quitting a match earns no crown.':'Keskeytetystä ottelusta ei saa kruunua.',
 'MATCH OVER':'OTTELU OHI','New match':'Uusi ottelu','VICTORY!':'VOITTO!','DEFEAT':'TAPPIO','DRAW':'TASAPELI',
@@ -2733,7 +2734,7 @@ $('settings').addEventListener('click',e=>{const lb=e.target.closest('[data-lang
  else if(a==='help'){$('settings').querySelector('.sheet').hidden=true;$('helpSheet').hidden=false;}
  else if(a==='helpback'){$('helpSheet').hidden=true;$('settings').querySelector('.sheet').hidden=false;}
  else if(a==='modpanel'){closeSettings();openModTool();}
- else if(a==='roomed'){closeSettings();openRoomEditor();}
+ else if(a==='roomed'){closeSettings();openRoomEditor();} else if(a==='avstudio'){closeSettings();openAvatarStudio();}
  else if(a==='fb'){$('settings').querySelector('.sheet').hidden=true;$('fbSheet').hidden=false;$('fbForm').hidden=false;$('fbDone').hidden=true;}
  else if(a==='fbback'){$('fbText').blur();$('fbSheet').hidden=true;$('settings').querySelector('.sheet').hidden=false;}
  else if(a==='fbagain'){$('fbForm').hidden=false;$('fbDone').hidden=true;}
@@ -6208,6 +6209,11 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
  window.addEventListener('online',poll);
 })();
+</script>
+<script>// Avatar Studio: loads the isolated Avatar Engine and the studio on demand
+function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(window.SAESTUDIO)return go();
+ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+ load('avatar/engine.js?v=38f9a77d').then(()=>load('avatar/studio.js?v=f339a64f')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
 </script>
 </body>
 </html>
