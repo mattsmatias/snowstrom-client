@@ -146,7 +146,7 @@ ACTIONS = {
              F(armR='raise_up', handR='fist', eyes='happy', mouth='smile'), F(armR='raise_up', handR='fist', eyes='happy', mouth='smile')],
 }
 PRIORITY = {'walk': 1, 'run': 1, 'snow_pickup': 1, 'snow_throw': 1, 'snow_aim': 1, 'snow_hold': 1, 'basketball_shoot': 2, 'cocoa_drink': 2, 'sit': 2,
-            'fall': 2, 'getup': 2, 'knocked_out': 2, 'hit': 3, 'basketball_pickup': 3, 'basketball_hold': 3, 'basketball_dribble': 3, 'wave': 3, 'victory': 3, 'idle': 0}
+            'fall': 2, 'getup': 2, 'knocked_out': 2, 'hit': 2, 'basketball_pickup': 2, 'basketball_hold': 2, 'basketball_dribble': 2, 'wave': 3, 'victory': 3, 'idle': 0}
 ITEMS = {
  'snowball': {'views': ['*'], 'anchor': 'handR', 'fi': 'lumipallo kädessä', 'en': 'snowball in the hand', 'size': [9, 9],
               'existing': 'items/snowball/game.png'},
