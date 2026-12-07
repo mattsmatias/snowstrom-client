@@ -1,0 +1,306 @@
+{
+  "format": "snowstorm-part-cuts",
+  "version": 1,
+  "note": "Lossless cut regions for splitting existing whole sprites into body-part variants. Rects are [x0, y0, x1, y1], inclusive, in GAME canvas pixels (64×110, ground 32,104). The first matching region wins; pixels that match nothing go to 'default'. The master (original-size) cut uses the same rects mapped through the frame's masterScale and the common ground point, so both sizes are split along the same lines. Nothing is scaled, rotated or redrawn: every pixel goes to exactly one part, and the parts put back together give the original pixel for pixel. A frame may give 'regionsMaster' when the original drawing needs a different cut line than the game size (same parts, own lines).",
+  "frames": {
+    "idle_s_00": {
+      "anim": "idle",
+      "dir": "s",
+      "frame": 0,
+      "view": "s",
+      "default": "torso",
+      "regions": [
+        [
+          "eyes",
+          [
+            [
+              25,
+              40,
+              29,
+              46
+            ],
+            [
+              34,
+              40,
+              39,
+              46
+            ]
+          ]
+        ],
+        [
+          "brows",
+          [
+            [
+              23,
+              37,
+              30,
+              39
+            ],
+            [
+              34,
+              37,
+              41,
+              39
+            ]
+          ]
+        ],
+        [
+          "mouth",
+          [
+            [
+              30,
+              50,
+              34,
+              52
+            ]
+          ]
+        ],
+        [
+          "head",
+          [
+            [
+              0,
+              0,
+              63,
+              53
+            ]
+          ]
+        ],
+        [
+          "handR",
+          [
+            [
+              0,
+              76,
+              22,
+              85
+            ]
+          ]
+        ],
+        [
+          "handL",
+          [
+            [
+              41,
+              76,
+              63,
+              85
+            ]
+          ]
+        ],
+        [
+          "armR",
+          [
+            [
+              0,
+              54,
+              21,
+              75
+            ]
+          ]
+        ],
+        [
+          "armL",
+          [
+            [
+              42,
+              54,
+              63,
+              75
+            ]
+          ]
+        ],
+        [
+          "pelvis",
+          [
+            [
+              23,
+              76,
+              40,
+              85
+            ]
+          ]
+        ],
+        [
+          "footR",
+          [
+            [
+              0,
+              96,
+              31,
+              109
+            ]
+          ]
+        ],
+        [
+          "footL",
+          [
+            [
+              32,
+              96,
+              63,
+              109
+            ]
+          ]
+        ],
+        [
+          "legR",
+          [
+            [
+              0,
+              86,
+              31,
+              95
+            ]
+          ]
+        ],
+        [
+          "legL",
+          [
+            [
+              32,
+              86,
+              63,
+              95
+            ]
+          ]
+        ]
+      ],
+      "joints": {
+        "neck": [
+          32,
+          54
+        ],
+        "shoulderR": [
+          21,
+          59
+        ],
+        "shoulderL": [
+          42,
+          59
+        ],
+        "wristR": [
+          17,
+          76
+        ],
+        "wristL": [
+          46,
+          76
+        ],
+        "hip": [
+          32,
+          76
+        ],
+        "hipR": [
+          28,
+          86
+        ],
+        "hipL": [
+          36,
+          86
+        ],
+        "ankleR": [
+          26,
+          96
+        ],
+        "ankleL": [
+          37,
+          96
+        ],
+        "eyes": [
+          32,
+          43
+        ],
+        "brows": [
+          32,
+          38
+        ],
+        "mouth": [
+          32,
+          51
+        ]
+      },
+      "variants": {
+        "head": "head.s.front",
+        "eyes": "eyes.s.open",
+        "brows": "brows.s.neutral",
+        "mouth": "mouth.s.closed",
+        "torso": "torso.s.upright",
+        "armR": "armR.s.hang",
+        "armL": "armL.s.hang",
+        "handR": "handR.s.relaxed",
+        "handL": "handL.s.relaxed",
+        "pelvis": "pelvis.s.stand",
+        "legR": "legR.s.straight",
+        "legL": "legL.s.straight",
+        "footR": "footR.s.flat",
+        "footL": "footL.s.flat"
+      },
+      "underpaint": [
+        "eyes",
+        "brows",
+        "mouth"
+      ],
+      "split": "full"
+    },
+    "idle_se_00": {
+      "anim": "idle",
+      "dir": "se",
+      "frame": 0,
+      "view": "se",
+      "default": "rest",
+      "regions": [
+        [
+          "rest",
+          [
+            [
+              0,
+              51,
+              27,
+              52
+            ]
+          ]
+        ],
+        [
+          "head",
+          [
+            [
+              0,
+              0,
+              63,
+              52
+            ]
+          ]
+        ]
+      ],
+      "joints": {
+        "neck": [
+          30,
+          53
+        ]
+      },
+      "variants": {
+        "head": "head.se.front"
+      },
+      "underpaint": [],
+      "split": "head-only",
+      "faceBaked": [
+        "head"
+      ],
+      "note": "Only the head is taken from this frame (for the head-turn test pose). Game size: rows 51–52 left of x 28 are the far shoulder and stay out. Original size: the same rows also hold the jaw line at that resolution, so the whole rows go to the head (regionsMaster) – otherwise the jaw gets a straight cut edge. The neck joint (30, 53) sits on the S body's neck joint (32, 54); found by eye in the Pose Editor, 1 px steps, no scaling.",
+      "regionsMaster": [
+        [
+          "head",
+          [
+            [
+              0,
+              0,
+              63,
+              52
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

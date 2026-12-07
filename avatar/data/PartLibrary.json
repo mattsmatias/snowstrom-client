@@ -1,0 +1,682 @@
+{
+ "format": "snowstorm-part-library",
+ "version": 1,
+ "variants": {
+  "head.s.front": {
+   "part": "head",
+   "view": "s",
+   "anatomy": "front",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": "separate",
+   "underpaint": true,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/head.s.front.png",
+    "origin": [
+     16,
+     23
+    ],
+    "size": [
+     32,
+     31
+    ],
+    "pivot": [
+     16,
+     31
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/head.s.front.png",
+    "origin": [
+     275,
+     413
+    ],
+    "size": [
+     478,
+     470
+    ],
+    "pivot": [
+     237,
+     470
+    ]
+   }
+  },
+  "eyes.s.open": {
+   "part": "eyes",
+   "view": "s",
+   "anatomy": "open",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/eyes.s.open.png",
+    "origin": [
+     25,
+     40
+    ],
+    "size": [
+     15,
+     7
+    ],
+    "pivot": [
+     7,
+     3
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/eyes.s.open.png",
+    "origin": [
+     406,
+     678
+    ],
+    "size": [
+     225,
+     99
+    ],
+    "pivot": [
+     106,
+     38
+    ]
+   }
+  },
+  "brows.s.neutral": {
+   "part": "brows",
+   "view": "s",
+   "anatomy": "neutral",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/brows.s.neutral.png",
+    "origin": [
+     23,
+     37
+    ],
+    "size": [
+     18,
+     3
+    ],
+    "pivot": [
+     9,
+     1
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/brows.s.neutral.png",
+    "origin": [
+     381,
+     626
+    ],
+    "size": [
+     271,
+     35
+    ],
+    "pivot": [
+     131,
+     14
+    ]
+   }
+  },
+  "mouth.s.closed": {
+   "part": "mouth",
+   "view": "s",
+   "anatomy": "closed",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/mouth.s.closed.png",
+    "origin": [
+     31,
+     51
+    ],
+    "size": [
+     3,
+     1
+    ],
+    "pivot": [
+     1,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/mouth.s.closed.png",
+    "origin": [
+     492,
+     833
+    ],
+    "size": [
+     48,
+     15
+    ],
+    "pivot": [
+     20,
+     4
+    ]
+   }
+  },
+  "torso.s.upright": {
+   "part": "torso",
+   "view": "s",
+   "anatomy": "upright",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/torso.s.upright.png",
+    "origin": [
+     22,
+     54
+    ],
+    "size": [
+     20,
+     22
+    ],
+    "pivot": [
+     10,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/torso.s.upright.png",
+    "origin": [
+     361,
+     883
+    ],
+    "size": [
+     302,
+     333
+    ],
+    "pivot": [
+     151,
+     0
+    ]
+   }
+  },
+  "armR.s.hang": {
+   "part": "armR",
+   "view": "s",
+   "anatomy": "hang",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/armR.s.hang.png",
+    "origin": [
+     14,
+     55
+    ],
+    "size": [
+     8,
+     21
+    ],
+    "pivot": [
+     7,
+     4
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/armR.s.hang.png",
+    "origin": [
+     242,
+     883
+    ],
+    "size": [
+     119,
+     333
+    ],
+    "pivot": [
+     103,
+     75
+    ]
+   }
+  },
+  "armL.s.hang": {
+   "part": "armL",
+   "view": "s",
+   "anatomy": "hang",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/armL.s.hang.png",
+    "origin": [
+     42,
+     55
+    ],
+    "size": [
+     8,
+     21
+    ],
+    "pivot": [
+     0,
+     4
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/armL.s.hang.png",
+    "origin": [
+     663,
+     883
+    ],
+    "size": [
+     120,
+     333
+    ],
+    "pivot": [
+     0,
+     75
+    ]
+   }
+  },
+  "handR.s.relaxed": {
+   "part": "handR",
+   "view": "s",
+   "anatomy": "relaxed",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/handR.s.relaxed.png",
+    "origin": [
+     14,
+     76
+    ],
+    "size": [
+     9,
+     10
+    ],
+    "pivot": [
+     3,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/handR.s.relaxed.png",
+    "origin": [
+     242,
+     1216
+    ],
+    "size": [
+     134,
+     151
+    ],
+    "pivot": [
+     43,
+     0
+    ]
+   }
+  },
+  "handL.s.relaxed": {
+   "part": "handL",
+   "view": "s",
+   "anatomy": "relaxed",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/handL.s.relaxed.png",
+    "origin": [
+     41,
+     76
+    ],
+    "size": [
+     9,
+     10
+    ],
+    "pivot": [
+     5,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/handL.s.relaxed.png",
+    "origin": [
+     648,
+     1216
+    ],
+    "size": [
+     135,
+     151
+    ],
+    "pivot": [
+     76,
+     0
+    ]
+   }
+  },
+  "pelvis.s.stand": {
+   "part": "pelvis",
+   "view": "s",
+   "anatomy": "stand",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/pelvis.s.stand.png",
+    "origin": [
+     23,
+     76
+    ],
+    "size": [
+     18,
+     10
+    ],
+    "pivot": [
+     9,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/pelvis.s.stand.png",
+    "origin": [
+     376,
+     1216
+    ],
+    "size": [
+     272,
+     151
+    ],
+    "pivot": [
+     136,
+     0
+    ]
+   }
+  },
+  "legR.s.straight": {
+   "part": "legR",
+   "view": "s",
+   "anatomy": "straight",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/legR.s.straight.png",
+    "origin": [
+     21,
+     86
+    ],
+    "size": [
+     11,
+     10
+    ],
+    "pivot": [
+     7,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/legR.s.straight.png",
+    "origin": [
+     338,
+     1367
+    ],
+    "size": [
+     174,
+     152
+    ],
+    "pivot": [
+     113,
+     0
+    ]
+   }
+  },
+  "legL.s.straight": {
+   "part": "legL",
+   "view": "s",
+   "anatomy": "straight",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/legL.s.straight.png",
+    "origin": [
+     32,
+     86
+    ],
+    "size": [
+     11,
+     10
+    ],
+    "pivot": [
+     4,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/legL.s.straight.png",
+    "origin": [
+     512,
+     1367
+    ],
+    "size": [
+     174,
+     152
+    ],
+    "pivot": [
+     61,
+     0
+    ]
+   }
+  },
+  "footR.s.flat": {
+   "part": "footR",
+   "view": "s",
+   "anatomy": "flat",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/footR.s.flat.png",
+    "origin": [
+     19,
+     96
+    ],
+    "size": [
+     13,
+     8
+    ],
+    "pivot": [
+     7,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/footR.s.flat.png",
+    "origin": [
+     320,
+     1519
+    ],
+    "size": [
+     192,
+     121
+    ],
+    "pivot": [
+     101,
+     0
+    ]
+   }
+  },
+  "footL.s.flat": {
+   "part": "footL",
+   "view": "s",
+   "anatomy": "flat",
+   "source": {
+    "cut": "idle_s_00",
+    "anim": "idle",
+    "dir": "s",
+    "frame": 0
+   },
+   "face": null,
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.148,
+   "game": {
+    "file": "base/parts/game/footL.s.flat.png",
+    "origin": [
+     32,
+     96
+    ],
+    "size": [
+     13,
+     8
+    ],
+    "pivot": [
+     5,
+     0
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/footL.s.flat.png",
+    "origin": [
+     512,
+     1519
+    ],
+    "size": [
+     193,
+     121
+    ],
+    "pivot": [
+     76,
+     0
+    ]
+   }
+  },
+  "head.se.front": {
+   "part": "head",
+   "view": "se",
+   "anatomy": "front",
+   "source": {
+    "cut": "idle_se_00",
+    "anim": "idle",
+    "dir": "se",
+    "frame": 0
+   },
+   "face": "baked",
+   "underpaint": false,
+   "mirrorOk": false,
+   "masterScale": 15.605,
+   "game": {
+    "file": "base/parts/game/head.se.front.png",
+    "origin": [
+     15,
+     23
+    ],
+    "size": [
+     28,
+     30
+    ],
+    "pivot": [
+     15,
+     30
+    ]
+   },
+   "master": {
+    "file": "base/parts/master/head.se.front.png",
+    "origin": [
+     244,
+     376
+    ],
+    "size": [
+     444,
+     468
+    ],
+    "pivot": [
+     237,
+     468
+    ]
+   }
+  }
+ },
+ "note": "Body-part variants. id = <part>.<view>.<anatomy>. origin = where the piece sat on its source canvas; pivot = the joint point inside the piece (game / master px). A pose places the pivot on its joint. face: 'separate' = eyes/brows/mouth are their own parts; 'baked' = drawn into the head. underpaint = the head has skin filled in under the face parts (never seen in a normal pose)."
+}

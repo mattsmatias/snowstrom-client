@@ -6213,7 +6213,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
 <script>// Avatar Studio: loads the isolated Avatar Engine and the studio on demand
 function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(window.SAESTUDIO)return go();
  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
- load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=acf9db3f')).then(()=>load('avatar/figure.js?v=9d3f0c12')).then(()=>load('avatar/importer.js?v=3b2368d4')).then(()=>load('avatar/figure_editor.js?v=1948eed7')).then(()=>load('avatar/studio.js?v=c6869482')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
+ load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=acf9db3f')).then(()=>load('avatar/figure.js?v=9d3f0c12')).then(()=>load('avatar/importer.js?v=3b2368d4')).then(()=>load('avatar/figure_editor.js?v=1948eed7')).then(()=>load('avatar/parts.js?v=a9e2a8fb')).then(()=>load('avatar/parts_editor.js?v=53d8db6b')).then(()=>load('avatar/studio.js?v=8edb454b')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
 </script>
 </body>
 </html>

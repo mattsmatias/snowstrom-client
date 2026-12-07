@@ -1,0 +1,353 @@
+{
+ "format": "snowstorm-body-parts",
+ "version": 1,
+ "note": "Modular body: the figure is a set of parts hung on a skeleton of joints. Each part has variants (PartLibrary.json) per view and anatomy; a pose (Poses.json) picks a variant for every part and places each part's pivot on its joint. Whole sprites (metadata/base.json + FigureMap) keep working; a frame uses parts only when AvatarAnimations/Poses map it to a pose. L/R are the CHARACTER's own left and right (in the S view the right arm is on screen left).",
+ "rules": {
+  "noScaling": "Parts are placed at whole-pixel positions only. No scaling, no free rotation, no smoothing. A different size or angle is a different drawn variant.",
+  "mirror": "A variant may be the horizontal mirror of another (lossless) only where the art allows it: the whole figure W←E, SW←SE, NW←NE (lighting comes from the front, so mirroring the whole view keeps it consistent). A single part is mirrored to the other side only if its variant says mirrorOk (symmetrical shading).",
+  "reuse": "One variant may be used by any number of poses and animations if the view, the anatomy (e.g. 'elbow 90°, forearm forward') and the joint positions match. The Pose Editor shows where each variant is used.",
+  "occlusion": "A part cut from a whole sprite has no pixels where another part covered it. New parts should be drawn whole, with a small overlap past the joint (2–3 game px), so they can be reused in poses where the cover moves."
+ },
+ "joints": {
+  "root": null,
+  "hip": "root",
+  "neck": "hip",
+  "shoulderL": "neck",
+  "shoulderR": "neck",
+  "wristL": "shoulderL",
+  "wristR": "shoulderR",
+  "hipL": "hip",
+  "hipR": "hip",
+  "ankleL": "hipL",
+  "ankleR": "hipR",
+  "eyes": "neck",
+  "brows": "neck",
+  "mouth": "neck"
+ },
+ "parts": {
+  "head": {
+   "pivot": "neck",
+   "group": "head",
+   "anchors": [
+    "head",
+    "hair",
+    "hat",
+    "effect"
+   ]
+  },
+  "eyes": {
+   "pivot": "eyes",
+   "group": "face",
+   "parent": "head",
+   "optional": true
+  },
+  "brows": {
+   "pivot": "brows",
+   "group": "face",
+   "parent": "head",
+   "optional": true
+  },
+  "mouth": {
+   "pivot": "mouth",
+   "group": "face",
+   "parent": "head",
+   "optional": true
+  },
+  "torso": {
+   "pivot": "neck",
+   "group": "body",
+   "anchors": [
+    "neck",
+    "back",
+    "basketball"
+   ]
+  },
+  "armL": {
+   "pivot": "shoulderL",
+   "group": "arms",
+   "side": "L"
+  },
+  "armR": {
+   "pivot": "shoulderR",
+   "group": "arms",
+   "side": "R"
+  },
+  "handL": {
+   "pivot": "wristL",
+   "group": "hands",
+   "side": "L",
+   "anchors": [
+    "handL"
+   ]
+  },
+  "handR": {
+   "pivot": "wristR",
+   "group": "hands",
+   "side": "R",
+   "anchors": [
+    "handR",
+    "snowball",
+    "cocoa"
+   ]
+  },
+  "pelvis": {
+   "pivot": "hip",
+   "group": "body"
+  },
+  "legL": {
+   "pivot": "hipL",
+   "group": "legs",
+   "side": "L"
+  },
+  "legR": {
+   "pivot": "hipR",
+   "group": "legs",
+   "side": "R"
+  },
+  "footL": {
+   "pivot": "ankleL",
+   "group": "feet",
+   "side": "L"
+  },
+  "footR": {
+   "pivot": "ankleR",
+   "group": "feet",
+   "side": "R"
+  }
+ },
+ "depth": {
+  "n": [
+   "legR",
+   "legL",
+   "footR",
+   "footL",
+   "pelvis",
+   "armR",
+   "armL",
+   "handR",
+   "handL",
+   "torso",
+   "head",
+   "eyes",
+   "brows",
+   "mouth"
+  ],
+  "ne": [
+   "armR",
+   "handR",
+   "legR",
+   "footR",
+   "pelvis",
+   "legL",
+   "footL",
+   "torso",
+   "armL",
+   "handL",
+   "head",
+   "eyes",
+   "brows",
+   "mouth"
+  ],
+  "e": [
+   "armL",
+   "handL",
+   "legL",
+   "footL",
+   "pelvis",
+   "legR",
+   "footR",
+   "torso",
+   "head",
+   "eyes",
+   "brows",
+   "mouth",
+   "armR",
+   "handR"
+  ],
+  "se": [
+   "armL",
+   "handL",
+   "legL",
+   "footL",
+   "pelvis",
+   "legR",
+   "footR",
+   "torso",
+   "head",
+   "eyes",
+   "brows",
+   "mouth",
+   "armR",
+   "handR"
+  ],
+  "s": [
+   "legR",
+   "legL",
+   "footR",
+   "footL",
+   "pelvis",
+   "torso",
+   "armR",
+   "armL",
+   "handR",
+   "handL",
+   "head",
+   "eyes",
+   "brows",
+   "mouth"
+  ],
+  "sw": [
+   "armR",
+   "handR",
+   "legR",
+   "footR",
+   "pelvis",
+   "legL",
+   "footL",
+   "torso",
+   "head",
+   "eyes",
+   "brows",
+   "mouth",
+   "armL",
+   "handL"
+  ],
+  "w": [
+   "armR",
+   "handR",
+   "legR",
+   "footR",
+   "pelvis",
+   "legL",
+   "footL",
+   "torso",
+   "head",
+   "eyes",
+   "brows",
+   "mouth",
+   "armL",
+   "handL"
+  ],
+  "nw": [
+   "armL",
+   "handL",
+   "legL",
+   "footL",
+   "pelvis",
+   "legR",
+   "footR",
+   "torso",
+   "armR",
+   "handR",
+   "head",
+   "eyes",
+   "brows",
+   "mouth"
+  ]
+ },
+ "depthNote": "Back to front, per view. Base parts are drawn in this order; then every garment layer (in AvatarGeometry.depth order) draws its pieces in this order. This gives exactly the same picture as the whole-sprite renderer. Per-pose 'interleave' entries can lift a garment piece above a base part (e.g. a sleeve over the face).",
+ "garments": {
+  "torso": {
+   "covers": [
+    "torso",
+    "armL",
+    "armR"
+   ],
+   "fold": {
+    "head": "torso",
+    "pelvis": "torso",
+    "legL": "torso",
+    "legR": "torso",
+    "handL": "armL",
+    "handR": "armR",
+    "eyes": "torso",
+    "brows": "torso",
+    "mouth": "torso",
+    "footL": "torso",
+    "footR": "torso"
+   }
+  },
+  "legs": {
+   "covers": [
+    "pelvis",
+    "legL",
+    "legR"
+   ],
+   "fold": {
+    "torso": "pelvis",
+    "head": "pelvis",
+    "armL": "pelvis",
+    "armR": "pelvis",
+    "handL": "pelvis",
+    "handR": "pelvis",
+    "footL": "legL",
+    "footR": "legR"
+   }
+  },
+  "shoes": {
+   "covers": [
+    "footL",
+    "footR"
+   ],
+   "fold": {
+    "legL": "footL",
+    "legR": "footR",
+    "pelvis": "@side",
+    "torso": "@side",
+    "head": "@side",
+    "armL": "footL",
+    "armR": "footR",
+    "handL": "footL",
+    "handR": "footR"
+   }
+  },
+  "gloves": {
+   "covers": [
+    "handL",
+    "handR"
+   ],
+   "fold": {
+    "armL": "handL",
+    "armR": "handR",
+    "torso": "@side",
+    "pelvis": "@side",
+    "head": "@side",
+    "legL": "handL",
+    "legR": "handR",
+    "footL": "handL",
+    "footR": "handR"
+   }
+  },
+  "hair": {
+   "covers": [
+    "head"
+   ],
+   "fold": "*:head"
+  },
+  "hat": {
+   "covers": [
+    "head"
+   ],
+   "fold": "*:head"
+  },
+  "scarf": {
+   "covers": [
+    "torso"
+   ],
+   "fold": "*:torso"
+  },
+  "accessory": {
+   "covers": [
+    "head"
+   ],
+   "fold": "*:head"
+  }
+ },
+ "garmentNote": "A garment piece belongs to a BODY-PART VARIANT, not to a frame: 'parka_white' has one piece for torso.s.upright, one for armR.s.hang … Any pose that uses those variants gets the parka without new drawings. 'fold' says where pixels outside the covered parts go when an existing whole layer is cut (the collar above the neck line stays with the torso, cuffs past the wrist stay with the sleeve). '@side' = the left or right part by screen side.",
+ "rulesFi": {
+  "noScaling": "Osat sijoitetaan vain kokonaisiin pikseleihin. Ei skaalausta, ei vapaata pyöritystä, ei pehmennystä. Eri koko tai kulma on eri piirretty variantti.",
+  "mirror": "Variantti voi olla toisen vaakapeilaus (häviötön) vain siellä, missä grafiikka sen sallii: koko hahmo W←E, SW←SE, NW←NE (valo tulee edestä, joten koko näkymän peilaus pitää varjostuksen johdonmukaisena). Yksittäinen osa peilataan toiselle puolelle vain, jos sen variantissa on mirrorOk (symmetrinen varjostus).",
+  "reuse": "Yhtä varianttia voi käyttää kuinka monessa asennossa ja animaatiossa tahansa, jos kuvakulma, anatomia (esim. 'kyynärpää 90°, kyynärvarsi eteen') ja nivelpisteet täsmäävät. Pose Editor näyttää, missä kukin variantti on käytössä.",
+  "occlusion": "Kokonaisesta spritestä leikatulta osalta puuttuvat pikselit, jotka toinen osa peitti. Uudet osat kannattaa piirtää kokonaisina ja 2–3 pelipikseliä nivelen yli, jotta niitä voi käyttää asennoissa, joissa peittävä osa liikkuu."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "frames": {
+  "idle_s_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "underpaint_game": 86,
+   "underpaint_master": 17020,
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    },
+    "parka_white": {
+     "game": 0,
+     "game_hide": 0,
+     "master": 0,
+     "master_hide": 0
+    },
+    "mittens_black": {
+     "game": 0,
+     "master": 0
+    },
+    "cargo_black": {
+     "game": 0,
+     "game_hide": 0,
+     "master": 0,
+     "master_hide": 0
+    },
+    "sneakers_white": {
+     "game": 0,
+     "game_hide": 0,
+     "master": 0,
+     "master_hide": 0
+    }
+   },
+   "lossless": true
+  },
+  "idle_se_00": {
+   "checks": {
+    "base_game": 0,
+    "base_master": 0
+   },
+   "garments": {
+    "beanie_navy": {
+     "game": 0,
+     "master": 0
+    },
+    "hair_messy_black": {
+     "game": 0,
+     "master": 0
+    }
+   },
+   "lossless": true
+  }
+ },
+ "ok": true,
+ "variants": 15,
+ "garmentPieces": 14
+}

@@ -220,7 +220,7 @@
       <label><input type="checkbox" data-k="guides"${st.guides ? ' checked' : ''}> ${T('Apuviivat: maa ja 81 px', 'Guides: ground and 81 px')}</label>
       <label><input type="checkbox" data-k="checker"${st.checker ? ' checked' : ''}> ${T('Läpinäkyvyysruudukko', 'Transparency checker')}</label>
       <h4>${T('Työkalut', 'Tools')}</h4>
-      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="figed">FigureData / FigureMap</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
+      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="figed">FigureData / FigureMap</button><button data-a="bodyparts">Body Part / Pose</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
       <div class="sae-row" style="margin-top:4px"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
     s.innerHTML = h;
   }
@@ -346,12 +346,20 @@
     if (a === 'play') st.play = !st.play;
     if (a === 'prev') { st.play = false; st.frame = (st.frame - 1 + FR()) % FR(); }
     if (a === 'next') { st.play = false; st.frame = (st.frame + 1) % FR(); }
-    if (a === 'selftest') st.testOut = selfTest().html;
+    if (a === 'selftest') {
+      const r = selfTest(); st.testOut = r.html;
+      if (window.SAVPARTS) SAVPARTS.selfTest().then(p => {   // body parts + poses (async: pictures load first)
+        const pass = r.pass + p.pass, fail = r.fail + p.fail;
+        st.testOut = `<b>${T('Itsetesti', 'Self-test')}: ${pass} ${T('ok', 'passed')}, ${fail} ${T('virhettä', 'failed')}</b>\n` + r.lines.concat(p.lines).map(([c, t]) => `<span class="${c}">${t.replace(/</g, '&lt;')}</span>`).join('\n');
+        st.lastTest = { pass, fail }; side(); draw();
+      });
+    }
     if (a === 'qa') st.testOut = qaHtml();
     if (a === 'export') exportPng();
     if (a === 'outfittest') st.outfitTest = !st.outfitTest;
     if (a === 'table' && window.SAEIMPORT) return SAEIMPORT.openTable();
     if (a === 'figed' && window.SAEFIGURE) return SAEFIGURE.open();
+    if (a === 'bodyparts' && window.SAEPARTS) return SAEPARTS.open();
     if (a === 'import' && window.SAEIMPORT) return SAEIMPORT.openImport({ kind: 'base', anim: st.anim, dir: st.dir, frame: st.frame });
     if (a === 'dress') st.outfit = { skin: st.outfit.skin || 'base', items: Object.assign({}, TESTSET) };
     if (a === 'undress') st.outfit = { skin: st.outfit.skin || 'base', items: {} };

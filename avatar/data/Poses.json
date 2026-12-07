@@ -1,0 +1,358 @@
+{
+ "format": "snowstorm-poses",
+ "version": 1,
+ "note": "A pose = one view + a variant for every part + joint positions (canvas px, whole pixels). Animations can point a frame at a pose (frameMap); frames without one use the whole sprite as before. Edited in Avatar Studio → Pose Editor (draft in this browser, export Poses.json).",
+ "poses": {
+  "idle_s": {
+   "view": "s",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     54
+    ],
+    "shoulderR": [
+     21,
+     59
+    ],
+    "shoulderL": [
+     42,
+     59
+    ],
+    "wristR": [
+     17,
+     76
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hip": [
+     32,
+     76
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "eyes": [
+     32,
+     43
+    ],
+    "brows": [
+     32,
+     38
+    ],
+    "mouth": [
+     32,
+     51
+    ]
+   },
+   "parts": {
+    "head": "head.s.front",
+    "eyes": "eyes.s.open",
+    "brows": "brows.s.neutral",
+    "mouth": "mouth.s.closed",
+    "torso": "torso.s.upright",
+    "armR": "armR.s.hang",
+    "armL": "armL.s.hang",
+    "handR": "handR.s.relaxed",
+    "handL": "handL.s.relaxed",
+    "pelvis": "pelvis.s.stand",
+    "legR": "legR.s.straight",
+    "legL": "legL.s.straight",
+    "footR": "footR.s.flat",
+    "footL": "footL.s.flat"
+   },
+   "compare": {
+    "anim": "idle",
+    "dir": 4,
+    "frame": 0
+   },
+   "note": "The S idle frame rebuilt from 14 parts. Must match the whole sprite pixel for pixel (bare and dressed).",
+   "noteFi": "S-suunnan seisoma-asento koottuna 14 osasta. Oltava pikselilleen sama kuin kokonainen sprite (paljaana ja puettuna)."
+  },
+  "idle_s_look_se": {
+   "view": "s",
+   "canvas": [
+    64,
+    110
+   ],
+   "ground": [
+    32,
+    104
+   ],
+   "joints": {
+    "neck": [
+     32,
+     54
+    ],
+    "shoulderR": [
+     21,
+     59
+    ],
+    "shoulderL": [
+     42,
+     59
+    ],
+    "wristR": [
+     17,
+     76
+    ],
+    "wristL": [
+     46,
+     76
+    ],
+    "hip": [
+     32,
+     76
+    ],
+    "hipR": [
+     28,
+     86
+    ],
+    "hipL": [
+     36,
+     86
+    ],
+    "ankleR": [
+     26,
+     96
+    ],
+    "ankleL": [
+     37,
+     96
+    ],
+    "eyes": [
+     32,
+     43
+    ],
+    "brows": [
+     32,
+     38
+    ],
+    "mouth": [
+     32,
+     51
+    ]
+   },
+   "parts": {
+    "head": "head.se.front",
+    "eyes": null,
+    "brows": null,
+    "mouth": null,
+    "torso": "torso.s.upright",
+    "armR": "armR.s.hang",
+    "armL": "armL.s.hang",
+    "handR": "handR.s.relaxed",
+    "handL": "handL.s.relaxed",
+    "pelvis": "pelvis.s.stand",
+    "legR": "legR.s.straight",
+    "legL": "legL.s.straight",
+    "footR": "footR.s.flat",
+    "footL": "footL.s.flat"
+   },
+   "headView": "se",
+   "note": "TEST POSE: body facing S, head turned to SE (looking at something to the right). No new drawing: the SE head variant + the hair and hat pieces made for it are reused on the S body; the parka, pants, shoes and mittens pieces are the S ones.",
+   "noteFi": "TESTIASENTO: vartalo kohti S, pää kääntyneenä SE (katsoo johonkin oikealle). Ei uutta piirrosta: SE-pään variantti ja sille tehdyt hius- ja pipokappaleet käytetään S-vartalon päällä; takin, housujen, kenkien ja hanskojen kappaleet ovat S-kappaleet. Niska-nivel (30,53) löydetty Pose Editorissa 1 px askelin."
+  }
+ },
+ "frameMap": {
+  "idle": {
+   "s": [
+    "idle_s"
+   ]
+  }
+ },
+ "plan": {
+  "note": "Planned body-part variants per drawn view, from the 19 actions. Used for the piece-count comparison. It is a plan, not finished art: the real list grows or shrinks as the animations are drawn.",
+  "noteFi": "Suunnitellut vartalo-osien variantit piirrettyä kuvakulmaa kohden, johdettu 19 toiminnosta. Käytetään kappalemäärävertailuun. Tämä on suunnitelma, ei valmis grafiikka: lista kasvaa tai pienenee, kun animaatiot piirretään.",
+  "drawnViews": [
+   "s",
+   "se",
+   "e",
+   "ne",
+   "n"
+  ],
+  "mirroredViews": {
+   "sw": "se",
+   "w": "e",
+   "nw": "ne"
+  },
+  "variantsPerView": {
+   "head": [
+    "front",
+    "tilt_down",
+    "lying"
+   ],
+   "eyes": [
+    "open",
+    "closed",
+    "squint",
+    "wide"
+   ],
+   "brows": [
+    "neutral",
+    "angry",
+    "raised"
+   ],
+   "mouth": [
+    "closed",
+    "smile_open",
+    "shout",
+    "drink"
+   ],
+   "torso": [
+    "upright",
+    "lean_forward",
+    "twist_windup",
+    "bend_down",
+    "sit",
+    "lying_back",
+    "lying_side"
+   ],
+   "armL": [
+    "hang",
+    "swing_forward",
+    "swing_back",
+    "run_bent_forward",
+    "run_bent_back",
+    "raised",
+    "reach_down",
+    "throw_windup",
+    "throw_release",
+    "hold_front",
+    "dribble_down",
+    "mug_to_mouth",
+    "wave",
+    "lying"
+   ],
+   "armR": [
+    "hang",
+    "swing_forward",
+    "swing_back",
+    "run_bent_forward",
+    "run_bent_back",
+    "raised",
+    "reach_down",
+    "throw_windup",
+    "throw_release",
+    "hold_front",
+    "dribble_down",
+    "mug_to_mouth",
+    "wave",
+    "lying"
+   ],
+   "handL": [
+    "relaxed",
+    "fist",
+    "open",
+    "grip_ball",
+    "grip_mug",
+    "wave_open"
+   ],
+   "handR": [
+    "relaxed",
+    "fist",
+    "open",
+    "grip_ball",
+    "grip_mug",
+    "wave_open"
+   ],
+   "pelvis": [
+    "stand",
+    "sit",
+    "lying"
+   ],
+   "legL": [
+    "straight",
+    "step_forward",
+    "step_back",
+    "run_forward",
+    "run_back",
+    "knee_bent",
+    "sit",
+    "lying"
+   ],
+   "legR": [
+    "straight",
+    "step_forward",
+    "step_back",
+    "run_forward",
+    "run_back",
+    "knee_bent",
+    "sit",
+    "lying"
+   ],
+   "footL": [
+    "flat",
+    "toe",
+    "heel",
+    "side",
+    "lying"
+   ],
+   "footR": [
+    "flat",
+    "toe",
+    "heel",
+    "side",
+    "lying"
+   ]
+  },
+  "reuseExamples": {
+   "armR.*.run_bent_forward": [
+    "run",
+    "snow_hold (walk with ball)",
+    "basketball_hold",
+    "cocoa_drink (resting)"
+   ],
+   "armR.*.hang": [
+    "idle",
+    "snow_aim (free arm)",
+    "hit",
+    "getup (last frames)",
+    "sit"
+   ],
+   "armR.*.raised": [
+    "victory",
+    "wave (frame 1)",
+    "basketball_shoot (release)"
+   ],
+   "legL.*.step_forward": [
+    "walk",
+    "snow_throw (front leg)",
+    "basketball_shoot (dip)"
+   ],
+   "torso.*.upright": [
+    "idle",
+    "walk",
+    "wave",
+    "victory",
+    "cocoa_drink",
+    "snow_hold",
+    "basketball_hold"
+   ]
+  }
+ },
+ "frameMapNote": "Studio-only for now: the game keeps drawing whole sprites.",
+ "frameMapNoteFi": "Toistaiseksi vain studiossa: peli piirtää edelleen kokonaiset spritet."
+}

@@ -103,3 +103,30 @@ Figure string: `<category>-<set id>-<colour id>` joined with `.`, e.g. `hd-100-1
 LTD serials) and resolves it; it runs in the browser and in Node (`node tools/figure_test.js`), so the server can use the
 same checks. The runtime draws a figure string with `SAV.render({ figure })`: FigureData → parts → FigureMap → atlas,
 colours by palette, depth from AvatarGeometry + AvatarAnimations. A new garment is data + imported sprites only.
+
+## Body Part & Pose System (modular figure – studio only)
+Whole sprites keep working unchanged. On top of them the figure can be built from parts:
+
+- `data/BodyParts.json` – 14 parts on a joint skeleton: head, eyes, brows, mouth, torso, pelvis, armL/armR, handL/handR,
+  legL/legR, footL/footR (L/R = the character's own side). Pivot joint per part, depth order per view (8 views),
+  garment coverage (`covers`) and how pixels of an existing whole layer are assigned when it is cut (`fold`). Rules: no
+  scaling, no free rotation, mirroring only where the shading allows, reuse when view + anatomy + joints match.
+- `data/PartLibrary.json` – body-part variants `<part>.<view>.<anatomy>` (e.g. `armR.s.hang`) with game + original
+  pictures, origin, pivot, face mode (`separate` / `baked`), underpaint flag, master scale.
+- `data/GarmentParts.json` – garment pieces keyed by **body-part variant**, not by frame, plus body masks per base
+  variant. A pose that uses `armR.s.hang` gets every garment's `armR.s.hang` piece.
+- `data/Poses.json` – poses (view, joint positions, a variant per part), `frameMap` (animation frame → pose; studio
+  only), and the variant `plan` used for the piece-count comparison.
+- `parts.js` (SAVPARTS) – renders a pose: base parts → body masks → skin recolour → garment layers (tint + recolour),
+  same order as the whole-sprite renderer. `compare()` counts different pixels against the whole sprite.
+- `parts_editor.js` – Avatar Studio → **Body Part / Pose**: Body Part Editor (variants, pivot by click, where used,
+  garment pieces per variant, PNG import of variants and garment pieces with quality check, no scaling), Pose Editor
+  (variant per part, joints 1 px at a time incl. arrow keys, with/without the joints below, bare/dressed, game/original,
+  compare with the whole sprite, map to animation frames, draft + export), piece-count comparison.
+- `tools/part_split.py` + `tools/part_cuts.json` – lossless split of whole sprites into variants (game and original
+  size, base + garments + body masks). Every pixel goes to exactly one piece; recomposition is checked to be identical
+  (`metadata/parts_report.json`). Only exception, flagged: skin underpaint under separate face parts in the head piece.
+  Build order: … → figure_build.py → part_split.py.
+
+Test pose `idle_s_look_se`: body S + head SE (head turn, as in Habbo), made of existing drawings only. Self-test:
+idle S from parts = whole sprite with 0 different pixels (bare and dressed, game and original size).
