@@ -45,6 +45,26 @@ Restore point: branch `avatar-restore-2026-12-07` (mattsmatias/snowstrom-client,
   stays on the delivery list (status `drawn`). Game-size PNG is the production asset; no original-size version is needed or claimed.
 - Hand items (cocoa, basketball) are not body parts: Sprite Import.
 
+## Auto Fit Garment (2026-12-07, Pixel Sprite Editor)
+`data/GarmentFitProfiles.json`: profiles slim / regular / oversized / winter_jacket / cargo_pants / gloves / shoes / headwear, with
+thickness and cover per garment and part.
+How it works:
+- grows the body silhouette by the garment thickness (whole pixels) and draws the outline #1b2235
+- carries the colours from an approved piece of the same garment and part, by position across and along the limb
+- makes the body mask
+Drafts are never approved automatically.
+Leave-one-out test on the approved pieces: each piece is fitted around its approved body part, with colours from another view.
+| Garment | Pieces | Silhouette IoU | Exact colour | Skin through |
+|---|---|---|---|---|
+| parka_white | 24 | 0.46 | 4 % | 0 |
+| cargo_black | 22 | 0.70 | 14 % | 0 |
+| mittens_black | 11 | 0.32 | 18 % | 0 |
+| sneakers_white | 14 | 0.46 | 6 % | 0 |
+| beanie_navy | 8 | 0.55 | 3 % | 0 |
+| hair_messy_black | 8 | 0.71 | 7 % | 0 |
+Verdict: a usable starting block (right frame, joint, outline, coverage, palette, no skin showing), but not the approved style.
+Quilting seams, cuffs, puffy shape, the badge, hair strands and the beanie knit are not reproduced. Every draft needs finishing by hand.
+
 ## Back-fills done
 | Part | Pixels | Note |
 |---|---|---|

@@ -126,6 +126,118 @@
     S.msg = T('Peilattavaa hyväksyttyä vastinparia ei löytynyt.', 'No approved counterpart to mirror.'); draw();
   }
 
+
+  // ------------------------------------------------------------------ Auto Fit Garment
+  const maskOf = b => { const m = new Uint8Array(b.w * b.h); for (let i = 0; i < m.length; i++) m[i] = b.d[i * 4 + 3] ? 1 : 0; return m; };
+  function grow(m, w, h, t) {                              // whole-pixel growth, 4-neighbour steps
+    let cur = m.slice();
+    for (let k = 0; k < t; k++) { const n = cur.slice(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!cur[y * w + x] && ((x > 0 && cur[y * w + x - 1]) || (x < w - 1 && cur[y * w + x + 1]) || (y > 0 && cur[(y - 1) * w + x]) || (y < h - 1 && cur[(y + 1) * w + x]))) n[y * w + x] = 1; cur = n; }
+    return cur;
+  }
+  function dist4(m, w, h) {                               // 4-distance of every pixel to the nearest set pixel of m
+    const D = new Int32Array(w * h).fill(1e6), q = [];
+    for (let i = 0; i < w * h; i++) if (m[i]) { D[i] = 0; q.push(i); }
+    for (let k = 0; k < q.length; k++) { const i = q[k], x = i % w, y = (i / w) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= w || b >= h) continue; const j = b * w + a; if (D[j] > D[i] + 1) { D[j] = D[i] + 1; q.push(j); } } }
+    return D;
+  }
+  /** relative position of every pixel of a mask: p across the limb (0..1 along the shorter run), q from the joint (0..1) */
+  function pq(m, w, h, pv) {
+    const P = new Float32Array(w * h), Q = new Float32Array(w * h); let qmax = 1;
+    for (let i = 0; i < w * h; i++) if (m[i]) { const x = i % w, y = (i / w) | 0; qmax = Math.max(qmax, Math.hypot(x - pv[0], y - pv[1])); }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x; if (!m[i]) continue;
+      let l = x, r = x, u = y, d = y; while (l > 0 && m[y * w + l - 1]) l--; while (r < w - 1 && m[y * w + r + 1]) r++; while (u > 0 && m[(u - 1) * w + x]) u--; while (d < h - 1 && m[(d + 1) * w + x]) d++;
+      P[i] = (r - l) <= (d - u) ? (r > l ? (x - l) / (r - l) : .5) : (d > u ? (y - u) / (d - u) : .5);
+      Q[i] = Math.hypot(x - pv[0], y - pv[1]) / qmax;
+    }
+    return { P, Q };
+  }
+  const NP = 5, NQ = 6, hexOf = (b, i) => '#' + [b.d[i * 4], b.d[i * 4 + 1], b.d[i * 4 + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  function fitProfile(lib, part) {
+    const F = S.fit || { profiles: {}, garments: {} }, g = F.garments[lib] || {}, pr = F.profiles[g.profile] || { thickness: 1, cover: 'part' };
+    return Object.assign({ name: g.profile || 'regular' }, pr, (g.parts || {})[part] || {});
+  }
+  /** the approved reference pair for a garment piece: same part, same view first, then the nearest drawn view; never the piece itself */
+  function referencePair(lib, id, exclude) {
+    const [p, v] = id.split('.'), L = X().garments.libs[lib]; if (!L) return null;
+    const order = [v, ...['e', 'se', 'ne', 's', 'n', 'sw', 'w', 'nw'].filter(q => q !== v)];
+    for (const vv of order) for (const [pid, pc] of Object.entries(L.pieces)) {
+      if (pid === exclude || pc.drawn || !pc.game) continue; const [pp, pv2] = pid.split('.'); if (pp !== p || pv2 !== vv) continue;
+      const e = entry(pid), bv = XP().variant(pid); if (!e || !bv || bv.drawn) continue;
+      const w = e.frame[0], h = e.frame[1], B = partBmp(bv, w, h, e.pivot[0], e.pivot[1], !!bv.mirrorFrom), G = partBmp(pc, w, h, e.pivot[0], e.pivot[1], !!pc.flip);
+      if (!B || !G || B === 'pending' || G === 'pending') continue;
+      let R = null; const rg = pc.regions && pc.regions.game; if (rg) { const im = XP().pic(rg, false); if (im && (im.width || im.naturalWidth)) { const pe = pc.game; R = bmpFromImage(im, w, h, e.pivot[0] - pe.pivot[0] + (rg.origin[0] - pe.origin[0]), e.pivot[1] - pe.pivot[1] + (rg.origin[1] - pe.origin[1]), false); } }
+      return { id: pid, e, B, G, R };
+    }
+    return null;
+  }
+  /** build a draft garment piece around a body bitmap. → { bmp, mask, info } */
+  function autoFitBmp(body, lib, id, exclude) {
+    const e = entry(id), w = body.w, h = body.h, pv = e.pivot, part = e.part, prof = fitProfile(lib, part);
+    const ref = referencePair(lib, id, exclude); if (!ref) return { error: T('Ei hyväksyttyä vertailukappaletta tälle osalle.', 'No approved reference piece for this part.') };
+    const Mb = maskOf(body); let t = prof.thickness;
+    const Rb = maskOf(ref.B), Rg = maskOf(ref.G), rw = ref.B.w, rh = ref.B.h;
+    if (prof.learn) {                                         // thickness measured from the approved pair: median distance of the garment's outside pixels to the body
+      const D = dist4(Rb, rw, rh), ds = []; for (let i = 0; i < Rg.length; i++) if (Rg[i] && !Rb[i] && D[i] < 1e6) ds.push(D[i]);
+      if (ds.length) { ds.sort((a, b) => a - b); t = Math.min(prof.thickness, ds[Math.floor(ds.length * .5)]); }   // the approved pieces are cut, so the measure is capped by the profile
+    }
+    let cover = Mb;
+    if (prof.cover === 'top') {                               // headwear: the share of the head height the approved piece covers
+      let ty0 = 1e9, ty1 = -1, gy1 = -1; for (let i = 0; i < Rb.length; i++) { const y = (i / rw) | 0; if (Rb[i]) { ty0 = Math.min(ty0, y); ty1 = Math.max(ty1, y); } if (Rg[i] && Rb[i]) gy1 = Math.max(gy1, y); }
+      const frac = ty1 > ty0 ? (gy1 - ty0 + 1) / (ty1 - ty0 + 1) : .5;
+      let y0 = 1e9, y1 = -1; for (let i = 0; i < Mb.length; i++) if (Mb[i]) { const y = (i / w) | 0; y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const cut = y0 + Math.round(frac * (y1 - y0 + 1)); cover = Mb.map((v, i) => v && ((i / w) | 0) < cut ? 1 : 0);
+    }
+    const G = grow(cover, w, h, t);
+    // colour model from the approved piece: majority colour per (p, q) bin; protected details (badges, logos) are not carried over
+    const rp = pq(Rg, rw, rh, ref.e.pivot), bins = {}, all = {};
+    for (let i = 0; i < Rg.length; i++) {
+      if (!Rg[i]) continue; const c = hexOf(ref.G, i); if (c === OUT) continue;
+      if (ref.R && ref.R.d[i * 4 + 2] > 127 && ref.R.d[i * 4] < 128 && ref.R.d[i * 4 + 1] < 128) continue;
+      const k = Math.min(NP - 1, Math.floor(rp.P[i] * NP)) + ',' + Math.min(NQ - 1, Math.floor(rp.Q[i] * NQ));
+      (bins[k] = bins[k] || {})[c] = (bins[k][c] || 0) + 1; all[c] = (all[c] || 0) + 1;
+    }
+    const best = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0];
+    const fallback = (best(all) || [OUT])[0], np = pq(G, w, h, pv), out = newBmp(w, h);
+    for (let i = 0; i < G.length; i++) {
+      if (!G[i]) continue; const x = i % w, y = (i / w) | 0;
+      const edge = x === 0 || y === 0 || x === w - 1 || y === h - 1 || !G[i - 1] || !G[i + 1] || !G[i - w] || !G[i + w];
+      let c = OUT;
+      if (!edge) { const pi = Math.min(NP - 1, Math.floor(np.P[i] * NP)), qi = Math.min(NQ - 1, Math.floor(np.Q[i] * NQ)); const bb = best(bins[pi + ',' + qi]) || best(bins[pi + ',' + Math.max(0, qi - 1)]) || best(bins[pi + ',' + Math.min(NQ - 1, qi + 1)]); c = bb ? bb[0] : fallback; }
+      setPx(out, x, y, c);
+    }
+    // body mask: body pixels of this part outside the garment (only for parts the garment covers fully)
+    const mask = newBmp(w, h); let hidden = 0;
+    if (prof.cover === 'part') for (let i = 0; i < Mb.length; i++) if (Mb[i] && !G[i]) { setPx(mask, i % w, (i / w) | 0, OUT); hidden++; }
+    return { bmp: out, mask, info: { profile: prof.name, thickness: t, reference: ref.id, hidden, learned: !!prof.learn } };
+  }
+  function autoFit() {
+    if (!S.lib) { S.msg = T('Valitse vaatekappale (esim. parka_white) – Auto Fit tarvitsee vaatteen.', 'Pick a garment piece – Auto Fit needs a garment.'); return draw(); }
+    if (empty(S.L.body)) { S.msg = T('Vartalo-osa puuttuu: piirrä tai hyväksy vartalo-osa ensin. Sovitus tehdään sen muodon ympärille.', 'The body part is missing: draw or approve it first. The fit is built around its shape.'); return draw(); }
+    const r = autoFitBmp(S.L.body, S.lib, S.id, S.id); if (r.error) { S.msg = r.error; return draw(); }
+    push(); S.L.garment = r.bmp; S.L.mask = r.mask; S.fitInfo = r.info; live();
+    S.msg = T(`Automaattinen luonnos (${r.info.profile}, paksuus ${r.info.thickness} px${r.info.learned ? ' mitattu' : ''}, värit: ${r.info.reference}). Viimeistele käsin – luonnosta ei hyväksytä automaattisesti.`,
+      `Automatic draft (${r.info.profile}, thickness ${r.info.thickness} px${r.info.learned ? ' measured' : ''}, colours: ${r.info.reference}). Finish it by hand – a draft is never approved automatically.`);
+    if (libVar(S.id) && !S.locked.body) { /* body drafts stay as they are */ }
+    const pc = gpiece(S.lib, S.id); if (pc && pc.drawn) pc.drawn.autoFit = r.info;
+    draw();
+  }
+  /** leave-one-out quality check on the approved pieces: fit each around its approved body part with a reference from another view */
+  function evalFits(lib) {
+    const out = [];
+    for (const [id, pc] of Object.entries((X().garments.libs[lib] || {}).pieces || {})) {
+      if (pc.drawn) continue; const e = entry(id), bv = XP().variant(id); if (!e || !bv || !bv.game) continue;
+      const w = e.frame[0], h = e.frame[1], B = partBmp(bv, w, h, e.pivot[0], e.pivot[1], !!bv.mirrorFrom), G = partBmp(pc, w, h, e.pivot[0], e.pivot[1], !!pc.flip);
+      if (!B || !G || B === 'pending' || G === 'pending' || empty(G)) continue;
+      const r = autoFitBmp(B, lib, id, id); if (r.error) { out.push({ id, error: r.error }); continue; }
+      const A = maskOf(r.bmp), T0 = maskOf(G); let inter = 0, uni = 0, same = 0, skin = 0;
+      for (let i = 0; i < A.length; i++) { if (A[i] || T0[i]) uni++; if (A[i] && T0[i]) { inter++; if (hexOf(r.bmp, i) === hexOf(G, i)) same++; } }
+      const Bm = maskOf(B); for (let y = 0; y < h; y++) { let a = -1, z = -1; for (let x = 0; x < w; x++) if (A[y * w + x]) { if (a < 0) a = x; z = x; } for (let x = a; x >= 0 && x <= z; x++) if (!A[y * w + x] && Bm[y * w + x] && !r.mask.d[(y * w + x) * 4 + 3]) skin++; }
+      out.push({ id, ref: r.info.reference, t: r.info.thickness, iou: uni ? +(inter / uni).toFixed(3) : 0, colour: inter ? +(same / inter).toFixed(3) : 0, skin });
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------------ live: put the layers into the engine as drafts
   function regionsOf(b, lib) {                             // colour regions for a drawn garment piece: R primary, G secondary, B protected
     const R = (S.regions || {})[lib]; if (!R) return null;
@@ -255,6 +367,7 @@
     if (!XP() || !V() || !V().R.ready) return;
     if (tab) S.tab = tab;
     Promise.all([XP().load(), S.pal ? null : fetch('avatar/data/Palette.json').then(r => r.json()).then(p => { S.pal = p; }).catch(() => { S.pal = { outline: OUT, groups: {} }; }),
+      S.fit ? null : fetch('avatar/data/GarmentFitProfiles.json').then(r => r.json()).then(f => { S.fit = f; }).catch(() => { S.fit = null; }),
       S.regions ? null : fetch('avatar/tools/garment_regions.json').then(r => r.json()).then(r => { S.regions = r.garments || r.libs || r; }).catch(() => { S.regions = {}; })]).then(() => { X().onchange = () => { if (document.querySelector('.spe')) draw(); }; ui(); });
   }
   function tabs() {
@@ -294,7 +407,7 @@ ${T('Hyväksytty', 'Approved')} ${done}/${tot} (${(100 * done / tot).toFixed(1)}
     return `<div class="msg"><b>${esc(S.lib ? `clothing/${S.lib}/${S.id}.png` : `parts/${S.id}.png`)}</b> · ${e.frame.join('×')} px · ${T('nivelpiste', 'joint')} x${e.pivot[0]} y${e.pivot[1]} (${esc(e.pivotJoint)}) · ${e.view.toUpperCase()} · ${esc(e.fi)} · P${e.priority} · <span class="st-${status(S.id, S.lib)}">${esc(stName(status(S.id, S.lib)))}</span></div>
     <div class="grid3"><div class="col">
       <div class="sae-row tools">${lay}<span style="width:10px"></span>${tool}</div>
-      <div class="sae-row tools" style="margin-top:4px"><button data-sx="undo">${T('Peru', 'Undo')}</button><button data-sx="redo">${T('Tee uudelleen', 'Redo')}</button><button data-sx="flip">${T('Peilaa nivelen ympäri', 'Mirror around joint')}</button><button data-sx="mirror">${T('Aloita peilatusta vastinparista', 'Start from mirrored counterpart')}</button><button data-sx="clear">${T('Tyhjennä taso', 'Clear layer')}</button><button data-sx="restore">${T('Palauta alkuperäinen', 'Restore original')}</button>
+      <div class="sae-row tools" style="margin-top:4px"><button data-sx="undo">${T('Peru', 'Undo')}</button><button data-sx="redo">${T('Tee uudelleen', 'Redo')}</button><button data-sx="flip">${T('Peilaa nivelen ympäri', 'Mirror around joint')}</button><button data-sx="mirror">${T('Aloita peilatusta vastinparista', 'Start from mirrored counterpart')}</button><button data-sx="clear">${T('Tyhjennä taso', 'Clear layer')}</button><button data-sx="restore">${T('Palauta alkuperäinen', 'Restore original')}</button>${S.lib ? `<button data-sx="autofit" class="pri">Auto Fit Garment</button>` : ''}
         <label><input type="checkbox" data-so="grid"${S.grid ? ' checked' : ''}>${T('ruudukko', 'grid')}</label><label><input type="checkbox" data-so="onion"${S.onion ? ' checked' : ''}>${T('muut tasot himmeinä', 'other layers faint')}</label><label><input type="checkbox" data-so="showFit"${S.showFit ? ' checked' : ''}>${T('istuvuus', 'fit')}</label> <label>zoom <input type="range" min="4" max="24" data-so="zoom" value="${S.zoom}"></label></div>
       <canvas id="speCv" style="margin-top:6px;cursor:crosshair;background:#fff"></canvas>
       <div>${cols.map(c => `<span class="sw${S.color === c ? ' on' : ''}" data-col="${c}" title="${c}" style="background:${c}"></span>`).join('')} <span class="note">${T('Väri', 'Colour')} ${esc(S.color)}${S.color === OUT ? ' = ' + T('ääriviiva', 'outline') : ''}</span></div>
@@ -453,6 +566,7 @@ ${T('Animaatiot', 'Animations')}: ${S.after.anims.map(a => `<button data-anim="$
     if (x === 'flip') return S.layer === 'body' && S.locked.body ? null : flipLayer(); if (x === 'mirror') return mirrorFrom();
     if (x === 'clear') { if (S.layer === 'body' && S.locked.body) return; push(); S.L[S.layer] = newBmp(W(), H()); live(); return draw(); }
     if (x === 'restore') return restore();
+    if (x === 'autofit') return autoFit();
     if (x === 'save') return saveDraftOnly();
     if (x === 'approve') return approve();
     if (x === 'play') { S.prev.play = !S.prev.play; ui(); return play(); }
@@ -478,5 +592,5 @@ ${T('Animaatiot', 'Animations')}: ${S.after.anims.map(a => `<button data-anim="$
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); return redo(); }
     const k = { p: 'pencil', e: 'erase', f: 'fill', i: 'pick', v: 'paste' }[ev.key.toLowerCase()]; if (k && S.tab === 'editor') { S.tool = k; ui(); }
   }
-  window.SAESPRITE = { open, openJob, state: S, jobs, check, live, exportZip, fitHoles };
+  window.SAESPRITE = { open, openJob, state: S, jobs, check, live, exportZip, fitHoles, autoFit, autoFitBmp, evalFits, partBmp, maskOf };
 })();

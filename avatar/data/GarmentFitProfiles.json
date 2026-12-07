@@ -1,0 +1,23 @@
+{
+ "format": "snowstorm-garment-fit",
+ "version": 1,
+ "note": "Auto Fit Garment (Pixel Sprite Editor). A draft garment piece is built around a finished body part: the body silhouette grown by the garment's thickness (whole pixels, 4-neighbour steps), outline #1b2235, and colours carried over from an approved piece of the same garment and part, by relative position across the limb (p) and along it from the joint (q). 'learn': true measures the thickness from the approved pair (body part + garment piece) instead of the profile value. Drafts are never approved automatically.",
+ "profiles": {
+  "slim":          {"fi": "kapea",          "thickness": 0, "cover": "part"},
+  "regular":       {"fi": "normaali",       "thickness": 1, "cover": "part"},
+  "oversized":     {"fi": "väljä",          "thickness": 2, "cover": "part"},
+  "winter_jacket": {"fi": "toppatakki",     "thickness": 2, "cover": "part", "learn": true},
+  "cargo_pants":   {"fi": "cargohousut",    "thickness": 1, "cover": "part", "learn": true},
+  "gloves":        {"fi": "hanskat",        "thickness": 1, "cover": "part", "learn": true},
+  "shoes":         {"fi": "kengät",         "thickness": 1, "cover": "part", "learn": true},
+  "headwear":      {"fi": "päähine",        "thickness": 1, "cover": "top", "learn": true}
+ },
+ "garments": {
+  "parka_white":      {"profile": "winter_jacket", "parts": {"torso": {"thickness": 2}, "armL": {"thickness": 2}, "armR": {"thickness": 2}, "pelvis": {"thickness": 1}}},
+  "cargo_black":      {"profile": "cargo_pants",   "parts": {"pelvis": {"thickness": 1}, "legL": {"thickness": 1}, "legR": {"thickness": 1}}},
+  "mittens_black":    {"profile": "gloves",        "parts": {"handL": {"thickness": 1}, "handR": {"thickness": 1}}},
+  "sneakers_white":   {"profile": "shoes",         "parts": {"footL": {"thickness": 1}, "footR": {"thickness": 1}}},
+  "beanie_navy":      {"profile": "headwear",      "parts": {"head": {"thickness": 1}}},
+  "hair_messy_black": {"profile": "headwear",      "parts": {"head": {"thickness": 1}}}
+ }
+}
