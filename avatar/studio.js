@@ -186,9 +186,12 @@
       const C = V() && V().R.cloth;
       const byslot = {}; if (C) for (const id in C.items) (byslot[C.items[id].slot] = byslot[C.items[id].slot] || []).push(id);
       h += `
+      <h4>Figure string</h4>
+      <label><input data-k="figure" value="${st.outfit.figure || ''}" placeholder="hd-100-1.hr-101-2.hat-200-3" style="flex:1;font:12px ui-monospace,monospace"></label>
+      ${st.outfit.figure && window.SAVFIG && V().FIG.data ? (() => { const r = SAVFIG.validate(st.outfit.figure, V().FIG.data, { isAdmin: true }); return `<small style="color:${r.ok ? '#7ff0a8' : '#ff9b8a'}">${r.ok ? '✓ ' + r.normalized : '✗ ' + r.errors.join('; ')}</small>`; })() : `<small style="color:#8fa6c8">${T('Tyhjä = vaatteet alla olevista valinnoista', 'Empty = clothing from the selects below')}</small>`}
       <h4>${T('Vaatteet', 'Clothing')}</h4>
       <div class="sae-row"><button data-a="dress">${T('Testisetti päälle', 'Wear test set')}</button><button data-a="undress">${T('Riisu kaikki', 'Remove all')}</button></div>
-      ${V() ? V().SLOTS.map(sl => sel('item:' + sl, [''].concat(byslot[sl] || []), st.outfit.items[sl] || '', fi() ? SLOT_FI[sl] : sl, v => v ? (C.items[v].name) : T('– ei –', '– none –'))).join('') : ''}
+      ${V() ? V().SLOTS.map(sl => sel('item:' + sl, [''].concat(byslot[sl] || []), (st.outfit.items || {})[sl] || '', fi() ? SLOT_FI[sl] : sl, v => v ? (C.items[v].name) : T('– ei –', '– none –'))).join('') : ''}
       <h4>${T('Kerrokset näkyvissä', 'Visible layers')}</h4>
       <div class="sae-row">${['base'].concat(V() ? V().SLOTS : [], ['effects']).map(l => `<button data-layer="${l}" class="${st.hidden.has(l) ? '' : 'on'}">${fi() ? SLOT_FI[l] : l}</button>`).join('')}</div>
       <h4>${T('Iho', 'Skin tone')}</h4>${sw('oskin', S.SKIN, st.outfit.skin)}
@@ -217,7 +220,7 @@
       <label><input type="checkbox" data-k="guides"${st.guides ? ' checked' : ''}> ${T('Apuviivat: maa ja 81 px', 'Guides: ground and 81 px')}</label>
       <label><input type="checkbox" data-k="checker"${st.checker ? ' checked' : ''}> ${T('Läpinäkyvyysruudukko', 'Transparency checker')}</label>
       <h4>${T('Työkalut', 'Tools')}</h4>
-      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
+      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="figed">FigureData / FigureMap</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
       <div class="sae-row" style="margin-top:4px"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
     s.innerHTML = h;
   }
@@ -348,9 +351,10 @@
     if (a === 'export') exportPng();
     if (a === 'outfittest') st.outfitTest = !st.outfitTest;
     if (a === 'table' && window.SAEIMPORT) return SAEIMPORT.openTable();
+    if (a === 'figed' && window.SAEFIGURE) return SAEFIGURE.open();
     if (a === 'import' && window.SAEIMPORT) return SAEIMPORT.openImport({ kind: 'base', anim: st.anim, dir: st.dir, frame: st.frame });
-    if (a === 'dress') st.outfit.items = Object.assign({}, TESTSET);
-    if (a === 'undress') st.outfit.items = {};
+    if (a === 'dress') st.outfit = { skin: st.outfit.skin || 'base', items: Object.assign({}, TESTSET) };
+    if (a === 'undress') st.outfit = { skin: st.outfit.skin || 'base', items: {} };
     if (a === 'clearcache') { S.cache.clear(); if (V()) V().cache.clear(); }
     if (b.dataset.src) { st.src = b.dataset.src; st.hidden.clear(); st.anim = st.src === 'base' ? 'idle' : 'idle'; st.frame = 0; st.compare = ''; }
     if (b.dataset.view) { st.view = b.dataset.view; }
@@ -364,7 +368,8 @@
     const k = e.target.dataset.k; if (!k) return;
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     if (k.startsWith('part:')) { const l = k.slice(5); if (v) look().parts[l] = v; else delete look().parts[l]; }
-    else if (k.startsWith('item:')) { const l = k.slice(5); if (v) st.outfit.items[l] = v; else delete st.outfit.items[l]; }
+    else if (k === 'figure') { const f = v.trim(); if (f) st.outfit = { figure: f }; else st.outfit = { skin: 'base', items: Object.assign({}, TESTSET) }; }
+    else if (k.startsWith('item:')) { const l = k.slice(5); if (!st.outfit.items) st.outfit = { skin: 'base', items: {} }; if (v) st.outfit.items[l] = v; else delete st.outfit.items[l]; }
     else if (k === 'frame') { st.play = false; st.frame = +v; }
     else if (k === 'anim') { st.anim = v; st.frame = 0; }
     else if (k === 'zoom' || k === 'headOff' || k === 'headMax' || k === 'speed' || k === 'mzoom') st[k] = +v;
@@ -426,6 +431,28 @@
       // cache
       Vx.cache.clear(); Vx.render({ skin: 'base', items: TESTSET }, { anim: 'idle', dir: 3, frame: 0 }); Vx.render({ skin: 'base', items: TESTSET }, { anim: 'idle', dir: 3, frame: 0 });
       chk(Vx.cache.stats.hits === 1, T('koostevälimuisti: toinen piirto tulee välimuistista', 'composition cache: the second render comes from the cache'));
+      // figure strings (FigureData + FigureMap)
+      if (window.SAVFIG && Vx.FIG.data && Vx.FIG.map) {
+        const ex = 'hd-100-1.hr-101-2.hat-200-3.ch-300-1.lg-400-2.sh-500-1.gl-600-2';
+        const v1 = SAVFIG.validate(ex, Vx.FIG.data, { owned: ['hat-200', 'ch-300', 'lg-400', 'gl-600'], ltdSerials: { 'gl-600': 1 } });
+        chk(v1.ok, `${T('figure string kelpaa ja normalisoituu', 'figure string valid and normalised')}: ${v1.normalized}`);
+        chk(!SAVFIG.validate('hd-100-1.hat-200-3', Vx.FIG.data, {}).ok, T('omistamaton vaate hylätään', 'a garment that is not owned is refused'));
+        let figOk = true; for (let d = 0; d < 8; d++) { const c = Vx.render({ figure: ex }, { anim: 'idle', dir: d, frame: 0, noCache: true }); if (c._info.missingClothing.length || c._info.drawn.length !== 7) figOk = false; }
+        chk(figOk, T('figure string rakentaa koko asun 8 suuntaan (FigureMap → atlas)', 'the figure string builds the whole outfit in 8 directions (FigureMap → atlas)'));
+        const a1 = Vx.render({ figure: 'hd-100-1.hat-200-1' }, { anim: 'idle', dir: 4, frame: 0, noCache: true }), a2 = Vx.render({ figure: 'hd-100-1.hat-200-2' }, { anim: 'idle', dir: 4, frame: 0, noCache: true });
+        const p1 = a1.getContext('2d').getImageData(0, 0, 64, 110).data, p2 = a2.getContext('2d').getImageData(0, 0, 64, 110).data; let diff = 0, red = 0;
+        for (let i = 0; i < p1.length; i += 4) { if (p1[i] !== p2[i] || p1[i + 1] !== p2[i + 1] || p1[i + 2] !== p2[i + 2]) diff++; if (p2[i + 3] && p2[i] > 120 && p2[i + 1] < 70 && p2[i + 2] < 80) red++; }
+        chk(diff > 150 && red > 150, `${T('värjäys: pipo värillä 2 (punainen) muuttaa vain pipon alueen', 'colouring: beanie in colour 2 (red) recolours the beanie region')} (${red} px)`);
+        const sk = Vx.render({ figure: 'hd-100-7' }, { anim: 'idle', dir: 4, frame: 0, noCache: true }).getContext('2d').getImageData(0, 0, 64, 110).data; let deep = 0;
+        for (let i = 0; i < sk.length; i += 4) { const h = '#' + [sk[i], sk[i + 1], sk[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); if (sk[i + 3] && S.SKIN.deep.includes(h)) deep++; }
+        chk(deep > 300, T('ihonväri tulee hd-osan väristä (hd-100-7 = tumma)', 'skin colour comes from the hd colour (hd-100-7 = deep)'));
+        const fd2 = JSON.parse(JSON.stringify(Vx.FIG.data)); fd2.sets['hat-299'] = { id: 299, category: 'hat', name: 'Test', parts: [{ type: 'hat', lib: 'beanie_navy', colorable: true, palette: 'fabric', region: fd2.sets['hat-200'].parts[0].region }], hides: [], unlock: { type: 'free' }, compat: {} };
+        const keep = Vx.FIG.data; Vx.FIG.data = fd2; Vx.changed();
+        const nw = Vx.render({ figure: 'hd-100-1.hat-299-4' }, { anim: 'idle', dir: 2, frame: 0, noCache: true })._info; Vx.FIG.data = keep; Vx.changed();
+        chk(nw.drawn.includes('hat'), T('uusi vaate pelkällä datalla (ei koodimuutosta) piirtyy', 'a new garment defined by data only (no code change) renders'));
+        const geo = Vx.FIG.geometry, act = Vx.FIG.actions, ani = Vx.FIG.animations;
+        chk(!!(geo && act && ani && Object.keys(act.actions).length === 19 && geo.depth.s && ani.animations.snow_throw.releaseFrame === 1), T('AvatarGeometry, AvatarActions (19) ja AvatarAnimations ladattu', 'AvatarGeometry, AvatarActions (19) and AvatarAnimations loaded'));
+      }
       // what is still missing (reported, not failed silently)
       const miss = Object.keys(Vx.REQUIRED).filter(a => !Vx.animInfo(a));
       if (miss.length) warn(`${T('puuttuvat animaatiot (ei piirroksia)', 'missing animations (no drawings)')}: ${miss.join(', ')}`);

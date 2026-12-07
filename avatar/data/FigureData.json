@@ -1,0 +1,539 @@
+{
+ "format": "snowstorm-figuredata",
+ "version": 1,
+ "categories": {
+  "hd": {
+   "name": "Head & body",
+   "nameFi": "Pää ja vartalo",
+   "slot": "base",
+   "mandatory": true,
+   "palette": "skin",
+   "maxSets": 1
+  },
+  "hr": {
+   "name": "Hair",
+   "nameFi": "Hiukset",
+   "slot": "hair",
+   "mandatory": false,
+   "palette": "hair",
+   "maxSets": 1
+  },
+  "hat": {
+   "name": "Headwear",
+   "nameFi": "Päähineet",
+   "slot": "hat",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "ch": {
+   "name": "Jackets & tops",
+   "nameFi": "Takit ja paidat",
+   "slot": "torso",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "lg": {
+   "name": "Trousers",
+   "nameFi": "Housut",
+   "slot": "legs",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "sh": {
+   "name": "Shoes",
+   "nameFi": "Kengät",
+   "slot": "shoes",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "gl": {
+   "name": "Gloves",
+   "nameFi": "Hanskat",
+   "slot": "gloves",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "sc": {
+   "name": "Scarves",
+   "nameFi": "Kaulahuivit",
+   "slot": "scarf",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  },
+  "ac": {
+   "name": "Accessories",
+   "nameFi": "Asusteet",
+   "slot": "accessory",
+   "mandatory": false,
+   "palette": "fabric",
+   "maxSets": 1
+  }
+ },
+ "bodyRegions": [
+  "head",
+  "hair",
+  "torso",
+  "armL",
+  "armR",
+  "handL",
+  "handR",
+  "hips",
+  "legL",
+  "legR",
+  "footL",
+  "footR"
+ ],
+ "palettes": {
+  "skin": {
+   "mode": "keys",
+   "note": "exact swap of the skin key ramp (engine SKIN palettes)",
+   "colors": [
+    {
+     "id": 1,
+     "name": "Base",
+     "nameFi": "Perus",
+     "value": "base"
+    },
+    {
+     "id": 2,
+     "name": "Porcelain",
+     "nameFi": "Posliini",
+     "value": "porcelain"
+    },
+    {
+     "id": 3,
+     "name": "Light",
+     "nameFi": "Vaalea",
+     "value": "light"
+    },
+    {
+     "id": 4,
+     "name": "Warm",
+     "nameFi": "Lämmin",
+     "value": "warm"
+    },
+    {
+     "id": 5,
+     "name": "Tan",
+     "nameFi": "Ruskettunut",
+     "value": "tan"
+    },
+    {
+     "id": 6,
+     "name": "Brown",
+     "nameFi": "Ruskea",
+     "value": "brown"
+    },
+    {
+     "id": 7,
+     "name": "Deep",
+     "nameFi": "Tumma",
+     "value": "deep"
+    }
+   ]
+  },
+  "hair": {
+   "mode": "tint",
+   "colors": [
+    {
+     "id": 1,
+     "name": "As drawn",
+     "nameFi": "Alkuperäinen",
+     "hex": null
+    },
+    {
+     "id": 2,
+     "name": "Brown",
+     "nameFi": "Ruskea",
+     "hex": "#6b4a2e"
+    },
+    {
+     "id": 3,
+     "name": "Blond",
+     "nameFi": "Vaalea",
+     "hex": "#d8b56a"
+    },
+    {
+     "id": 4,
+     "name": "Red",
+     "nameFi": "Punainen",
+     "hex": "#b5462a"
+    },
+    {
+     "id": 5,
+     "name": "White",
+     "nameFi": "Valkoinen",
+     "hex": "#e8e6e2"
+    },
+    {
+     "id": 6,
+     "name": "Ice blue",
+     "nameFi": "Jäänsininen",
+     "hex": "#6fb8e8",
+     "rarity": "rare"
+    }
+   ]
+  },
+  "fabric": {
+   "mode": "tint",
+   "colors": [
+    {
+     "id": 1,
+     "name": "As drawn",
+     "nameFi": "Alkuperäinen",
+     "hex": null
+    },
+    {
+     "id": 2,
+     "name": "Red",
+     "nameFi": "Punainen",
+     "hex": "#c8323c"
+    },
+    {
+     "id": 3,
+     "name": "Blue",
+     "nameFi": "Sininen",
+     "hex": "#2f6fd0"
+    },
+    {
+     "id": 4,
+     "name": "Green",
+     "nameFi": "Vihreä",
+     "hex": "#2f9a54"
+    },
+    {
+     "id": 5,
+     "name": "Yellow",
+     "nameFi": "Keltainen",
+     "hex": "#e8b923"
+    },
+    {
+     "id": 6,
+     "name": "Purple",
+     "nameFi": "Violetti",
+     "hex": "#7a4ac8"
+    },
+    {
+     "id": 7,
+     "name": "Black",
+     "nameFi": "Musta",
+     "hex": "#2a2a30"
+    },
+    {
+     "id": 8,
+     "name": "White",
+     "nameFi": "Valkoinen",
+     "hex": "#eceef2"
+    },
+    {
+     "id": 9,
+     "name": "Pink",
+     "nameFi": "Pinkki",
+     "hex": "#e46aa8"
+    },
+    {
+     "id": 10,
+     "name": "Orange",
+     "nameFi": "Oranssi",
+     "hex": "#e8752a"
+    },
+    {
+     "id": 11,
+     "name": "Teal",
+     "nameFi": "Turkoosi",
+     "hex": "#1fa3a8"
+    },
+    {
+     "id": 12,
+     "name": "Gold",
+     "nameFi": "Kulta",
+     "hex": "#d4a72c",
+     "rarity": "rare"
+    }
+   ]
+  }
+ },
+ "rarities": {
+  "common": {
+   "name": "Common",
+   "nameFi": "Tavallinen"
+  },
+  "rare": {
+   "name": "Rare",
+   "nameFi": "Harvinainen"
+  },
+  "ltd": {
+   "name": "Limited",
+   "nameFi": "Rajoitettu",
+   "needs": "ltd.limit + serial number per owned copy"
+  }
+ },
+ "unlockTypes": {
+  "free": "everyone owns it",
+  "shop": "bought with crowns",
+  "event": "given during an event",
+  "achievement": "given for an achievement",
+  "admin": "given by an administrator"
+ },
+ "defaultFigure": "hd-100-1",
+ "sets": {
+  "hd-100": {
+   "category": "hd",
+   "name": "Snowstorm base figure",
+   "nameFi": "Snowstorm-hahmopohja",
+   "parts": [
+    {
+     "type": "bd",
+     "lib": "base_figure",
+     "colorable": true,
+     "palette": "skin"
+    }
+   ],
+   "hides": [],
+   "rarity": "common",
+   "unlock": {
+    "type": "free"
+   },
+   "selectable": true,
+   "defaultColor": 1,
+   "id": 100,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  },
+  "hr-101": {
+   "category": "hr",
+   "name": "Messy hair",
+   "nameFi": "Pörrötukka",
+   "hides": [],
+   "rarity": "common",
+   "unlock": {
+    "type": "free"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "hr",
+     "lib": "hair_messy_black",
+     "colorable": true,
+     "palette": "hair",
+     "region": {
+      "lum": [
+       22,
+       90
+      ],
+      "ref": 36.4,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 101,
+   "selectable": true,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  },
+  "hat-200": {
+   "category": "hat",
+   "name": "Snowflake beanie",
+   "nameFi": "Lumihiutalepipo",
+   "hides": [],
+   "rarity": "common",
+   "unlock": {
+    "type": "shop",
+    "price": 150,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "hat",
+     "lib": "beanie_navy",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       36,
+       110
+      ],
+      "ref": 51.9,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 200,
+   "selectable": true,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  },
+  "ch-300": {
+   "category": "ch",
+   "name": "Winter parka",
+   "nameFi": "Talviparka",
+   "hides": [
+    "torso",
+    "armL",
+    "armR",
+    "handL",
+    "handR"
+   ],
+   "rarity": "rare",
+   "unlock": {
+    "type": "shop",
+    "price": 900,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "ch",
+     "lib": "parka_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 191.1,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 300,
+   "selectable": true,
+   "compat": {
+    "excludes": [
+     "sc"
+    ],
+    "requires": []
+   }
+  },
+  "lg-400": {
+   "category": "lg",
+   "name": "Cargo trousers",
+   "nameFi": "Cargohousut",
+   "hides": [
+    "hips",
+    "legL",
+    "legR"
+   ],
+   "rarity": "common",
+   "unlock": {
+    "type": "shop",
+    "price": 300,
+    "currency": "crowns"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "lg",
+     "lib": "cargo_black",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       36,
+       110
+      ],
+      "ref": 46.1,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 400,
+   "selectable": true,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  },
+  "sh-500": {
+   "category": "sh",
+   "name": "Snow sneakers",
+   "nameFi": "Lumitennarit",
+   "hides": [
+    "footL",
+    "footR"
+   ],
+   "rarity": "common",
+   "unlock": {
+    "type": "free"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "sh",
+     "lib": "sneakers_white",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       140,
+       236
+      ],
+      "ref": 201.0,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 500,
+   "selectable": true,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  },
+  "gl-600": {
+   "category": "gl",
+   "name": "Mittens",
+   "nameFi": "Lapaset",
+   "hides": [
+    "handL",
+    "handR"
+   ],
+   "rarity": "ltd",
+   "ltd": {
+    "limit": 500,
+    "series": "Winter 2026"
+   },
+   "unlock": {
+    "type": "event",
+    "event": "winter_2026"
+   },
+   "defaultColor": 1,
+   "parts": [
+    {
+     "type": "gl",
+     "lib": "mittens_black",
+     "colorable": true,
+     "palette": "fabric",
+     "region": {
+      "lum": [
+       36,
+       110
+      ],
+      "ref": 48.0,
+      "excludeOutline": true
+     }
+    }
+   ],
+   "id": 600,
+   "selectable": true,
+   "compat": {
+    "excludes": [],
+    "requires": []
+   }
+  }
+ }
+}

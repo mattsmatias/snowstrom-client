@@ -288,7 +288,7 @@
         gamePng: G.toDataURL('image/png'), masterPng: F.master ? F.master.toDataURL('image/png') : null, hidePng: F.hide ? F.hide.toDataURL('image/png') : null,
         masterScale: F.master ? +(1 / (+F.scale || defaultScale())).toFixed(4) : null, name: F.gameName || F.masterName || '', folder: FOLDER[F.layer] || '' };
       try { await v.IMP.add(e2); } catch (err) { document.getElementById('saeImpMsg').insertAdjacentHTML('afterbegin', `<span class="bad">${esc(String(err))}</span>\n`); return; }
-      if (window.SAESTUDIO) { const st = SAESTUDIO.state; st.anim = e2.anim; st.dir = F.dir; st.frame = e2.frame; st.play = false; if (kind === 'clothing') st.outfit.items[F.layer] = e2.item; }
+      if (window.SAESTUDIO) { const st = SAESTUDIO.state; st.anim = e2.anim; st.dir = F.dir; st.frame = e2.frame; st.play = false; if (kind === 'clothing' && st.outfit.items) st.outfit.items[F.layer] = e2.item; }
       openTable(kind === 'clothing' ? e2.item : 'base');
     }
   }

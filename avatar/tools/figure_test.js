@@ -1,0 +1,27 @@
+// node tools/figure_test.js – figure-string checks (the same module the server will use)
+const F = require('../figure.js'), fd = require('../data/FigureData.json');
+let pass = 0, fail = 0; const t = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+const all = ['hat-200', 'ch-300', 'lg-400', 'gl-600'];
+let r = F.validate('hd-100-1.hr-101-2.hat-200-3.ch-300-1.lg-400-2.sh-500-1.gl-600-2', fd, { owned: all, ltdSerials: { 'gl-600': 17 } });
+t(r.ok, 'example figure valid when owned: ' + r.errors);
+t(r.normalized === 'hd-100-1.hr-101-2.hat-200-3.ch-300-1.lg-400-2.sh-500-1.gl-600-2', 'normalized order ' + r.normalized);
+r = F.validate('hd-100-1.hat-200-3', fd, {}); t(!r.ok && r.errors.some(e => /not owned/.test(e)), 'shop item not owned is refused');
+r = F.validate('hd-100-1.sh-500-1', fd, {}); t(r.ok, 'free items need no ownership');
+r = F.validate('hr-101-1', fd, {}); t(!r.ok && r.errors.some(e => /mandatory/.test(e)), 'hd is mandatory');
+r = F.validate('hd-100-1.hr-101-99', fd, {}); t(!r.ok && r.errors.some(e => /not in palette/.test(e)), 'unknown colour refused');
+r = F.validate('hd-100-1.hr-101-6', fd, {}); t(!r.ok && r.errors.some(e => /rare\) not owned/.test(e)), 'rare colour needs ownership');
+r = F.validate('hd-100-1.hr-101-6', fd, { owned: ['color:hair:6'] }); t(r.ok, 'rare colour owned');
+r = F.validate('hd-100-1.hd-100-2', fd, {}); t(!r.ok && r.errors.some(e => /twice/.test(e)), 'one set per category');
+r = F.validate('hd-100-1.xx-1-1', fd, {}); t(!r.ok, 'unknown category');
+r = F.validate('hd-100-1.hat-999-1', fd, {}); t(!r.ok && r.errors.some(e => /unknown set/.test(e)), 'unknown set');
+r = F.validate('hd-100-1.hat-300-1', fd, {}); t(!r.ok, 'set from another category');
+r = F.validate('hd-100-1;drop table', fd, {}); t(!r.ok, 'garbage refused');
+r = F.validate('hd-100-1.gl-600-1', fd, { owned: ['gl-600'] }); t(!r.ok && r.errors.some(e => /serial/.test(e)), 'LTD needs a serial');
+r = F.validate('hd-100-1.hat-200-3', fd, { isAdmin: true }); t(r.ok, 'admin may wear anything');
+const fd2 = JSON.parse(JSON.stringify(fd)); fd2.sets['sc-700'] = { id: 700, category: 'sc', parts: [], unlock: { type: 'free' }, compat: {} };
+r = F.validate('hd-100-1.ch-300-1.sc-700', fd2, { owned: ['ch-300'] }); t(!r.ok && r.errors.some(e => /cannot be worn with/.test(e)), 'compat: parka excludes scarves');
+r = F.validate('hd-100-4.hr-101', fd, {}); t(r.ok && r.normalized === 'hd-100-4.hr-101-1', 'default colour filled in: ' + r.normalized);
+const res = F.resolve('hd-100-5.hat-200-2.ch-300-1', fd); t(res.skin === 'tan' && res.parts.length === 2 && res.parts[0].lib === 'beanie_navy' && res.parts[0].color.hex === '#c8323c', 'resolve → skin, libs, colours');
+t(res.hides.includes('armL'), 'resolve → hidden body regions');
+t(F.nextId(fd, 'hat') === 201, 'next free id');
+console.log(`figure tests: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

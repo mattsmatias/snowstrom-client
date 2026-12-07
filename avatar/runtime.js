@@ -29,7 +29,8 @@
     R.p = Promise.all([fetch('avatar/metadata/base.json' + R.v).then(r => r.json()), fetch('avatar/metadata/clothing.json' + R.v).then(r => r.json()),
       fetch('avatar/metadata/master_atlas.json' + R.v).then(r => r.json()).catch(() => null)])
       .then(([m, c, ma]) => { R.meta = m; R.cloth = c; R.mat = ma; return Promise.all([decode('avatar/' + m.atlas.file + R.v), decode('avatar/' + c.atlas.file + R.v)]); })
-      .then(([a, b]) => { R.atlasBase = a; R.atlasCloth = b; R.ready = true; return IMP.restore(); })
+      .then(([a, b]) => { R.atlasBase = a; R.atlasCloth = b; return loadFigureFiles(); })
+      .then(() => { R.ready = true; return IMP.restore(); })
       .then(changed)
       .catch(e => { R.failed = true; R.error = String(e); if (R.onchange) R.onchange(); });
     return R.p;
@@ -51,6 +52,67 @@
     return im;
   }
   function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  // ---------------- figure data (FigureData / FigureMap / AvatarGeometry / AvatarActions / AvatarAnimations) ----------------
+  const FIG = { data: null, map: null, geometry: null, actions: null, animations: null };
+  function loadFigureFiles() {
+    const get = n => fetch('avatar/data/' + n + '.json' + R.v).then(r => r.ok ? r.json() : null).catch(() => null);
+    return Promise.all(['FigureData', 'FigureMap', 'AvatarGeometry', 'AvatarActions', 'AvatarAnimations'].map(get))
+      .then(([d, m, g, a, an]) => {
+        FIG.data = d; FIG.map = m; FIG.geometry = g; FIG.actions = a; FIG.animations = an;
+        try { const draft = localStorage.getItem('sae.figuredata.draft'); if (draft) { FIG.data = JSON.parse(draft); FIG.draft = true; } } catch (e) { /* no storage */ }
+        try { const dm = localStorage.getItem('sae.figuremap.libs'); if (dm && FIG.map) { Object.assign(FIG.map.libraries, JSON.parse(dm)); FIG.mapDraft = true; } } catch (e) { /* no storage */ }
+      });
+  }
+  /** a library frame from FigureMap (game atlas key / original file / body mask), else from an import */
+  function mapRec(lib, anim, dn, f) {
+    const ir = IMP.cloth.get(`${lib}|${anim}|${dn}|${f}`); if (ir) return ir;
+    const L = FIG.map && FIG.map.libraries[lib];
+    const A = L && L.assets[anim] && L.assets[anim][dn];
+    if (A && A.frames && A.frames.length) {
+      const r = A.frames[Math.min(f, A.frames.length - 1)]; if (!r) return null;
+      return { atlas: r.key, file: r.file, master: r.master, hide: r.hide ? { atlas: r.hide.key, file: r.hide.file, master: r.hide.master } : null, mode: L.mode, anchor: L.anchor, offset: L.offset };
+    }
+    return null;
+  }
+  const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  /** recolour the colourable region of a garment layer: pixels inside the luminance band (not the outline) take the
+   *  palette colour, keeping their shading relative to the region's reference luminance */
+  function tint(cv, region, hex) {
+    if (!region || !hex) return;
+    const g = cv.getContext('2d'), id = g.getImageData(0, 0, cv.width, cv.height), d = id.data, [tr, tg, tb] = hexRGB(hex);
+    const [lo, hi] = region.lum, ref = region.ref || (lo + hi) / 2;
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const r = d[i], gg = d[i + 1], b = d[i + 2];
+      if (region.excludeOutline && r === 0x1b && gg === 0x22 && b === 0x35) continue;
+      const l = .299 * r + .587 * gg + .114 * b; if (l < lo || l > hi) continue;
+      const k = l / ref; d[i] = Math.min(255, Math.round(tr * k)); d[i + 1] = Math.min(255, Math.round(tg * k)); d[i + 2] = Math.min(255, Math.round(tb * k));
+    }
+    g.putImageData(id, 0, 0);
+  }
+  /** look → render parts. look.figure (figure string) or the older look.items {slot: lib} */
+  function partsOf(look) {
+    if (look && look.figure && window.SAVFIG && FIG.data) {
+      const r = SAVFIG.resolve(look.figure, FIG.data);
+      return { skin: r.skin, parts: r.parts, hides: r.hides, unknown: r.unknown };
+    }
+    const its = (look && look.items) || {};
+    return { skin: (look && look.skin) || 'base', parts: SLOTS.filter(sl => its[sl]).map(sl => ({ slot: sl, lib: its[sl] })), hides: [], unknown: [] };
+  }
+  function depthOf(dn, anim, f) {
+    const base = (FIG.geometry && FIG.geometry.depth && FIG.geometry.depth[dn]) || ['base'].concat(SLOTS, ['effects']);
+    let order = base.slice();
+    const A = FIG.animations && FIG.animations.animations[anim];
+    for (const o of (A && A.layerOverrides) || []) {
+      if (o.dirs && !o.dirs.includes(dn)) continue;
+      if (o.frames !== 'all' && Array.isArray(o.frames) && !o.frames.includes(f)) continue;
+      const i = order.indexOf(o.layer); if (i < 0) continue; order.splice(i, 1);
+      const j = order.indexOf(o.above || o.below); if (j < 0) { order.push(o.layer); continue; }
+      order.splice(o.above ? j + 1 : j, 0, o.layer);
+    }
+    return order;
+  }
 
   // ---------------- imported sprites (Avatar Studio → IndexedDB → export package → tools/merge_imports.py) ----------------
   const IMP = {
@@ -128,7 +190,7 @@
     return { source: src, frames, flip };
   }
   function framesOf(anim) { let n = 0; for (let d = 0; d < 8; d++) n = Math.max(n, resolve(anim, d).frames.length); const A = animInfo(anim); return Math.max(n, A ? A.frames || 0 : 0); }
-  function msOf(anim) { const A = animInfo(anim); return A ? A.frameMs : 200; }
+  function msOf(anim) { const X = FIG.animations && FIG.animations.animations[anim]; if (X && X.frameMs) return X.frameMs; const A = animInfo(anim); return A ? A.frameMs : 200; }
 
   // ---------------- render ----------------
   const CACHE = new Map(), STATS = { hits: 0, misses: 0, max: 600 };
@@ -145,7 +207,11 @@
     const vr = it.anims[anim] && it.anims[anim][dn];
     return vr ? vr[Math.min(f, vr.length - 1)] : null;
   }
-  function items() { const o = {}; for (const id in R.cloth.items) o[id] = R.cloth.items[id]; for (const id in IMP.items) if (!o[id]) o[id] = IMP.items[id]; return o; }
+  function items() {
+    const o = {}; for (const id in R.cloth.items) o[id] = R.cloth.items[id];
+    if (FIG.map) for (const id in FIG.map.libraries) { const L = FIG.map.libraries[id]; if (L.kind === 'garment' && !o[id]) o[id] = { slot: L.slot, name: id, anims: {}, fromMap: true }; }
+    for (const id in IMP.items) if (!o[id]) o[id] = IMP.items[id]; return o;
+  }
   /**
    * look = { skin: 'base', items: { hat: 'beanie_navy', hair: …, torso: …, gloves: …, legs: …, shoes: … } }
    * opts = { anim, dir (0–7, N…NW), frame, mode: 'game' | 'master', hidden: Set(['base','legs',…,'effects']), noCache }
@@ -177,16 +243,19 @@
     const base = canvas(w, h), bg = base.getContext('2d'); bg.imageSmoothingEnabled = false;
     if (!hidden.has('base')) drawRec(bg, rec, R.meta.atlas.rects, R.atlasBase, res.flip);
     // 2) clothing for this exact pose (never a standing drawing on another pose)
-    const its = (look && look.items) || {}, layers = [], hides = [];
+    const P = partsOf(look), layers = [], hides = [];
+    info.figure = look && look.figure || null; info.hides = P.hides; info.unknownSets = P.unknown;
     const cloAnim = res.source === 'fallback:idle' ? 'idle' : anim;
-    for (const slot of SLOTS) {
-      const id = its[slot]; if (!id) continue;
-      const cr = clothRec(id, cloAnim, dn, f);
+    for (const part of P.parts) {
+      const slot = part.slot;
+      const cr = mapRec(part.lib, cloAnim, dn, f) || clothRec(part.lib, cloAnim, dn, f);
       if (!cr) { info.missingClothing.push(slot); continue; }
       if (hidden.has(slot)) continue;
-      layers.push([slot, cr]);
+      layers.push([slot, cr, part]);
       if (cr.imported ? cr.hideCanvas : cr.hide) hides.push(cr);
     }
+    const order = depthOf(dn, anim, f);
+    layers.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0]));
     if (hides.length && !hidden.has('base')) {   // body masks: the garment hides the body parts it covers
       bg.save(); bg.globalCompositeOperation = 'destination-out';
       for (const cr of hides) {
@@ -196,13 +265,17 @@
       }
       bg.restore();
     }
-    const pal = [[S.KEY.skin, S.SKIN[(look && look.skin) || 'base'] || S.SKIN.base]];
+    const pal = [[S.KEY.skin, S.SKIN[P.skin || 'base'] || S.SKIN.base]];
     if (mode === 'game') S.recolor(base, pal);
     if (!hidden.has('base')) { g.drawImage(base, 0, 0); info.drawn.push('base'); }
     info.order.push('base');
-    for (const [slot, cr] of layers) {
+    for (const [slot, cr, part] of layers) {
       const lc = canvas(w, h), lg = lc.getContext('2d'); lg.imageSmoothingEnabled = false;
-      drawRec(lg, cr, R.cloth.atlas.rects, R.atlasCloth, false);
+      if (cr.mode === 'anchor' && !cr.imported) {   // a small sprite on an attachment point
+        const ap = (rec.anchors || {})[cr.anchor || 'head'] || [w / 2, h / 2], off = cr.offset || [0, 0], [x, y, rw, rh] = R.cloth.atlas.rects[cr.atlas];
+        if (mode === 'game') lg.drawImage(R.atlasCloth, x, y, rw, rh, ap[0] + off[0], ap[1] + off[1], rw, rh);
+      } else drawRec(lg, cr, R.cloth.atlas.rects, R.atlasCloth, false);
+      if (part && part.color && part.color.hex && part.region) tint(lc, part.region, part.color.hex);
       if (mode === 'game') S.recolor(lc, pal);     // garments may show skin (bare hands at the sleeve ends)
       g.drawImage(lc, 0, 0); info.drawn.push(slot); info.order.push(slot);
     }
@@ -347,6 +420,6 @@
     return { bare: S.measure(bare).height, dressed: S.measure(dressed).height };
   }
 
-  window.SAV = { load, render, resolve, anims, animInfo, framesOf, msOf, qa, heights, frameStatus, frameIssues, analyse, items, clothRec, IMP,
+  window.SAV = { load, render, resolve, anims, animInfo, framesOf, msOf, qa, heights, frameStatus, frameIssues, analyse, items, clothRec, IMP, FIG, mapRec, tint, partsOf, depthOf, changed,
     REQUIRED, SLOTS, DIRN, LYING, R, cache: { stats: STATS, clear() { CACHE.clear(); STATS.hits = 0; STATS.misses = 0; }, get size() { return CACHE.size; } } };
 })();

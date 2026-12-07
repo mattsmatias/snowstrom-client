@@ -85,3 +85,21 @@ python3 tools/build3.py && python3 tools/cloth_build.py && python3 tools/merge_i
 
 Every animation (the spec's list + any imported) × 8 directions × every frame. Green = ready, red = missing,
 yellow = needs fixing (hover for the reason), blue = mirrored. Choose the base figure or a garment as the target.
+
+## Figure system (FigureData / FigureMap)
+
+`data/` holds the catalogue and the animation data, built by `tools/figure_build.py` from the asset metadata:
+
+| File | Contents | Edited by |
+|---|---|---|
+| FigureData.json | categories (hd, hr, hat, ch, lg, sh, gl, sc, ac), sets with unique ids, parts → graphics libraries, palettes (skin = key swap, hair / fabric = tint), colourable regions (luminance band + reference), hidden body regions, compatibility (excludes / requires), rarity (common / rare / ltd + limit, series), unlock (free / shop / event / achievement / admin) | Avatar Studio → FigureData / FigureMap (source of truth, never overwritten by the build) |
+| FigureMap.json | libraries (base_figure + one per garment): per action → direction → frame → atlas key, game file, original, body mask; placement mode (canvas / anchor); versions | regenerated from the assets; Studio adds libraries and exports |
+| AvatarGeometry.json | canvas, ground, body parts, attachment points per action/direction/frame, depth order per direction, mask regions | regenerated |
+| AvatarActions.json | the 19 actions: code, type, loop, hand item, can move, follow-up, priority, required / drawn frames | regenerated |
+| AvatarAnimations.json | frames, durations, base-figure pose per frame, release frames, events, hand items, layer-order overrides | regenerated |
+
+Figure string: `<category>-<set id>-<colour id>` joined with `.`, e.g. `hd-100-1.hr-101-2.hat-200-3.ch-300-1.lg-400-2.sh-500-1.gl-600-2`.
+`figure.js` parses, validates (syntax, categories, sets, colours, rare colours, compatibility, mandatory hd, ownership,
+LTD serials) and resolves it; it runs in the browser and in Node (`node tools/figure_test.js`), so the server can use the
+same checks. The runtime draws a figure string with `SAV.render({ figure })`: FigureData → parts → FigureMap → atlas,
+colours by palette, depth from AvatarGeometry + AvatarAnimations. A new garment is data + imported sprites only.
