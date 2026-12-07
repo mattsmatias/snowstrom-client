@@ -228,6 +228,7 @@ def main():
                   'hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py.')
     json.dump(lib, open(lib_path, 'w'), indent=1, ensure_ascii=False)
     json.dump(gp, open(gp_path, 'w'), indent=1, ensure_ascii=False)
+    report['atlas'] = pack_atlas()
     report['variants'] = len(lib['variants']); report['garmentPieces'] = sum(len(L['pieces']) for L in gp['libs'].values())
     json.dump(report, open(P('metadata/parts_report.json'), 'w'), indent=1)
     print(json.dumps(report, indent=1))
@@ -265,6 +266,28 @@ PLAN = {
         'torso.*.upright': ['idle', 'walk', 'wave', 'victory', 'cocoa_drink', 'snow_hold', 'basketball_hold'],
     },
 }
+
+def pack_atlas():
+    """pack every part / garment-piece picture into one sheet per size (game, master): fewer requests, fewer files.
+    Pixels are copied 1:1 (no scaling). metadata/parts_atlas.json maps file → [sheet, x, y, w, h]."""
+    import glob
+    out = {'format': 'snowstorm-parts-atlas', 'sheets': {}, 'frames': {}}
+    for mode, maxw in (('game', 512), ('master', 4096)):
+        files = sorted(glob.glob(P('base/parts', mode, '*.png')) + glob.glob(P('clothing/parts', '*', mode, '*.png')))
+        ims = [(os.path.relpath(f, ROOT), Image.open(f).convert('RGBA')) for f in files]
+        ims.sort(key=lambda t: -t[1].height)
+        x = y = rowh = 0; pos = []
+        for rel, im in ims:
+            if x + im.width > maxw: x = 0; y += rowh + 1; rowh = 0
+            pos.append((rel, im, x, y)); x += im.width + 1; rowh = max(rowh, im.height)
+        H = y + rowh; W = max((p_[2] + p_[1].width for p_ in pos), default=1)
+        sheet = Image.new('RGBA', (W, max(1, H)))
+        for rel, im, px, py in pos:
+            sheet.paste(im, (px, py)); out['frames'][rel] = [mode, px, py, im.width, im.height]
+        name = f'atlas/parts_{mode}.png'; sheet.save(P(name), optimize=True); out['sheets'][mode] = name
+    json.dump(out, open(P('metadata/parts_atlas.json'), 'w'))
+    return {m: out['sheets'][m] for m in out['sheets']}
+
 
 def make_poses(cuts, lib):
     s = cuts['frames']['idle_s_00']

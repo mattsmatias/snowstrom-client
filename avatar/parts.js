@@ -19,8 +19,9 @@
     if (X.p) return X.p;
     const v = (window.SAV_V ? '?v=' + window.SAV_V : '?v=' + Date.now().toString(36));
     const get = n => fetch('avatar/data/' + n + '.json' + v).then(r => r.ok ? r.json() : null);
-    X.p = Promise.all(['BodyParts', 'PartLibrary', 'GarmentParts', 'Poses'].map(get)).then(([b, l, g, p]) => {
-      X.body = b; X.lib = l; X.garments = g; X.poses = p;
+    const atl = fetch('avatar/metadata/parts_atlas.json' + v).then(r => r.ok ? r.json() : null).catch(() => null);
+    X.p = Promise.all(['BodyParts', 'PartLibrary', 'GarmentParts', 'Poses'].map(get).concat([atl])).then(([b, l, g, p, at]) => {
+      X.atlas = at; X.body = b; X.lib = l; X.garments = g; X.poses = p;
       X.pub = clone({ lib: l, garments: g, poses: p });
       try {
         const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
@@ -57,13 +58,27 @@
   /** files for export: imported pictures stay as data: URLs until merged into the build (same idea as Sprite Import) */
   function exportFiles() { return { 'PartLibrary.json': X.lib, 'GarmentParts.json': X.garments, 'Poses.json': X.poses }; }
 
-  function img(ref) {
-    const src = ref.src || ('avatar/' + ref.file + (window.SAV_V ? '?v=' + window.SAV_V : ''));
+  function rawImg(src) {
     let im = X.img.get(src);
     if (!im) { im = new Image(); im.onload = changed; im.src = src; X.img.set(src, im); }
     return im;
   }
-  const ok = im => im.complete && im.naturalWidth > 0;
+  /** picture of a part / piece: imported data URL, else the parts atlas (1:1 copy), else its own file.
+   *  Returns something drawImage takes; check it with ok() */
+  function img(ref) {
+    if (ref.src) return rawImg(ref.src);
+    const fr = X.atlas && X.atlas.frames[ref.file];
+    if (fr) {
+      const key = 'atlas:' + ref.file; let c = X.img.get(key);
+      if (c) return c;
+      const sh = rawImg('avatar/' + X.atlas.sheets[fr[0]] + (window.SAV_V ? '?v=' + window.SAV_V : ''));
+      if (!ok(sh)) return sh;
+      c = canvas(fr[3], fr[4]); c.getContext('2d').drawImage(sh, fr[1], fr[2], fr[3], fr[4], 0, 0, fr[3], fr[4]); c.complete = true; c.naturalWidth = fr[3];
+      X.img.set(key, c); return c;
+    }
+    return rawImg('avatar/' + ref.file + (window.SAV_V ? '?v=' + window.SAV_V : ''));
+  }
+  const ok = im => !!(im && im.complete && im.naturalWidth > 0);
   function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return c; }
 
   function poseOf(p) { return typeof p === 'string' ? X.poses.poses[p] : p; }

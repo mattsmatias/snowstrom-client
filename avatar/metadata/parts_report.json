@@ -60,6 +60,10 @@
   }
  },
  "ok": true,
+ "atlas": {
+  "game": "atlas/parts_game.png",
+  "master": "atlas/parts_master.png"
+ },
  "variants": 15,
  "garmentPieces": 14
 }
