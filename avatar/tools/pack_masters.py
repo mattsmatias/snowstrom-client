@@ -5,7 +5,7 @@ from PIL import Image; import numpy as np, json, os
 ROOT = '/home/claude/game/avatar'
 groups = {}
 for r, d, f in os.walk(ROOT):
-    if '/master' not in r: continue
+    if '/master' not in r or os.path.relpath(r, ROOT).startswith('atlas'): continue
     for x in sorted(f):
         p = os.path.relpath(os.path.join(r, x), ROOT)
         parts = p.split('/')
