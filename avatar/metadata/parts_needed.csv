@@ -8,8 +8,6 @@ parts/torso.n.bend_down.png;vartalo-osa;torso;n;bend_down;kumartunut maahan ~60�
 clothing/parka_white/torso.n.bend_down.png;vaatekappale;torso;n;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;parka_white;1;basketball_pickup getup snow_pickup;base/game/idle/n/idle_n_00.png;
 parts/torso.n.lean_fwd.png;vartalo-osa;torso;n;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/n/idle_n_00.png;
 clothing/parka_white/torso.n.lean_fwd.png;vaatekappale;torso;n;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;parka_white;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/n/idle_n_00.png;
-parts/torso.n.twist_back.png;vartalo-osa;torso;n;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
-clothing/parka_white/torso.n.twist_back.png;vaatekappale;torso;n;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;parka_white;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
 parts/armL.n.aim_point.png;vartalo-osa;armL;n;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
 clothing/parka_white/armL.n.aim_point.png;vaatekappale;armL;n;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
 parts/armL.n.hold_front.png;vartalo-osa;armL;n;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/idle/n/idle_n_00.png;
@@ -55,6 +53,8 @@ parts/legR.n.step_back.png;vartalo-osa;legR;n;step_back;askel taakse (työntäv�
 clothing/cargo_black/legR.n.step_back.png;vaatekappale;legR;n;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipR;cargo_black;1;run snow_throw walk;base/game/idle/n/idle_n_00.png;
 parts/legR.n.step_fwd.png;vartalo-osa;legR;n;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;;1;run walk;base/game/idle/n/idle_n_00.png;
 clothing/cargo_black/legR.n.step_fwd.png;vaatekappale;legR;n;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;cargo_black;1;run walk;base/game/idle/n/idle_n_00.png;
+parts/footL.n.flat_fwd.png;vartalo-osa;footL;n;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
+clothing/sneakers_white/footL.n.flat_fwd.png;vaatekappale;footL;n;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;sneakers_white;1;snow_aim snow_throw;base/game/idle/n/idle_n_00.png;
 parts/footL.n.heel.png;vartalo-osa;footL;n;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;;1;fall walk;base/game/idle/n/idle_n_00.png;
 clothing/sneakers_white/footL.n.heel.png;vaatekappale;footL;n;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;sneakers_white;1;fall walk;base/game/idle/n/idle_n_00.png;
 parts/footL.n.toe.png;vartalo-osa;footL;n;toe;kantapää ilmassa, varpaat maassa · myös: ilmassa (juoksun lento);37×37;x18 y18;ankleL;;1;basketball_shoot run victory walk;base/game/idle/n/idle_n_00.png;
@@ -70,8 +70,6 @@ parts/torso.ne.bend_down.png;vartalo-osa;torso;ne;bend_down;kumartunut maahan ~6
 clothing/parka_white/torso.ne.bend_down.png;vaatekappale;torso;ne;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;parka_white;1;basketball_pickup getup snow_pickup;base/game/idle/ne/idle_ne_00.png;
 parts/torso.ne.lean_fwd.png;vartalo-osa;torso;ne;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);31×33;x15 y3;neck;;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/ne/idle_ne_00.png;
 clothing/parka_white/torso.ne.lean_fwd.png;vaatekappale;torso;ne;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);31×33;x15 y3;neck;parka_white;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/ne/idle_ne_00.png;
-parts/torso.ne.twist_back.png;vartalo-osa;torso;ne;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);31×33;x15 y3;neck;;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
-clothing/parka_white/torso.ne.twist_back.png;vaatekappale;torso;ne;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);31×33;x15 y3;neck;parka_white;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
 parts/armL.ne.aim_point.png;vartalo-osa;armL;ne;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
 clothing/parka_white/armL.ne.aim_point.png;vaatekappale;armL;ne;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
 parts/armL.ne.hold_front.png;vartalo-osa;armL;ne;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/idle/ne/idle_ne_00.png;
@@ -132,6 +130,8 @@ parts/legR.ne.step_back.png;vartalo-osa;legR;ne;step_back;askel taakse (työntä
 clothing/cargo_black/legR.ne.step_back.png;vaatekappale;legR;ne;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipR;cargo_black;1;run snow_throw walk;base/game/idle/ne/idle_ne_00.png;
 parts/legR.ne.step_fwd.png;vartalo-osa;legR;ne;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;;1;run walk;base/game/idle/ne/idle_ne_00.png;
 clothing/cargo_black/legR.ne.step_fwd.png;vaatekappale;legR;ne;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;cargo_black;1;run walk;base/game/idle/ne/idle_ne_00.png;
+parts/footL.ne.flat_fwd.png;vartalo-osa;footL;ne;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
+clothing/sneakers_white/footL.ne.flat_fwd.png;vaatekappale;footL;ne;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;sneakers_white;1;snow_aim snow_throw;base/game/idle/ne/idle_ne_00.png;
 parts/footL.ne.heel.png;vartalo-osa;footL;ne;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;;1;fall walk;base/game/idle/ne/idle_ne_00.png;
 clothing/sneakers_white/footL.ne.heel.png;vaatekappale;footL;ne;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;sneakers_white;1;fall walk;base/game/idle/ne/idle_ne_00.png;
 parts/footL.ne.toe.png;vartalo-osa;footL;ne;toe;kantapää ilmassa, varpaat maassa · myös: ilmassa (juoksun lento);37×37;x18 y18;ankleL;;1;basketball_shoot run victory walk;base/game/idle/ne/idle_ne_00.png;
@@ -143,17 +143,14 @@ clothing/sneakers_white/footR.ne.toe.png;vaatekappale;footR;ne;toe;kantapää il
 parts/head.e.tilt_down.png;vartalo-osa;head;e;tilt_down;pää kallistettu alas (katse maahan/mukiin);39×41;x19 y37;head;;1;basketball_pickup getup snow_pickup;base/game/getup/e/getup_e_00.png;
 clothing/hair_messy_black/head.e.tilt_down.png;vaatekappale;head;e;tilt_down;pää kallistettu alas (katse maahan/mukiin);39×41;x19 y37;head;hair_messy_black;1;basketball_pickup getup snow_pickup;base/game/getup/e/getup_e_00.png;
 clothing/beanie_navy/head.e.tilt_down.png;vaatekappale;head;e;tilt_down;pää kallistettu alas (katse maahan/mukiin);39×41;x19 y37;head;beanie_navy;1;basketball_pickup getup snow_pickup;base/game/getup/e/getup_e_00.png;
-parts/eyes.e.squint.png;ilme;eyes;e;squint;siristetty (tähtäys, ponnistus);11×13;x5 y6;eyes;;1;expression:angry getup snow_aim snow_throw;base/game/getup/e/getup_e_00.png;
-parts/brows.e.angry.png;ilme;brows;e;angry;kurtussa (tähtäys, heitto);13×11;x6 y5;brows;;1;expression:angry snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
+parts/brows.e.angry.png;ilme;brows;e;angry;kurtussa (tähtäys, heitto);13×11;x6 y5;brows;;1;expression:angry snow_throw;base/game/snow_throw/e/snow_throw_e_00.png;
 parts/mouth.e.shout.png;ilme;mouth;e;shout;huuto / ponnistus (heitto, osuma);15×11;x7 y5;mouth;;1;expression:angry expression:hurt fall hit snow_throw;base/game/fall/e/fall_e_00.png;
 parts/torso.e.bend_down.png;vartalo-osa;torso;e;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;;1;basketball_pickup getup snow_pickup;base/game/getup/e/getup_e_00.png;
 clothing/parka_white/torso.e.bend_down.png;vaatekappale;torso;e;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;parka_white;1;basketball_pickup getup snow_pickup;base/game/getup/e/getup_e_00.png;
 parts/torso.e.lean_fwd.png;vartalo-osa;torso;e;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);29×33;x14 y3;neck;;1;basketball_pickup getup run snow_pickup snow_throw;base/game/getup/e/getup_e_00.png;
 clothing/parka_white/torso.e.lean_fwd.png;vaatekappale;torso;e;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);29×33;x14 y3;neck;parka_white;1;basketball_pickup getup run snow_pickup snow_throw;base/game/getup/e/getup_e_00.png;
-parts/torso.e.twist_back.png;vartalo-osa;torso;e;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);29×33;x14 y3;neck;;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
-clothing/parka_white/torso.e.twist_back.png;vaatekappale;torso;e;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);29×33;x14 y3;neck;parka_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
 parts/armL.e.aim_point.png;vartalo-osa;armL;e;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
-clothing/parka_white/armL.e.aim_point.png;vaatekappale;armL;e;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
+clothing/parka_white/armL.e.aim_point.png;vaatekappale;armL;e;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;drawn, waiting for approval
 parts/armL.e.hold_front.png;vartalo-osa;armL;e;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/basketball_hold/e/basketball_hold_e_00.png;
 clothing/parka_white/armL.e.hold_front.png;vaatekappale;armL;e;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;parka_white;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/basketball_hold/e/basketball_hold_e_00.png;
 parts/armL.e.run_back.png;vartalo-osa;armL;e;run_back;kyynärpää 90°, kyynärpää takana (juoksu);47×47;x23 y23;shoulderL;;1;run;base/game/run/e/run_e_00.png;
@@ -177,15 +174,16 @@ clothing/parka_white/armR.e.swing_fwd.png;vaatekappale;armR;e;swing_fwd;heilahdu
 parts/armR.e.throw_release.png;vartalo-osa;armR;e;throw_release;heittokäsi ojentunut eteen (irrotus);47×47;x23 y23;shoulderR;;1;snow_throw;base/game/snow_throw/e/snow_throw_e_00.png;
 clothing/parka_white/armR.e.throw_release.png;vaatekappale;armR;e;throw_release;heittokäsi ojentunut eteen (irrotus);47×47;x23 y23;shoulderR;parka_white;1;snow_throw;base/game/snow_throw/e/snow_throw_e_00.png;
 parts/armR.e.throw_windup.png;vartalo-osa;armR;e;throw_windup;heittokäsi taakse pään taakse, pallo kädessä;47×47;x23 y23;shoulderR;;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
-clothing/parka_white/armR.e.throw_windup.png;vaatekappale;armR;e;throw_windup;heittokäsi taakse pään taakse, pallo kädessä;47×47;x23 y23;shoulderR;parka_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
+clothing/parka_white/armR.e.throw_windup.png;vaatekappale;armR;e;throw_windup;heittokäsi taakse pään taakse, pallo kädessä;47×47;x23 y23;shoulderR;parka_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;drawn, waiting for approval
 parts/handL.e.fist.png;vartalo-osa;handL;e;fist;nyrkki (juoksu, voitto);27×27;x13 y13;wristL;;1;run victory;base/game/run/e/run_e_00.png;
 clothing/mittens_black/handL.e.fist.png;vaatekappale;handL;e;fist;nyrkki (juoksu, voitto);27×27;x13 y13;wristL;mittens_black;1;run victory;base/game/run/e/run_e_00.png;one closed mitten for: handL.e.relaxed, handL.e.fist, handL.e.grip_ball
 parts/handL.e.grip_ball.png;vartalo-osa;handL;e;grip_ball;pyöreä ote (lumipallo, koripallo);27×27;x13 y13;wristL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot snow_pickup;base/game/basketball_hold/e/basketball_hold_e_00.png;
 parts/handL.e.open.png;vartalo-osa;handL;e;open;avoin kämmen;27×27;x13 y13;wristL;;1;basketball_shoot fall getup snow_aim snow_pickup snow_throw;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
-clothing/mittens_black/handL.e.open.png;vaatekappale;handL;e;open;avoin kämmen;27×27;x13 y13;wristL;mittens_black;1;basketball_shoot fall getup snow_aim snow_pickup snow_throw;base/game/basketball_shoot/e/basketball_shoot_e_00.png;one closed mitten for: handL.e.open
+clothing/mittens_black/handL.e.open.png;vaatekappale;handL;e;open;avoin kämmen;27×27;x13 y13;wristL;mittens_black;1;basketball_shoot fall getup snow_aim snow_pickup snow_throw;base/game/basketball_shoot/e/basketball_shoot_e_00.png;drawn, waiting for approval
 parts/handR.e.fist.png;vartalo-osa;handR;e;fist;nyrkki (juoksu, voitto);27×27;x13 y13;wristR;;1;run victory;base/game/run/e/run_e_00.png;
 clothing/mittens_black/handR.e.fist.png;vaatekappale;handR;e;fist;nyrkki (juoksu, voitto);27×27;x13 y13;wristR;mittens_black;1;run victory;base/game/run/e/run_e_00.png;one closed mitten for: handR.e.relaxed, handR.e.fist, handR.e.grip_ball, handR.e.grip_mug
 parts/handR.e.grip_ball.png;vartalo-osa;handR;e;grip_ball;pyöreä ote (lumipallo, koripallo);27×27;x13 y13;wristR;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot snow_aim snow_hold snow_pickup snow_throw;base/game/basketball_hold/e/basketball_hold_e_00.png;
+clothing/mittens_black/handR.e.grip_ball.png;vaatekappale;handR;e;grip_ball;pyöreä ote (lumipallo, koripallo);27×27;x13 y13;wristR;mittens_black;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot snow_aim snow_hold snow_pickup snow_throw;base/game/basketball_hold/e/basketball_hold_e_00.png;drawn, waiting for approval
 parts/handR.e.open.png;vartalo-osa;handR;e;open;avoin kämmen;27×27;x13 y13;wristR;;1;basketball_dribble basketball_shoot fall getup snow_pickup snow_throw wave;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
 clothing/mittens_black/handR.e.open.png;vaatekappale;handR;e;open;avoin kämmen;27×27;x13 y13;wristR;mittens_black;1;basketball_dribble basketball_shoot fall getup snow_pickup snow_throw wave;base/game/basketball_shoot/e/basketball_shoot_e_00.png;one closed mitten for: handR.e.open
 parts/legL.e.knee_bent.png;vartalo-osa;legL;e;knee_bent;polvi koukussa (kyykky, lataus);31×31;x15 y15;hipL;;1;basketball_dribble basketball_pickup basketball_shoot getup snow_pickup;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
@@ -199,7 +197,7 @@ clothing/cargo_black/legL.e.sit.png;vaatekappale;legL;e;sit;istuessa: reisi etee
 parts/legL.e.step_back.png;vartalo-osa;legL;e;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipL;;1;run walk;base/game/run/e/run_e_00.png;
 clothing/cargo_black/legL.e.step_back.png;vaatekappale;legL;e;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipL;cargo_black;1;run walk;base/game/run/e/run_e_00.png;
 parts/legL.e.step_fwd.png;vartalo-osa;legL;e;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipL;;1;fall run snow_aim snow_throw walk;base/game/fall/e/fall_e_00.png;
-clothing/cargo_black/legL.e.step_fwd.png;vaatekappale;legL;e;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipL;cargo_black;1;fall run snow_aim snow_throw walk;base/game/fall/e/fall_e_00.png;
+clothing/cargo_black/legL.e.step_fwd.png;vaatekappale;legL;e;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipL;cargo_black;1;fall run snow_aim snow_throw walk;base/game/fall/e/fall_e_00.png;drawn, waiting for approval
 parts/legR.e.knee_bent.png;vartalo-osa;legR;e;knee_bent;polvi koukussa (kyykky, lataus);31×31;x15 y15;hipR;;1;basketball_dribble basketball_pickup basketball_shoot getup snow_pickup;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
 clothing/cargo_black/legR.e.knee_bent.png;vaatekappale;legR;e;knee_bent;polvi koukussa (kyykky, lataus);31×31;x15 y15;hipR;cargo_black;1;basketball_dribble basketball_pickup basketball_shoot getup snow_pickup;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
 parts/legR.e.passing.png;vartalo-osa;legR;e;passing;ohittava jalka, polvi hieman koukussa;31×31;x15 y15;hipR;;1;run snow_throw walk;base/game/run/e/run_e_00.png;
@@ -212,6 +210,8 @@ parts/legR.e.step_back.png;vartalo-osa;legR;e;step_back;askel taakse (työntäv�
 clothing/cargo_black/legR.e.step_back.png;vaatekappale;legR;e;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipR;cargo_black;1;run snow_throw walk;base/game/run/e/run_e_00.png;
 parts/legR.e.step_fwd.png;vartalo-osa;legR;e;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;;1;run walk;base/game/run/e/run_e_00.png;
 clothing/cargo_black/legR.e.step_fwd.png;vaatekappale;legR;e;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;cargo_black;1;run walk;base/game/run/e/run_e_00.png;
+parts/footL.e.flat_fwd.png;vartalo-osa;footL;e;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;
+clothing/sneakers_white/footL.e.flat_fwd.png;vaatekappale;footL;e;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;sneakers_white;1;snow_aim snow_throw;base/game/snow_aim/e/snow_aim_e_00.png;drawn, waiting for approval
 parts/footL.e.heel.png;vartalo-osa;footL;e;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;;1;fall walk;base/game/fall/e/fall_e_00.png;
 clothing/sneakers_white/footL.e.heel.png;vaatekappale;footL;e;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;sneakers_white;1;fall walk;base/game/fall/e/fall_e_00.png;
 parts/footL.e.toe.png;vartalo-osa;footL;e;toe;kantapää ilmassa, varpaat maassa · myös: ilmassa (juoksun lento);37×37;x18 y18;ankleL;;1;basketball_shoot run victory walk;base/game/basketball_shoot/e/basketball_shoot_e_00.png;
@@ -223,15 +223,12 @@ clothing/sneakers_white/footR.e.toe.png;vaatekappale;footR;e;toe;kantapää ilma
 parts/head.se.tilt_down.png;vartalo-osa;head;se;tilt_down;pää kallistettu alas (katse maahan/mukiin);37×39;x18 y35;head;;1;basketball_pickup getup snow_pickup;base/game/idle/se/idle_se_00.png;
 clothing/hair_messy_black/head.se.tilt_down.png;vaatekappale;head;se;tilt_down;pää kallistettu alas (katse maahan/mukiin);37×39;x18 y35;head;hair_messy_black;1;basketball_pickup getup snow_pickup;base/game/idle/se/idle_se_00.png;
 clothing/beanie_navy/head.se.tilt_down.png;vaatekappale;head;se;tilt_down;pää kallistettu alas (katse maahan/mukiin);37×39;x18 y35;head;beanie_navy;1;basketball_pickup getup snow_pickup;base/game/idle/se/idle_se_00.png;
-parts/eyes.se.squint.png;ilme;eyes;se;squint;siristetty (tähtäys, ponnistus);19×15;x9 y7;eyes;;1;expression:angry getup snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
-parts/brows.se.angry.png;ilme;brows;se;angry;kurtussa (tähtäys, heitto);17×11;x8 y5;brows;;1;expression:angry snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
+parts/brows.se.angry.png;ilme;brows;se;angry;kurtussa (tähtäys, heitto);17×11;x8 y5;brows;;1;expression:angry snow_throw;base/game/idle/se/idle_se_00.png;
 parts/mouth.se.shout.png;ilme;mouth;se;shout;huuto / ponnistus (heitto, osuma);11×9;x5 y4;mouth;;1;expression:angry expression:hurt fall hit snow_throw;base/game/idle/se/idle_se_00.png;
 parts/torso.se.bend_down.png;vartalo-osa;torso;se;bend_down;kumartunut maahan ~60° (lumen otto, nousu);53×53;x26 y26;neck;;1;basketball_pickup getup snow_pickup;base/game/idle/se/idle_se_00.png;
 clothing/parka_white/torso.se.bend_down.png;vaatekappale;torso;se;bend_down;kumartunut maahan ~60° (lumen otto, nousu);53×53;x26 y26;neck;parka_white;1;basketball_pickup getup snow_pickup;base/game/idle/se/idle_se_00.png;
 parts/torso.se.lean_fwd.png;vartalo-osa;torso;se;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/se/idle_se_00.png;
 clothing/parka_white/torso.se.lean_fwd.png;vaatekappale;torso;se;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;parka_white;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/se/idle_se_00.png;
-parts/torso.se.twist_back.png;vartalo-osa;torso;se;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
-clothing/parka_white/torso.se.twist_back.png;vaatekappale;torso;se;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;parka_white;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
 parts/armL.se.aim_point.png;vartalo-osa;armL;se;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
 clothing/parka_white/armL.se.aim_point.png;vaatekappale;armL;se;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
 parts/armL.se.hold_front.png;vartalo-osa;armL;se;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/idle/se/idle_se_00.png;
@@ -292,6 +289,8 @@ parts/legR.se.step_back.png;vartalo-osa;legR;se;step_back;askel taakse (työntä
 clothing/cargo_black/legR.se.step_back.png;vaatekappale;legR;se;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipR;cargo_black;1;run snow_throw walk;base/game/idle/se/idle_se_00.png;
 parts/legR.se.step_fwd.png;vartalo-osa;legR;se;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;;1;run walk;base/game/idle/se/idle_se_00.png;
 clothing/cargo_black/legR.se.step_fwd.png;vaatekappale;legR;se;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;cargo_black;1;run walk;base/game/idle/se/idle_se_00.png;
+parts/footL.se.flat_fwd.png;vartalo-osa;footL;se;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
+clothing/sneakers_white/footL.se.flat_fwd.png;vaatekappale;footL;se;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;sneakers_white;1;snow_aim snow_throw;base/game/idle/se/idle_se_00.png;
 parts/footL.se.heel.png;vartalo-osa;footL;se;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;;1;fall walk;base/game/idle/se/idle_se_00.png;
 clothing/sneakers_white/footL.se.heel.png;vaatekappale;footL;se;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;sneakers_white;1;fall walk;base/game/idle/se/idle_se_00.png;
 parts/footL.se.toe.png;vartalo-osa;footL;se;toe;kantapää ilmassa, varpaat maassa · myös: ilmassa (juoksun lento);37×37;x18 y18;ankleL;;1;basketball_shoot run victory walk;base/game/idle/se/idle_se_00.png;
@@ -303,15 +302,12 @@ clothing/sneakers_white/footR.se.toe.png;vaatekappale;footR;se;toe;kantapää il
 parts/head.s.tilt_down.png;vartalo-osa;head;s;tilt_down;pää kallistettu alas (katse maahan/mukiin);41×39;x20 y35;head;;1;basketball_pickup getup snow_pickup;base/game/idle/s/idle_s_00.png;
 clothing/hair_messy_black/head.s.tilt_down.png;vaatekappale;head;s;tilt_down;pää kallistettu alas (katse maahan/mukiin);41×39;x20 y35;head;hair_messy_black;1;basketball_pickup getup snow_pickup;base/game/idle/s/idle_s_00.png;
 clothing/beanie_navy/head.s.tilt_down.png;vaatekappale;head;s;tilt_down;pää kallistettu alas (katse maahan/mukiin);41×39;x20 y35;head;beanie_navy;1;basketball_pickup getup snow_pickup;base/game/idle/s/idle_s_00.png;
-parts/eyes.s.squint.png;ilme;eyes;s;squint;siristetty (tähtäys, ponnistus);23×13;x11 y6;eyes;;1;expression:angry getup snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
-parts/brows.s.angry.png;ilme;brows;s;angry;kurtussa (tähtäys, heitto);25×9;x12 y4;brows;;1;expression:angry snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
+parts/brows.s.angry.png;ilme;brows;s;angry;kurtussa (tähtäys, heitto);25×9;x12 y4;brows;;1;expression:angry snow_throw;base/game/idle/s/idle_s_00.png;
 parts/mouth.s.shout.png;ilme;mouth;s;shout;huuto / ponnistus (heitto, osuma);9×7;x4 y3;mouth;;1;expression:angry expression:hurt fall hit snow_throw;base/game/idle/s/idle_s_00.png;
 parts/torso.s.bend_down.png;vartalo-osa;torso;s;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;;1;basketball_pickup getup snow_pickup;base/game/idle/s/idle_s_00.png;
 clothing/parka_white/torso.s.bend_down.png;vaatekappale;torso;s;bend_down;kumartunut maahan ~60° (lumen otto, nousu);51×51;x25 y25;neck;parka_white;1;basketball_pickup getup snow_pickup;base/game/idle/s/idle_s_00.png;
 parts/torso.s.lean_fwd.png;vartalo-osa;torso;s;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/s/idle_s_00.png;
 clothing/parka_white/torso.s.lean_fwd.png;vaatekappale;torso;s;lean_fwd;kallistunut eteen ~15° (juoksu, heiton loppu);33×33;x16 y3;neck;parka_white;1;basketball_pickup getup run snow_pickup snow_throw;base/game/idle/s/idle_s_00.png;
-parts/torso.s.twist_back.png;vartalo-osa;torso;s;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
-clothing/parka_white/torso.s.twist_back.png;vaatekappale;torso;s;twist_back;kiertynyt taakse heittoa varten (heittokäden olka taakse);33×33;x16 y3;neck;parka_white;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
 parts/armL.s.aim_point.png;vartalo-osa;armL;s;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
 clothing/parka_white/armL.s.aim_point.png;vaatekappale;armL;s;aim_point;vapaa käsi ojennettu eteen tähtäykseen;47×47;x23 y23;shoulderL;parka_white;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
 parts/armL.s.hold_front.png;vartalo-osa;armL;s;hold_front;kyynärvarsi eteen rinnan korkeudelle, pitää esinettä · myös: kyynärpää 90° vartalon vieressä (juoksun välivaihe) · myös: kädet polvilla istuessa;47×47;x23 y23;shoulderL;;1;basketball_dribble basketball_hold basketball_pickup basketball_shoot run sit;base/game/idle/s/idle_s_00.png;
@@ -357,6 +353,8 @@ parts/legR.s.step_back.png;vartalo-osa;legR;s;step_back;askel taakse (työntäv�
 clothing/cargo_black/legR.s.step_back.png;vaatekappale;legR;s;step_back;askel taakse (työntävä jalka);31×31;x15 y15;hipR;cargo_black;1;run snow_throw walk;base/game/idle/s/idle_s_00.png;
 parts/legR.s.step_fwd.png;vartalo-osa;legR;s;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;;1;run walk;base/game/idle/s/idle_s_00.png;
 clothing/cargo_black/legR.s.step_fwd.png;vaatekappale;legR;s;step_fwd;askel eteen (kantapää edellä);31×31;x15 y15;hipR;cargo_black;1;run walk;base/game/idle/s/idle_s_00.png;
+parts/footL.s.flat_fwd.png;vartalo-osa;footL;s;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
+clothing/sneakers_white/footL.s.flat_fwd.png;vaatekappale;footL;s;flat_fwd;jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä);37×37;x18 y18;ankleL;sneakers_white;1;snow_aim snow_throw;base/game/idle/s/idle_s_00.png;
 parts/footL.s.heel.png;vartalo-osa;footL;s;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;;1;fall walk;base/game/idle/s/idle_s_00.png;
 clothing/sneakers_white/footL.s.heel.png;vaatekappale;footL;s;heel;kantapää maassa, varpaat ylhäällä;37×37;x18 y18;ankleL;sneakers_white;1;fall walk;base/game/idle/s/idle_s_00.png;
 parts/footL.s.toe.png;vartalo-osa;footL;s;toe;kantapää ilmassa, varpaat maassa · myös: ilmassa (juoksun lento);37×37;x18 y18;ankleL;;1;basketball_shoot run victory walk;base/game/victory/s/victory_s_00.png;
@@ -455,6 +453,7 @@ clothing/beanie_navy/head.e.tilt_up.png;vaatekappale;head;e;tilt_up;pää kallis
 parts/eyes.e.closed.png;ilme;eyes;e;closed;kiinni (räpäytys, tyrmätty);11×13;x5 y6;eyes;;2;cocoa_drink expression:blink expression:eyes_closed fall getup hit knocked_out sit;base/game/cocoa_drink/e/cocoa_drink_e_00.png;
 parts/eyes.e.ko.png;ilme;eyes;e;ko;ristisilmät X X (tyrmätty);11×13;x5 y6;eyes;;2;expression:knocked_out;base/game/idle/e/idle_e_00.png;
 parts/eyes.e.squeeze.png;ilme;eyes;e;squeeze;puristetut kiinni (kipu);11×13;x5 y6;eyes;;2;expression:hurt;base/game/idle/e/idle_e_00.png;
+parts/eyes.e.squint.png;ilme;eyes;e;squint;siristetty (tähtäys, ponnistus);11×13;x5 y6;eyes;;2;expression:angry getup;base/game/getup/e/getup_e_00.png;
 parts/eyes.e.wide.png;ilme;eyes;e;wide;ammollaan (osuma, säikähdys);11×13;x5 y6;eyes;;2;expression:surprised fall hit;base/game/fall/e/fall_e_00.png;
 parts/brows.e.raised.png;ilme;brows;e;raised;koholla (osuma, yllätys);13×11;x6 y5;brows;;2;expression:hurt expression:surprised fall hit;base/game/fall/e/fall_e_00.png;
 parts/brows.e.sad.png;ilme;brows;e;sad;surulliset, sisäkulmat ylös;13×11;x6 y5;brows;;2;expression:sad;base/game/idle/e/idle_e_00.png;
@@ -508,6 +507,7 @@ clothing/beanie_navy/head.se.tilt_up.png;vaatekappale;head;se;tilt_up;pää kall
 parts/eyes.se.closed.png;ilme;eyes;se;closed;kiinni (räpäytys, tyrmätty);19×15;x9 y7;eyes;;2;cocoa_drink expression:blink expression:eyes_closed fall getup hit knocked_out sit;base/game/idle/se/idle_se_00.png;
 parts/eyes.se.ko.png;ilme;eyes;se;ko;ristisilmät X X (tyrmätty);19×15;x9 y7;eyes;;2;expression:knocked_out;base/game/idle/se/idle_se_00.png;
 parts/eyes.se.squeeze.png;ilme;eyes;se;squeeze;puristetut kiinni (kipu);19×15;x9 y7;eyes;;2;expression:hurt;base/game/idle/se/idle_se_00.png;
+parts/eyes.se.squint.png;ilme;eyes;se;squint;siristetty (tähtäys, ponnistus);19×15;x9 y7;eyes;;2;expression:angry getup;base/game/idle/se/idle_se_00.png;
 parts/eyes.se.wide.png;ilme;eyes;se;wide;ammollaan (osuma, säikähdys);19×15;x9 y7;eyes;;2;expression:surprised fall hit;base/game/idle/se/idle_se_00.png;
 parts/brows.se.raised.png;ilme;brows;se;raised;koholla (osuma, yllätys);17×11;x8 y5;brows;;2;expression:hurt expression:surprised fall hit;base/game/idle/se/idle_se_00.png;
 parts/brows.se.sad.png;ilme;brows;se;sad;surulliset, sisäkulmat ylös;17×11;x8 y5;brows;;2;expression:sad;base/game/idle/se/idle_se_00.png;
@@ -561,6 +561,7 @@ clothing/beanie_navy/head.s.tilt_up.png;vaatekappale;head;s;tilt_up;pää kallis
 parts/eyes.s.closed.png;ilme;eyes;s;closed;kiinni (räpäytys, tyrmätty);23×13;x11 y6;eyes;;2;cocoa_drink expression:blink expression:eyes_closed fall getup hit knocked_out sit;base/game/idle/s/idle_s_00.png;
 parts/eyes.s.ko.png;ilme;eyes;s;ko;ristisilmät X X (tyrmätty);23×13;x11 y6;eyes;;2;expression:knocked_out;base/game/idle/s/idle_s_00.png;
 parts/eyes.s.squeeze.png;ilme;eyes;s;squeeze;puristetut kiinni (kipu);23×13;x11 y6;eyes;;2;expression:hurt;base/game/idle/s/idle_s_00.png;
+parts/eyes.s.squint.png;ilme;eyes;s;squint;siristetty (tähtäys, ponnistus);23×13;x11 y6;eyes;;2;expression:angry getup;base/game/idle/s/idle_s_00.png;
 parts/eyes.s.wide.png;ilme;eyes;s;wide;ammollaan (osuma, säikähdys);23×13;x11 y6;eyes;;2;expression:surprised fall hit;base/game/idle/s/idle_s_00.png;
 parts/brows.s.raised.png;ilme;brows;s;raised;koholla (osuma, yllätys);25×9;x12 y4;brows;;2;expression:hurt expression:surprised fall hit;base/game/idle/s/idle_s_00.png;
 parts/brows.s.sad.png;ilme;brows;s;sad;surulliset, sisäkulmat ylös;25×9;x12 y4;brows;;2;expression:sad;base/game/idle/s/idle_s_00.png;

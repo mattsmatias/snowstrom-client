@@ -741,6 +741,78 @@
   "parka_white": {
    "slot": "torso",
    "pieces": {
+    "armR.e.throw_windup": {
+     "game": {
+      "file": "drawn/game/parka_white.armR.e.throw_windup.png",
+      "origin": [
+       6,
+       35
+      ],
+      "size": [
+       47,
+       47
+      ],
+      "pivot": [
+       23,
+       23
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     },
+     "regions": {
+      "game": {
+       "file": "drawn/game/parka_white.armR.e.throw_windup_regions.png",
+       "origin": [
+        6,
+        35
+       ],
+       "size": [
+        47,
+        47
+       ]
+      }
+     }
+    },
+    "armL.e.aim_point": {
+     "game": {
+      "file": "drawn/game/parka_white.armL.e.aim_point.png",
+      "origin": [
+       1,
+       40
+      ],
+      "size": [
+       47,
+       47
+      ],
+      "pivot": [
+       23,
+       23
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     },
+     "regions": {
+      "game": {
+       "file": "drawn/game/parka_white.armL.e.aim_point_regions.png",
+       "origin": [
+        1,
+        40
+       ],
+       "size": [
+        47,
+        47
+       ]
+      }
+     }
+    },
     "torso.s.upright": {
      "cut": "idle_s_00",
      "game": {
@@ -3317,6 +3389,52 @@
   "mittens_black": {
    "slot": "gloves",
    "pieces": {
+    "handR.e.grip_ball": {
+     "game": {
+      "file": "drawn/game/mittens_black.handR.e.grip_ball.png",
+      "origin": [
+       17,
+       62
+      ],
+      "size": [
+       27,
+       27
+      ],
+      "pivot": [
+       13,
+       13
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     }
+    },
+    "handL.e.open": {
+     "game": {
+      "file": "drawn/game/mittens_black.handL.e.open.png",
+      "origin": [
+       -13,
+       -13
+      ],
+      "size": [
+       27,
+       27
+      ],
+      "pivot": [
+       13,
+       13
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     }
+    },
     "handL.s.relaxed": {
      "cut": "idle_s_00",
      "game": {
@@ -3699,6 +3817,29 @@
   "cargo_black": {
    "slot": "legs",
    "pieces": {
+    "legL.e.step_fwd": {
+     "game": {
+      "file": "drawn/game/cargo_black.legL.e.step_fwd.png",
+      "origin": [
+       -15,
+       -15
+      ],
+      "size": [
+       31,
+       31
+      ],
+      "pivot": [
+       15,
+       15
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     }
+    },
     "pelvis.s.stand": {
      "cut": "idle_s_00",
      "game": {
@@ -4686,6 +4827,29 @@
   "sneakers_white": {
    "slot": "shoes",
    "pieces": {
+    "footL.e.flat_fwd": {
+     "game": {
+      "file": "drawn/game/sneakers_white.footL.e.flat_fwd.png",
+      "origin": [
+       -18,
+       -18
+      ],
+      "size": [
+       37,
+       37
+      ],
+      "pivot": [
+       18,
+       18
+      ]
+     },
+     "drawn": {
+      "at": "2026-12-07",
+      "approved": false,
+      "by": "pixel-editor",
+      "master": "none (game size is the production asset)"
+     }
+    },
     "footL.s.flat": {
      "cut": "idle_s_00",
      "game": {

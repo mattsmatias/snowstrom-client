@@ -276,7 +276,7 @@
   function frameParts(o) {
     const plan = X.plan, info = { blocked: null, sources: {}, faceLocked: [] };
     const A = plan.actions[o.action] || plan.actions.idle, n = A.length, f = ((o.frame | 0) % n + n) % n;
-    const parts = Object.assign({}, A[f]); let item = parts.item || null; delete parts.item;
+    const parts = Object.assign({}, A[f]); let item = parts.item || null; delete parts.item; delete parts.joints;
     for (const p in parts) info.sources[p] = o.action;
     const c = combinable(o.action, o.secondary);
     if (o.secondary && o.secondary !== 'none') {
@@ -296,7 +296,7 @@
       if (ex) for (const p of ['eyes', 'brows', 'mouth']) if (!info.faceLocked.includes(p)) { parts[p] = ex[p]; info.sources[p] = 'expression:' + o.expression; }
     }
     info.frame = f; info.frames = n;
-    return { parts, item, info };
+    return { parts, item, info, joints: A[f].joints || null };
   }
   /** the release frame of an item in an action: after it the item has left the hand */
   function released(action, frame, item) {
@@ -328,6 +328,11 @@
     const hview = DIR8[hdir];
     const base = X.poses.poses[hview !== view ? `idle_${view}_look_${hview}` : `idle_${view}`] || X.poses.poses['idle_' + view];
     const P = { view, canvas: base.canvas, ground: base.ground, joints: Object.assign({}, base.joints), parts: {} };
+    // joints the idle drawing does not show (far limbs): the near side's joint
+    for (const [a, b] of [['hipL', 'hipR'], ['ankleL', 'ankleR'], ['wristL', 'wristR'], ['shoulderL', 'shoulderR']]) { if (!P.joints[a] && P.joints[b]) P.joints[a] = P.joints[b].slice(); if (!P.joints[b] && P.joints[a]) P.joints[b] = P.joints[a].slice(); }
+    // per-frame joint overrides of the action (game px), mirrored for SW/W/NW
+    const jo = (fp.joints || {})[view] || (MIRV[view] && ((fp.joints || {})[MIRV[view]]) ? Object.fromEntries(Object.entries(fp.joints[MIRV[view]]).map(([k, v]) => [swapLR(k), [63 - v[0], v[1]]])) : null);
+    if (jo) for (const k in jo) P.joints[k] = jo[k].slice();
     const faceViews = new Set(['n', 'ne', 'nw']);
     for (const p of PARTS_ALL) {
       const an = fp.parts[p]; if (!an) continue;
@@ -337,6 +342,13 @@
       // the closed mouth of a side view is drawn into the head: no part
       if (p === 'mouth' && an === 'closed' && !variant(id)) { const hv = variant(`head.${pv}.front`); if (hv && hv.face === 'separate') continue; }
       P.parts[p] = id;
+    }
+    // child joints carried by a drawn limb (arm → wrist, leg → ankle), in its own frame; mirrored with it
+    for (const p of PARTS_ALL) {
+      const vv = P.parts[p] && variant(P.parts[p]); if (!vv || !vv.joints || !vv.game) continue;
+      const J = P.joints[X.body.parts[p].pivot]; if (!J) continue;
+      const fl = !!vv.mirrorFrom, e = vv.game, pvx = fl ? e.size[0] - 1 - e.pivot[0] : e.pivot[0];
+      for (const [k, q] of Object.entries(vv.joints)) { const lx = fl ? e.size[0] - 1 - q[0] : q[0]; P.joints[fl && vv.part !== p ? swapLR(k) : (fl ? swapLR(k) : k)] = [J[0] + lx - pvx, J[1] + q[1] - e.pivot[1]]; }
     }
     const c = render(P, look, { mode });
     const info = c._info; info.compose = { view, headView: hview, headNote, blocked: fp.info.blocked, sources: fp.info.sources, frame: fp.info.frame, frames: fp.info.frames, parts: fp.parts };
@@ -349,6 +361,7 @@
     } else if (itemName) info.item = { name: itemName, state: 'released' };
     return c;
   }
+  const MIRV = { sw: 'se', w: 'e', nw: 'ne' };
   const PARTS_ALL = ['head', 'eyes', 'brows', 'mouth', 'torso', 'pelvis', 'armL', 'armR', 'handL', 'handR', 'legL', 'legR', 'footL', 'footR'];
   /** hand item on the hand: centre of the holding hand (or between both hands); behind the body when that hand is on the far side */
   function drawItem(c, name, P, info, mode) {
@@ -360,7 +373,8 @@
       if (it && it.e) return [it.pos[0] + it.e.size[0] / 2, it.pos[1] + it.e.size[1] / 2];
       const j = P.joints[part === 'handL' ? 'wristL' : 'wristR']; return j ? [j[0], j[1] + 3] : null;
     };
-    const pts = H.hands.map(centre).filter(Boolean); if (!pts.length) return { name, state: 'no hand' };
+    const anchorOf = part => { const it = L.find(q => q.part === part && !q.missing && !q.empty); const an = it && it.v && it.v.anchors && it.v.anchors[name]; if (!an) return null; const x = it.flip ? it.e.size[0] - 1 - an[0] : an[0]; return [it.pos[0] + x, it.pos[1] + an[1]]; };
+    const pts = H.hands.map(h => anchorOf(h) || centre(h)).filter(Boolean); if (!pts.length) return { name, state: 'no hand' };
     const at = [Math.round(pts.reduce((a, p) => a + p[0], 0) / pts.length), Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length)];
     const depth = X.body.depth[P.view] || [], hand = H.hands[H.hands.length - 1];
     const back = depth.indexOf(hand) >= 0 && depth.indexOf(hand) < depth.indexOf('torso');

@@ -68,7 +68,7 @@ A = {
            'run_fwd': ('polvi ylhäällä eteen (juoksu)', 'knee up and forward (run)'), 'run_back': ('jalka potkaistu taakse (juoksu)', 'leg kicked back (run)'),
            'knee_bent': ('polvi koukussa (kyykky, lataus)', 'knee bent (crouch, dip)'), 'kneel': ('polvi maassa (nousu)', 'knee on the ground (getting up)'),
            'sit': ('istuessa: reisi eteen, sääri alas', 'sitting: thigh forward, shin down'), 'lying': ('makaa suorana maassa', 'lying straight on the ground')},
- 'foot':  {'flat': ('koko jalkapohja maassa', 'flat on the ground'), 'toe': ('kantapää ilmassa, varpaat maassa', 'heel up, toes down'),
+ 'foot':  {'flat': ('koko jalkapohja maassa', 'flat on the ground'), 'flat_fwd': ('jalkapohja maassa askeleen etupuolella (kaukainen jalka näkyvissä)', 'flat on the ground in front of the step (far foot visible)'), 'toe': ('kantapää ilmassa, varpaat maassa', 'heel up, toes down'),
            'heel': ('kantapää maassa, varpaat ylhäällä', 'heel down, toes up'), 'air': ('ilmassa (juoksun lento)', 'in the air (run flight)'), 'lying': ('makuuasennossa, varpaat ylös', 'lying, toes up')},
 }
 KIND = {'armL': 'arm', 'armR': 'arm', 'handL': 'hand', 'handR': 'hand', 'legL': 'leg', 'legR': 'leg', 'footL': 'foot', 'footR': 'foot'}
@@ -92,7 +92,9 @@ run0 = F(torso='lean_fwd', legL='run_fwd', footL='air', legR='step_back', footR=
 run1 = F(torso='lean_fwd', legL='step_fwd', footL='flat', legR='run_back', footR='air', armL='run_back', armR='run_fwd', handL='fist', handR='fist')
 run2 = F(torso='lean_fwd', legL='straight', legR='passing', footR='air', armL='run_mid', armR='run_mid', handL='fist', handR='fist')
 pick_dn = F(head='tilt_down', torso='bend_down', legL='knee_bent', legR='knee_bent', armL='reach_down', armR='reach_down')
-aim = F(torso='twist_back', armR='throw_windup', handR='grip_ball', armL='aim_point', handL='open', legL='step_fwd', footL='flat', eyes='squint', brows='angry', item='snowball')
+# aim: the approved idle head, face and upright torso (owner's decision 2026-12-07); the far shoulder sits forward in this pose
+aim = F(armR='throw_windup', handR='grip_ball', armL='aim_point', handL='open', legL='step_fwd', footL='flat_fwd', item='snowball',
+        joints={'e': {'shoulderL': [33, 59], 'hipL': [33, 85]}})
 hold_ball = F(armL='hold_front', armR='hold_front', handL='grip_ball', handR='grip_ball')
 ACTIONS = {
  'idle': [F()],
@@ -426,7 +428,7 @@ def main():
             'drawnViews': DRAWN, 'mirroredViews': MIRROR, 'symmetricViews': {v: list(k) for v, k in SYMMETRIC.items()},
             'anatomy': {k: {a: {'fi': t[0], 'en': t[1]} for a, t in v.items()} for k, v in A.items()},
             'merges': MERGES, 'garmentShare': SHARE, 'expressions': EXPRESSIONS,
-            'actions': {a: [{p: f.get(p, DEFAULT[p]) for p in PARTS} | ({'item': f['item']} if f.get('item') else {}) for f in fr] for a, fr in ACTIONS.items()},
+            'actions': {a: [{p: f.get(p, DEFAULT[p]) for p in PARTS} | ({'item': f['item']} if f.get('item') else {}) | ({'joints': f['joints']} if f.get('joints') else {}) for f in fr] for a, fr in ACTIONS.items()},
             'priority': PRIORITY, 'variants': variants, 'items': items, 'summary': summary}
     json.dump(plan, open(P('data/PartPlan.json'), 'w'), indent=1, ensure_ascii=False)
     with open(P('metadata/parts_needed.csv'), 'w', newline='', encoding='utf-8') as fh:

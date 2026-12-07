@@ -45,6 +45,42 @@ Restore point: branch `avatar-restore-2026-12-07` (mattsmatias/snowstrom-client,
   stays on the delivery list (status `drawn`). Game-size PNG is the production asset; no original-size version is needed or claimed.
 - Hand items (cocoa, basketball) are not body parts: Sprite Import.
 
+## Snowball aim, E view (2026-12-07) – drafts, not approved
+- **Pose:** the approved idle head, face, skin and upright torso + pelvis (owner's decision). The aim frames also set
+  shoulderL/hipL forward (`joints` in the action frame).
+- **Body parts:** the limbs are cut pixel for pixel from the approved aim drawing snow_aim_e_00 and attached to the idle body.
+  - armR.e.throw_windup, handR.e.grip_ball (ball removed, cup closed, `anchors.snowball` = where the ball sits)
+  - armL.e.aim_point, handL.e.open, legL.e.step_fwd
+  - footL.e.flat_fwd = the approved footR.e.flat, same anatomy and view
+- **Engine fixes:**
+  - a drawn limb carries its child joints (arm → wrist, leg → ankle)
+  - a far limb whose joint the idle drawing does not show uses the near side's joint
+  - hand items use the hand's own anchor
+- **Garments:**
+  - Auto Fit drafts: parka sleeves for both arms, mittens for both hands, cargo leg
+  - sneaker for the far foot: a copy of the approved near-foot piece
+- **Verdict:**
+  - The bare aim pose works (arms and hand in the approved drawing style).
+  - The dressed drafts work technically (no missing parts, no skin showing, removal and tint work, the ball sits in the hand).
+  - They are not the approved style: the sleeves lack quilting, cuffs and puffiness, the back sleeve is a plain wedge, and the
+    mittens and the cargo leg are shapeless.
+  - All are drafts (`drawn.approved = false`) and stay on the delivery list.
+- **W:** the mirror of E swaps sides, so a right-handed throw in W needs E far-side variants
+  (armL.e.throw_windup, handL.e.grip_ball, armR.e.aim_point, handR.e.open, legR.e.step_fwd, footR.e.flat_fwd). They are not drawn,
+  so W shows them as missing, with no stand-ins.
+- **Delivery list now:** 632 PNGs. The aim uses the idle torso and face, so twist_back, squint and angry are no longer needed for it;
+  6 + 5 drawn drafts are still listed.
+
+## Idle E dressed: the last 2 pixels (exact cause)
+Whole sprite vs modular, dressed idle E. Both pixels are body-outline pixels at a garment edge, decided by the automatic
+body-mask cleaning in tools/part_split.py:
+- (23,70): back outline of the bare torso just below the parka hem. The approved drawing shows it; the cleaning hides it as a
+  crumb under 6 px that the garment cuts off.
+- (36,102): outline of the bare far foot next to the sneaker. The approved drawing hides it; the cleaning gives it back
+  because it sits between two visible pixels.
+Bare idle and every other view are pixel-identical; QA accepts body-only differences (228/228). Removing these two needs
+per-pixel mask exceptions, which only these two pixels would use.
+
 ## Auto Fit Garment (2026-12-07, Pixel Sprite Editor)
 `data/GarmentFitProfiles.json`: profiles slim / regular / oversized / winter_jacket / cargo_pants / gloves / shoes / headwear, with
 thickness and cover per garment and part.

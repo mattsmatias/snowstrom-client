@@ -596,7 +596,68 @@
    "pixels": 182
   }
  ],
- "drawn": [],
+ "drawn": [
+  {
+   "id": "armR.e.throw_windup",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "handR.e.grip_ball",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "armL.e.aim_point",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "handL.e.open",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "legL.e.step_fwd",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "footL.e.flat_fwd",
+   "owner": "base",
+   "approved": false
+  },
+  {
+   "id": "footL.e.flat_fwd",
+   "owner": "sneakers_white",
+   "approved": false
+  },
+  {
+   "id": "armR.e.throw_windup",
+   "owner": "parka_white",
+   "approved": false
+  },
+  {
+   "id": "armL.e.aim_point",
+   "owner": "parka_white",
+   "approved": false
+  },
+  {
+   "id": "handR.e.grip_ball",
+   "owner": "mittens_black",
+   "approved": false
+  },
+  {
+   "id": "handL.e.open",
+   "owner": "mittens_black",
+   "approved": false
+  },
+  {
+   "id": "legL.e.step_fwd",
+   "owner": "cargo_black",
+   "approved": false
+  }
+ ],
  "items": {
   "snowball": {
    "game": {
@@ -621,6 +682,6 @@
   "game": "atlas/parts_game.png",
   "master": "atlas/parts_master.png"
  },
- "variants": 101,
- "garmentPieces": 87
+ "variants": 107,
+ "garmentPieces": 93
 }

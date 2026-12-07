@@ -2,6 +2,216 @@
  "format": "snowstorm-part-library",
  "version": 1,
  "variants": {
+  "armR.e.throw_windup": {
+   "part": "armR",
+   "view": "e",
+   "anatomy": "throw_windup",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.armR.e.throw_windup.png",
+    "origin": [
+     6,
+     35
+    ],
+    "size": [
+     47,
+     47
+    ],
+    "pivot": [
+     23,
+     23
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "joints": {
+    "wristR": [
+     9,
+     17
+    ]
+   },
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso"
+  },
+  "handR.e.grip_ball": {
+   "part": "handR",
+   "view": "e",
+   "anatomy": "grip_ball",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.handR.e.grip_ball.png",
+    "origin": [
+     17,
+     62
+    ],
+    "size": [
+     27,
+     27
+    ],
+    "pivot": [
+     13,
+     13
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "anchors": {
+    "snowball": [
+     12,
+     5
+    ]
+   },
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso; ball removed, cup closed with an outline"
+  },
+  "armL.e.aim_point": {
+   "part": "armL",
+   "view": "e",
+   "anatomy": "aim_point",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.armL.e.aim_point.png",
+    "origin": [
+     1,
+     40
+    ],
+    "size": [
+     47,
+     47
+    ],
+    "pivot": [
+     23,
+     23
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "joints": {
+    "wristL": [
+     37,
+     23
+    ]
+   },
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso"
+  },
+  "handL.e.open": {
+   "part": "handL",
+   "view": "e",
+   "anatomy": "open",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.handL.e.open.png",
+    "origin": [
+     -13,
+     -13
+    ],
+    "size": [
+     27,
+     27
+    ],
+    "pivot": [
+     13,
+     13
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso"
+  },
+  "legL.e.step_fwd": {
+   "part": "legL",
+   "view": "e",
+   "anatomy": "step_fwd",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.legL.e.step_fwd.png",
+    "origin": [
+     -15,
+     -15
+    ],
+    "size": [
+     31,
+     31
+    ],
+    "pivot": [
+     15,
+     15
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "joints": {
+    "ankleL": [
+     19,
+     30
+    ]
+   },
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso"
+  },
+  "footL.e.flat_fwd": {
+   "part": "footL",
+   "view": "e",
+   "anatomy": "flat_fwd",
+   "source": {
+    "drawn": "pixel editor"
+   },
+   "mirrorOk": false,
+   "game": {
+    "file": "drawn/game/base.footL.e.flat_fwd.png",
+    "origin": [
+     -18,
+     -18
+    ],
+    "size": [
+     37,
+     37
+    ],
+    "pivot": [
+     18,
+     18
+    ]
+   },
+   "drawn": {
+    "at": "2026-12-07",
+    "approved": false,
+    "by": "pixel-editor",
+    "master": "none (game size is the production asset)"
+   },
+   "note": "copy of the approved footR.e.flat (same anatomy, same view)"
+  },
   "head.s.front": {
    "part": "head",
    "view": "s",

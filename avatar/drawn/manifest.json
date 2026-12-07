@@ -1,0 +1,270 @@
+{
+ "format": "snowstorm-drawn-parts",
+ "version": 1,
+ "entries": [
+  {
+   "owner": "base",
+   "id": "armR.e.throw_windup",
+   "file": "drawn/game/base.armR.e.throw_windup.png",
+   "size": [
+    47,
+    47
+   ],
+   "pivot": [
+    23,
+    23
+   ],
+   "origin": [
+    6,
+    35
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso",
+   "joints": {
+    "wristR": [
+     9,
+     17
+    ]
+   }
+  },
+  {
+   "owner": "base",
+   "id": "handR.e.grip_ball",
+   "file": "drawn/game/base.handR.e.grip_ball.png",
+   "size": [
+    27,
+    27
+   ],
+   "pivot": [
+    13,
+    13
+   ],
+   "origin": [
+    17,
+    62
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso; ball removed, cup closed with an outline",
+   "anchors": {
+    "snowball": [
+     12,
+     5
+    ]
+   }
+  },
+  {
+   "owner": "base",
+   "id": "armL.e.aim_point",
+   "file": "drawn/game/base.armL.e.aim_point.png",
+   "size": [
+    47,
+    47
+   ],
+   "pivot": [
+    23,
+    23
+   ],
+   "origin": [
+    1,
+    40
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso",
+   "joints": {
+    "wristL": [
+     37,
+     23
+    ]
+   }
+  },
+  {
+   "owner": "base",
+   "id": "handL.e.open",
+   "file": "drawn/game/base.handL.e.open.png",
+   "size": [
+    27,
+    27
+   ],
+   "pivot": [
+    13,
+    13
+   ],
+   "origin": [
+    -13,
+    -13
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso"
+  },
+  {
+   "owner": "base",
+   "id": "legL.e.step_fwd",
+   "file": "drawn/game/base.legL.e.step_fwd.png",
+   "size": [
+    31,
+    31
+   ],
+   "pivot": [
+    15,
+    15
+   ],
+   "origin": [
+    -15,
+    -15
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "limbs cut pixel for pixel from the approved aim drawing snow_aim_e_00 (pose reference), attached to the idle head/torso",
+   "joints": {
+    "ankleL": [
+     19,
+     30
+    ]
+   }
+  },
+  {
+   "owner": "base",
+   "id": "footL.e.flat_fwd",
+   "file": "drawn/game/base.footL.e.flat_fwd.png",
+   "size": [
+    37,
+    37
+   ],
+   "pivot": [
+    18,
+    18
+   ],
+   "origin": [
+    -18,
+    -18
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "copy of the approved footR.e.flat (same anatomy, same view)"
+  },
+  {
+   "owner": "sneakers_white",
+   "id": "footL.e.flat_fwd",
+   "file": "drawn/game/sneakers_white.footL.e.flat_fwd.png",
+   "size": [
+    37,
+    37
+   ],
+   "pivot": [
+    18,
+    18
+   ],
+   "origin": [
+    -18,
+    -18
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "copy of the approved footR.e.flat (same anatomy, same view)"
+  },
+  {
+   "owner": "parka_white",
+   "id": "armR.e.throw_windup",
+   "file": "drawn/game/parka_white.armR.e.throw_windup.png",
+   "size": [
+    47,
+    47
+   ],
+   "pivot": [
+    23,
+    23
+   ],
+   "origin": [
+    6,
+    35
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "Auto Fit Garment draft (winter_jacket, thickness 2, colours from armR.e.hang), not finished by hand"
+  },
+  {
+   "owner": "parka_white",
+   "id": "armL.e.aim_point",
+   "file": "drawn/game/parka_white.armL.e.aim_point.png",
+   "size": [
+    47,
+    47
+   ],
+   "pivot": [
+    23,
+    23
+   ],
+   "origin": [
+    1,
+    40
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "Auto Fit Garment draft (winter_jacket, thickness 2, colours from armL.e.hang), not finished by hand"
+  },
+  {
+   "owner": "mittens_black",
+   "id": "handR.e.grip_ball",
+   "file": "drawn/game/mittens_black.handR.e.grip_ball.png",
+   "size": [
+    27,
+    27
+   ],
+   "pivot": [
+    13,
+    13
+   ],
+   "origin": [
+    17,
+    62
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "Auto Fit Garment draft (gloves, thickness 1, colours from handR.e.relaxed), not finished by hand"
+  },
+  {
+   "owner": "mittens_black",
+   "id": "handL.e.open",
+   "file": "drawn/game/mittens_black.handL.e.open.png",
+   "size": [
+    27,
+    27
+   ],
+   "pivot": [
+    13,
+    13
+   ],
+   "origin": [
+    -13,
+    -13
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "Auto Fit Garment draft (gloves, thickness 1, colours from handL.s.relaxed), not finished by hand"
+  },
+  {
+   "owner": "cargo_black",
+   "id": "legL.e.step_fwd",
+   "file": "drawn/game/cargo_black.legL.e.step_fwd.png",
+   "size": [
+    31,
+    31
+   ],
+   "pivot": [
+    15,
+    15
+   ],
+   "origin": [
+    -15,
+    -15
+   ],
+   "approved": false,
+   "at": "2026-12-07",
+   "note": "Auto Fit Garment draft (cargo_pants, thickness 1, colours from legL.se.straight), not finished by hand"
+  }
+ ]
+}

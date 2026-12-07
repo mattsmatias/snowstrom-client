@@ -453,7 +453,7 @@ def apply_fixes(lib, gp):
             if owner != 'base':                      # a garment back-fill only where the garment's other pieces hide it in the approved drawing
                 view = vid.split('.')[1]; cov = np.zeros(add.shape, bool); ox, oy = e[mode]['origin']
                 for ovid, opc in gp['libs'][owner]['pieces'].items():
-                    if ovid == vid or ovid.split('.')[1] != view or mode not in opc: continue
+                    if ovid == vid or ovid.split('.')[1] != view or mode not in opc or opc.get('drawn'): continue
                     q = load(P(opc[mode]['file'])); qx, qy = opc[mode]['origin']
                     for yy, xx in zip(*np.nonzero(q[..., 3] > 0)):
                         ty, tx = qy + yy - oy, qx + xx - ox
@@ -481,6 +481,11 @@ def apply_drawn(lib, gp):
     mp = P('drawn', 'manifest.json')
     if not os.path.exists(mp): return []
     man = json.load(open(mp)); done = []
+    keep = {(e['owner'], e['id']) for e in man.get('entries', [])}           # drop drawn entries that left the manifest
+    for vid in [k for k, v in lib['variants'].items() if v.get('drawn') and ('base', k) not in keep]: del lib['variants'][vid]
+    for ln, L in gp['libs'].items():
+        for kind in ('pieces', 'hides'):
+            for vid in [k for k, v in L.get(kind, {}).items() if v.get('drawn') and (ln, k) not in keep]: del L[kind][vid]
     regions = json.load(open(P('tools/garment_regions.json'))).get('garments', {})
     for en in man.get('entries', []):
         owner, vid = en['owner'], en['id']
@@ -495,7 +500,9 @@ def apply_drawn(lib, gp):
             if old and not old.get('drawn') and 'review' not in (old.get('note') or ''): done.append({'id': vid, 'owner': owner, 'error': 'an approved cut part exists – not replaced'}); continue
             p, v, an = vid.split('.', 2)
             lib['variants'][vid] = {'part': p, 'view': v, 'anatomy': an, 'source': {'drawn': 'pixel editor'}, 'mirrorOk': False, 'game': game, 'drawn': drawn,
-                                    **({'backfill': old['backfill']} if old and old.get('backfill') else {})}
+                                    **({'backfill': old['backfill']} if old and old.get('backfill') else {}),
+                                    **({'joints': en['joints']} if en.get('joints') else {}), **({'anchors': en['anchors']} if en.get('anchors') else {}),
+                                    **({'note': en['note']} if en.get('note') else {})}
         else:
             L = gp['libs'].setdefault(owner, {'slot': '', 'pieces': {}, 'hides': {}})
             old = L['pieces'].get(vid)
