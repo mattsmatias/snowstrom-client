@@ -1,0 +1,4 @@
+{
+ "base.torso.e.upright": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves (throw, aim, run, wave). Approved pixels unchanged.",
+ "parka_white.torso.e.upright": "E: the parka side behind the sleeve (back outline rows 16–18 + fabric) – whole when the sleeve moves. Approved pixels unchanged."
+}

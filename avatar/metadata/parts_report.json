@@ -554,6 +554,18 @@
   }
  },
  "ok": true,
+ "fixes": [
+  {
+   "fix": "base.torso.e.upright",
+   "mode": "game",
+   "pixels": 159
+  },
+  {
+   "fix": "parka_white.torso.e.upright",
+   "mode": "game",
+   "pixels": 245
+  }
+ ],
  "items": {
   "snowball": {
    "game": {

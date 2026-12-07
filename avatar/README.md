@@ -166,3 +166,10 @@ Pipeline: `tools/part_split.py` (parts, garment pieces, colour-region masks, han
   frame and playback, expression, hand item, skin and clothing colours, 1×/2×/4×/8× nearest-neighbour PNG, transparent
   background, 8-direction preview and export. `SAVPARTS.compose(o)` has an LRU cache (300 pictures).
 - **QA:** `SAVPARTS.qa()` adds symmetry, share, combine, expression, item, regions, export, cache and figure groups (228 checks).
+
+## Back-fills (hidden pixels of cut parts)
+Parts are cut from approved whole drawings, so a part lacks the pixels another part covered (the torso side behind a hanging arm).
+`fixes/<mode>/<base|garment>.<variant>.png` holds only those pixels. `tools/part_split.py` writes them as `<part>_backfill.png`
+(plus `_backfill_regions.png` for garments), next to the part, and records `backfill` in PartLibrary/GarmentParts. The renderer
+draws them behind every part of their layer, so approved pixels never change (QA: bare/dressed idle = approved sprite).
+Notes: `fixes/fixes.json`. Status and next steps: `AVATAR_PROGRESS.md`.

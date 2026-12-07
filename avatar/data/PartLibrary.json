@@ -1384,6 +1384,27 @@
      119,
      44
     ]
+   },
+   "backfill": {
+    "game": {
+     "file": "base/parts/game/torso.e.upright_backfill.png",
+     "origin": [
+      23,
+      53
+     ],
+     "size": [
+      16,
+      22
+     ],
+     "pivot": [
+      8,
+      3
+     ],
+     "pixels": 159,
+     "note": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves (throw, aim, run, wave). Approved pixels unchanged.",
+     "source": "fixes/game/base.torso.e.upright.png"
+    },
+    "masterPending": true
    }
   },
   "pelvis.e.stand": {

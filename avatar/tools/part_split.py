@@ -17,6 +17,7 @@ Only exception, and it is flagged: the pixels under a separate face part (eyes, 
 piece from the nearest skin pixel ('underpaint'), so a head can take another face. With the face part on top the
 picture is unchanged; the underpaint never shows in a normal pose.
 """
+import glob
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -389,6 +390,7 @@ def main():
                    "underpaint = the head has skin filled in under the face parts (never seen in a normal pose).")
     gp['note'] = ('Garment pieces per BODY-PART VARIANT (not per frame). pieces[<variant>] is drawn wherever a pose uses that variant; '
                   'hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py.')
+    report['fixes'] = apply_fixes(lib, gp)
     json.dump(lib, open(lib_path, 'w'), indent=1, ensure_ascii=False)
     json.dump(gp, open(gp_path, 'w'), indent=1, ensure_ascii=False)
     report['items'] = build_items()
@@ -430,6 +432,38 @@ PLAN = {
         'torso.*.upright': ['idle', 'walk', 'wave', 'victory', 'cocoa_drink', 'snow_hold', 'basketball_hold'],
     },
 }
+
+FIX_NOTES = json.load(open(P('fixes/fixes.json'))) if os.path.exists(P('fixes/fixes.json')) else {}
+
+
+def apply_fixes(lib, gp):
+    """fixes/<mode>/<base|garment>.<variant>.png: pixels the cut part lacks because another part hid them in the approved
+    drawing. Saved as a separate back-fill picture next to the part and drawn BEHIND every part of its layer, so the
+    approved pixels – and every part that is visible over it today – never change."""
+    done = []
+    for mode in ('game', 'master'):
+        for f in sorted(glob.glob(P('fixes', mode, '*.png'))):
+            name = os.path.basename(f)[:-4]; owner, vid = name.split('.', 1)
+            e = (lib['variants'].get(vid) if owner == 'base' else gp['libs'].get(owner, {}).get('pieces', {}).get(vid))
+            if not e or mode not in e: done.append({'fix': name, 'mode': mode, 'error': 'no such part'}); continue
+            part = load(P(e[mode]['file'])); fx = load(f)
+            if fx.shape != part.shape: done.append({'fix': name, 'mode': mode, 'error': f'size {fx.shape[1]}x{fx.shape[0]} != part'}); continue
+            add = (part[..., 3] == 0) & (fx[..., 3] == 255)
+            out = np.zeros_like(part); out[add] = fx[add]
+            bf = e[mode]['file'][:-4] + '_backfill.png'; save(out, P(bf))
+            ent = {'file': bf, 'origin': e[mode]['origin'], 'size': e[mode]['size'], 'pivot': e[mode].get('pivot', [0, 0]), 'pixels': int(add.sum()), 'note': FIX_NOTES.get(name, ''), 'source': os.path.relpath(f, ROOT)}
+            rg = (e.get('regions') or {}).get(mode)
+            if rg:                                   # filled fabric = primary, filled outline = protected
+                dark = (fx[..., :3].astype(int).sum(-1)) < 150
+                r = np.zeros_like(part); r[add & ~dark] = [255, 0, 0, 255]; r[add & dark] = [0, 0, 255, 255]
+                ent['regions'] = bf[:-4] + '_regions.png'; save(r, P(ent['regions']))
+            e.setdefault('backfill', {})[mode] = ent
+            done.append({'fix': name, 'mode': mode, 'pixels': int(add.sum())})
+    for e in list(lib['variants'].values()) + [pc for L in gp['libs'].values() for pc in L.get('pieces', {}).values()]:
+        bfm = e.get('backfill', {})
+        if 'game' in bfm and 'master' not in bfm: bfm['masterPending'] = True
+    return done
+
 
 ITEM_SOURCES = {   # hand items cut losslessly (crop only) from drawings where they are a separate layer
     'snowball': {'game': 'effects/hit/game/e/hit_e_00_snowball3.png', 'master': 'effects/hit/master/e/hit_e_00_snowball3.png',

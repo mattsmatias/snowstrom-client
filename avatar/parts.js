@@ -178,8 +178,10 @@
       }
       ctx.restore();
     };
-    // 1) base parts
+    // 1) base parts – back-fills first (pixels an approved part lacks because another part hid them; behind everything)
     const base = canvas(w, h), bg = base.getContext('2d');
+    const backfill = (ctx, it, e, bf) => { const im = pic(bf, it.flip); if (!ok(im)) { info.pending = true; return; } ctx.drawImage(im, it.pos[0], it.pos[1]); info.backfills = (info.backfills || 0) + 1; };
+    if (!hidden.has('base')) for (const it of L) { const bf = !it.missing && !it.empty && it.v && it.v.backfill && it.v.backfill[mode]; if (bf && !(only && !only.has(it.part))) backfill(bg, it, it.e, bf); }
     for (const it of L) {
       if (it.missing) { info.missingVariants.push(it.part + ': ' + it.id); continue; }
       info.used.push(it.id); info.order.push(it.part); if (it.flip) info.mirrored.push(it.id);
@@ -195,6 +197,14 @@
     for (const [slot, GL, part] of layers) {
       const lc = canvas(w, h), lg = lc.getContext('2d'); let any = false, anyRegion = false;
       const rc = canvas(w, h), rg = rc.getContext('2d');
+      for (const it of L) {        // garment back-fills behind the pieces of this layer
+        if (it.missing || (only && !only.has(it.part))) continue;
+        const pc = piece(GL, 'pieces', it.id), bf = pc && pc.backfill && pc.backfill[mode]; if (!bf) continue;
+        const fl = it.flip || pc.flip, p0 = pc[mode].pivot, px = fl ? pc[mode].size[0] - 1 - p0[0] : p0[0];
+        const im = pic(bf, fl); if (!ok(im)) { info.pending = true; continue; }
+        lg.drawImage(im, it.joint[0] - px, it.joint[1] - p0[1]); any = true;
+        if (bf.regions) { const rim = pic({ file: bf.regions }, fl); if (ok(rim)) { rg.drawImage(rim, it.joint[0] - px, it.joint[1] - p0[1]); anyRegion = true; } else info.pending = true; }
+      }
       for (const it of L) {
         if (it.missing) continue;
         const pc = piece(GL, 'pieces', it.id);
