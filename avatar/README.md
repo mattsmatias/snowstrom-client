@@ -173,3 +173,10 @@ Parts are cut from approved whole drawings, so a part lacks the pixels another p
 (plus `_backfill_regions.png` for garments), next to the part, and records `backfill` in PartLibrary/GarmentParts. The renderer
 draws them behind every part of their layer, so approved pixels never change (QA: bare/dressed idle = approved sprite).
 Notes: `fixes/fixes.json`. Status and next steps: `AVATAR_PROGRESS.md`.
+
+## Pixel Sprite Editor and Batch Production (studio only)
+Avatar Studio → Pixel Sprite Editor. Batch Production lists every missing PNG in production order. Opening one gives a frame of the
+exact size with the joint, the approved palette, the body / garment / mask layers and a live figure and animation. Approved drafts are
+exported as a ZIP and brought into the project with `python3 tools/import_drawn.py <zip>`, then `tools/part_split.py` and
+`tools/part_plan.py`. Drawn parts live in `drawn/` (game size only; `drawn/manifest.json`). Cut edges of approved parts are filled with
+`tools/backfill_rows.py` → `fixes/`.

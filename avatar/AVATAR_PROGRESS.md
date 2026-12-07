@@ -1,6 +1,6 @@
 # Snowstorm Avatar Engine – progress
 
-Updated: 2026-12-07 · Spec: "SNOWSTORM – COMPLETE AVATAR ENGINE MASTER IMPLEMENTATION"
+Updated: 2026-12-07 (2) · Specs: "COMPLETE AVATAR ENGINE MASTER IMPLEMENTATION", "SPRITE PRODUCTION SOLUTION"
 Restore point: branch `avatar-restore-2026-12-07` (mattsmatias/snowstrom-client, commit 7271a39)
 
 ## Real completion
@@ -27,6 +27,47 @@ Restore point: branch `avatar-restore-2026-12-07` (mattsmatias/snowstrom-client,
   layer, so approved pixels never change. First fixes: torso E (body 159 px, parka 245 px). The side behind the arm was empty, so
   every pose with a moving arm had a hole. Verified: idle unchanged (QA 228/228), arms removed → torso whole, tint works.
 
+## Sprite production (2026-12-07)
+- **Pixel Sprite Editor** (Avatar Studio → Pixel Sprite Editor, `sprite_editor.js`):
+  - layers: body part, garment piece and body mask, side by side
+  - tools: pencil, eraser, fill, picker, paste; undo/redo; restore the original
+  - approved palette only (`data/Palette.json`, outline #1b2235), pixel grid, joint, faint idle figure as context
+  - mirror around the joint, or start from the mirrored counterpart
+  - copy pixel areas from any approved part, garment piece, idle figure or pose reference
+  - live whole figure (bare/dressed) and animation playback 1×–8× (nearest-neighbour preview, never stored as an original)
+  - fit view (body showing through the garment = magenta)
+  - automatic checks before approval: size, alpha 0/255, palette, joint, fit
+- **Batch Production**: every deliverable in production order (P0 fixes → P1 walk, run, pickup, carry, aim, throw → P2 → P3;
+  body part before its garment piece), live status (missing / waiting for approval / approved) and the real completion %.
+  After approval it lists the matching garment pieces and animations.
+- **Saving**: drafts go live in the engine at once (PartLibrary/GarmentParts drafts, browser). Export ZIP → `python3 tools/import_drawn.py`
+  → `tools/part_split.py` (registers, packs the atlas) → `tools/part_plan.py`. Tested round trip. A drawn part that is not approved
+  stays on the delivery list (status `drawn`). Game-size PNG is the production asset; no original-size version is needed or claimed.
+- Hand items (cocoa, basketball) are not body parts: Sprite Import.
+
+## Back-fills done
+| Part | Pixels | Note |
+|---|---|---|
+| torso.e.upright (body / parka) | 159 / 244 | side behind the arm |
+| torso.se.upright (body / parka) | 82 / 182 | both sides behind the arms |
+| torso.ne.upright (body / parka) | 140 / 242 | both sides + hem corner |
+| pelvis.se.stand / pelvis.ne.stand | 61 / 64 | shorts behind the hands |
+| S, N | 0 | arms at the sides, outlines intact |
+A parka back-fill is kept only where the parka's own sleeves hide it in the approved drawing, so idle stays pixel-identical.
+Left open: 14 px (SE) and 20 px (NE) of parka side lie under the bare hand in the approved drawing. Filling them would hide the
+hand when the jacket is worn without mittens, so they wait for the sleeve/torso drawings.
+Scan of all other parts (S/SE/E/NE/N): no enclosed holes. The open edges are joint seams covered by the neighbouring part.
+
+## Reuse of approved art (measured, tools/reuse_report.py)
+- 40 approved animation frames, best whole-pixel match with the idle parts: legR 83 % (snow_pickup_e_00), head 77 %, torso 64 %.
+  The cut threshold is 90 %, so no frame can be cut into parts without changing the anatomy.
+  - 18 frames: three-quarter angle, not the idle profile
+  - 21 frames: older drawing style
+  - 13 frames: item drawn into the hands
+- They are useful as copy sources: the editor can copy pixel areas from them (e.g. a hand shape or a shoe sole) into a new part.
+- Mirroring already in use: SW/W/NW, S/N arms and hands. S/N legs and feet differ in shading (77–95 %), so they are not mirrored.
+- 7 anatomy merges and shared mittens already applied (−185 files). No further reuse found without loss of anatomy or quality.
+
 ## Measured performance (headless Chromium 158, 2 cores, software rendering, idle compose)
 | Avatars | Cold compose | Per avatar | Cached | Draw 1 frame (128×220 each) |
 |---|---|---|---|---|
@@ -47,9 +88,10 @@ Memory: `performance.memory` is not available in this browser – not measured. 
    Not started on purpose. The game, lobby and arenas are unchanged.
 
 ## Next steps (in order)
-1. Possible back-fills: SE/NE torso edges cut at the arm (body + parka), check S/N/legs/feet the same way.
-2. When the artist delivers the first test pack (6 parts): import, validate, contact sheets.
-3. Then P1 walk → run → pickup → aim/throw, as the art arrives.
+1. Produce the first test pack (6 parts) in the Pixel Sprite Editor → approve → export → import → contact sheets.
+2. P1 in Batch Production order: walk → run → pickup → carry → aim/throw (body parts, then garment pieces).
+3. Close the 14 + 20 px parka gaps when the matching sleeve drawings exist.
 
 ## Fixes made
 - 2026-12-07 torso.e.upright back-fill (body + parka_white), regions = primary/protected, master pending
+- 2026-12-07 torso.se/ne.upright, pelvis.se/ne.stand back-fills (tools/backfill_rows.py); garment back-fill limited to what the garment's own pieces hide

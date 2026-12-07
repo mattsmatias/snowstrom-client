@@ -822,6 +822,27 @@
      168,
      0
     ]
+   },
+   "backfill": {
+    "game": {
+     "file": "base/parts/game/torso.se.upright_backfill.png",
+     "origin": [
+      19,
+      51
+     ],
+     "size": [
+      21,
+      23
+     ],
+     "pivot": [
+      11,
+      2
+     ],
+     "pixels": 82,
+     "note": "SE: left side behind the far arm and right edge behind the near arm – row colours continued out to a new outline (tools/backfill_rows.py).",
+     "source": "fixes/game/base.torso.se.upright.png"
+    },
+    "masterPending": true
    }
   },
   "armL.se.hang": {
@@ -1037,6 +1058,27 @@
      167,
      0
     ]
+   },
+   "backfill": {
+    "game": {
+     "file": "base/parts/game/pelvis.se.stand_backfill.png",
+     "origin": [
+      21,
+      74
+     ],
+     "size": [
+      17,
+      12
+     ],
+     "pivot": [
+      11,
+      0
+     ],
+     "pixels": 61,
+     "note": "SE: left side of the shorts behind the hand – waistband and shorts continued to a new outline.",
+     "source": "fixes/game/base.pelvis.se.stand.png"
+    },
+    "masterPending": true
    }
   },
   "legL.se.straight": {
@@ -1401,7 +1443,7 @@
       3
      ],
      "pixels": 159,
-     "note": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves (throw, aim, run, wave). Approved pixels unchanged.",
+     "note": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves. Approved pixels unchanged.",
      "source": "fixes/game/base.torso.e.upright.png"
     },
     "masterPending": true
@@ -1826,6 +1868,27 @@
      127,
      0
     ]
+   },
+   "backfill": {
+    "game": {
+     "file": "base/parts/game/torso.ne.upright_backfill.png",
+     "origin": [
+      25,
+      52
+     ],
+     "size": [
+      18,
+      22
+     ],
+     "pivot": [
+      8,
+      0
+     ],
+     "pixels": 140,
+     "note": "NE: both sides behind the arms – row colours continued to a new outline.",
+     "source": "fixes/game/base.torso.ne.upright.png"
+    },
+    "masterPending": true
    }
   },
   "pelvis.ne.stand": {
@@ -1869,6 +1932,27 @@
      144,
      0
     ]
+   },
+   "backfill": {
+    "game": {
+     "file": "base/parts/game/pelvis.ne.stand_backfill.png",
+     "origin": [
+      22,
+      74
+     ],
+     "size": [
+      20,
+      12
+     ],
+     "pivot": [
+      10,
+      0
+     ],
+     "pixels": 64,
+     "note": "NE: both sides of the shorts behind the hands.",
+     "source": "fixes/game/base.pelvis.ne.stand.png"
+    },
+    "masterPending": true
    }
   },
   "armL.ne.hang": {

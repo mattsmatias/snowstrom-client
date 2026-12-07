@@ -311,7 +311,9 @@ def build(actions, sym=None, share=None, expressions=None, write=False):
             baked = (not have and an == DEFAULT[p] and p in ('eyes', 'brows', 'mouth') and (lib.get(f'head.{v}.front') or {}).get('face') == 'separate')
             symside = k in sym.get(v, ()) and p[-1] in 'LR'
             mirror_of = None
-            if have and not have.get('empty'):
+            if have and have.get('drawn'):            # drawn in the Pixel Sprite Editor: ready only once approved
+                status = 'ready' if have['drawn'].get('approved') else 'drawn'
+            elif have and not have.get('empty'):
                 status = 'fix' if 'review' in have.get('note', '') else 'ready'
             elif empty_idle or baked: status = 'ready'
             elif mv:
@@ -343,7 +345,8 @@ def build(actions, sym=None, share=None, expressions=None, write=False):
             for sl, gname in cover.get(p, []):
                 pc = (gp.get(gname) or {}).get('pieces', {}).get(vid)
                 idle_cut = an == DEFAULT[p] and have and (have.get('source') or {}).get('cut')
-                if pc or empty_idle or idle_cut or baked: gs, gnote, fits = 'ready', ('' if pc else 'the idle layer has no pixels on this part (not visible)'), None
+                if pc and pc.get('drawn') and not pc['drawn'].get('approved'): gs, gnote, fits = 'drawn', 'drawn, waiting for approval', None
+                elif pc or empty_idle or idle_cut or baked: gs, gnote, fits = 'ready', ('' if pc else 'the idle layer has no pixels on this part (not visible)'), None
                 elif status == 'mirror': gs, gnote, fits = 'mirror', 'mirrored with the body part', None
                 else:
                     grp = next((tuple(x) for x in share.get(gname, {}).get(k, []) if an in x), None)
@@ -378,11 +381,11 @@ def build(actions, sym=None, share=None, expressions=None, write=False):
                      'nivel': ent.get('pivotJoint', ent.get('anchor', '')), 'vaate': garment, 'prioriteetti': ent.get('priority', 1),
                      'toiminnot': ' '.join(ent.get('actions', [])), 'referenssi': ent.get('reference') or '', 'huom': note})
     for vid, e in sorted(variants.items(), key=lambda t: (t[1]['priority'], ALL.index(t[1]['view']), PARTS.index(t[1]['part']), t[0])):
-        if e['status'] in ('missing', 'fix'):
-            kind = e['category'] if e['status'] == 'missing' else e['category'] + ' (korjaus)'
+        if e['status'] in ('missing', 'fix', 'drawn'):     # drawn but not approved stays on the delivery list
+            kind = e['category'] if e['status'] != 'fix' else e['category'] + ' (korjaus)'
             add_row(kind, e, f'parts/{vid}.png', e['frame'], e['pivot'], note=e['note'] if e['status'] == 'fix' else '')
         for g in e['garments']:
-            if g['status'] == 'missing':
+            if g['status'] in ('missing', 'drawn'):
                 add_row('vaatekappale', e, f'clothing/{g["garment"]}/{vid}.png', e['frame'], e['pivot'], g['garment'], g['note'])
     for iid, it in items.items():
         if it['status'] == 'missing': add_row('käsitavara', it, f'items/{iid}.png', it['frame'], it['pivot'], note=f"ote: {it['grip']}, kiinnitys: {it['anchor']}")
@@ -407,7 +410,7 @@ def main():
         for g in e['garments']: gcount.setdefault(g['garment'], {}).setdefault(g['status'], 0); gcount[g['garment']][g['status']] += 1
     cats = {}
     for r in rows: cats[r['tyyppi']] = cats.get(r['tyyppi'], 0) + 1
-    summary = {'variants': len(variants), 'byStatus': {s: cnt(s) for s in ('ready', 'fix', 'missing', 'mirror')},
+    summary = {'variants': len(variants), 'byStatus': {s: cnt(s) for s in ('ready', 'fix', 'missing', 'drawn', 'mirror')},
                'garmentPieces': gcount, 'items': {s: sum(1 for i in items.values() if i['status'] == s) for s in ('ready', 'missing', 'mirror', 'hidden')},
                'deliveryFiles': len(rows), 'byCategory': cats,
                'deliveryBodyParts': sum(v for k, v in cats.items() if k.startswith('vartalo')), 'deliveryFaces': sum(v for k, v in cats.items() if k.startswith('ilme')),

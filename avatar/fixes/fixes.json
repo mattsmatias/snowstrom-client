@@ -1,4 +1,10 @@
 {
- "base.torso.e.upright": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves (throw, aim, run, wave). Approved pixels unchanged.",
- "parka_white.torso.e.upright": "E: the parka side behind the sleeve (back outline rows 16–18 + fabric) – whole when the sleeve moves. Approved pixels unchanged."
+ "base.torso.e.upright": "E: the side behind the hanging arm (159 px) – back shadow strip + skin, so the torso is whole when the arm moves. Approved pixels unchanged.",
+ "parka_white.torso.e.upright": "E: the parka side behind the sleeve (back outline rows 16–18 + fabric). Approved pixels unchanged.",
+ "base.torso.se.upright": "SE: left side behind the far arm and right edge behind the near arm – row colours continued out to a new outline (tools/backfill_rows.py).",
+ "parka_white.torso.se.upright": "SE: parka sides behind both sleeves – light fabric continued to a new outline; the dark pocket band is not continued.",
+ "base.torso.ne.upright": "NE: both sides behind the arms – row colours continued to a new outline.",
+ "parka_white.torso.ne.upright": "NE: parka sides behind both sleeves and the hem corner.",
+ "base.pelvis.se.stand": "SE: left side of the shorts behind the hand – waistband and shorts continued to a new outline.",
+ "base.pelvis.ne.stand": "NE: both sides of the shorts behind the hands."
 }

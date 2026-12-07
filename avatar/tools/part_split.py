@@ -391,6 +391,7 @@ def main():
     gp['note'] = ('Garment pieces per BODY-PART VARIANT (not per frame). pieces[<variant>] is drawn wherever a pose uses that variant; '
                   'hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py.')
     report['fixes'] = apply_fixes(lib, gp)
+    report['drawn'] = apply_drawn(lib, gp)
     json.dump(lib, open(lib_path, 'w'), indent=1, ensure_ascii=False)
     json.dump(gp, open(gp_path, 'w'), indent=1, ensure_ascii=False)
     report['items'] = build_items()
@@ -449,6 +450,15 @@ def apply_fixes(lib, gp):
             part = load(P(e[mode]['file'])); fx = load(f)
             if fx.shape != part.shape: done.append({'fix': name, 'mode': mode, 'error': f'size {fx.shape[1]}x{fx.shape[0]} != part'}); continue
             add = (part[..., 3] == 0) & (fx[..., 3] == 255)
+            if owner != 'base':                      # a garment back-fill only where the garment's other pieces hide it in the approved drawing
+                view = vid.split('.')[1]; cov = np.zeros(add.shape, bool); ox, oy = e[mode]['origin']
+                for ovid, opc in gp['libs'][owner]['pieces'].items():
+                    if ovid == vid or ovid.split('.')[1] != view or mode not in opc: continue
+                    q = load(P(opc[mode]['file'])); qx, qy = opc[mode]['origin']
+                    for yy, xx in zip(*np.nonzero(q[..., 3] > 0)):
+                        ty, tx = qy + yy - oy, qx + xx - ox
+                        if 0 <= ty < cov.shape[0] and 0 <= tx < cov.shape[1]: cov[ty, tx] = True
+                add &= cov
             out = np.zeros_like(part); out[add] = fx[add]
             bf = e[mode]['file'][:-4] + '_backfill.png'; save(out, P(bf))
             ent = {'file': bf, 'origin': e[mode]['origin'], 'size': e[mode]['size'], 'pivot': e[mode].get('pivot', [0, 0]), 'pixels': int(add.sum()), 'note': FIX_NOTES.get(name, ''), 'source': os.path.relpath(f, ROOT)}
@@ -462,6 +472,42 @@ def apply_fixes(lib, gp):
     for e in list(lib['variants'].values()) + [pc for L in gp['libs'].values() for pc in L.get('pieces', {}).values()]:
         bfm = e.get('backfill', {})
         if 'game' in bfm and 'master' not in bfm: bfm['masterPending'] = True
+    return done
+
+
+def apply_drawn(lib, gp):
+    """drawn/manifest.json (from the Pixel Sprite Editor, via tools/import_drawn.py): game-size parts drawn by hand.
+    Registered as variants / garment pieces with 'drawn' (approved or not); never written over an approved cut part."""
+    mp = P('drawn', 'manifest.json')
+    if not os.path.exists(mp): return []
+    man = json.load(open(mp)); done = []
+    regions = json.load(open(P('tools/garment_regions.json'))).get('garments', {})
+    for en in man.get('entries', []):
+        owner, vid = en['owner'], en['id']
+        if not os.path.exists(P(en['file'])): done.append({'id': vid, 'owner': owner, 'error': 'file missing'}); continue
+        a = load(P(en['file']))
+        semi = int(((a[..., 3] > 0) & (a[..., 3] < 255)).sum())
+        if semi: done.append({'id': vid, 'owner': owner, 'error': f'{semi} semi-transparent pixels'}); continue
+        game = {'file': en['file'], 'origin': en['origin'], 'size': [int(a.shape[1]), int(a.shape[0])], 'pivot': en['pivot']}
+        drawn = {'at': en.get('at'), 'approved': en.get('approved') or False, 'by': 'pixel-editor', 'master': 'none (game size is the production asset)'}
+        if owner == 'base':
+            old = lib['variants'].get(vid)
+            if old and not old.get('drawn') and 'review' not in (old.get('note') or ''): done.append({'id': vid, 'owner': owner, 'error': 'an approved cut part exists – not replaced'}); continue
+            p, v, an = vid.split('.', 2)
+            lib['variants'][vid] = {'part': p, 'view': v, 'anatomy': an, 'source': {'drawn': 'pixel editor'}, 'mirrorOk': False, 'game': game, 'drawn': drawn,
+                                    **({'backfill': old['backfill']} if old and old.get('backfill') else {})}
+        else:
+            L = gp['libs'].setdefault(owner, {'slot': '', 'pieces': {}, 'hides': {}})
+            old = L['pieces'].get(vid)
+            if old and not old.get('drawn'): done.append({'id': vid, 'owner': owner, 'error': 'an approved cut piece exists – not replaced'}); continue
+            pc = {'game': game, 'drawn': drawn}
+            if owner in regions:
+                rg = region_mask(a, owner, None); rf = en['file'][:-4] + '_regions.png'; save(rg, P(rf))
+                pc['regions'] = {'game': {'file': rf, 'origin': en['origin'], 'size': game['size']}}
+            L['pieces'][vid] = pc
+            if en.get('hide') and os.path.exists(P(en['hide'])):
+                h = load(P(en['hide'])); L.setdefault('hides', {})[vid] = {'game': {'file': en['hide'], 'origin': en.get('hideOrigin', en['origin']), 'size': [int(h.shape[1]), int(h.shape[0])]}, 'drawn': drawn}
+        done.append({'id': vid, 'owner': owner, 'approved': bool(drawn['approved'])})
     return done
 
 
@@ -489,7 +535,7 @@ def pack_atlas():
     import glob
     out = {'format': 'snowstorm-parts-atlas', 'sheets': {}, 'frames': {}}
     for mode, maxw in (('game', 512), ('master', 4096)):
-        files = sorted(glob.glob(P('base/parts', mode, '*.png')) + glob.glob(P('clothing/parts', '*', mode, '*.png')) + glob.glob(P('items', '*', mode + '.png')))
+        files = sorted(glob.glob(P('base/parts', mode, '*.png')) + glob.glob(P('clothing/parts', '*', mode, '*.png')) + glob.glob(P('items', '*', mode + '.png')) + glob.glob(P('drawn', mode, '*.png')))
         ims = [(os.path.relpath(f, ROOT), Image.open(f).convert('RGBA')) for f in files]
         ims.sort(key=lambda t: -t[1].height)
         x = y = rowh = 0; pos = []

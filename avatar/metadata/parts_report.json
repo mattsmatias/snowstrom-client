@@ -556,16 +556,47 @@
  "ok": true,
  "fixes": [
   {
+   "fix": "base.pelvis.ne.stand",
+   "mode": "game",
+   "pixels": 64
+  },
+  {
+   "fix": "base.pelvis.se.stand",
+   "mode": "game",
+   "pixels": 61
+  },
+  {
    "fix": "base.torso.e.upright",
    "mode": "game",
    "pixels": 159
   },
   {
+   "fix": "base.torso.ne.upright",
+   "mode": "game",
+   "pixels": 140
+  },
+  {
+   "fix": "base.torso.se.upright",
+   "mode": "game",
+   "pixels": 82
+  },
+  {
    "fix": "parka_white.torso.e.upright",
    "mode": "game",
-   "pixels": 245
+   "pixels": 244
+  },
+  {
+   "fix": "parka_white.torso.ne.upright",
+   "mode": "game",
+   "pixels": 242
+  },
+  {
+   "fix": "parka_white.torso.se.upright",
+   "mode": "game",
+   "pixels": 182
   }
  ],
+ "drawn": [],
  "items": {
   "snowball": {
    "game": {

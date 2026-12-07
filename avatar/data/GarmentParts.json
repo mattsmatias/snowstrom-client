@@ -967,6 +967,28 @@
        173,
        43
       ]
+     },
+     "backfill": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.se.upright_backfill.png",
+       "origin": [
+        19,
+        49
+       ],
+       "size": [
+        21,
+        34
+       ],
+       "pivot": [
+        11,
+        4
+       ],
+       "pixels": 182,
+       "note": "SE: parka sides behind both sleeves – light fabric continued to a new outline; the dark pocket band is not continued.",
+       "source": "fixes/game/parka_white.torso.se.upright.png",
+       "regions": "clothing/parts/parka_white/game/torso.se.upright_backfill_regions.png"
+      },
+      "masterPending": true
      }
     },
     "armL.se.hang": {
@@ -1154,8 +1176,8 @@
         12,
         4
        ],
-       "pixels": 245,
-       "note": "E: the parka side behind the sleeve (back outline rows 16–18 + fabric) – whole when the sleeve moves. Approved pixels unchanged.",
+       "pixels": 244,
+       "note": "E: the parka side behind the sleeve (back outline rows 16–18 + fabric). Approved pixels unchanged.",
        "source": "fixes/game/parka_white.torso.e.upright.png",
        "regions": "clothing/parts/parka_white/game/torso.e.upright_backfill_regions.png"
       },
@@ -1331,6 +1353,28 @@
        145,
        1
       ]
+     },
+     "backfill": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.ne.upright_backfill.png",
+       "origin": [
+        22,
+        51
+       ],
+       "size": [
+        21,
+        36
+       ],
+       "pivot": [
+        11,
+        1
+       ],
+       "pixels": 242,
+       "note": "NE: parka sides behind both sleeves and the hem corner.",
+       "source": "fixes/game/parka_white.torso.ne.upright.png",
+       "regions": "clothing/parts/parka_white/game/torso.ne.upright_backfill_regions.png"
+      },
+      "masterPending": true
      }
     },
     "armL.ne.hang": {

@@ -45627,6 +45627,7 @@
    "ready": 101,
    "fix": 2,
    "missing": 333,
+   "drawn": 0,
    "mirror": 238
   },
   "garmentPieces": {
