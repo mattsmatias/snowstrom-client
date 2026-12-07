@@ -28,7 +28,8 @@
 .sae-bp .tabs{display:flex;gap:6px;margin-bottom:8px}.sae-bp .pad{display:grid;grid-template-columns:repeat(3,36px);gap:3px;margin:4px 0}
 .sae-bp .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}.sae-bp figure{margin:0}.sae-bp figcaption{font-size:11px;color:#8fa6c8;text-align:center}
 @media (max-width:1150px){.sae-bp{grid-template-columns:1fr}}`;
-  const E = { lib: { view: 's', group: 'Arm L/R', status: 'all', prio: 'all', q: '' }, tab: 'library', sel: 'head.s.front', pose: 'idle_s_look_se', joint: 'neck', kids: true, dressed: true, figure: OUTFIT, mode: 'game', joints: true, cmp: null, msg: '', pick: false, imp: null, mapAnim: 'idle', mapDir: 's', mapFrame: 0 };
+  const GEN = { figure: OUTFIT, dir: 4, headDir: 4, action: 'idle', secondary: 'none', frame: 0, expression: 'auto', item: 'auto', scale: 4, transparent: true, bg: '#e8f1fb', play: false, timer: null, mode: 'game' };
+  const E = { gen: GEN, lib: { view: 's', group: 'Arm L/R', status: 'all', prio: 'all', q: '' }, tab: 'generator', sel: 'head.s.front', pose: 'idle_s_look_se', joint: 'neck', kids: true, dressed: true, figure: OUTFIT, mode: 'game', joints: true, cmp: null, msg: '', pick: false, imp: null, mapAnim: 'idle', mapDir: 's', mapFrame: 0 };
 
   function host() {
     const ov = document.getElementById('saeOv'); if (!ov) return null;
@@ -49,15 +50,103 @@
   function ui() {
     const m = host(); if (!m) return;
     if (!X().ready) { m.innerHTML = `<h3>Body Part / Pose</h3><div class="msg">${esc(X().error || T('Ladataan…', 'Loading…'))}</div>`; return; }
-    const tabs = `<div class="tabs sae-row"><button data-t="library" class="${E.tab === 'library' ? 'on' : ''}">Part Library</button><button data-t="parts" class="${E.tab === 'parts' ? 'on' : ''}">Body Part Editor</button><button data-t="pose" class="${E.tab === 'pose' ? 'on' : ''}">Pose Editor</button><button data-t="count" class="${E.tab === 'count' ? 'on' : ''}">${T('Kappalemäärät: kokonainen vs. modulaarinen', 'Piece counts: whole vs modular')}</button>
+    const tabs = `<div class="tabs sae-row"><button data-t="generator" class="${E.tab === 'generator' ? 'on' : ''}">Avatar Generator</button><button data-t="library" class="${E.tab === 'library' ? 'on' : ''}">Part Library</button><button data-t="parts" class="${E.tab === 'parts' ? 'on' : ''}">Body Part Editor</button><button data-t="pose" class="${E.tab === 'pose' ? 'on' : ''}">Pose Editor</button><button data-t="count" class="${E.tab === 'count' ? 'on' : ''}">${T('Kappalemäärät: kokonainen vs. modulaarinen', 'Piece counts: whole vs modular')}</button>
       <button data-x="save">${T('Tallenna luonnos', 'Save draft')}</button><button data-x="export">${T('Vie JSON-tiedostot', 'Export JSON files')}</button><button data-x="discard">${T('Hylkää luonnos', 'Discard draft')}</button><button data-x="close">${T('Sulje', 'Close')}</button>
       <small style="color:#8fa6c8;align-self:center">${X().draft ? T('Luonnos käytössä tässä selaimessa', 'Draft active in this browser') : T('Julkaistu versio', 'Published version')}</small></div>`;
-    const body = E.tab === 'library' ? libraryUI() : E.tab === 'parts' ? partsUI() : E.tab === 'pose' ? poseUI() : countUI();
+    const body = E.tab === 'generator' ? generatorUI() : E.tab === 'library' ? libraryUI() : E.tab === 'parts' ? partsUI() : E.tab === 'pose' ? poseUI() : countUI();
     m.innerHTML = `<h3>Body Part &amp; Pose System</h3>${tabs}${body}<div class="msg">${esc(E.msg)}</div>`;
     m.onclick = onClick; m.onchange = onChange; m.onkeydown = onKey;
     draw();
   }
 
+
+
+  // ---------------------------------------------------------------- Avatar Generator
+  const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const EXPR = ['auto', 'neutral', 'happy', 'angry', 'sad', 'surprised', 'blink', 'eyes_closed', 'hurt', 'knocked_out'];
+  function genOpts(extra) { const G = E.gen; return Object.assign({ figure: G.figure, dir: G.dir, headDir: G.headDir, action: G.action, secondary: G.secondary, frame: G.frame, expression: G.expression, item: G.item, mode: G.mode }, extra || {}); }
+  function setFigureColor(cat, slot, cid) {
+    const F = window.SAVFIG, P = F.parse(E.gen.figure).parts;
+    const p = P.find(q => q.category === cat); if (!p) return;
+    while (p.colors.length <= slot) p.colors.push(1); p.colors[slot] = +cid;
+    E.gen.figure = F.stringify(P);
+  }
+  function generatorUI() {
+    const G = E.gen, fd = V().FIG.data, F = window.SAVFIG, acts = V().FIG.actions.actions;
+    const val = F.validate(G.figure, fd, { isAdmin: true });
+    const base = Object.keys(acts).filter(a => (acts[a].composition || {}).layer === 'base'), over = Object.keys(acts).filter(a => (acts[a].composition || {}).layer === 'overlay');
+    const n = (X().plan.actions[G.action] || [1]).length;
+    const parts = F.parse(G.figure).parts;
+    let colors = '';
+    for (const p of parts) {
+      const set = fd.sets[p.set]; if (!set) continue;
+      const slots = []; for (const x of (set.parts || []).filter(q => q.colorable)) { if (x.regions) for (const r of x.regions) slots.push([r.fi || r.id, r.palette || x.palette]); else slots.push([p.category === 'hd' ? T('iho', 'skin') : T('väri', 'colour'), x.palette || fd.categories[p.category].palette]); }
+      slots.forEach(([nm, pal], i) => {
+        const P = fd.palettes[pal]; if (!P) return;
+        const cur = p.colors[i] || (set.defaultColors || [])[i] || set.defaultColor || 1;
+        colors += `<label><span>${esc(p.set)} · ${esc(nm)}</span><select data-gc="${esc(p.category)}:${i}">${P.colors.map(c => `<option value="${c.id}"${c.id === cur ? ' selected' : ''}>${c.id} ${esc(fi() ? c.nameFi || c.name : c.name)}</option>`).join('')}</select></label>`;
+      });
+    }
+    const left = `<h4>Figure string</h4><input data-g="figure" value="${esc(G.figure)}" style="width:100%;font:12px ui-monospace,monospace">
+      <div class="msg">${val.ok ? `<span class="ok">✓ ${esc(val.normalized)}</span>` : val.errors.map(e => `<span class="bad">✗ ${esc(e)}</span>`).join('\n')}</div>
+      <h4>${T('Vartalon suunta', 'Body direction')}</h4><div class="sae-row">${DIRS.map((d, i) => `<button data-gdir="${i}" class="${G.dir === i ? 'on' : ''}">${d}</button>`).join('')}</div>
+      <h4>${T('Pään suunta', 'Head direction')}</h4><div class="sae-row">${[-1, 0, 1].map(k => { const h = (G.dir + k + 8) % 8; return `<button data-ghd="${h}" class="${G.headDir === h ? 'on' : ''}">${DIRS[h]}${k ? (k > 0 ? ' +1' : ' −1') : ''}</button>`; }).join('')}</div>
+      <label><span>${T('Toiminto', 'Action')}</span><select data-g="action">${base.map(a => `<option${a === G.action ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
+      <label><span>${T('Toinen toiminto', 'Secondary action')}</span><select data-g="secondary"><option value="none">–</option>${over.map(a => { const c = SAVPARTS().combinable(G.action, a); return `<option value="${a}"${a === G.secondary ? ' selected' : ''}${c.ok ? '' : ' disabled'}>${a}${c.ok ? '' : ' ✗'}</option>`; }).join('')}</select></label>
+      <label><span>${T('Ruutu', 'Frame')}</span><input type="range" min="0" max="${n - 1}" value="${G.frame % n}" data-g="frame"> ${G.frame % n + 1}/${n} <button data-gx="play" class="${G.play ? 'on' : ''}">${G.play ? '❚❚' : '▶'}</button></label>
+      <label><span>${T('Ilme', 'Expression')}</span><select data-g="expression">${EXPR.map(x => `<option${x === G.expression ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label><span>${T('Käsitavara', 'Hand item')}</span><select data-g="item">${['auto', 'none', 'snowball', 'basketball', 'cocoa'].map(x => `<option${x === G.item ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <h4>${T('Iho ja vaatteiden värit', 'Skin and clothing colours')}</h4>${colors}
+      <h4>${T('Vienti', 'Export')}</h4>
+      <div class="sae-row">${[1, 2, 4, 8].map(k => `<button data-gs="${k}" class="${G.scale === k ? 'on' : ''}">${k}×</button>`).join('')}</div>
+      <label><input type="checkbox" data-g="transparent"${G.transparent ? ' checked' : ''}> ${T('Läpinäkyvä tausta', 'Transparent background')}</label>
+      ${G.transparent ? '' : `<label><span>${T('Tausta', 'Background')}</span><input type="color" data-g="bg" value="${G.bg}"></label>`}
+      <label><input type="checkbox" data-g="master"${G.mode === 'master' ? ' checked' : ''}> ${T('Alkuperäinen koko', 'Original size')}</label>
+      <div class="sae-row"><button data-gx="png" class="pri">${T('Vie PNG', 'Export PNG')}</button><button data-gx="png8">${T('Vie 8 suuntaa', 'Export 8 directions')}</button></div>`;
+    const mid = `<canvas id="genCv" class="stage"></canvas><h4>${T('Kaikki 8 suuntaa', 'All 8 directions')}</h4><div class="row" id="gen8"></div>`;
+    const right = `<h4>${T('Tila', 'Status')}</h4><div class="msg" id="genInfo"></div>`;
+    return `<div class="sae-bp"><div class="col">${left}</div><div class="col">${mid}</div><div class="col">${right}</div></div>`;
+  }
+  const SAVPARTS = () => window.SAVPARTS;
+  function drawGenerator() {
+    const $ = id => document.getElementById(id), G = E.gen; if (!$('genCv')) return;
+    const c = XP().compose(genOpts()), I = c._info;
+    const sc = G.mode === 'master' ? 0.25 : G.scale;
+    const big = G.mode === 'master' ? (() => { const o = document.createElement('canvas'); o.width = c.width * sc; o.height = c.height * sc; const g = o.getContext('2d'); g.drawImage(c, 0, 0, o.width, o.height); return o; })() : XP().toPng(c, sc, G.transparent ? null : G.bg);
+    const cv = $('genCv'); cv.width = big.width; cv.height = big.height; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (G.transparent) { for (let y = 0; y < cv.height; y += 8) for (let x = 0; x < cv.width; x += 8) { g.fillStyle = ((x + y) / 8) % 2 ? '#d8e0ec' : '#eef2f8'; g.fillRect(x, y, 8, 8); } }
+    g.drawImage(big, 0, 0);
+    const strip = $('gen8'); strip.innerHTML = '';
+    for (let d = 0; d < 8; d++) {
+      const k = XP().compose(genOpts({ dir: d, headDir: d, mode: 'game' }));
+      const f = document.createElement('figure'), cc = document.createElement('canvas'); f.appendChild(cc);
+      const cap = document.createElement('figcaption'); cap.textContent = DIRS[d]; f.appendChild(cap); strip.appendChild(f);
+      zoomTo(cc, k, 2, G.transparent ? '#eef2f8' : G.bg);
+    }
+    const C = I.compose || {}, miss = I.missingVariants || [], gm = (I.missing || []).filter(q => q.variant !== '*');
+    const srcRows = Object.entries(C.parts || {}).map(([p, an]) => {
+      const it = (I.layout || []).find(q => q.part === p); const id = it ? it.id : '–';
+      const st = !it ? T('ei piirretä tässä suunnassa', 'not drawn in this view') : it.missing ? '✗ ' + T('puuttuu', 'missing') : it.empty ? T('piilossa', 'hidden') : (it.v && it.v.symmetric ? '✓ ' + T('peilattu (S/N)', 'mirrored (S/N)') : it.v && it.v.mirrorFrom ? '✓ ' + T('peilattu', 'mirrored') : '✓');
+      return `${p.padEnd(6)} ${String(an).padEnd(14)} ${st}  <span class="note">${esc(C.sources[p] || '')}</span>`;
+    }).join('\n');
+    $('genInfo').innerHTML = [
+      C.blocked ? `<span class="bad">✗ ${esc(C.blocked)}</span>` : (G.secondary !== 'none' ? `<span class="ok">✓ ${esc(G.action)} + ${esc(G.secondary)}</span>` : ''),
+      C.headNote ? `<span class="warn">! ${esc(C.headNote)}</span>` : (C.headView !== C.view ? `<span class="ok">✓ ${T('pää', 'head')} ${C.headView.toUpperCase()}</span>` : ''),
+      `${T('Ruutu', 'Frame')} ${(C.frame || 0) + 1}/${C.frames || 1} · ${T('suunta', 'view')} ${(C.view || '').toUpperCase()}`,
+      `<b>${T('Osat', 'Parts')}</b>\n${srcRows}`,
+      miss.length ? `<span class="bad">${T('Puuttuvat osat', 'Missing parts')} (${miss.length}) – ${T('ei piirretä korvikkeita', 'no stand-ins are drawn')}</span>` : `<span class="ok">✓ ${T('kaikki osat löytyvät', 'all parts found')}</span>`,
+      gm.length ? `<span class="bad">${T('Puuttuvat vaatekappaleet', 'Missing garment pieces')} (${gm.length}): ${esc(gm.slice(0, 8).map(q => q.lib + ' ' + q.variant).join(', '))}${gm.length > 8 ? '…' : ''}</span>` : '',
+      I.item ? `${T('Käsitavara', 'Hand item')}: ${esc(I.item.name)} – ${esc(I.item.state)}${I.item.z ? ' (' + I.item.z + ')' : ''}${I.item.why ? ' · ' + esc(I.item.why) : ''}` : '',
+      I.regions ? `<span class="ok">✓ ${T('värialueet käytössä', 'colour regions in use')}</span>` : '',
+      `<span class="note">${T('Välimuisti', 'Cache')}: ${XP().cache.size} · ${T('osumat', 'hits')} ${XP().cache.stats.hits} / ${T('ohi', 'misses')} ${XP().cache.stats.misses}</span>`,
+    ].filter(Boolean).join('\n');
+  }
+  function genPlay() {
+    const G = E.gen; clearTimeout(G.timer);
+    if (!G.play || E.tab !== 'generator' || !document.getElementById('genCv')) { G.play = false; return; }
+    const A = (V().FIG.animations.animations[G.action] || {}), ms = A.frameMs || 160;
+    G.timer = setTimeout(() => { G.frame = (G.frame + 1) % ((X().plan.actions[G.action] || [1]).length * (G.secondary !== 'none' ? 4 : 1)); drawGenerator(); const r = document.querySelector('[data-g=frame]'); if (r) r.value = G.frame % (X().plan.actions[G.action] || [1]).length; genPlay(); }, ms);
+  }
 
   // ---------------------------------------------------------------- Part Library (catalogue of every variant the 19 actions need)
   const GROUPS = { 'Head': ['head'], 'Eyes': ['eyes'], 'Brows': ['brows'], 'Mouth': ['mouth'], 'Torso': ['torso'], 'Pelvis': ['pelvis'],
@@ -81,7 +170,8 @@
     const sm = P.summary, L = E.lib, list = planList();
     const cnt = st => Object.values(P.variants).filter(e => liveStatus(e) === st).length;
     const head = `<div class="msg">${T('Variantteja', 'Variants')} ${sm.variants}: <span class="ok">${T('valmis', 'ready')} ${cnt('ready')}</span> · <span class="bad">${T('puuttuu', 'missing')} ${cnt('missing')}</span> · <span class="warn">${T('korjattava', 'needs fixing')} ${cnt('fix')}</span> · <span class="note">${T('peilattu', 'mirrored')} ${cnt('mirror')}</span>
-${T('Toimitettavat PNG:t', 'PNG files to deliver')}: ${sm.deliveryFiles} (${T('vartalo-osat', 'body parts')} ${sm.deliveryBodyParts}, ${T('vaatekappaleet', 'garment pieces')} ${sm.deliveryGarments}, ${T('käsitavarat', 'hand items')} ${sm.deliveryItems}) · ${T('kokonaisina spriteinä vastaava määrä', 'same with whole sprites')}: ${sm.wholeSpriteEquivalent.files}</div>
+${T('Toimitettavat PNG:t', 'PNG files to deliver')}: ${sm.deliveryFiles} – ${T('vartalo-osat', 'body parts')} ${sm.deliveryBodyParts} · ${T('ilmeet', 'expressions')} ${sm.deliveryFaces || 0} · ${T('vaatekappaleet', 'garment pieces')} ${sm.deliveryGarments} · ${T('käsitavarat', 'hand items')} ${sm.deliveryItems}
+${(sm.steps || []).map(q => `${esc(q.name)} ${q.files}`).join(' → ')} · ${T('kokonaisina spriteinä vastaava määrä', 'same with whole sprites')}: ${sm.wholeSpriteEquivalent.files}</div>
       <div class="sae-row" style="margin:6px 0">${['all', ...P.drawnViews, ...Object.keys(P.mirroredViews)].map(v => `<button data-lv="${v}" class="${L.view === v ? 'on' : ''}">${v === 'all' ? T('kaikki', 'all') : v.toUpperCase()}</button>`).join('')}</div>
       <div class="sae-row" style="margin:6px 0">${Object.keys(GROUPS).map(gk => `<button data-lg="${gk}" class="${L.group === gk ? 'on' : ''}">${gk}</button>`).join('')}</div>
       <div class="sae-row" style="margin:6px 0">${['all', 'ready', 'missing', 'fix', 'mirror'].map(st => `<button data-ls="${st}" class="${L.status === st ? 'on' : ''}">${st === 'all' ? T('kaikki tilat', 'all states') : ST[st][1]}</button>`).join('')}
@@ -305,6 +395,7 @@ ${T('Käytössä', 'Used in')}: ${(U[E.sel] || []).join(', ') || T('ei yhdessäk
   function draw() {
     const $ = id => document.getElementById(id);
     if (E.tab === 'library') return drawLibrary();
+    if (E.tab === 'generator') return drawGenerator();
     if (E.tab === 'parts') {
       const v = X().lib.variants[E.sel];
       if (v && $('bpPiece') && v.game) {
@@ -414,7 +505,13 @@ ${T('Käytössä', 'Used in')}: ${(U[E.sel] || []).join(', ') || T('ei yhdessäk
     E.cmp = null; ui();
   }
   async function onClick(ev) {
-    const t = ev.target.closest('[data-t],[data-x],[data-v],[data-p],[data-mv],[data-k2],[data-lv],[data-lg],[data-ls],[data-tpl]') || ev.target;
+    const t = ev.target.closest('[data-t],[data-x],[data-v],[data-p],[data-mv],[data-k2],[data-lv],[data-lg],[data-ls],[data-tpl],[data-gdir],[data-ghd],[data-gs],[data-gx]') || ev.target;
+    if (t.dataset.gdir) { const d = +t.dataset.gdir, k = (E.gen.headDir - E.gen.dir + 8) % 8; E.gen.dir = d; E.gen.headDir = (d + (k === 1 ? 1 : k === 7 ? -1 : 0) + 8) % 8; return ui(); }
+    if (t.dataset.ghd) { E.gen.headDir = +t.dataset.ghd; return ui(); }
+    if (t.dataset.gs) { E.gen.scale = +t.dataset.gs; return ui(); }
+    if (t.dataset.gx === 'play') { E.gen.play = !E.gen.play; ui(); return genPlay(); }
+    if (t.dataset.gx === 'png') { const G = E.gen, c = XP().compose(genOpts()); downloadCanvas(G.mode === 'master' ? c : XP().toPng(c, G.scale, G.transparent ? null : G.bg), `avatar_${G.action}${G.secondary !== 'none' ? '+' + G.secondary : ''}_${DIRS[G.dir].toLowerCase()}_${G.frame}${G.mode === 'master' ? '_orig' : '_' + G.scale + 'x'}.png`); return; }
+    if (t.dataset.gx === 'png8') { const G = E.gen, cs = [0, 1, 2, 3, 4, 5, 6, 7].map(d => XP().compose(genOpts({ dir: d, headDir: d, mode: 'game' }))); const w = cs[0].width, h = cs[0].height, o = document.createElement('canvas'); o.width = w * 8; o.height = h; const g = o.getContext('2d'); cs.forEach((c, i) => g.drawImage(c, i * w, 0)); downloadCanvas(XP().toPng(o, G.scale, G.transparent ? null : G.bg), `avatar_${G.action}_8dirs_${G.frame}_${G.scale}x.png`); return; }
     if (t.dataset.lv) { E.lib.view = t.dataset.lv; return ui(); }
     if (t.dataset.lg) { E.lib.group = t.dataset.lg; return ui(); }
     if (t.dataset.ls) { E.lib.status = t.dataset.ls; return ui(); }
@@ -480,6 +577,14 @@ ${T('Käytössä', 'Used in')}: ${(U[E.sel] || []).join(', ') || T('ei yhdessäk
   }
   async function onChange(ev) {
     const t = ev.target;
+    if (t.dataset.g) {
+      const k = t.dataset.g, G = E.gen;
+      if (k === 'transparent') G.transparent = t.checked; else if (k === 'master') G.mode = t.checked ? 'master' : 'game';
+      else if (k === 'frame') G.frame = +t.value; else G[k] = t.value;
+      if (k === 'action') { G.frame = 0; if (!XP().combinable(G.action, G.secondary).ok) G.secondary = 'none'; }
+      return ui();
+    }
+    if (t.dataset.gc) { const [cat, i] = t.dataset.gc.split(':'); setFigureColor(cat, +i, t.value); return ui(); }
     if (t.dataset.k === 'libprio') { E.lib.prio = t.value; return ui(); }
     if (t.dataset.k === 'libq') { E.lib.q = t.value; return ui(); }
     if (t.dataset.pimp) {

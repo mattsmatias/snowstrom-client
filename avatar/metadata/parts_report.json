@@ -554,6 +554,26 @@
   }
  },
  "ok": true,
+ "items": {
+  "snowball": {
+   "game": {
+    "file": "items/snowball/game.png",
+    "size": [
+     9,
+     9
+    ],
+    "from": "effects/hit/game/e/hit_e_00_snowball3.png"
+   },
+   "master": {
+    "file": "items/snowball/master.png",
+    "size": [
+     137,
+     129
+    ],
+    "from": "effects/hit/master/e/hit_e_00_snowball3.png"
+   }
+  }
+ },
  "atlas": {
   "game": "atlas/parts_game.png",
   "master": "atlas/parts_master.png"

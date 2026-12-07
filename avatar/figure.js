@@ -45,14 +45,19 @@
       if (set.category !== p.category) { errors.push(`${p.set} is not in category ${p.category}`); continue; }
       if (set.selectable === false && !opts.isAdmin) errors.push(`${p.set} cannot be selected`);
       // colours: one per colourable part (missing → the set's default colour)
-      const cps = (set.parts || []).filter(x => x.colorable);
+      // colour slots: one per colourable part, or one per colour region of a part (primary, secondary)
+      const cps = [];
+      for (const x of (set.parts || []).filter(q => q.colorable)) { if (x.regions && x.regions.length) for (const r of x.regions) cps.push(Object.assign({ palette: x.palette }, r)); else cps.push(x); }
+      if (p.colors.length > cps.length) errors.push(`${p.set}: ${p.colors.length} colours given, the set takes ${cps.length}`);
       p.colors = cps.map((cp, i) => {
-        const cid = p.colors[i] != null ? p.colors[i] : (set.defaultColor || 1);
+        const cid = p.colors[i] != null ? p.colors[i] : ((set.defaultColors || [])[i] || set.defaultColor || 1);
         const col = paletteColor(fd, cp.palette || cat.palette, cid);
         if (!col) { errors.push(`${p.set}: colour ${cid} not in palette "${cp.palette || cat.palette}"`); return cid; }
         if (col.rarity && col.rarity !== 'common' && !opts.isAdmin && !owned.has(`color:${cp.palette || cat.palette}:${cid}`)) errors.push(`${p.set}: colour ${cid} (${col.rarity}) not owned`);
         return cid;
       });
+      // keep old strings as they were: a trailing extra colour that is the default is left out (ch-300-1, not ch-300-1-1)
+      while (p.colors.length > 1 && p.colors[p.colors.length - 1] === (((set.defaultColors || [])[p.colors.length - 1]) || 1)) p.colors.pop();
       // ownership
       const u = set.unlock || { type: 'free' };
       if (u.type !== 'free' && !opts.isAdmin && !owned.has(p.set)) errors.push(`${p.set} not owned (${u.type})`);
@@ -79,11 +84,13 @@
       let ci = 0;
       for (const part of set.parts || []) {
         const palId = part.palette || cat.palette;
-        const cid = part.colorable ? (p.colors[ci++] ?? set.defaultColor ?? 1) : null;
-        const col = cid != null ? paletteColor(fd, palId, cid) : null;
+        const nreg = part.colorable && part.regions && part.regions.length ? part.regions.length : (part.colorable ? 1 : 0);
+        const cols = [];
+        for (let r = 0; r < nreg; r++) { const cid = p.colors[ci] ?? (set.defaultColors || [])[ci] ?? set.defaultColor ?? 1; ci++; cols.push(paletteColor(fd, (part.regions && part.regions[r] && part.regions[r].palette) || palId, cid)); }
+        const col = cols[0] || null;
         if (p.category === 'hd') { out.skin = (col && col.value) || 'base'; continue; }
         out.parts.push({ category: p.category, slot: part.slot || cat.slot, set: p.set, lib: part.lib, partType: part.type, palette: palId,
-          color: col, region: part.region || null, anchor: part.anchor || null, offset: part.offset || null });
+          color: col, colors: cols, regions: part.regions || null, region: part.region || null, anchor: part.anchor || null, offset: part.offset || null });
       }
       out.hides.push(...(set.hides || []));
     }

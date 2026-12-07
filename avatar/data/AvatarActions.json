@@ -14,7 +14,38 @@
    "animation": "idle",
    "requiredFrames": 1,
    "implemented": true,
-   "drawnFrames": 1
+   "drawnFrames": 1,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 0,
+    "headTurn": true,
+    "compatible": [
+     "wave",
+     "snow_hold",
+     "cocoa_drink",
+     "basketball_hold",
+     "victory"
+    ],
+    "interrupt": "any",
+    "resume": "idle",
+    "blocks": []
+   }
   },
   "walk": {
    "code": "wlk",
@@ -27,7 +58,37 @@
    "animation": "walk",
    "requiredFrames": 6,
    "implemented": true,
-   "drawnFrames": 5
+   "drawnFrames": 5,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 1,
+    "headTurn": false,
+    "compatible": [
+     "wave",
+     "snow_hold",
+     "cocoa_drink",
+     "basketball_hold"
+    ],
+    "interrupt": "any",
+    "resume": "idle",
+    "blocks": []
+   }
   },
   "run": {
    "code": "run",
@@ -40,7 +101,38 @@
    "animation": "run",
    "requiredFrames": 6,
    "implemented": true,
-   "drawnFrames": 8
+   "drawnFrames": 8,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 1,
+    "headTurn": false,
+    "compatible": [
+     "snow_hold",
+     "basketball_hold"
+    ],
+    "interrupt": "any",
+    "resume": "idle",
+    "blocks": [
+     "cocoa_drink",
+     "wave"
+    ]
+   }
   },
   "snow_pickup": {
    "code": "spk",
@@ -53,7 +145,38 @@
    "animation": "snow_pickup",
    "requiredFrames": 10,
    "implemented": true,
-   "drawnFrames": 4
+   "drawnFrames": 4,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 3,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "snow_hold",
+    "item": "snowball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "snow_hold": {
    "code": "sho",
@@ -66,7 +189,41 @@
    "animation": "snow_hold",
    "requiredFrames": 1,
    "implemented": true,
-   "drawnFrames": 2
+   "drawnFrames": 2,
+   "composition": {
+    "layer": "overlay",
+    "controls": [
+     "armR",
+     "handR"
+    ],
+    "priority": 2,
+    "headTurn": true,
+    "compatible": [
+     "idle",
+     "walk",
+     "run",
+     "sit"
+    ],
+    "interrupt": "any",
+    "resume": "stop",
+    "item": "snowball",
+    "blocks": [
+     "basketball_dribble",
+     "basketball_hold",
+     "basketball_pickup",
+     "basketball_shoot",
+     "cocoa_drink",
+     "fall",
+     "getup",
+     "hit",
+     "knocked_out",
+     "snow_aim",
+     "snow_pickup",
+     "snow_throw",
+     "victory",
+     "wave"
+    ]
+   }
   },
   "snow_aim": {
    "code": "sai",
@@ -79,7 +236,38 @@
    "animation": "snow_aim",
    "requiredFrames": 2,
    "implemented": true,
-   "drawnFrames": 1
+   "drawnFrames": 1,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 3,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "snow_hold",
+    "item": "snowball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "snow_throw": {
    "code": "sth",
@@ -92,7 +280,38 @@
    "animation": "snow_throw",
    "requiredFrames": 9,
    "implemented": true,
-   "drawnFrames": 2
+   "drawnFrames": 2,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 4,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "idle",
+    "item": "snowball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "hit": {
    "code": "hit",
@@ -105,7 +324,37 @@
    "animation": "hit",
    "requiredFrames": 3,
    "implemented": true,
-   "drawnFrames": 1
+   "drawnFrames": 1,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 6,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "fall",
+    "resume": "previous",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "fall": {
    "code": "fal",
@@ -118,7 +367,38 @@
    "animation": "fall",
    "requiredFrames": 4,
    "implemented": true,
-   "drawnFrames": 2
+   "drawnFrames": 2,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 7,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "none",
+    "resume": "knocked_out",
+    "dropsItem": true,
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "knocked_out": {
    "code": "ko",
@@ -131,7 +411,38 @@
    "animation": "knocked_out",
    "requiredFrames": 1,
    "implemented": true,
-   "drawnFrames": 2
+   "drawnFrames": 2,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 7,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "getup",
+    "resume": "getup",
+    "dropsItem": true,
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "getup": {
    "code": "gup",
@@ -144,7 +455,37 @@
    "animation": "getup",
    "requiredFrames": 7,
    "implemented": true,
-   "drawnFrames": 3
+   "drawnFrames": 3,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 7,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "none",
+    "resume": "idle",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "basketball_pickup": {
    "code": "bpk",
@@ -157,7 +498,38 @@
    "animation": "basketball_pickup",
    "requiredFrames": 5,
    "implemented": false,
-   "drawnFrames": 0
+   "drawnFrames": 0,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 3,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "basketball_hold",
+    "item": "basketball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "basketball_hold": {
    "code": "bho",
@@ -170,7 +542,43 @@
    "animation": "basketball_hold",
    "requiredFrames": 1,
    "implemented": true,
-   "drawnFrames": 3
+   "drawnFrames": 3,
+   "composition": {
+    "layer": "overlay",
+    "controls": [
+     "armL",
+     "armR",
+     "handL",
+     "handR"
+    ],
+    "priority": 2,
+    "headTurn": true,
+    "compatible": [
+     "idle",
+     "walk",
+     "run",
+     "sit"
+    ],
+    "interrupt": "any",
+    "resume": "stop",
+    "item": "basketball",
+    "blocks": [
+     "basketball_dribble",
+     "basketball_pickup",
+     "basketball_shoot",
+     "cocoa_drink",
+     "fall",
+     "getup",
+     "hit",
+     "knocked_out",
+     "snow_aim",
+     "snow_hold",
+     "snow_pickup",
+     "snow_throw",
+     "victory",
+     "wave"
+    ]
+   }
   },
   "basketball_dribble": {
    "code": "bdr",
@@ -183,7 +591,38 @@
    "animation": "basketball_dribble",
    "requiredFrames": 5,
    "implemented": false,
-   "drawnFrames": 0
+   "drawnFrames": 0,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 3,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "basketball_hold",
+    "item": "basketball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "basketball_shoot": {
    "code": "bsh",
@@ -196,7 +635,38 @@
    "animation": "basketball_shoot",
    "requiredFrames": 13,
    "implemented": true,
-   "drawnFrames": 5
+   "drawnFrames": 5,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 4,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "idle",
+    "item": "basketball",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   },
   "cocoa_drink": {
    "code": "cco",
@@ -209,7 +679,56 @@
    "animation": "cocoa_drink",
    "requiredFrames": 6,
    "implemented": true,
-   "drawnFrames": 1
+   "drawnFrames": 1,
+   "composition": {
+    "layer": "overlay",
+    "controls": [
+     "armR",
+     "handR",
+     "head",
+     "eyes",
+     "mouth"
+    ],
+    "priority": 2,
+    "headTurn": true,
+    "compatible": [
+     "idle",
+     "walk",
+     "sit"
+    ],
+    "whileMoving": {
+     "frames": [
+      0
+     ],
+     "controls": [
+      "armR",
+      "handR"
+     ]
+    },
+    "faceLock": [
+     "mouth"
+    ],
+    "interrupt": "any",
+    "resume": "stop",
+    "item": "cocoa",
+    "blocks": [
+     "basketball_dribble",
+     "basketball_hold",
+     "basketball_pickup",
+     "basketball_shoot",
+     "fall",
+     "getup",
+     "hit",
+     "knocked_out",
+     "run",
+     "snow_aim",
+     "snow_hold",
+     "snow_pickup",
+     "snow_throw",
+     "victory",
+     "wave"
+    ]
+   }
   },
   "sit": {
    "code": "sit",
@@ -222,7 +741,37 @@
    "animation": "sit",
    "requiredFrames": 3,
    "implemented": false,
-   "drawnFrames": 0
+   "drawnFrames": 0,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 1,
+    "headTurn": true,
+    "compatible": [
+     "wave",
+     "snow_hold",
+     "cocoa_drink",
+     "basketball_hold"
+    ],
+    "interrupt": "any",
+    "resume": "sit",
+    "blocks": []
+   }
   },
   "wave": {
    "code": "wav",
@@ -235,7 +784,41 @@
    "animation": "wave",
    "requiredFrames": 4,
    "implemented": false,
-   "drawnFrames": 0
+   "drawnFrames": 0,
+   "composition": {
+    "layer": "overlay",
+    "controls": [
+     "armR",
+     "handR",
+     "mouth"
+    ],
+    "priority": 2,
+    "headTurn": true,
+    "compatible": [
+     "idle",
+     "walk",
+     "sit"
+    ],
+    "interrupt": "any",
+    "resume": "stop",
+    "blocks": [
+     "basketball_dribble",
+     "basketball_hold",
+     "basketball_pickup",
+     "basketball_shoot",
+     "cocoa_drink",
+     "fall",
+     "getup",
+     "hit",
+     "knocked_out",
+     "run",
+     "snow_aim",
+     "snow_hold",
+     "snow_pickup",
+     "snow_throw",
+     "victory"
+    ]
+   }
   },
   "victory": {
    "code": "vic",
@@ -248,7 +831,38 @@
    "animation": "victory",
    "requiredFrames": 5,
    "implemented": true,
-   "drawnFrames": 1
+   "drawnFrames": 1,
+   "composition": {
+    "layer": "base",
+    "controls": [
+     "head",
+     "eyes",
+     "brows",
+     "mouth",
+     "torso",
+     "pelvis",
+     "armL",
+     "armR",
+     "handL",
+     "handR",
+     "legL",
+     "legR",
+     "footL",
+     "footR"
+    ],
+    "priority": 5,
+    "headTurn": false,
+    "compatible": [],
+    "interrupt": "hit",
+    "resume": "idle",
+    "blocks": [
+     "basketball_hold",
+     "cocoa_drink",
+     "snow_hold",
+     "wave"
+    ]
+   }
   }
- }
+ },
+ "compositionNote": "A frame = one base action (it sets every part) + at most one overlay action (it replaces only the parts it controls). compatible = the actions it can be combined with; blocks = the ones it refuses. headTurn = the head may look ±1 direction. interrupt = which action may cut it off (any / none / a name); resume = what follows (previous = the action that was cut off, stop = the overlay just ends). whileMoving = the frames an overlay uses on top of walk/run (carrying, not drinking)."
 }

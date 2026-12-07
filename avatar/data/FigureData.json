@@ -366,7 +366,23 @@
       ],
       "ref": 51.9,
       "excludeOutline": true
-     }
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "neule",
+       "en": "knit",
+       "palette": "fabric",
+       "ref": 51.9
+      },
+      {
+       "id": "secondary",
+       "fi": "tupsu",
+       "en": "pom-pom",
+       "palette": "fabric",
+       "ref": 221.4
+      }
+     ]
     }
    ],
    "id": 200,
@@ -374,7 +390,11 @@
    "compat": {
     "excludes": [],
     "requires": []
-   }
+   },
+   "defaultColors": [
+    1,
+    1
+   ]
   },
   "ch-300": {
    "category": "ch",
@@ -407,7 +427,23 @@
       ],
       "ref": 191.1,
       "excludeOutline": true
-     }
+     },
+     "regions": [
+      {
+       "id": "primary",
+       "fi": "kangas",
+       "en": "fabric",
+       "palette": "fabric",
+       "ref": 191.1
+      },
+      {
+       "id": "secondary",
+       "fi": "kaulus ja yksityiskohdat",
+       "en": "collar and trims",
+       "palette": "fabric",
+       "ref": 243.2
+      }
+     ]
     }
    ],
    "id": 300,
@@ -417,7 +453,11 @@
      "sc"
     ],
     "requires": []
-   }
+   },
+   "defaultColors": [
+    1,
+    1
+   ]
   },
   "lg-400": {
    "category": "lg",
@@ -535,5 +575,6 @@
     "requires": []
    }
   }
- }
+ },
+ "regionsNote": "A colourable part may have regions (primary, secondary…): each takes one colour of the figure string in order, e.g. ch-300-4-2 = fabric colour 4, collar colour 2. A string with fewer colours keeps the rest as drawn (colour 1), so old strings render as before. Which pixels belong to which region is a mask per garment piece (GarmentParts → regions); the outline, logos and badges are never tinted."
 }

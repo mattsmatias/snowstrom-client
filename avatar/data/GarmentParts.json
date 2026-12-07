@@ -22,6 +22,30 @@
        51
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.s.front_regions.png",
+       "origin": [
+        17,
+        3
+       ],
+       "size": [
+        30,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.s.front_regions.png",
+       "origin": [
+        284,
+        130
+       ],
+       "size": [
+        459,
+        533
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.s.front.png",
       "origin": [
@@ -54,6 +78,30 @@
        16,
        49
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.se.front_regions.png",
+       "origin": [
+        14,
+        4
+       ],
+       "size": [
+        31,
+        34
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.se.front_regions.png",
+       "origin": [
+        227,
+        99
+       ],
+       "size": [
+        477,
+        530
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.se.front.png",
@@ -88,6 +136,30 @@
        52
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.e.front_regions.png",
+       "origin": [
+        16,
+        4
+       ],
+       "size": [
+        31,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.e.front_regions.png",
+       "origin": [
+        272,
+        184
+       ],
+       "size": [
+        455,
+        522
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.e.front.png",
       "origin": [
@@ -120,6 +192,30 @@
        13,
        48
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.ne.front_regions.png",
+       "origin": [
+        20,
+        4
+       ],
+       "size": [
+        29,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.ne.front_regions.png",
+       "origin": [
+        334,
+        187
+       ],
+       "size": [
+        424,
+        519
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.ne.front.png",
@@ -154,6 +250,30 @@
        50
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.n.front_regions.png",
+       "origin": [
+        18,
+        3
+       ],
+       "size": [
+        28,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.n.front_regions.png",
+       "origin": [
+        302,
+        160
+       ],
+       "size": [
+        420,
+        519
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.n.front.png",
       "origin": [
@@ -186,6 +306,30 @@
        16,
        48
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.nw.front_regions.png",
+       "origin": [
+        18,
+        4
+       ],
+       "size": [
+        29,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.nw.front_regions.png",
+       "origin": [
+        298,
+        167
+       ],
+       "size": [
+        424,
+        522
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.nw.front.png",
@@ -220,6 +364,30 @@
        50
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.w.front_regions.png",
+       "origin": [
+        18,
+        3
+       ],
+       "size": [
+        30,
+        36
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.w.front_regions.png",
+       "origin": [
+        312,
+        175
+       ],
+       "size": [
+        445,
+        530
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.w.front.png",
       "origin": [
@@ -253,6 +421,30 @@
        53
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/beanie_navy/game/head.sw.front_regions.png",
+       "origin": [
+        18,
+        2
+       ],
+       "size": [
+        32,
+        36
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/beanie_navy/master/head.sw.front_regions.png",
+       "origin": [
+        302,
+        120
+       ],
+       "size": [
+        477,
+        547
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/beanie_navy/master/head.sw.front.png",
       "origin": [
@@ -270,7 +462,11 @@
      }
     }
    },
-   "hides": {}
+   "hides": {},
+   "regionRefs": {
+    "primary": 51.9,
+    "secondary": 221.4
+   }
   },
   "hair_messy_black": {
    "slot": "hair",
@@ -562,6 +758,30 @@
        4
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.s.upright_regions.png",
+       "origin": [
+        21,
+        50
+       ],
+       "size": [
+        23,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.s.upright_regions.png",
+       "origin": [
+        344,
+        832
+       ],
+       "size": [
+        337,
+        528
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.s.upright.png",
       "origin": [
@@ -594,6 +814,30 @@
        1,
        5
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.s.hang_regions.png",
+       "origin": [
+        41,
+        54
+       ],
+       "size": [
+        6,
+        30
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.s.hang_regions.png",
+       "origin": [
+        648,
+        883
+       ],
+       "size": [
+        89,
+        469
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.s.hang.png",
@@ -628,6 +872,30 @@
        5
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.s.hang_regions.png",
+       "origin": [
+        17,
+        54
+       ],
+       "size": [
+        6,
+        30
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.s.hang_regions.png",
+       "origin": [
+        288,
+        883
+       ],
+       "size": [
+        88,
+        469
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.s.hang.png",
       "origin": [
@@ -660,6 +928,30 @@
        11,
        4
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.se.upright_regions.png",
+       "origin": [
+        19,
+        49
+       ],
+       "size": [
+        21,
+        34
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.se.upright_regions.png",
+       "origin": [
+        308,
+        801
+       ],
+       "size": [
+        327,
+        531
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.se.upright.png",
@@ -694,6 +986,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.se.hang_regions.png",
+       "origin": [
+        38,
+        55
+       ],
+       "size": [
+        4,
+        26
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.se.hang_regions.png",
+       "origin": [
+        606,
+        875
+       ],
+       "size": [
+        63,
+        429
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.se.hang.png",
       "origin": [
@@ -726,6 +1042,30 @@
        3,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.se.hang_regions.png",
+       "origin": [
+        18,
+        55
+       ],
+       "size": [
+        9,
+        28
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.se.hang_regions.png",
+       "origin": [
+        288,
+        875
+       ],
+       "size": [
+        146,
+        457
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.se.hang.png",
@@ -760,6 +1100,30 @@
        4
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.e.upright_regions.png",
+       "origin": [
+        19,
+        52
+       ],
+       "size": [
+        25,
+        37
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.e.upright_regions.png",
+       "origin": [
+        316,
+        883
+       ],
+       "size": [
+        367,
+        539
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.e.upright.png",
       "origin": [
@@ -792,6 +1156,30 @@
        0,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.e.hang_regions.png",
+       "origin": [
+        24,
+        61
+       ],
+       "size": [
+        2,
+        10
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.e.hang_regions.png",
+       "origin": [
+        394,
+        1006
+       ],
+       "size": [
+        30,
+        148
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.e.hang.png",
@@ -826,6 +1214,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.e.hang_regions.png",
+       "origin": [
+        26,
+        56
+       ],
+       "size": [
+        10,
+        28
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.e.hang_regions.png",
+       "origin": [
+        424,
+        932
+       ],
+       "size": [
+        147,
+        413
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.e.hang.png",
       "origin": [
@@ -858,6 +1270,30 @@
        11,
        1
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.ne.upright_regions.png",
+       "origin": [
+        22,
+        51
+       ],
+       "size": [
+        21,
+        36
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.ne.upright_regions.png",
+       "origin": [
+        382,
+        877
+       ],
+       "size": [
+        297,
+        531
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.ne.upright.png",
@@ -892,6 +1328,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.ne.hang_regions.png",
+       "origin": [
+        20,
+        55
+       ],
+       "size": [
+        7,
+        23
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.ne.hang_regions.png",
+       "origin": [
+        342,
+        922
+       ],
+       "size": [
+        97,
+        337
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.ne.hang.png",
       "origin": [
@@ -924,6 +1384,30 @@
        4,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.ne.hang_regions.png",
+       "origin": [
+        36,
+        57
+       ],
+       "size": [
+        9,
+        26
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.ne.hang_regions.png",
+       "origin": [
+        571,
+        951
+       ],
+       "size": [
+        133,
+        381
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.ne.hang.png",
@@ -958,6 +1442,30 @@
        4
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.n.upright_regions.png",
+       "origin": [
+        18,
+        49
+       ],
+       "size": [
+        27,
+        35
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.n.upright_regions.png",
+       "origin": [
+        307,
+        843
+       ],
+       "size": [
+        389,
+        514
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.n.upright.png",
       "origin": [
@@ -990,6 +1498,30 @@
        5,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.n.hang_regions.png",
+       "origin": [
+        17,
+        55
+       ],
+       "size": [
+        8,
+        28
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.n.hang_regions.png",
+       "origin": [
+        290,
+        912
+       ],
+       "size": [
+        118,
+        416
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.n.hang.png",
@@ -1024,6 +1556,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.n.hang_regions.png",
+       "origin": [
+        39,
+        55
+       ],
+       "size": [
+        8,
+        28
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.n.hang_regions.png",
+       "origin": [
+        616,
+        912
+       ],
+       "size": [
+        117,
+        416
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.n.hang.png",
       "origin": [
@@ -1056,6 +1612,30 @@
        11,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.nw.upright_regions.png",
+       "origin": [
+        23,
+        50
+       ],
+       "size": [
+        21,
+        36
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.nw.upright_regions.png",
+       "origin": [
+        367,
+        859
+       ],
+       "size": [
+        316,
+        534
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.nw.upright.png",
@@ -1090,6 +1670,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.nw.hang_regions.png",
+       "origin": [
+        19,
+        54
+       ],
+       "size": [
+        9,
+        30
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.nw.hang_regions.png",
+       "origin": [
+        316,
+        898
+       ],
+       "size": [
+        137,
+        445
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.nw.hang.png",
       "origin": [
@@ -1122,6 +1726,30 @@
        1,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.nw.hang_regions.png",
+       "origin": [
+        40,
+        58
+       ],
+       "size": [
+        4,
+        21
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.nw.hang_regions.png",
+       "origin": [
+        631,
+        957
+       ],
+       "size": [
+        55,
+        312
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.nw.hang.png",
@@ -1156,6 +1784,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.w.upright_regions.png",
+       "origin": [
+        21,
+        51
+       ],
+       "size": [
+        24,
+        37
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.w.upright_regions.png",
+       "origin": [
+        349,
+        874
+       ],
+       "size": [
+        350,
+        537
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.w.upright.png",
       "origin": [
@@ -1188,6 +1840,30 @@
        6,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.w.hang_regions.png",
+       "origin": [
+        28,
+        55
+       ],
+       "size": [
+        11,
+        30
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.w.hang_regions.png",
+       "origin": [
+        453,
+        923
+       ],
+       "size": [
+        161,
+        439
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.w.hang.png",
@@ -1222,6 +1898,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.w.hang_regions.png",
+       "origin": [
+        38,
+        59
+       ],
+       "size": [
+        1,
+        4
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.w.hang_regions.png",
+       "origin": [
+        600,
+        982
+       ],
+       "size": [
+        14,
+        58
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.w.hang.png",
       "origin": [
@@ -1254,6 +1954,30 @@
        10,
        6
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/torso.sw.upright_regions.png",
+       "origin": [
+        21,
+        49
+       ],
+       "size": [
+        25,
+        36
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/torso.sw.upright_regions.png",
+       "origin": [
+        339,
+        833
+       ],
+       "size": [
+        387,
+        534
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/torso.sw.upright.png",
@@ -1288,6 +2012,30 @@
        2
       ]
      },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armL.sw.hang_regions.png",
+       "origin": [
+        36,
+        55
+       ],
+       "size": [
+        11,
+        30
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armL.sw.hang_regions.png",
+       "origin": [
+        572,
+        904
+       ],
+       "size": [
+        171,
+        451
+       ]
+      }
+     },
      "master": {
       "file": "clothing/parts/parka_white/master/armL.sw.hang.png",
       "origin": [
@@ -1320,6 +2068,30 @@
        3,
        2
       ]
+     },
+     "regions": {
+      "game": {
+       "file": "clothing/parts/parka_white/game/armR.sw.hang_regions.png",
+       "origin": [
+        20,
+        57
+       ],
+       "size": [
+        5,
+        22
+       ]
+      },
+      "master": {
+       "file": "clothing/parts/parka_white/master/armR.sw.hang_regions.png",
+       "origin": [
+        331,
+        934
+       ],
+       "size": [
+        76,
+        330
+       ]
+      }
      },
      "master": {
       "file": "clothing/parts/parka_white/master/armR.sw.hang.png",
@@ -2470,6 +3242,10 @@
       ]
      }
     }
+   },
+   "regionRefs": {
+    "primary": 191.1,
+    "secondary": 243.2
    }
   },
   "mittens_black": {
@@ -2839,7 +3615,20 @@
      }
     }
    },
-   "hides": {}
+   "hides": {},
+   "share": {
+    "hand": [
+     [
+      "relaxed",
+      "fist",
+      "grip_ball",
+      "grip_mug"
+     ],
+     [
+      "open"
+     ]
+    ]
+   }
   },
   "cargo_black": {
    "slot": "legs",
@@ -4630,5 +5419,6 @@
    }
   }
  },
- "note": "Garment pieces per BODY-PART VARIANT (not per frame). pieces[<variant>] is drawn wherever a pose uses that variant; hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py."
+ "note": "Garment pieces per BODY-PART VARIANT (not per frame). pieces[<variant>] is drawn wherever a pose uses that variant; hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py.",
+ "shareNote": "share: groups of poses of a part that one garment piece fits (a closed mitten fits the relaxed, fist and gripping hands). The renderer takes the piece of the first pose in the group that has one. Part Library checks the fit when the hand art is imported."
 }

@@ -147,3 +147,22 @@ idle S from parts = whole sprite with 0 different pixels (bare and dressed, game
   template – the joint comes from the template size). Templates: `template_<id>.png` (×8 sheet) + `guide_<id>.png` (1:1).
 - `SAVPARTS.qa()` – the quality matrix (bare, dressed, garments alone, skin, hair/hat, seams, head turns, mirror, depth),
   summarised in the studio self-test.
+
+## Avatar Engine Optimization V2 (studio only)
+
+Pipeline: `tools/part_split.py` (parts, garment pieces, colour-region masks, hand items, atlases) → `tools/part_plan.py`
+(PartPlan.json, parts_needed.csv, share/composition/expressions/hand items into GarmentParts, AvatarActions, AvatarAnimations).
+
+- **Delivery list:** 798 → 631 PNG files (A anatomy merges −130, B S/N arm+hand mirroring −44, C shared mittens −11, expressions +18).
+  Merges and their reasons are in `PartPlan.json → merges`. Legs and feet are not mirrored in S/N: their shading differs.
+- **Action combination:** `AvatarActions.actions[a].composition` = layer (base/overlay), controlled parts, priority,
+  compatible/blocked actions, head turn, interrupt/resume, item. `SAVPARTS.combinable(a, b)`, `SAVPARTS.frameParts(o)`.
+- **Expressions:** `AvatarAnimations.expressions` → eyes/brows/mouth only; the head is never changed. Missing faces are listed, never substituted.
+- **Hand items:** `AvatarAnimations.handItems` (grip, hands, release frame, hidden/mirrored views). Drawn on top of the hand
+  each frame, never baked into body parts. Snowball = cropped from drawing 26 (`items/snowball/`); cocoa and basketball wait for drawings.
+- **Colour regions:** `FigureData` set parts carry `regions` (primary, secondary); masks R = primary, G = secondary, B = protected
+  (outlines, logos, badges never tinted). Old strings keep working: `ch-300-1` = `ch-300-1-1`.
+- **Avatar Generator** (Avatar Studio → Avatar Generator): figure string, body/head direction, action + secondary action,
+  frame and playback, expression, hand item, skin and clothing colours, 1×/2×/4×/8× nearest-neighbour PNG, transparent
+  background, 8-direction preview and export. `SAVPARTS.compose(o)` has an LRU cache (300 pictures).
+- **QA:** `SAVPARTS.qa()` adds symmetry, share, combine, expression, item, regions, export, cache and figure groups (228 checks).

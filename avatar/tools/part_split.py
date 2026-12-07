@@ -130,6 +130,41 @@ def clean_mask(hm, gm, bm, k=None, protect=None):
     return out, {'restored': int(restored.sum()), 'crumbsHidden': int(crumbs.sum())}
 
 
+REGIONS = None
+def region_mask(arr, gname, k=None):
+    """colour-region mask of one garment piece: R primary, G secondary, B protected (see tools/garment_regions.json)"""
+    global REGIONS
+    if REGIONS is None:
+        REGIONS = json.load(open(P('tools/garment_regions.json')))['garments'] if os.path.exists(P('tools/garment_regions.json')) else {}
+    spec = REGIONS.get(gname)
+    if not spec or arr is None: return None
+    op = arr[:, :, 3] > 0
+    rgb = arr[:, :, :3].astype(float); lum = rgb @ [.299, .587, .114]
+    outline = (np.abs(rgb - np.array([27, 34, 53])).sum(2) < (1 if k is None else 30)) & op
+    pr = spec['protect']
+    prim = op & ~outline & (lum >= spec['primary']['lum'][0]) & (lum <= spec['primary']['lum'][1])
+    sec = op & ~outline & (lum >= spec['secondary']['lum'][0]) & (lum <= spec['secondary']['lum'][1]) & ~prim
+    darkp = op & ~outline & (lum < pr['darkBelow']) if 'darkBelow' in pr else np.zeros_like(op)
+    prim &= ~darkp
+    # light areas: touching the outline / the edge → collar, pom-pom (secondary). Enclosed: a speck inside the fabric is a
+    # highlight (primary); a bigger shape inside the fabric, or anything inside a dark badge, is a logo (protected)
+    edge = outline | ~op
+    lab, n = ndimage.label(sec, structure=np.ones((3, 3), bool))
+    s2 = 1 if k is None else k * k
+    for i in range(1, n + 1):
+        comp = lab == i
+        ring = ndimage.binary_dilation(comp, structure=np.ones((3, 3), bool), iterations=1 if k is None else max(1, int(round(k)))) & ~comp
+        if (ring & edge).sum() > .15 * ring.sum(): continue                 # reaches the outline: collar / pom-pom
+        size = comp.sum()
+        if (ring & darkp).sum() > .5 * ring.sum(): sec[comp] = False         # inside a dark badge: logo → protected
+        elif size < 6 * s2: sec[comp] = False; prim[comp] = True            # a highlight on the fabric
+        else: sec[comp] = False                                              # an emblem on the fabric (snowflake) → protected
+    prot = op & ~prim & ~sec
+    out = np.zeros_like(arr)
+    out[prim] = [255, 0, 0, 255]; out[sec] = [0, 255, 0, 255]; out[prot] = [0, 0, 255, 255]
+    return out
+
+
 def fold_target(rule, src):
     """where a garment pixel over body part `src` goes: a covered part, or '@near' (nearest covered part)"""
     if isinstance(rule['fold'], str): return rule['fold'].split(':')[1]
@@ -299,6 +334,10 @@ def main():
                     piv = joint_for(t, J)
                     pc = G_['pieces'].setdefault(vid, {'cut': fid})
                     pc[mode] = {'file': f, 'origin': org, 'size': [int(arr.shape[1]), int(arr.shape[0])], 'pivot': [piv[0] - org[0], piv[1] - org[1]]}
+                    rm = region_mask(arr, lname, None if mode == 'game' else k)
+                    if rm is not None:
+                        fr_ = f'clothing/parts/{lname}/{mode}/{vid}_regions.png'; save(rm, P(fr_))
+                        pc.setdefault('regions', {})[mode] = {'file': fr_, 'origin': org, 'size': [int(arr.shape[1]), int(arr.shape[0])]}
                 grep[mode] = int((out != a).any(2).sum())
                 if fr.get('hide'):
                     h = load(P(fr['hide']['file'] if mode == 'game' else fr['hide']['master']))
@@ -324,6 +363,17 @@ def main():
         allz = all(v == 0 for v in rep['checks'].values()) and all(v == 0 for g in rep['garments'].values() for kk, v in g.items() if not kk.endswith('maskfix'))
         rep['lossless'] = allz; report['ok'] &= allz
 
+    # colour-region reference brightness per garment (median over its game pieces)
+    for lname, L in gp['libs'].items():
+        acc = {'primary': [], 'secondary': []}
+        for pc in L.get('pieces', {}).values():
+            rg = (pc.get('regions') or {}).get('game')
+            if not rg: continue
+            a = load(P(pc['game']['file'])); m = load(P(rg['file']))
+            lum = a[:, :, :3].astype(float) @ [.299, .587, .114]
+            acc['primary'] += list(lum[m[:, :, 0] > 0]); acc['secondary'] += list(lum[m[:, :, 1] > 0])
+        if acc['primary']:
+            L['regionRefs'] = {r: round(float(np.median(v)), 1) for r, v in acc.items() if v}
     # usage index: which poses use each variant (filled after poses are known)
     if reset_poses or not os.path.exists(pose_path):
         poses = make_poses(cuts, lib)
@@ -341,6 +391,7 @@ def main():
                   'hides[<variant>] is the body mask cut out of that base part. cut = made from an existing whole layer by tools/part_split.py.')
     json.dump(lib, open(lib_path, 'w'), indent=1, ensure_ascii=False)
     json.dump(gp, open(gp_path, 'w'), indent=1, ensure_ascii=False)
+    report['items'] = build_items()
     report['atlas'] = pack_atlas()
     report['variants'] = len(lib['variants']); report['garmentPieces'] = sum(len(L['pieces']) for L in gp['libs'].values())
     json.dump(report, open(P('metadata/parts_report.json'), 'w'), indent=1)
@@ -380,13 +431,31 @@ PLAN = {
     },
 }
 
+ITEM_SOURCES = {   # hand items cut losslessly (crop only) from drawings where they are a separate layer
+    'snowball': {'game': 'effects/hit/game/e/hit_e_00_snowball3.png', 'master': 'effects/hit/master/e/hit_e_00_snowball3.png',
+                 'note': 'the snowball of the hit drawing (26.png), its own effect layer'},
+}
+
+
+def build_items():
+    out = {}
+    for name, src in ITEM_SOURCES.items():
+        out[name] = {}
+        for mode in ('game', 'master'):
+            if not os.path.exists(P(src[mode])): continue
+            arr, org = crop(load(P(src[mode])))
+            if arr is None: out[name][mode] = 'empty'; continue
+            f = f'items/{name}/{mode}.png'; save(arr, P(f)); out[name][mode] = {'file': f, 'size': [int(arr.shape[1]), int(arr.shape[0])], 'from': src[mode]}
+    return out
+
+
 def pack_atlas():
     """pack every part / garment-piece picture into one sheet per size (game, master): fewer requests, fewer files.
     Pixels are copied 1:1 (no scaling). metadata/parts_atlas.json maps file → [sheet, x, y, w, h]."""
     import glob
     out = {'format': 'snowstorm-parts-atlas', 'sheets': {}, 'frames': {}}
     for mode, maxw in (('game', 512), ('master', 4096)):
-        files = sorted(glob.glob(P('base/parts', mode, '*.png')) + glob.glob(P('clothing/parts', '*', mode, '*.png')))
+        files = sorted(glob.glob(P('base/parts', mode, '*.png')) + glob.glob(P('clothing/parts', '*', mode, '*.png')) + glob.glob(P('items', '*', mode + '.png')))
         ims = [(os.path.relpath(f, ROOT), Image.open(f).convert('RGBA')) for f in files]
         ims.sort(key=lambda t: -t[1].height)
         x = y = rowh = 0; pos = []

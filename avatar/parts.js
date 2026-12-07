@@ -91,6 +91,10 @@
     if (id.startsWith('mirror:')) { const src = id.slice(7), sv = X.lib.variants[src]; return sv ? Object.assign({}, sv, { mirrorFrom: src }) : null; }
     const [p, v, ...an] = id.split('.');
     if (MIR[v]) { const src = `${swapLR(p)}.${MIR[v]}.${an.join('.')}`; const sv = X.lib.variants[src]; if (sv) return Object.assign({}, sv, { mirrorFrom: src, view: v, part: p }); }
+    // front / back views: arms and hands are symmetrical – the other side, mirrored around its own joint
+    const sym = (X.plan && X.plan.symmetricViews) || { s: ['arm', 'hand'], n: ['arm', 'hand'] };
+    const kind = { armL: 'arm', armR: 'arm', handL: 'hand', handR: 'hand' }[p];
+    if (kind && (sym[v] || []).includes(kind)) { const src = `${swapLR(p)}.${v}.${an.join('.')}`; const sv = X.lib.variants[src]; if (sv && !sv.empty) return Object.assign({}, sv, { mirrorFrom: src, view: v, part: p, symmetric: true }); }
     return null;
   }
   /** a garment piece / body mask for a variant (mirrored with it) */
@@ -98,6 +102,10 @@
     const T = GL && GL[kind]; if (!T) return null;
     if (T[id]) return T[id];
     const v = variant(id); if (v && v.mirrorFrom && T[v.mirrorFrom]) return Object.assign({}, T[v.mirrorFrom], { flip: true });
+    // a piece that fits several poses of the part (GarmentParts → share): take the group's piece
+    const [p, vw, ...an] = id.split('.'), pk = { armL: 'arm', armR: 'arm', handL: 'hand', handR: 'hand', legL: 'leg', legR: 'leg', footL: 'foot', footR: 'foot' }[p] || p;
+    const grp = ((GL.share || {})[pk] || []).find(g => g.includes(an.join('.')));
+    if (grp) for (const a of grp) { const sid = `${p}.${vw}.${a}`; if (sid !== id && T[sid]) return Object.assign({}, T[sid], { sharedFrom: sid }); }
     return null;
   }
   /** master scale of a pose: the torso's (all body parts of one view come from one drawing) */
@@ -185,7 +193,8 @@
     const cover = slot => ((X.body.garments[slot] || {}).covers) || [];
     const rules = X.body.depthRules || [];
     for (const [slot, GL, part] of layers) {
-      const lc = canvas(w, h), lg = lc.getContext('2d'); let any = false;
+      const lc = canvas(w, h), lg = lc.getContext('2d'); let any = false, anyRegion = false;
+      const rc = canvas(w, h), rg = rc.getContext('2d');
       for (const it of L) {
         if (it.missing) continue;
         const pc = piece(GL, 'pieces', it.id);
@@ -197,9 +206,13 @@
         const im = pic(pc[mode], it.flip || pc.flip); if (!ok(im)) { info.pending = true; continue; }
         const p0 = pc[mode].pivot, px = (it.flip || pc.flip) ? pc[mode].size[0] - 1 - p0[0] : p0[0];
         lg.drawImage(im, it.joint[0] - px, it.joint[1] - p0[1]); any = true;
+        const rgn = pc.regions && pc.regions[mode];
+        if (rgn) { const rim = pic(rgn, it.flip || pc.flip); if (ok(rim)) { rg.drawImage(rim, it.joint[0] - px, it.joint[1] - p0[1]); anyRegion = true; } else info.pending = true; }
       }
       if (any) {
-        if (part.color && part.color.hex && part.region) V().tint(lc, part.region, part.color.hex);
+        const cols = part.colors || [part.color];
+        if (part.regions && anyRegion) { if (cols.some(c => c && c.hex)) tintRegions(lc, rc, cols, part.regions, GL.regionRefs || {}); info.regions = true; }
+        else if (part.color && part.color.hex && part.region) V().tint(lc, part.region, part.color.hex);
         if (mode === 'game') S().recolor(lc, pal);
         g.drawImage(lc, 0, 0); info.drawn.push(slot);
       }
@@ -218,6 +231,163 @@
     info.layout = L; info.view = P.view; info.mode = mode;
     cv._info = info;
     return cv;
+  }
+
+  /** colour regions: mask R = primary, G = secondary, B = protected (never tinted). Each region keeps its shading relative
+   *  to the region's reference brightness, like the single-region tint. */
+  function tintRegions(lc, rc, cols, regions, refs) {
+    const g = lc.getContext('2d'), id = g.getImageData(0, 0, lc.width, lc.height), d = id.data, m = rc.getContext('2d').getImageData(0, 0, rc.width, rc.height).data;
+    const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const R = regions.map((r, i) => ({ col: cols[i] && cols[i].hex ? hx(cols[i].hex) : null, ref: r.ref || refs[r.id] || 128 }));
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3] || !m[i + 3]) continue;
+      const ri = m[i] > 127 ? 0 : m[i + 1] > 127 ? 1 : -1; if (ri < 0 || !R[ri] || !R[ri].col) continue;
+      const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2], k = l / R[ri].ref, c = R[ri].col;
+      d[i] = Math.min(255, Math.round(c[0] * k)); d[i + 1] = Math.min(255, Math.round(c[1] * k)); d[i + 2] = Math.min(255, Math.round(c[2] * k));
+    }
+    g.putImageData(id, 0, 0);
+  }
+
+
+  // ---------------------------------------------------------------- composition: action + overlay action + expression + head turn + hand item
+  const DIR8 = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
+  const MOVING = new Set(['walk', 'run']);
+  function comp(a) { const A = (V().FIG.actions || {}).actions || {}; return (A[a] && A[a].composition) || null; }
+  /** may `b` run on top of `a`? → { ok, why } */
+  function combinable(a, b) {
+    if (!b || b === 'none') return { ok: true };
+    const ca = comp(a), cb = comp(b);
+    if (!ca || !cb) return { ok: false, why: 'unknown action' };
+    if (cb.layer !== 'overlay') return { ok: false, why: `${b} is a whole-body action, not an overlay` };
+    if (!ca.compatible.includes(b) || !cb.compatible.includes(a)) return { ok: false, why: `${a} + ${b} is not allowed (${a} blocks: ${(ca.blocks || []).join(', ') || '–'})` };
+    return { ok: true };
+  }
+  /** the body-part anatomy of one frame, with the overlay's parts on top and the expression's face */
+  function frameParts(o) {
+    const plan = X.plan, info = { blocked: null, sources: {}, faceLocked: [] };
+    const A = plan.actions[o.action] || plan.actions.idle, n = A.length, f = ((o.frame | 0) % n + n) % n;
+    const parts = Object.assign({}, A[f]); let item = parts.item || null; delete parts.item;
+    for (const p in parts) info.sources[p] = o.action;
+    const c = combinable(o.action, o.secondary);
+    if (o.secondary && o.secondary !== 'none') {
+      if (!c.ok) info.blocked = c.why;
+      else {
+        const cs = comp(o.secondary), S = plan.actions[o.secondary];
+        let controls = cs.controls, frames = S.map((_, i) => i);
+        if (MOVING.has(o.action) && cs.whileMoving) { controls = cs.whileMoving.controls; frames = cs.whileMoving.frames; }
+        const sf = S[frames[((o.frame | 0) % frames.length + frames.length) % frames.length]];
+        for (const p of controls) if (sf[p]) { parts[p] = sf[p]; info.sources[p] = o.secondary; }
+        if (sf.item) item = sf.item;
+        if (cs.faceLock) for (const p of cs.faceLock) if (controls.includes(p)) info.faceLocked.push(p);
+      }
+    }
+    if (o.expression && o.expression !== 'auto') {
+      const ex = plan.expressions[o.expression];
+      if (ex) for (const p of ['eyes', 'brows', 'mouth']) if (!info.faceLocked.includes(p)) { parts[p] = ex[p]; info.sources[p] = 'expression:' + o.expression; }
+    }
+    info.frame = f; info.frames = n;
+    return { parts, item, info };
+  }
+  /** the release frame of an item in an action: after it the item has left the hand */
+  function released(action, frame, item) {
+    const H = (V().FIG.animations || {}).handItems || {}, r = H[item] && H[item].release && H[item].release[action];
+    return r != null && frame >= r;
+  }
+  /**
+   * o = { figure | look, dir 0–7, headDir, action, secondary, frame, expression ('auto' = the action's own face), item ('auto' | 'none' | name), mode }
+   * → canvas with _info: the pose used, missing variants / garment pieces, blocked combination, head turn, item state
+   */
+  const CC = new Map(); CC.stats = { hits: 0, misses: 0 };
+  function compose(o) {
+    const key = JSON.stringify([o, X.rev || 0]);
+    if (!o.noCache && CC.has(key)) { CC.stats.hits++; const c = CC.get(key); CC.delete(key); CC.set(key, c); return c; }
+    const out = composeNow(o);
+    if (!out._info.pending && !o.noCache) { CC.stats.misses++; CC.set(key, out); if (CC.size > 300) CC.delete(CC.keys().next().value); }
+    return out;
+  }
+  function composeNow(o) {
+    const dir = ((o.dir ?? 4) % 8 + 8) % 8, view = DIR8[dir], action = o.action || 'idle', mode = o.mode === 'master' ? 'master' : 'game';
+    const look = o.look || (o.figure ? { figure: o.figure } : { skin: 'base', items: {} });
+    const fp = frameParts({ action, secondary: o.secondary, frame: o.frame, expression: o.expression });
+    // head turn: ±1 direction, only where the action allows it
+    const cA = comp(action) || {}, cS = (o.secondary && o.secondary !== 'none' && !fp.info.blocked) ? comp(o.secondary) : null;
+    let hdir = o.headDir == null ? dir : ((o.headDir % 8) + 8) % 8, headNote = null;
+    const dd = Math.min((hdir - dir + 8) % 8, (dir - hdir + 8) % 8);
+    if (dd > 1) { headNote = 'the head turns at most ±1 direction'; hdir = dir; }
+    else if (dd === 1 && (!cA.headTurn || (cS && !cS.headTurn))) { headNote = `${action} keeps the head straight`; hdir = dir; }
+    const hview = DIR8[hdir];
+    const base = X.poses.poses[hview !== view ? `idle_${view}_look_${hview}` : `idle_${view}`] || X.poses.poses['idle_' + view];
+    const P = { view, canvas: base.canvas, ground: base.ground, joints: Object.assign({}, base.joints), parts: {} };
+    const faceViews = new Set(['n', 'ne', 'nw']);
+    for (const p of PARTS_ALL) {
+      const an = fp.parts[p]; if (!an) continue;
+      const pv = (p === 'head' || p === 'eyes' || p === 'brows' || p === 'mouth') ? hview : view;
+      if ((p === 'eyes' || p === 'brows' || p === 'mouth') && faceViews.has(pv)) continue;
+      let id = `${p}.${pv}.${an}`;
+      // the closed mouth of a side view is drawn into the head: no part
+      if (p === 'mouth' && an === 'closed' && !variant(id)) { const hv = variant(`head.${pv}.front`); if (hv && hv.face === 'separate') continue; }
+      P.parts[p] = id;
+    }
+    const c = render(P, look, { mode });
+    const info = c._info; info.compose = { view, headView: hview, headNote, blocked: fp.info.blocked, sources: fp.info.sources, frame: fp.info.frame, frames: fp.info.frames, parts: fp.parts };
+    // hand item
+    const itemName = o.item && o.item !== 'auto' ? (o.item === 'none' ? null : o.item) : fp.item;
+    info.item = null;
+    if (itemName && !released(cS ? o.secondary : action, fp.info.frame, itemName)) {
+      const res = drawItem(c, itemName, P, info, mode);
+      info.item = res;
+    } else if (itemName) info.item = { name: itemName, state: 'released' };
+    return c;
+  }
+  const PARTS_ALL = ['head', 'eyes', 'brows', 'mouth', 'torso', 'pelvis', 'armL', 'armR', 'handL', 'handR', 'legL', 'legR', 'footL', 'footR'];
+  /** hand item on the hand: centre of the holding hand (or between both hands); behind the body when that hand is on the far side */
+  function drawItem(c, name, P, info, mode) {
+    const H = ((V().FIG.animations || {}).handItems || {})[name];
+    if (!H) return { name, state: 'unknown' };
+    if ((H.hidden || []).includes(P.view)) return { name, state: 'hidden', why: 'behind the body in this view' };
+    const L = info.layout || [], centre = part => {
+      const it = L.find(q => q.part === part && !q.missing && !q.empty);
+      if (it && it.e) return [it.pos[0] + it.e.size[0] / 2, it.pos[1] + it.e.size[1] / 2];
+      const j = P.joints[part === 'handL' ? 'wristL' : 'wristR']; return j ? [j[0], j[1] + 3] : null;
+    };
+    const pts = H.hands.map(centre).filter(Boolean); if (!pts.length) return { name, state: 'no hand' };
+    const at = [Math.round(pts.reduce((a, p) => a + p[0], 0) / pts.length), Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length)];
+    const depth = X.body.depth[P.view] || [], hand = H.hands[H.hands.length - 1];
+    const back = depth.indexOf(hand) >= 0 && depth.indexOf(hand) < depth.indexOf('torso');
+    if (!H.sprite) return { name, state: 'missing art', at, z: back ? 'back' : 'front' };
+    const src = mode === 'game' ? H.sprite.game : H.sprite.master; if (!src) return { name, state: 'missing art', at };
+    const im = (X.atlas && X.atlas.frames[src]) ? img({ file: src }) : itemPic(src, mode);
+    if (!im || (im.complete === false) || (im.naturalWidth === 0 && im !== 'none')) { info.pending = true; return { name, state: 'loading' }; }
+    if (im === 'none') return { name, state: mode === 'game' ? 'missing art' : 'no original-size sprite', at };
+    const scale = mode === 'game' ? 1 : poseScale(P);
+    const ax = mode === 'game' ? at : [Math.round(MG[0] + (at[0] - G0[0]) * scale), Math.round(MG[1] + (at[1] - G0[1]) * scale)];
+    const x = Math.round(ax[0] - im.width / 2), y = Math.round(ax[1] - im.height / 2);
+    const g = c.getContext('2d');
+    if (back) { const t = canvas(c.width, c.height), tg = t.getContext('2d'); tg.drawImage(im, x, y); tg.drawImage(c, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(t, 0, 0); }
+    else g.drawImage(im, x, y);
+    return { name, state: 'drawn', at, z: back ? 'back' : 'front' };
+  }
+  /** an item sprite from the runtime's atlases (game: base atlas rect; original: master sheet), cut 1:1 */
+  function itemPic(path, mode) {
+    const key = 'item:' + path; let c = X.img.get(key); if (c) return c;
+    const R = V().R;
+    if (mode === 'game') {
+      const k = path.split('/').pop().replace('.png', ''), rc = R.meta.atlas.rects[k];
+      if (!rc) return 'none'; if (!R.atlasBase) return null;
+      c = canvas(rc[2], rc[3]); c.getContext('2d').drawImage(R.atlasBase, rc[0], rc[1], rc[2], rc[3], 0, 0, rc[2], rc[3]);
+    } else {
+      const fr = R.mat && R.mat.frames[path]; if (!fr) return 'none';
+      const sh = rawImg('avatar/' + R.mat.sheets[fr[0]] + (window.SAV_V ? '?v=' + window.SAV_V : '')); if (!ok(sh)) return null;
+      c = canvas(fr[3], fr[4]); c.getContext('2d').drawImage(sh, fr[1], fr[2], fr[3], fr[4], 0, 0, fr[3], fr[4]);
+    }
+    X.img.set(key, c); return c;
+  }
+  /** PNG of a canvas: whole-pixel scale (nearest neighbour), transparent or on a colour */
+  function toPng(c, scale = 1, bg = null) {
+    const o = canvas(c.width * scale, c.height * scale), g = o.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, o.width, o.height); }
+    g.drawImage(c, 0, 0, o.width, o.height);
+    return o;
   }
 
   /** count pixels that differ between a pose and the whole sprite it was cut from (same look) */
@@ -361,6 +531,89 @@
       }
       const r = await compare(P, bare, 'game'); add('mirror', `${k} = ${T_('peilattu kokonainen sprite', 'flipped whole sprite')}`, r && r.diff === 0, r ? r.diff : '?');
     }
+
+    // ---------------- V2 ----------------
+    const fig0 = 'hd-100-1.hr-101-1.hat-200-1.ch-300-1.lg-400-1.sh-500-1.gl-600-1';
+    // 10) S/N symmetry: arms and hands of the far side = the drawn side flipped around the joint
+    for (const v of ['s', 'n']) for (const [l, r] of [['armL', 'armR'], ['handL', 'handR']]) {
+      const a = variant(`${l}.${v}.hang`) || variant(`${l}.${v}.relaxed`), b = variant(`${r}.${v}.hang`) || variant(`${r}.${v}.relaxed`);
+      const pa = a && a.game && pic(a.game, !!a.mirrorFrom), pb = b && b.game && pic(b.game, !!b.mirrorFrom); await new Promise(r => setTimeout(r, 300));
+      let same = '?';
+      if (pa && pb && pa.width && pb.width) { const f = flipped(pa), w = Math.min(f.width, pb.width), h = Math.min(f.height, pb.height), da = f.getContext('2d').getImageData(0, 0, w, h).data, db = pb.getContext('2d').getImageData(0, 0, w, h).data; let n = 0, m = 0; for (let i = 3; i < da.length; i += 4) if (da[i] || db[i]) { m++; if (da[i] && db[i]) n++; } same = m ? Math.round(n / m * 100) : 0; }
+      add('symmetry', `${v} ${l}↔${r} ${T_('muoto', 'shape')}`, same !== '?' && same >= 90, same + ' %' + (a && a.symmetric ? ` (${l} ${T_('peilattu', 'mirrored')})` : '') + (b && b.symmetric ? ` (${r} ${T_('peilattu', 'mirrored')})` : ''));
+    }
+    const symV = Object.values(X.plan.variants).filter(q => q.status === 'mirror' && /\.(s|n)\./.test(q.id)), symHave = symV.filter(q => X.lib.variants[q.mirrorOf]), symOk = symHave.filter(q => { const r = variant(q.id); return r && r.symmetric; }).length;
+    add('symmetry', T_('S/N-peilivariantit ratkeavat (lähde piirretty)', 'S/N mirror variants resolve (source drawn)'), symOk === symHave.length, `${symOk}/${symHave.length}`);
+    add('symmetry', T_('S/N-peilit odottavat lähdepiirrosta', 'S/N mirrors waiting for their source drawing'), symV.length - symHave.length ? 'warn' : true, symV.length - symHave.length);
+    // 11) garment share (mittens)
+    const sh = ((X.garments.libs.mittens_black || {}).share || {}).hand || [];
+    add('share', T_('lapasryhmät', 'mitten groups'), sh.length > 0, sh.map(g => g.join('+')).join(' | '));
+    const shRows = Object.values(X.plan.variants).flatMap(q => (q.garments || []).filter(g => g.status === 'shared'));
+    add('share', T_('jaetut lapaspalat viittaavat olemassa olevaan', 'shared mitten pieces point to an existing one'), shRows.every(g => g.fitsFrom && X.plan.variants[g.fitsFrom]), shRows.length);
+    // 12) combination rules
+    for (const [a, b, want] of [['walk', 'wave', true], ['walk', 'snow_hold', true], ['walk', 'cocoa_drink', true], ['idle', 'wave', true], ['sit', 'cocoa_drink', true], ['run', 'snow_hold', true], ['run', 'cocoa_drink', false], ['fall', 'wave', false], ['knocked_out', 'snow_hold', false], ['sit', 'wave', true], ['walk', 'run', false]]) {
+      const r = combinable(a, b); add('combine', `${a} + ${b}`, r.ok === want, r.ok ? T_('sallittu', 'allowed') : r.why);
+    }
+    const wv = frameParts({ action: 'walk', secondary: 'wave', frame: 2 }), wsrc = wv.info.sources;
+    add('combine', T_('walk+wave: jalat kävelystä, oikea käsi vilkutuksesta', 'walk+wave: legs from walk, right arm from wave'), wsrc.legL === 'walk' && wsrc.armR === 'wave', `legL ${wsrc.legL}, armR ${wsrc.armR}`);
+    const hb = composeNow({ dir: 4, headDir: 5, action: 'fall' })._info.compose;
+    add('combine', T_('kaatuminen estää pään käännön', 'fall blocks the head turn'), hb && hb.headView === 's', hb ? hb.headNote : '');
+    // 13) expressions
+    const ne = await settle(() => composeNow({ dir: 4, action: 'idle', expression: 'neutral' })), nb = await settle(() => composeNow({ dir: 4, action: 'idle' }));
+    add('expression', T_('neutral = idle (0 eroa)', 'neutral = idle (0 diff)'), diffCount(ne, nb) === 0, diffCount(ne, nb));
+    for (const ex of Object.keys(X.plan.expressions)) {
+      if (ex === 'neutral') continue;
+      const c = await settle(() => composeNow({ dir: 4, action: 'idle', expression: ex })), mv = c._info.missingVariants || [];
+      const ok = mv.every(id => /(^|: )(eyes|brows|mouth)\./.test(id));
+      add('expression', ex, mv.length ? (ok ? 'warn' : false) : true, mv.length ? `${T_('odottaa piirroksia', 'waits for drawings')}: ${mv.join(', ')}` : T_('valmis', 'ready'));
+    }
+    const hs = (c) => { const L = c._info.layout || [], h = L.find(q => q.part === 'head' && q.e); return h ? h.e.size.join('×') : '?'; };
+    const hsN = hs(nb), hsX = hs(await settle(() => composeNow({ dir: 4, action: 'idle', expression: 'happy' })));
+    add('expression', T_('ilme ei muuta pään kokoa', 'expression keeps the head size'), hsN === hsX, `${hsN} / ${hsX}`);
+    // 14) hand items
+    const sb = await settle(() => composeNow({ dir: 3, action: 'idle', item: 'snowball' }));
+    add('item', T_('lumipallo kädessä (SE)', 'snowball in the hand (SE)'), sb._info.item && sb._info.item.state === 'drawn', JSON.stringify(sb._info.item));
+    const sbm = await settle(() => composeNow({ dir: 3, action: 'idle', item: 'snowball', mode: 'master' }));
+    add('item', T_('lumipallo alkuperäisessä koossa', 'snowball at original size'), sbm._info.item && sbm._info.item.state === 'drawn', sbm._info.item ? sbm._info.item.state : '');
+    const sn = await settle(() => composeNow({ dir: 0, action: 'idle', item: 'snowball' }));
+    add('item', T_('N: lumipallo vartalon takana', 'N: snowball behind the body'), sn._info.item && (sn._info.item.z === 'back' || sn._info.item.state === 'hidden'), JSON.stringify(sn._info.item));
+    const rel = composeNow({ dir: 4, action: 'snow_throw', frame: 5 })._info.item;
+    add('item', T_('heitto: pallo lähtee irtoamisruudun jälkeen', 'throw: the ball leaves after the release frame'), !rel || rel.state === 'released', JSON.stringify(rel));
+    const cc = composeNow({ dir: 0, action: 'idle', item: 'cocoa' })._info.item, cs = composeNow({ dir: 4, action: 'idle', item: 'cocoa' })._info.item, bb = composeNow({ dir: 4, action: 'idle', item: 'basketball' })._info.item;
+    add('item', T_('kaakao: N piilossa, S odottaa piirrosta', 'cocoa: N hidden, S waits for a drawing'), cc.state === 'hidden' && cs.state === 'missing art', `${cc.state} / ${cs.state}`);
+    add('item', T_('koripallo: kahden käden keskipiste, odottaa piirrosta', 'basketball: midpoint of both hands, waits for a drawing'), bb.state === 'missing art' && !!bb.at, JSON.stringify(bb));
+    const noBake = Object.values(X.lib.parts || {}).every(q => !/snowball|cocoa|basketball/i.test(JSON.stringify(q)));
+    add('item', T_('tavaroita ei leivottu vartalo-osiin', 'items not baked into body parts'), noBake, '');
+    // 15) colour regions
+    const r1 = await settle(() => composeNow({ dir: 4, figure: fig0 })), r0 = await settle(() => composeNow({ dir: 4, look: { items: OUTFIT, skin: 'base' } }));
+    const rA = await settle(() => composeNow({ dir: 4, figure: fig0.replace('ch-300-1', 'ch-300-4') })), rB = await settle(() => composeNow({ dir: 4, figure: fig0.replace('ch-300-1', 'ch-300-1-2') }));
+    const dA = diffCount(r1, rA), dB = diffCount(r1, rB);
+    add('regions', T_('oletusvärit = hyväksytty piirros', 'default colours = approved drawing'), diffCount(r1, r0) === 0, diffCount(r1, r0));
+    add('regions', T_('pääväri muuttaa vain kangasta', 'primary changes the fabric only'), dA > 0, dA);
+    add('regions', T_('toissijainen muuttaa vain kaulusta/yksityiskohtia', 'secondary changes collar/details only'), dB > 0 && dB < dA, dB);
+    const rP = (() => { const a = pix(rA), b = pix(rB), x = pix(r1); let both = 0; for (let i = 0; i < a.length; i += 4) if (x[i + 3] && (a[i] !== x[i] || a[i + 1] !== x[i + 1] || a[i + 2] !== x[i + 2]) && (b[i] !== x[i] || b[i + 1] !== x[i + 1] || b[i + 2] !== x[i + 2])) both++; return both; })();
+    add('regions', T_('alueet eivät mene päällekkäin', 'regions do not overlap'), rP === 0, rP);
+    const outl = (() => { const a = pix(rA), b = pix(rB), x = pix(r1); let n = 0; for (let i = 0; i < x.length; i += 4) { if (!x[i + 3]) continue; const lum = 0.299 * x[i] + 0.587 * x[i + 1] + 0.114 * x[i + 2]; if (lum < 40 && ((a[i] !== x[i]) || (b[i] !== x[i]))) n++; } return n; })();
+    add('regions', T_('ääriviivat ja suojatut pikselit koskemattomat', 'outlines and protected pixels untouched'), outl === 0, outl);
+    // 16) PNG export
+    const pe = toPng(r1, 4), pt = pix(pe);
+    let nn = true; const src = pix(r1);
+    for (let y = 0; y < r1.height && nn; y += 7) for (let x = 0; x < r1.width; x += 5) { const i = (y * r1.width + x) * 4, j = ((y * 4 + 3) * pe.width + x * 4 + 3) * 4; if (src[i + 3] !== pt[j + 3] || (src[i + 3] && src[i] !== pt[j])) { nn = false; break; } }
+    add('export', T_('4× lähin naapuri, läpinäkyvä', '4× nearest neighbour, transparent'), pe.width === r1.width * 4 && nn && pt[3] === 0 && semi(pe) === 0, `${pe.width}×${pe.height}`);
+    for (const k of [1, 2, 8]) { const q = toPng(r1, k); add('export', `${k}×`, q.width === r1.width * k && semi(q) === 0, `${q.width}×${q.height}`); }
+    const pb2 = pix(toPng(r1, 2, '#e8f1fb')); add('export', T_('taustaväri', 'background colour'), pb2[3] === 255 && pb2[0] === 0xe8, '');
+    // 17) cache
+    CC.clear(); CC.stats.hits = CC.stats.misses = 0;
+    const k1 = await settle(() => compose({ dir: 2, action: 'idle', figure: fig0 })), k2 = compose({ dir: 2, action: 'idle', figure: fig0 });
+    add('cache', T_('sama pyyntö → välimuistista', 'same request → from the cache'), k1 === k2 && CC.stats.hits >= 1, `${CC.stats.hits}/${CC.stats.misses}`);
+    const k3 = compose({ dir: 2, action: 'idle', figure: fig0.replace('ch-300-1', 'ch-300-4') });
+    add('cache', T_('eri väri → uusi kuva', 'other colour → new picture'), k3 !== k1, '');
+    // 18) old figure strings
+    const F = window.SAVFIG, fd = V().FIG.data;
+    for (const [s0, want] of [['hd-100-1.hr-101-1.hat-200-1.ch-300-1.lg-400-1.sh-500-1.gl-600-1', 'hd-100-1.hr-101-1.hat-200-1.ch-300-1.lg-400-1.sh-500-1.gl-600-1'], ['hd-100-1.ch-300-1', 'hd-100-1.ch-300-1'], ['hd-100-1.ch-300-1-1', 'hd-100-1.ch-300-1'], ['hd-100-1.ch-300-4-2', 'hd-100-1.ch-300-4-2'], ['hd-100-3.hat-200-3', 'hd-100-3.hat-200-3']]) {
+      const r = F.validate(s0, fd, { isAdmin: true }); add('figure', s0, r.ok && r.normalized.split('.').sort().join('.') === want.split('.').sort().join('.'), r.ok ? r.normalized : r.errors.join('; '));
+    }
+    const bad = F.validate('hd-100-1.ch-300-1-2-3', fd, { isAdmin: true }); add('figure', 'hd-100-1.ch-300-1-2-3 ' + T_('hylätään', 'rejected'), !bad.ok, bad.errors.join('; '));
     // 9) depth order
     const ld = await settle(() => render('idle_s', { items: { legs: 'cargo_black' }, skin: 'base' }));
     add('depth', T_('kädet housujen edessä (S)', 'hands in front of the trousers (S)'), ld._info.drawn.includes('handL↑legs') && ld._info.drawn.includes('handR↑legs'), ld._info.drawn.join(' '));
@@ -385,7 +638,9 @@
       dressed: T_('täysin puettu 8 kulmaa: ei aukkoja, korjaukset vain vartalon pikseleihin', 'fully dressed 8 views: no holes, fixes on body pixels only'),
       garment: T_('jokainen vaate yksin 8 kulmaa (6 × 8)', 'every garment alone, 8 views (6 × 8)'), skin: T_('ihonvärin vaihto (3 sävyä × 8)', 'skin colour swap (3 tones × 8)'),
       'hair/hat': T_('hius- ja päähinevaihdot (3 × 8)', 'hair and headwear swaps (3 × 8)'), seams: T_('saumat: paljas hahmo yhtenä kappaleena', 'seams: the bare figure in one piece'),
-      'head turn': T_('pään kääntö ±1 suunta (16)', 'head turn ±1 direction (16)'), mirror: T_('peilaussääntö SW/W/NW ← SE/E/NE', 'mirror rule SW/W/NW ← SE/E/NE'), depth: T_('syvyysjärjestys', 'depth order') };
+      'head turn': T_('pään kääntö ±1 suunta (16)', 'head turn ±1 direction (16)'), mirror: T_('peilaussääntö SW/W/NW ← SE/E/NE', 'mirror rule SW/W/NW ← SE/E/NE'), depth: T_('syvyysjärjestys', 'depth order'),
+      symmetry: T_('S/N-symmetria (kädet ja kämmenet)', 'S/N symmetry (arms and hands)'), share: T_('jaetut lapaspalat', 'shared mitten pieces'), combine: T_('toimintojen yhdistäminen', 'action combinations'),
+      expression: T_('ilmeet', 'expressions'), item: T_('käsitavarat', 'hand items'), regions: T_('värialueet', 'colour regions'), export: T_('PNG-vienti', 'PNG export'), cache: T_('välimuisti', 'cache'), figure: T_('vanhat figure stringit', 'old figure strings') };
     for (const [g, s] of Object.entries(groups)) {
       chk(s.bad === 0, `${NAMES[g] || g}: ${s.ok + s.warn}/${s.ok + s.warn + s.bad}` + (s.bad ? ' – ' + s.fails.slice(0, 3).join('; ') : ''));
       if (s.warn) lines.push(['warn', `! ${NAMES[g] || g}: ${s.warn} ${T_('tarkistettavaa', 'to review')} (${rows.filter(r => r.group === g && r.ok === 'warn').map(r => r.name).join(', ')})`]);
@@ -394,5 +649,5 @@
     lines.push(['note', `${T_('Osasuunnitelma', 'Part plan')}: ${sm.variants} ${T_('varianttia', 'variants')} – ${T_('valmis', 'ready')} ${sm.byStatus.ready}, ${T_('puuttuu', 'missing')} ${sm.byStatus.missing}, ${T_('korjattava', 'needs fixing')} ${sm.byStatus.fix}, ${T_('peilattu', 'mirrored')} ${sm.byStatus.mirror}; ${T_('toimitettavia PNG-tiedostoja', 'PNG files to deliver')} ${sm.deliveryFiles}`]);
     return { pass, fail, lines };
   }
-  window.SAVPARTS = { selfTest, qa, holes, components, piece, pic, X, load, render, layout, compare, usage, childJoints, estimate, saveDraft, discardDraft, exportFiles, poseOf, variant, jointAt, poseScale, img };
+  window.SAVPARTS = { compose, combinable, frameParts, toPng, cache: CC, selfTest, qa, holes, components, piece, pic, X, load, render, layout, compare, usage, childJoints, estimate, saveDraft, discardDraft, exportFiles, poseOf, variant, jointAt, poseScale, img };
 })();

@@ -1,0 +1,16 @@
+{
+ "format": "snowstorm-garment-regions",
+ "note": "Colour regions of a garment, made into a mask per garment piece by tools/part_split.py (R = primary, G = secondary, B = protected: never tinted). A pixel is classed by its brightness (luminance 0–255). 'enclosed': a light pixel whose neighbourhood is mostly dark (≥ 60 % darker than 'dark') is a logo / emblem and stays protected. The outline colour #1b2235 is always protected. Garments not listed keep one region (the FigureData luminance band).",
+ "garments": {
+  "parka_white": {
+   "primary":   {"lum": [100, 227], "fi": "kangas", "en": "fabric"},
+   "secondary": {"lum": [228, 255], "fi": "kaulus ja yksityiskohdat", "en": "collar and trims"},
+   "protect":   {"darkBelow": 100, "enclosedDark": 100}
+  },
+  "beanie_navy": {
+   "primary":   {"lum": [36, 110], "fi": "neule", "en": "knit"},
+   "secondary": {"lum": [140, 255], "fi": "tupsu", "en": "pom-pom"},
+   "protect":   {"enclosedDark": 110}
+  }
+ }
+}
