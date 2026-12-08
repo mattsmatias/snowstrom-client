@@ -1,0 +1,1412 @@
+{
+ "inventory": {
+  "base_zip": {
+   "files": 977,
+   "export_date": "2026-12-08T03:12:40.465830",
+   "export_version": "3.1",
+   "character": {
+    "id": "517f4ce8-ffbb-43e7-b40b-6a2a4a7cd21b",
+    "name": "Idle",
+    "prompt": "completely bald, wearing only plain grey underwear (a fitted sleeveless top and briefs), barefoot, plain skin, relaxed neutral standing pose",
+    "size": {
+     "width": 144,
+     "height": 144
+    },
+    "template_id": "mannequin",
+    "directions": 8,
+    "view": "low top-down",
+    "created_at": "2026-12-07T16:01:59.119944+00:00"
+   }
+  },
+  "paperdoll_zip": {
+   "files": 6081,
+   "size": {
+    "width": 144,
+    "height": 144
+   },
+   "directions": [
+    "south",
+    "south-east",
+    "east",
+    "north-east",
+    "north",
+    "north-west",
+    "west",
+    "south-west"
+   ],
+   "slots": [
+    "bottoms",
+    "shoes",
+    "top",
+    "hands",
+    "hair",
+    "head"
+   ],
+   "present_slots": [
+    "bottoms",
+    "shoes",
+    "top",
+    "hair",
+    "head"
+   ]
+  },
+  "animations": [
+   {
+    "no": 1,
+    "folder": "1_Walking",
+    "prompt": "Walking",
+    "frames": {
+     "s": 4,
+     "se": 4,
+     "e": 4,
+     "ne": 4,
+     "n": 4,
+     "nw": 4,
+     "w": 4,
+     "sw": 4
+    }
+   },
+   {
+    "no": 2,
+    "folder": "2_The_character_bends_its_knees_leans_forw",
+    "prompt": "The character bends its knees, leans forward, reaches down to the ground with the right hand, closes its hand as if picking up a snowball, and returns to the original standing pose. Preserve the exact character design, body proportions, facial features, pixel outlines and original color palette. No visible snowball, additional objects, ground shadows or effects. Smooth and natural movement.",
+    "frames": {
+     "s": 9,
+     "se": 9,
+     "e": 9,
+     "ne": 9,
+     "n": 9,
+     "nw": 9,
+     "w": 9,
+     "sw": 9
+    }
+   },
+   {
+    "no": 3,
+    "folder": "3_The_character_holds_a_small_white_snowba",
+    "prompt": "The character holds a small white snowball in its right hand, pulls its arm backward, slightly rotates its upper body, and performs a quick overhand throwing motion. The snowball disappears from the hand at the release moment. The character follows through and returns to the original idle pose. Preserve the exact original character design, body proportions, facial features, pixel outlines and color palette. Keep both feet in place. No additional objects, shadows, particles or effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 4,
+    "folder": "4_The_character_holds_a_small_white_snowba",
+    "prompt": "The character holds a small white snowball in its right hand and raises its throwing arm beside its shoulder, preparing to throw. Maintain the ready-to-throw pose without releasing the snowball. Keep both feet stationary. Preserve the exact original character design, body proportions, facial features, pixel outlines and colors. No additional objects, shadows, particles or effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 5,
+    "folder": "5_The_character_briefly_recoils_backward_r",
+    "prompt": "The character briefly recoils backward, raises its shoulders and slightly bends its knees as a reaction to being hit. The character quickly recovers and returns to the original idle pose without falling. Keep both feet in place. Preserve the exact original character design, body proportions, facial features, pixel outlines and colors. No visible snowballs, objects, shadows, particles or effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 6,
+    "folder": "6_The_character_loses_its_balance_bends_it",
+    "prompt": "The character loses its balance, bends its knees and falls backward onto the ground. The character ends lying flat on its back with relaxed arms and legs, remaining completely still. Preserve the exact original character design, body proportions, facial features, pixel outlines and original colors. No visible snowballs, objects, shadows, particles or effects. Keep the entire body inside the canvas.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 7,
+    "folder": "7_The_character_starts_lying_flat_on_its_b",
+    "prompt": "The character starts lying flat on its back, bends its knees, pushes itself up from the ground using its hands, and smoothly returns to the original standing idle pose. Preserve the exact original character design, body proportions, facial features, pixel outlines and colors. No additional objects, shadows, particles or effects. Keep the entire body inside the canvas.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 8,
+    "folder": "8_The_character_celebrates_a_victory_by_ra",
+    "prompt": "The character celebrates a victory by raising both fists above its head, smiling and performing two small celebratory fist pumps before returning to the original standing idle pose. Keep both feet stationary. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. No additional objects, trophies, snowballs, shadows, particles or visual effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 9,
+    "folder": "9_The_character_holds_a_small_dark_blue_ho",
+    "prompt": "The character holds a small dark blue hot chocolate mug in its right hand. The character slowly raises the mug to its mouth, gently tilts its head backward, takes a sip and lowers the mug back to its original position. The mug remains in the same hand throughout the entire animation. Keep both feet stationary. Preserve the exact original character design, body proportions, facial features, pixel outlines and original color palette. No steam, shadows, particles or additional objects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 10,
+    "folder": "10_The_character_bends_its_knees_and_smooth",
+    "prompt": "The character bends its knees and smoothly lowers itself into a natural seated position on an invisible bench. Keep the upper body upright, knees bent at 90 degrees, feet flat on the ground and hands resting naturally on the thighs. End in a stable seated pose and remain seated. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. No visible bench, chair, objects, shadows, particles or effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 11,
+    "folder": "11_The_character_raises_its_right_hand_besi",
+    "prompt": "The character raises its right hand beside its head, opens its palm and gently waves from side to side twice in a friendly greeting. The character then lowers its arm and returns to the exact original standing idle pose. Keep the left arm relaxed and both feet stationary. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. No additional objects, shadows, particles or visual effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 12,
+    "folder": "12_The_character_bends_its_knees_leans_forw",
+    "prompt": "The character bends its knees, leans forward and picks up a small orange basketball from the ground using both hands. The character smoothly returns to a standing position while holding the basketball in front of its waist. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. Keep both feet stationary. No additional objects, shadows, particles or visual effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 13,
+    "folder": "13_The_character_stands_in_place_with_sligh",
+    "prompt": "The character stands in place with slightly bent knees and continuously dribbles a small orange basketball using its right hand. The basketball bounces naturally between the ground and waist height. The right hand follows the movement of the basketball while the left arm remains relaxed. Create a seamless looping animation. Keep both feet stationary. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. No additional objects, shadows, particles or visual effects.",
+    "frames": {
+     "s": 12,
+     "se": 12,
+     "e": 12,
+     "ne": 12,
+     "n": 12,
+     "nw": 12,
+     "w": 12,
+     "sw": 12
+    }
+   },
+   {
+    "no": 14,
+    "folder": "14_The_character_holds_a_small_orange_baske",
+    "prompt": "The character holds a small orange basketball with both hands in front of its chest, slightly bends its knees, raises the basketball above its forehead and performs a natural basketball shooting motion. The basketball leaves the hands at the release moment. The character extends its shooting arm with a natural wrist follow-through and returns to the original standing idle pose. Keep both feet stationary. Preserve the exact original character design, body proportions, head size, facial features, pixel outlines and original color palette. No visible basketball hoop, additional objects, shadows, particles or visual effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   },
+   {
+    "no": 15,
+    "folder": "15_The_character_stands_naturally_in_a_rela",
+    "prompt": "The character stands naturally in a relaxed idle pose while holding a small white snowball in its right hand at waist height. Keep the left arm relaxed and both feet stationary. The character does not aim, throw or raise the snowball. Preserve the exact original character design, body proportions, facial features, pixel outlines and original color palette. No additional objects, shadows, particles or visual effects.",
+    "frames": {
+     "s": 8,
+     "se": 8,
+     "e": 8,
+     "ne": 8,
+     "n": 8,
+     "nw": 8,
+     "w": 8,
+     "sw": 8
+    }
+   }
+  ],
+  "base_zip_vs_paperdoll_base": {
+   "compared": 976,
+   "identical": 976
+  },
+  "png_sizes": {
+   "144x144": 5856
+  },
+  "alpha_values": [
+   0,
+   255
+  ]
+ },
+ "issues": [
+  {
+   "severity": "warn",
+   "code": "slot_missing",
+   "text": "paperdoll.json declares slot \"hands\" (5_Copy_this) but the ZIP has no files for it"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "snow_throw s: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "snow_throw sw: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "basketball_shoot e: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "basketball_shoot n: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "basketball_shoot w: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "release_unknown",
+   "text": "basketball_shoot sw: release frame not detected \u2013 set it in the Studio"
+  },
+  {
+   "severity": "warn",
+   "code": "mirrored_hand",
+   "text": "snow_hold: w=e mirrored (8/8); sw=se mirrored (8/8); nw=ne mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
+  },
+  {
+   "severity": "warn",
+   "code": "mirrored_hand",
+   "text": "snow_aim: sw=se mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
+  },
+  {
+   "severity": "warn",
+   "code": "mirrored_hand",
+   "text": "wave: w=e mirrored (8/8); sw=se mirrored (8/8); nw=ne mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 walk: worst sw ground +3 px, feet -10.2 px, height +2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 snow_hold: worst se ground +1 px, feet -3.0 px, height +1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 snow_aim: worst w ground +1 px, feet -4.5 px, height -1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 snow_throw: worst w ground +2 px, feet -6.4 px, height -2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 hit: worst se ground +2 px, feet -3.0 px, height +7 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 fall: worst se ground +2 px, feet -3.5 px, height +2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 victory: worst se ground +2 px, feet -3.9 px, height +2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 cocoa_drink: worst w ground +1 px, feet -2.5 px, height +1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 sit: worst w ground +4 px, feet -4.1 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 wave: worst nw ground +0 px, feet -4.3 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 basketball_pickup: worst sw ground +7 px, feet -21.7 px, height +1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 basketball_dribble: worst se ground +4 px, feet +6.2 px, height +3 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "idle \u2192 basketball_shoot: worst se ground +2 px, feet -3.1 px, height +1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "walk \u2192 idle: worst w ground +0 px, feet +8.0 px, height +2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "snow_throw \u2192 idle: worst w ground -2 px, feet +3.3 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "hit \u2192 idle: worst w ground -2 px, feet +4.3 px, height -1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "getup \u2192 idle: worst w ground -1 px, feet +2.9 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "victory \u2192 idle: worst se ground -2 px, feet +3.9 px, height -2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "cocoa_drink \u2192 idle: worst w ground -1 px, feet +2.5 px, height -1 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "wave \u2192 idle: worst nw ground +0 px, feet +4.3 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "basketball_shoot \u2192 idle: worst w ground -3 px, feet +2.6 px, height -2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "snow_hold \u2192 idle: worst nw ground +0 px, feet +4.3 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "snow_pickup \u2192 snow_hold: worst se ground +1 px, feet -3.1 px, height +3 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "snow_hold \u2192 snow_aim: worst nw ground +0 px, feet +4.3 px, height +0 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "snow_aim \u2192 snow_throw: worst nw ground -1 px, feet -3.0 px, height -2 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "fall \u2192 getup: worst e ground +1 px, feet +39.7 px, height -8 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "basketball_pickup \u2192 basketball_dribble: worst se ground +4 px, feet +9.2 px, height +9 px"
+  },
+  {
+   "severity": "warn",
+   "code": "transition",
+   "text": "basketball_dribble \u2192 basketball_shoot: worst se ground -2 px, feet -9.3 px, height -3 px"
+  },
+  {
+   "severity": "info",
+   "code": "ground_change",
+   "text": "basketball_dribble s: feet line moves 3 px inside the animation"
+  },
+  {
+   "severity": "info",
+   "code": "ground_change",
+   "text": "snow_throw s: feet line moves 5 px inside the animation"
+  },
+  {
+   "severity": "info",
+   "code": "ground_change",
+   "text": "snow_throw nw: feet line moves 3 px inside the animation"
+  },
+  {
+   "severity": "info",
+   "code": "ground_change",
+   "text": "snow_throw sw: feet line moves 8 px inside the animation"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup s frame 4"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup se frame 1"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup se frame 2"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup se frame 3"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup se frame 4"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup se frame 5"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup w frame 3"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup w frame 4"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup sw frame 1"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup sw frame 2"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup sw frame 3"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup sw frame 4"
+  },
+  {
+   "severity": "warn",
+   "code": "snow_on_ground",
+   "text": "snow_pickup sw frame 5"
+  },
+  {
+   "severity": "warn",
+   "code": "duplicate_snowball",
+   "text": "snow_throw se frame 1"
+  },
+  {
+   "severity": "warn",
+   "code": "artifact_chair",
+   "text": "sit w frame 4"
+  },
+  {
+   "severity": "warn",
+   "code": "artifact_chair",
+   "text": "sit w frame 5"
+  },
+  {
+   "severity": "warn",
+   "code": "artifact_chair",
+   "text": "sit w frame 6"
+  },
+  {
+   "severity": "warn",
+   "code": "artifact_chair",
+   "text": "sit w frame 7"
+  }
+ ],
+ "issueCounts": {
+  "slot_missing": 1,
+  "release_unknown": 6,
+  "mirrored_hand": 3,
+  "transition": 28,
+  "ground_change": 4,
+  "snow_on_ground": 13,
+  "duplicate_snowball": 1,
+  "artifact_chair": 4
+ },
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "walk",
+   "ok": false,
+   "worst_dir": "sw",
+   "ground_dy": 3,
+   "feet_dx": -10.2,
+   "height_dh": 2
+  },
+  {
+   "from": "idle",
+   "to": "snow_pickup",
+   "ok": true,
+   "worst_dir": "s",
+   "ground_dy": 0,
+   "feet_dx": 0.0,
+   "height_dh": 0
+  },
+  {
+   "from": "idle",
+   "to": "snow_hold",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 1,
+   "feet_dx": -3.0,
+   "height_dh": 1
+  },
+  {
+   "from": "idle",
+   "to": "snow_aim",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": 1,
+   "feet_dx": -4.5,
+   "height_dh": -1
+  },
+  {
+   "from": "idle",
+   "to": "snow_throw",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": 2,
+   "feet_dx": -6.4,
+   "height_dh": -2
+  },
+  {
+   "from": "idle",
+   "to": "hit",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 2,
+   "feet_dx": -3.0,
+   "height_dh": 7
+  },
+  {
+   "from": "idle",
+   "to": "fall",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 2,
+   "feet_dx": -3.5,
+   "height_dh": 2
+  },
+  {
+   "from": "idle",
+   "to": "victory",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 2,
+   "feet_dx": -3.9,
+   "height_dh": 2
+  },
+  {
+   "from": "idle",
+   "to": "cocoa_drink",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": 1,
+   "feet_dx": -2.5,
+   "height_dh": 1
+  },
+  {
+   "from": "idle",
+   "to": "sit",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": 4,
+   "feet_dx": -4.1,
+   "height_dh": 0
+  },
+  {
+   "from": "idle",
+   "to": "wave",
+   "ok": false,
+   "worst_dir": "nw",
+   "ground_dy": 0,
+   "feet_dx": -4.3,
+   "height_dh": 0
+  },
+  {
+   "from": "idle",
+   "to": "basketball_pickup",
+   "ok": false,
+   "worst_dir": "sw",
+   "ground_dy": 7,
+   "feet_dx": -21.7,
+   "height_dh": 1
+  },
+  {
+   "from": "idle",
+   "to": "basketball_dribble",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 4,
+   "feet_dx": 6.2,
+   "height_dh": 3
+  },
+  {
+   "from": "idle",
+   "to": "basketball_shoot",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 2,
+   "feet_dx": -3.1,
+   "height_dh": 1
+  },
+  {
+   "from": "walk",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": 0,
+   "feet_dx": 8.0,
+   "height_dh": 2
+  },
+  {
+   "from": "snow_throw",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": -2,
+   "feet_dx": 3.3,
+   "height_dh": 0
+  },
+  {
+   "from": "hit",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": -2,
+   "feet_dx": 4.3,
+   "height_dh": -1
+  },
+  {
+   "from": "getup",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": -1,
+   "feet_dx": 2.9,
+   "height_dh": 0
+  },
+  {
+   "from": "victory",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": -2,
+   "feet_dx": 3.9,
+   "height_dh": -2
+  },
+  {
+   "from": "cocoa_drink",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": -1,
+   "feet_dx": 2.5,
+   "height_dh": -1
+  },
+  {
+   "from": "wave",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "nw",
+   "ground_dy": 0,
+   "feet_dx": 4.3,
+   "height_dh": 0
+  },
+  {
+   "from": "basketball_shoot",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "w",
+   "ground_dy": -3,
+   "feet_dx": 2.6,
+   "height_dh": -2
+  },
+  {
+   "from": "snow_hold",
+   "to": "idle",
+   "ok": false,
+   "worst_dir": "nw",
+   "ground_dy": 0,
+   "feet_dx": 4.3,
+   "height_dh": 0
+  },
+  {
+   "from": "snow_pickup",
+   "to": "snow_hold",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 1,
+   "feet_dx": -3.1,
+   "height_dh": 3
+  },
+  {
+   "from": "snow_hold",
+   "to": "snow_aim",
+   "ok": false,
+   "worst_dir": "nw",
+   "ground_dy": 0,
+   "feet_dx": 4.3,
+   "height_dh": 0
+  },
+  {
+   "from": "snow_aim",
+   "to": "snow_throw",
+   "ok": false,
+   "worst_dir": "nw",
+   "ground_dy": -1,
+   "feet_dx": -3.0,
+   "height_dh": -2
+  },
+  {
+   "from": "fall",
+   "to": "getup",
+   "ok": false,
+   "worst_dir": "e",
+   "ground_dy": 1,
+   "feet_dx": 39.7,
+   "height_dh": -8
+  },
+  {
+   "from": "basketball_pickup",
+   "to": "basketball_dribble",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": 4,
+   "feet_dx": 9.2,
+   "height_dh": 9
+  },
+  {
+   "from": "basketball_dribble",
+   "to": "basketball_shoot",
+   "ok": false,
+   "worst_dir": "se",
+   "ground_dy": -2,
+   "feet_dx": -9.3,
+   "height_dh": -3
+  }
+ ],
+ "mirrors": {
+  "walk": [
+   "sw=se mirrored (4/4)"
+  ],
+  "snow_hold": [
+   "w=e mirrored (8/8)",
+   "sw=se mirrored (8/8)",
+   "nw=ne mirrored (8/8)"
+  ],
+  "snow_aim": [
+   "sw=se mirrored (8/8)"
+  ],
+  "wave": [
+   "w=e mirrored (8/8)",
+   "sw=se mirrored (8/8)",
+   "nw=ne mirrored (8/8)"
+  ]
+ },
+ "itemConsistency": {
+  "snow_hold": {
+   "s": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 45,
+    "px_max": 46
+   },
+   "se": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 84,
+    "px_max": 85
+   },
+   "e": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 73,
+    "px_max": 77
+   },
+   "ne": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 31,
+    "px_max": 34
+   },
+   "n": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 38,
+    "px_max": 40
+   },
+   "nw": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 31,
+    "px_max": 34
+   },
+   "w": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 73,
+    "px_max": 77
+   },
+   "sw": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 84,
+    "px_max": 85
+   }
+  },
+  "snow_aim": {
+   "s": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "se": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "e": {
+    "detected": 7,
+    "of": 8,
+    "px_min": 22,
+    "px_max": 23
+   },
+   "ne": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "n": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "nw": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "w": {
+    "detected": 5,
+    "of": 8,
+    "px_min": 85,
+    "px_max": 89
+   },
+   "sw": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   }
+  },
+  "snow_throw": {
+   "s": {
+    "detected": 3,
+    "of": 8,
+    "px_min": 13,
+    "px_max": 66
+   },
+   "se": {
+    "detected": 2,
+    "of": 8,
+    "px_min": 18,
+    "px_max": 43
+   },
+   "e": {
+    "detected": 3,
+    "of": 8,
+    "px_min": 55,
+    "px_max": 97
+   },
+   "ne": {
+    "detected": 1,
+    "of": 8,
+    "px_min": 61,
+    "px_max": 61
+   },
+   "n": {
+    "detected": 1,
+    "of": 8,
+    "px_min": 64,
+    "px_max": 64
+   },
+   "nw": {
+    "detected": 2,
+    "of": 8,
+    "px_min": 59,
+    "px_max": 87
+   },
+   "w": {
+    "detected": 6,
+    "of": 8,
+    "px_min": 52,
+    "px_max": 142
+   },
+   "sw": {
+    "detected": 3,
+    "of": 8,
+    "px_min": 8,
+    "px_max": 156
+   }
+  },
+  "cocoa_drink": {
+   "s": {
+    "detected": 5,
+    "of": 8,
+    "px_min": 61,
+    "px_max": 77
+   },
+   "se": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 73,
+    "px_max": 111
+   },
+   "e": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "ne": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "n": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "nw": {
+    "detected": 3,
+    "of": 8,
+    "px_min": 77,
+    "px_max": 114
+   },
+   "w": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 55,
+    "px_max": 94
+   },
+   "sw": {
+    "detected": 5,
+    "of": 8,
+    "px_min": 8,
+    "px_max": 10
+   }
+  },
+  "basketball_pickup": {
+   "s": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "se": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "e": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "ne": {
+    "detected": 4,
+    "of": 8,
+    "px_min": 43,
+    "px_max": 231
+   },
+   "n": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "nw": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "w": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "sw": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 45,
+    "px_max": 88
+   }
+  },
+  "basketball_dribble": {
+   "s": {
+    "detected": 12,
+    "of": 12,
+    "px_min": 220,
+    "px_max": 399
+   },
+   "se": {
+    "detected": 12,
+    "of": 12,
+    "px_min": 175,
+    "px_max": 288
+   },
+   "e": {
+    "detected": 10,
+    "of": 12,
+    "px_min": 119,
+    "px_max": 418
+   },
+   "ne": {
+    "detected": 2,
+    "of": 12,
+    "px_min": 91,
+    "px_max": 164
+   },
+   "n": {
+    "detected": 3,
+    "of": 12,
+    "px_min": 49,
+    "px_max": 68
+   },
+   "nw": {
+    "detected": 1,
+    "of": 12,
+    "px_min": 23,
+    "px_max": 23
+   },
+   "w": {
+    "detected": 12,
+    "of": 12,
+    "px_min": 184,
+    "px_max": 329
+   },
+   "sw": {
+    "detected": 12,
+    "of": 12,
+    "px_min": 196,
+    "px_max": 444
+   }
+  },
+  "basketball_shoot": {
+   "s": {
+    "detected": 2,
+    "of": 8,
+    "px_min": 406,
+    "px_max": 461
+   },
+   "se": {
+    "detected": 6,
+    "of": 8,
+    "px_min": 385,
+    "px_max": 429
+   },
+   "e": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "ne": {
+    "detected": 5,
+    "of": 8,
+    "px_min": 244,
+    "px_max": 349
+   },
+   "n": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "nw": {
+    "detected": 4,
+    "of": 8,
+    "px_min": 76,
+    "px_max": 529
+   },
+   "w": {
+    "detected": 0,
+    "of": 8,
+    "px_min": 0,
+    "px_max": 0
+   },
+   "sw": {
+    "detected": 8,
+    "of": 8,
+    "px_min": 10,
+    "px_max": 411
+   }
+  }
+ },
+ "hairFit": {
+  "hair_px_removed": 588249,
+  "frames": 976,
+  "residual_px": 0
+ },
+ "hairCompat": {
+  "s": {
+   "hair_px": 606,
+   "under_hat": 506,
+   "outside_hat_raw": 100,
+   "outside_hat_fitted": 86
+  },
+  "se": {
+   "hair_px": 658,
+   "under_hat": 528,
+   "outside_hat_raw": 130,
+   "outside_hat_fitted": 87
+  },
+  "e": {
+   "hair_px": 616,
+   "under_hat": 494,
+   "outside_hat_raw": 122,
+   "outside_hat_fitted": 95
+  },
+  "ne": {
+   "hair_px": 795,
+   "under_hat": 730,
+   "outside_hat_raw": 65,
+   "outside_hat_fitted": 45
+  },
+  "n": {
+   "hair_px": 809,
+   "under_hat": 738,
+   "outside_hat_raw": 71,
+   "outside_hat_fitted": 60
+  },
+  "nw": {
+   "hair_px": 777,
+   "under_hat": 713,
+   "outside_hat_raw": 64,
+   "outside_hat_fitted": 59
+  },
+  "w": {
+   "hair_px": 626,
+   "under_hat": 504,
+   "outside_hat_raw": 122,
+   "outside_hat_fitted": 108
+  },
+  "sw": {
+   "hair_px": 660,
+   "under_hat": 525,
+   "outside_hat_raw": 135,
+   "outside_hat_fitted": 117
+  }
+ },
+ "rest": {
+  "s": {
+   "top": 29,
+   "bot": 114,
+   "h": 86,
+   "fx": 73.0
+  },
+  "se": {
+   "top": 29,
+   "bot": 114,
+   "h": 86,
+   "fx": 72.8
+  },
+  "e": {
+   "top": 28,
+   "bot": 114,
+   "h": 87,
+   "fx": 72.1
+  },
+  "ne": {
+   "top": 27,
+   "bot": 115,
+   "h": 89,
+   "fx": 78.6
+  },
+  "n": {
+   "top": 29,
+   "bot": 114,
+   "h": 86,
+   "fx": 73.0
+  },
+  "nw": {
+   "top": 27,
+   "bot": 115,
+   "h": 89,
+   "fx": 68.7
+  },
+  "w": {
+   "top": 28,
+   "bot": 114,
+   "h": 87,
+   "fx": 74.8
+  },
+  "sw": {
+   "top": 29,
+   "bot": 114,
+   "h": 86,
+   "fx": 74.3
+  }
+ },
+ "ground": {
+  "x": 73,
+  "y": 116
+ },
+ "atlas": {
+  "hd": {
+   "file": "pixellab/atlas/hd.png",
+   "w": 2048,
+   "h": 2048,
+   "images": 968
+  },
+  "lg": {
+   "file": "pixellab/atlas/lg.png",
+   "w": 2048,
+   "h": 512,
+   "images": 971
+  },
+  "sh": {
+   "file": "pixellab/atlas/sh.png",
+   "w": 2048,
+   "h": 256,
+   "images": 454
+  },
+  "ch": {
+   "file": "pixellab/atlas/ch.png",
+   "w": 2048,
+   "h": 1024,
+   "images": 976
+  },
+  "hr": {
+   "file": "pixellab/atlas/hr.png",
+   "w": 2048,
+   "h": 512,
+   "images": 611
+  },
+  "hrf": {
+   "file": "pixellab/atlas/hrf.png",
+   "w": 2048,
+   "h": 256,
+   "images": 431
+  },
+  "hat": {
+   "file": "pixellab/atlas/hat.png",
+   "w": 2048,
+   "h": 512,
+   "images": 547
+  }
+ },
+ "missing": [
+  "gloves / hands layer (declared in paperdoll.json, no PNGs)",
+  "idle: only a static rest pose (rotations); no breathing idle animation"
+ ],
+ "sheets": {
+  "0": "with the outfit/Idle-Rotations-S-SE-E-NE-N-NW-W-SW.png",
+  "1": "with the outfit/Idle-Walking_Alt_4-S-SE-E-NE-N-NW-W-SW.png",
+  "2": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW.png",
+  "3": "with the outfit/Idle-The_character_holds_a_small_wh-S-SE-E-NE-N-NW-W-SW.png",
+  "4": "with the outfit/Idle-The_character_holds_a_small_wh-S-SE-E-NE-N-NW-W-SW-2.png",
+  "5": "with the outfit/Idle-The_character_briefly_recoils-S-SE-E-NE-N-NW-W-SW.png",
+  "6": "with the outfit/Idle-The_character_loses_its_balanc-S-SE-E-NE-N-NW-W-SW.png",
+  "7": "with the outfit/Idle-The_character_starts_lying_fla-S-SE-E-NE-N-NW-W-SW.png",
+  "8": "with the outfit/Idle-The_character_celebrates_a_vic-S-SE-E-NE-N-NW-W-SW.png",
+  "9": "with the outfit/Idle-The_character_holds_a_small_da-S-SE-E-NE-N-NW-W-SW.png",
+  "10": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW-2.png",
+  "11": "with the outfit/Idle-The_character_raises_its_right-S-SE-E-NE-N-NW-W-SW.png",
+  "12": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW-3.png",
+  "13": "with the outfit/Idle-The_character_stands_in_place-S-SE-E-NE-N-NW-W-SW.png",
+  "14": "with the outfit/Idle-The_character_holds_a_small_or-S-SE-E-NE-N-NW-W-SW.png",
+  "15": "with the outfit/Idle-The_character_stands_naturally-S-SE-E-NE-N-NW-W-SW.png"
+ }
+}

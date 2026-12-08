@@ -185,3 +185,10 @@ exported as a ZIP and brought into the project with `python3 tools/import_drawn.
 `data/GarmentTemplates.json`: one template per approved silhouette. A FigureData set with `template`, plus optional
 `pattern` and `logo`, makes a new garment from it with no new sprites. Patterns are tiles in each piece's own pixel grid, and
 logos go on the piece's badge anchor, so both follow every view and pose. A new silhouette needs a new template and its own pieces.
+
+## PixelLab avatar system (phase 1, studio only)
+`tools/pixellab_build.py` reads the original PixelLab exports in `pixellab/source/` (never changed, not deployed – see
+`.vercelignore`) and writes `pixellab/atlas/*.png`, `pixellab/pixellab.json` and `pixellab/report.json`. Runtime: `pixellab.js`
+(SAPL – nearest neighbour, integer scale, skin swap, fitted hair under headwear, deterministic `frameAt`, `release`). Studio:
+Avatar Studio → **PixelLab** (`pixellab_studio.js`). Anchor / release edits → *Export JSON* → save as
+`pixellab/anchors_override.json` → `python3 tools/pixellab_build.py`. Findings and open work: `pixellab/RAPORTTI.md`.
