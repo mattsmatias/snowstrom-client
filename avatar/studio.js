@@ -220,7 +220,7 @@
       <label><input type="checkbox" data-k="guides"${st.guides ? ' checked' : ''}> ${T('Apuviivat: maa ja 81 px', 'Guides: ground and 81 px')}</label>
       <label><input type="checkbox" data-k="checker"${st.checker ? ' checked' : ''}> ${T('Läpinäkyvyysruudukko', 'Transparency checker')}</label>
       <h4>${T('Työkalut', 'Tools')}</h4>
-      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="figed">FigureData / FigureMap</button><button data-a="bodyparts">Body Part / Pose</button><button data-a="generator">Avatar Generator</button><button data-a="spriteed">Pixel Sprite Editor</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}</div>
+      <div class="sae-row"><button data-a="export">${T('Vie PNG', 'Export PNG')}</button>${isBase() ? `<button data-a="outfittest" class="${st.outfitTest ? 'on' : ''}">${T('Vaatesetti kaikissa animaatioissa', 'Outfit in every animation')}</button><button data-a="qa">${T('Laadunvalvonta', 'Quality check')}</button><button data-a="table">${T('Puuttuvat spritet', 'Missing sprites')}</button><button data-a="figed">FigureData / FigureMap</button><button data-a="bodyparts">Body Part / Pose</button><button data-a="generator">Avatar Generator</button><button data-a="spriteed">Pixel Sprite Editor</button><button data-a="import">${T('Tuo sprite', 'Import sprite')}</button>` : ''}<button data-a="pixellab">PixelLab</button></div>
       <div class="sae-row" style="margin-top:4px"><button data-a="selftest">${T('Aja itsetesti', 'Run self-test')}</button><button data-a="clearcache">${T('Tyhjennä välimuisti', 'Clear cache')}</button></div>`;
     s.innerHTML = h;
   }
@@ -362,6 +362,7 @@
     if (a === 'bodyparts' && window.SAEPARTS) return SAEPARTS.open('library');
     if (a === 'generator' && window.SAEPARTS) return SAEPARTS.open('generator');
     if (a === 'spriteed' && window.SAESPRITE) return SAESPRITE.open('batch');
+    if (a === 'pixellab' && window.SAEPL) return SAEPL.open();   // PixelLab avatar system (pixellab.js, own panel)
     if (a === 'import' && window.SAEIMPORT) return SAEIMPORT.openImport({ kind: 'base', anim: st.anim, dir: st.dir, frame: st.frame });
     if (a === 'dress') st.outfit = { skin: st.outfit.skin || 'base', items: Object.assign({}, TESTSET) };
     if (a === 'undress') st.outfit = { skin: st.outfit.skin || 'base', items: {} };

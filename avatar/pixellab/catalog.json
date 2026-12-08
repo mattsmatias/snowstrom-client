@@ -1,0 +1,121 @@
+{
+ "format": "snowstorm-pixellab-catalog",
+ "version": 1,
+ "note": "Source of truth for PixelLab garment sets: approval, rarity, price, names, allowed colours. tools/pixellab_import.py adds packs here as 'pending'.",
+ "packs": [
+  {
+   "id": "outfit1",
+   "file": "paperdoll_outfit.zip",
+   "canonical": true,
+   "added": "2026-12-07"
+  }
+ ],
+ "sets": {
+  "pl_pants": {
+   "pack": "outfit1",
+   "variant": "4_Pants_copy_this",
+   "slot": "bottoms",
+   "cat": "lg",
+   "name": "Cargo Pants",
+   "nameFi": "Cargohousut",
+   "status": "approved",
+   "rarity": "common",
+   "price": 0,
+   "unlock": "free",
+   "colors": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    11
+   ]
+  },
+  "pl_shoes": {
+   "pack": "outfit1",
+   "variant": "2_Copy_this_shoes",
+   "slot": "shoes",
+   "cat": "sh",
+   "name": "Snow Sneakers",
+   "nameFi": "Lumitossut",
+   "status": "approved",
+   "rarity": "common",
+   "price": 0,
+   "unlock": "free",
+   "colors": [
+    1,
+    2,
+    3,
+    7,
+    11
+   ]
+  },
+  "pl_jacket": {
+   "pack": "outfit1",
+   "variant": "6_Copy_this_jackets",
+   "slot": "top",
+   "cat": "ch",
+   "name": "Puffer Jacket",
+   "nameFi": "Toppatakki",
+   "status": "approved",
+   "rarity": "common",
+   "price": 0,
+   "unlock": "free",
+   "colors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  "pl_hair": {
+   "pack": "outfit1",
+   "variant": "1_Copy_this_hairs",
+   "slot": "hair",
+   "cat": "hr",
+   "name": "Messy Hair",
+   "nameFi": "Sotkutukka",
+   "status": "approved",
+   "rarity": "common",
+   "price": 0,
+   "unlock": "free",
+   "colors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "pl_beanie": {
+   "pack": "outfit1",
+   "variant": "3_Copy_this_hats",
+   "slot": "head",
+   "cat": "hat",
+   "name": "Snowflake Beanie",
+   "nameFi": "Lumihiutalepipo",
+   "status": "approved",
+   "rarity": "common",
+   "price": 0,
+   "unlock": "free",
+   "colors": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    11,
+    12
+   ]
+  }
+ }
+}
