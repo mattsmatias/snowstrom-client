@@ -231,4 +231,23 @@ Ketju Avatar Studiossa ("Lumipallo, pitkä tähtäys" = poiminta → pito → t�
   48 ruutua. Käsi on oikeassa kädessä koko ajan, maalinja rivillä 114 kaikissa
   ruuduissa, jalat ≤ 1,2 px. Pallo irtoaa täsmälleen kerran (palloja 1 → 0 yhden kerran).
   Itsetesti 3132 ok / 0 virhettä, heittoankkurit 16/16.
+14. KEHITTÄJÄTILA: SW-LUMIPALLOKETJU OTTELUSSA (8.12.2026)
+Päälle: index.html?dev=pixellab (tallentuu selaimeen, pois: ?dev=off). Toimii vain
+paikallisessa bottiottelussa (G.net puuttuu). Paneeli on ottelun vasemmassa alakulmassa:
+  "SW-ketju, tähtäys 3,5 s": poiminta → pito → tähtäys 3,5 s → heitto
+  "Pidä: tähtää (≥ 3 s), päästä: heitä" (myös näppäin J): tähtäys jatkuu niin kauan kuin
+    painiketta pidetään. Heitto lähtee irrotuksesta, kuitenkin aikaisintaan 3 s kohdalla.
+  "Käsiankkuri": näyttää käsiankkurin ottelun ruudulla.
+Oma pelaaja piirretään ketjun ajan PixelLab-hahmolla suuntaan SW. Kutsu on
+SAPL.frameAt(action, ms, 0, 'sw'), joten nosto näkyy kerran. Lentävä pallo on pelin oma
+pallo (releaseBall), ja se syntyy kerran heiton ruudussa 5 käden kohdalta.
+Muunnos: areena = (round(x − ground.x) + ax, round(y − ground.y) + ay).
+Pallon maapiste on hahmon y, ja korkeus h0 = y − areena-y. Ruutu = kameramuunnos
+kuten render().
+Testi (headless Chrome, ottelukamera): 4 ajoa (työpöytä 1280×800 ja mobiili 390×844).
+  Nosto 1×. Tähtäys 3,0–4,2 s. Käsi oikealla (SW) 100 % ruuduista. Ankkurin pikseli on
+  lumipallon valkoinen 100 %. Lentäviä palloja 1, ensimmäinen piirto heiton ruudussa 5
+  täsmälleen käsiankkurin ruutupisteessä (ero 0,0 px).
+Normaali ottelu, osumat, sankarit ja verkkopeli: koodi ennallaan. Ilman lippua
+kehittäjäskripti ei asennu. Verkko-ottelussa paneelia ei näytetä.
 ```

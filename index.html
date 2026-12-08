@@ -6232,5 +6232,88 @@ function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(w
  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
  load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=acf9db3f')).then(()=>load('avatar/figure.js?v=6b185b59')).then(()=>load('avatar/importer.js?v=3b2368d4')).then(()=>load('avatar/figure_editor.js?v=1948eed7')).then(()=>load('avatar/parts.js?v=83c79e68')).then(()=>load('avatar/parts_editor.js?v=c76406f4')).then(()=>load('avatar/sprite_editor.js?v=75ecfbed')).then(()=>load('avatar/pixellab.js?v=1b47f129')).then(()=>load('avatar/pixellab_studio.js?v=c6c5b8fd')).then(()=>load('avatar/locker.js?v=1a11131f')).then(()=>load('avatar/lobby_test.js?v=bf266d57')).then(()=>load('avatar/studio.js?v=179e5447')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
 </script>
+<script>// ===== Developer mode: PixelLab SW snowball chain in a LOCAL bot match (not for players) =====
+// Turn on with index.html?dev=pixellab (kept in localStorage 'snowstorm.dev.pixellab'; ?dev=off turns it off).
+// Only in an offline 3v3/5v5 bot match (G.net unset): a small panel runs my own player's chain
+// pickup → hold → aim (held ≥ 3 s) → throw with the PixelLab avatar, facing SW. The flying snowball is the game's own
+// ball (releaseBall), spawned once at the PixelLab release frame (snow_throw frame 5) from the hand anchor converted
+// from figure (144 px canvas) coordinates to arena coordinates. Normal controls, hits, heroes and online play are not
+// touched: outside the panel's chain everything runs the normal code.
+(function(){
+ const KEY='snowstorm.dev.pixellab';
+ try{const q=new URLSearchParams(location.search).get('dev');if(q==='pixellab')localStorage.setItem(KEY,'1');if(q==='off')localStorage.removeItem(KEY);}catch(e){}
+ const on=()=>{try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}};
+ if(!on())return;
+ const SRC='avatar/pixellab.js?v=1b47f129',DIR='sw',AIM_MIN=3.0,TARGET=[-1,0.6];
+ const fi=()=>typeof LANG!=='undefined'&&LANG==='fi';
+ const D=window.DEVPL={chain:null,log:[],loaded:false,
+  // figure canvas (144 px, ground point M.ground) -> arena coordinates for an avatar standing at (cx,cy), scale 1
+  toArena(cx,cy,a){const g=SAPL.R.M.ground;return[Math.round(cx-g.x)+a[0],Math.round(cy-g.y)+a[1]];},
+  // arena -> CSS pixels on the match screen (same camera transform as render())
+  toScreen(x,y){return[VW/2+(x-cam.x)*cam.s,VH/2+(y-cam.y)*cam.s];}};
+ const local=()=>typeof G!=='undefined'&&G&&!G.net&&!G.over&&G.player;
+ async function ensure(){if(D.loaded)return;
+  if(!window.SAPL)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=SRC;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+  await SAPL.load('avatar/');D.fig=(SAVE.avatarFigure&&SAPL.parseFigure(SAVE.avatarFigure))||JSON.parse(JSON.stringify(SAPL.DEFAULT));
+  await SAPL.ensure(D.fig);D.loaded=true;}
+ // the chain: phases with their own clocks; aim waits for the button (or the auto time) but never ends before AIM_MIN
+ async function start(autoAim){if(!local())return;await ensure();const c=G.player;if(!c.alive||c.state==='throw'||c.state==='pick')return;
+  c.path=[];c.qMove=null;c.devPrev=c.state;c.state='devpl';c.dir=dirFromVec(TARGET[0],TARGET[1]);c.faceX=-1;
+  D.chain={c,phase:'snow_pickup',t:0,aimT:0,hold:!autoAim,auto:autoAim||0,released:false,spawned:0,raises:0,lastAimF:-1,frames:[],rel:null};D.log=[];panel();}
+ function phaseLen(a){const A=SAPL.R.M.actions[a];return A.frames/A.fps;}
+ function frameNow(ch){const ms=ch.t*1000;return SAPL.frameAt(ch.phase,ms,0,DIR);}
+ function tick(dt){const ch=D.chain;if(!ch)return;const c=ch.c;
+  if(!local()||!c.alive){D.chain=null;if(c.alive)c.state='idle';panel();return;}
+  ch.t+=dt;
+  if(ch.phase==='snow_pickup'&&ch.t>=phaseLen('snow_pickup')){ch.phase='snow_hold';ch.t=0;if(c.balls<c.maxB)c.balls++;}
+  else if(ch.phase==='snow_hold'&&ch.t>=phaseLen('snow_hold')){ch.phase='snow_aim';ch.t=0;}
+  else if(ch.phase==='snow_aim'){ch.aimT+=dt;const want=ch.auto?ch.aimT>=Math.max(AIM_MIN,ch.auto):(!ch.hold&&ch.aimT>=AIM_MIN);
+   if(want){ch.phase='snow_throw';ch.t=0;}}
+  else if(ch.phase==='snow_throw'){const f=frameNow(ch);const A=SAPL.R.M.actions.snow_throw,rf=A.release[DIR];
+   if(!ch.released&&f.frame>=rf){ch.released=true;ch.spawnNow=true;}   // spawned after this update: first drawn in the hand
+   if(f.done){c.state='idle';D.result=summary(ch);D.chain=null;panel();return;}}
+  const f=frameNow(ch);
+  if(ch.phase==='snow_aim'){if(f.frame===0&&ch.lastAimF!==0)ch.raises++;ch.lastAimF=f.frame;}
+  ch.cur={a:ch.phase,f:f.frame};}
+ function spawn(ch){const c=ch.c,r=SAPL.release('snow_throw',DIR);if(!r||!r.anchor)return;
+  const [X,Y]=D.toArena(c.x,c.y,r.anchor),tx=c.x+TARGET[0]*260,ty=c.y+TARGET[1]*260;
+  c.throwTarget=[tx,ty];const n0=G.balls.length;releaseBall(c);const b=G.balls[n0];ch.spawned++;
+  // the ball starts in the hand: same ground point below the hand, height = how far the hand is above the feet
+  if(b){b.x=X;b.y=c.y;b.h0=c.y-Y;}
+  ch.rel={frame:r.frame,anchor:r.anchor,arena:[X,Y],screen:D.toScreen(X,Y),ball:b?[b.x,b.y-ballH(b)]:null,ballId:b&&b.id};}
+ function summary(ch){return{raises:ch.raises,aimSeconds:+ch.aimT.toFixed(2),spawned:ch.spawned,release:ch.rel,frames:ch.frames.length};}
+ // draw my player with the PixelLab avatar while the chain runs (team ring + marker as usual)
+ const drawChar0=window.drawChar;
+ window.drawChar=function(c){const ch=D.chain;if(!ch||c!==ch.c||!ch.cur)return drawChar0(c);
+  const x=c.x,y=c.y,col=c.team===0?'#1fb9c2':'#ff8a1f',dk=c.team===0?'#0b5f66':'#8f4100';
+  ctx.save();ctx.lineWidth=3.5;ctx.strokeStyle=dk;ctx.beginPath();ctx.ellipse(x,y,17,7.5,0,0,7);ctx.stroke();ctx.lineWidth=2.2;ctx.strokeStyle=col;ctx.beginPath();ctx.ellipse(x,y,17,7.5,0,0,7);ctx.stroke();
+  if(c.inv>0&&Math.floor(c.inv*12)%2===0)ctx.globalAlpha=0.45;
+  SAPL.draw(ctx,D.fig,{action:ch.cur.a,dir:DIR,frame:ch.cur.f,x,y,scale:1});
+  ctx.restore();
+  const e=SAPL.frameData(ch.cur.a,DIR,ch.cur.f),it=e&&e.item,off=(e&&e.off)||[0,0];
+  ch.frames.push({a:ch.cur.a,f:ch.cur.f+1,hand:it?D.toArena(x,y,[it.anchor[0]+off[0],it.anchor[1]+off[1]]):null,balls:G.balls.filter(b=>b.owner===c).length});
+  if(D.showAnchor&&it){const [X,Y]=D.toArena(x,y,[it.anchor[0]+off[0],it.anchor[1]+off[1]]);ctx.strokeStyle='#ff2a6d';ctx.lineWidth=1;ctx.beginPath();ctx.arc(X,Y,3,0,7);ctx.stroke();}
+  if(c.alive){ctx.fillStyle='#ffb21e';ctx.strokeStyle='#7a3d00';ctx.lineWidth=2;const ty=y-106+Math.sin(performance.now()/200)*2;ctx.beginPath();ctx.moveTo(x-9,ty);ctx.lineTo(x+9,ty);ctx.lineTo(x,ty+10);ctx.closePath();ctx.fill();ctx.stroke();}};
+ const update0=window.update;window.update=function(dt){const ch=D.chain;if(ch&&!hooks.paused&&G&&!G.over&&!(G.countdown>0))tick(dt);const r=update0(dt);if(ch&&ch.spawnNow){ch.spawnNow=false;spawn(ch);}return r;};
+ // the chain owns my player: taps / bots' commands for me wait until it ends
+ for(const k of ['cmdMove','cmdThrow','cmdPick']){const f0=window[k];window[k]=function(c,...a){if(D.chain&&c===D.chain.c)return k==='cmdMove'?false:'busy';return f0(c,...a);};}
+ // panel (only in a local match)
+ function panel(){let p=document.getElementById('devPL');
+  if(!local()){if(p)p.remove();return;}
+  if(!p){p=document.createElement('div');p.id='devPL';p.style.cssText='position:fixed;left:8px;bottom:calc(170px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:10px;background:rgba(13,24,48,.86);color:#cfe6ff;font:600 12px Ubuntu,system-ui,sans-serif;max-width:190px;pointer-events:auto';document.body.appendChild(p);
+   p.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pl]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.pl;
+    if(a==='auto')start(3.5);if(a==='hold'){if(!D.chain)start(0);if(D.chain){D.chain.hold=true;}}if(a==='anc')D.showAnchor=!D.showAnchor;panel();});
+   const up=()=>{if(D.chain&&!D.chain.auto)D.chain.hold=false;};p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);p.addEventListener('pointerleave',up);
+   addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&local()&&document.activeElement.tagName!=='INPUT'){if(!D.chain)start(0);if(D.chain)D.chain.hold=true;}});
+   addEventListener('keyup',e=>{if(e.code==='KeyJ')up();});}
+  const ch=D.chain,r=D.result;
+  p.innerHTML=`<b style="color:#7ff0c8">DEV · PixelLab SW</b>
+   <button data-pl="auto" style="font:inherit;padding:4px">${fi()?'SW-ketju, tähtäys 3,5 s':'SW chain, aim 3.5 s'}</button>
+   <button data-pl="hold" style="font:inherit;padding:4px">${fi()?'Pidä: tähtää (≥ 3 s), päästä: heitä':'Hold: aim (≥ 3 s), let go: throw'} [J]</button>
+   <button data-pl="anc" style="font:inherit;padding:4px">${fi()?'Käsiankkuri':'Hand anchor'}: ${D.showAnchor?'ON':'OFF'}</button>
+   <small id="devPLs">${ch?`${ch.phase} · ${(ch.aimT||0).toFixed(1)} s`:r?`${fi()?'nosto':'raise'} ${r.raises}× · ${fi()?'tähtäys':'aim'} ${r.aimSeconds} s · ${fi()?'palloja':'balls'} ${r.spawned} @ ${fi()?'ruutu':'frame'} ${r.release?r.release.frame+1:'–'}`:''}</small>`;}
+ setInterval(()=>{if(!document.getElementById('devPL')||!local())panel();const s=document.getElementById('devPLs');if(s&&D.chain)s.textContent=`${D.chain.phase} · ${D.chain.aimT.toFixed(1)} s${D.chain.hold?' · '+(fi()?'pidetään':'holding'):''}`;},250);
+})();
+</script>
 </body>
 </html>
