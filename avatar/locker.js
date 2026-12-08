@@ -144,7 +144,7 @@
     const cv = document.getElementById('lkCv'); if (!cv) return;
     const g = cv.getContext('2d'), M = P().R.M, sc = 2;
     g.clearRect(0, 0, cv.width, cv.height);
-    const fr = P().frameAt(st.anim, now - st.t0);
+    const fr = P().frameAt(st.anim, now - st.t0, 0, DIRS[st.dir]);
     if (fr.done) { st.anim = 'idle'; st.t0 = now; }
     P().draw(g, st.fig, { action: st.anim, dir: DIRS[st.dir], frame: fr.frame, x: cv.width / 2 + (M.ground.x - 72) * sc, y: cv.height - 26, scale: sc, items: false });
     if (st.fx && typeof FXIMG !== 'undefined' && FXIMG[st.fx] && FXIMG[st.fx].complete) {   // the game's own effect art, above the head

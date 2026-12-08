@@ -251,7 +251,7 @@ def main():
         fixes.setdefault('anchors', {}).update(lo.get('anchors', {}))
         for a, m in lo.get('release', {}).items():
             fixes.setdefault('release', {}).setdefault(a, {}).update(m)
-    for k in ('offsets', 'anchors', 'release', 'locked', 'depth', 'noItem', 'itemModel', 'approved', 'eraseItem'):
+    for k in ('offsets', 'anchors', 'release', 'locked', 'depth', 'noItem', 'itemModel', 'approved', 'eraseItem', 'loopFrom'):
         fixes.setdefault(k, {})
 
     packs = []
@@ -784,12 +784,24 @@ def main():
                                 # left detached from the figure
                                 rgb = b[..., :3].astype(int)
                                 neutral = (rgb[..., 0] - rgb[..., 2]) < 25
-                                ring = ndimage.binary_dilation(erase, structure=K8, iterations=2) & (b[..., 3] > 0) & neutral
-                                erase |= ring
+                                near = ndimage.binary_dilation(erase, structure=K8, iterations=2) & (b[..., 3] > 0)
+                                erase |= near & (neutral | (rgb.min(axis=2) >= 200))   # outline, shading and white remnants
                                 al = (b[..., 3] > 0) & ~erase
                                 loose = al & ~main_piece(al)
-                                if loose.any() and loose.sum() <= 40:
-                                    erase |= loose
+                                # crumbs left detached: neutral bits only – a hand that held the ball stays even when the
+                                # erased ball was what joined it to the body (the model ball is drawn over it again)
+                                lab_, n_ = ndimage.label(loose, structure=K8)
+                                for j in range(1, n_ + 1):
+                                    pc = lab_ == j
+                                    if pc.sum() <= 6 or (neutral & pc).sum() >= 0.8 * pc.sum():
+                                        erase |= pc
+                                # give the hand its outline back where the (smaller) model ball will not cover it
+                                ac = fixes['anchors'].get(key) or [main['cx'], main['cy']]
+                                yy, xx = np.mgrid[0:b.shape[0], 0:b.shape[1]]
+                                foot = (xx - ac[0]) ** 2 + (yy - ac[1]) ** 2 <= 5.5 ** 2
+                                warm = (b[..., 3] > 0) & ~erase & ~neutral
+                                dark = rgb.sum(axis=2) < 210
+                                erase &= ~(dark & ~foot & ndimage.binary_dilation(warm, structure=K8))
                                 e['flags'].append('erased_ball_outline')
                         it = {'kind': item, 'anchor': [int(round(main['cx'])), int(round(main['cy']))], 'src': 'detected', 'baked': item not in UNIFY}
                     elif grey_big >= 40 and code not in ('snow_aim',):
@@ -883,6 +895,11 @@ def main():
             prev = out[rel - 1]['item'] if rel > 0 and out[rel - 1]['item'] else None
             A['releaseAnchor'][dc] = prev['anchor'] if prev else None
 
+    # loops that raise into their pose once: fixes.loopFrom['action/dir'] = first frame of the loop (0-based)
+    for key, l in fixes['loopFrom'].items():
+        code, dc = key.split('/')
+        if code in acts and acts[code]['loop'] and 0 < int(l) < acts[code]['frames']:
+            acts[code].setdefault('loopFrom', {})[dc] = int(l)
     for code, A in acts.items():
         if A['item'] and A['item'] not in UNIFY:
             for out in A['dirs'].values():

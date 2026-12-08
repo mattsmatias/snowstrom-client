@@ -171,7 +171,7 @@
     const t0 = performance.now(); let avMs = 0;
     const list = objects();
     for (const a of av) list.push({ k: a.y + (a.action === 'sit' ? 0.5 : 0), d: gg => {
-      const f = a.action === 'walk' ? Math.floor((now - a.t0) / 1000 * 8) % SAPL.R.M.actions.walk.frames : SAPL.frameAt(a.action, now - a.t0).frame;
+      const f = a.action === 'walk' ? Math.floor((now - a.t0) / 1000 * 8) % SAPL.R.M.actions.walk.frames : SAPL.frameAt(a.action, now - a.t0, 0, a.dir).frame;
       const lift = 0;                                                                // PixelLab sit lowers the hips itself; feet stay on the floor
       gg.imageSmoothingEnabled = false; const ta = performance.now();
       SAPL.draw(gg, a.fig, { action: a.action, dir: a.dir, frame: f, x: Math.round(a.x), y: Math.round(a.y + lift), scale: 1 }); avMs += performance.now() - ta;

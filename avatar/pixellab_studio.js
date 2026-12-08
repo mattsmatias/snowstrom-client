@@ -15,7 +15,7 @@
   const CAT = { hd: ['Pohjahahmo', 'Base figure'], lg: ['Housut', 'Trousers'], sh: ['Kengät', 'Shoes'], ch: ['Takit ja paidat', 'Tops'], gl: ['Hanskat', 'Gloves'],
     hr: ['Hiukset', 'Hair'], hat: ['Päähineet', 'Headwear'], items: ['Esineet', 'Items'] };
   const cl = c => fi() ? CAT[c][0] : CAT[c][1];
-  const SEQS = { 'idle>snow_pickup>snow_hold>snow_aim>snow_throw>idle': 'Lumipallo', 'idle>hit>idle': 'Osuma', 'idle>fall>knocked_out>getup>idle': 'Kaatuminen',
+  const SEQS = { 'idle>snow_pickup>snow_hold>snow_aim>snow_throw>idle': 'Lumipallo', 'idle>snow_pickup>snow_hold>snow_aim*4>snow_throw>idle': 'Lumipallo, pitkä tähtäys', 'idle>hit>idle': 'Osuma', 'idle>fall>knocked_out>getup>idle': 'Kaatuminen',
     'idle>basketball_pickup>basketball_dribble>basketball_shoot>idle': 'Koripallo', 'idle>walk>idle': 'Kävely', 'idle>cocoa_drink>idle': 'Kaakao', 'idle>sit': 'Istuminen' };
   const LS = 'saepl_fixes_v2';
   const st = { fig: null, action: 'idle', dir: 0, frame: 0, play: true, fps: 0, zoom: 3, hidden: new Set(), hairMode: 'auto', all8: false,
@@ -285,6 +285,10 @@
     ok(changed > 0 && wrong === 0, `jacket colour swap: ${changed} px changed, ${wrong} outside the material ramp`);
     ok(P().frameAt('walk', 1000).frame === (8 % m.actions.walk.frames), 'frameAt loop');
     ok(P().frameAt('snow_throw', 99999).done === true, 'frameAt one-shot end');
+    { const A = m.actions.snow_aim, fa = (f, d) => P().frameAt('snow_aim', (f + 0.5) * 1000 / A.fps, 0, d).frame, l = (A.loopFrom || {}).sw;
+      if (l) { const seq = []; for (let f = 0; f < 40; f++) seq.push(fa(f, 'sw'));
+        ok(seq.slice(0, A.frames).every((x, i) => x === i) && seq.slice(A.frames).every(x => x >= l), 'aim SW: raise once, then only the ready pose');
+        ok(fa(A.frames + 1, 's') === 1, 'aim S loop unchanged'); } }
     // release(): 16 throw anchors = build's anchor of the frame before the release + that frame's offset (null if none)
     const same = (a, b) => (a === null && b === null) || (!!a && !!b && a[0] === b[0] && a[1] === b[1]);
     let relChecked = 0;
@@ -344,7 +348,7 @@
     if (a === 'prev') { st.play = false; st.frame = (st.frame - 1 + N()) % N(); }
     if (a === 'next') { st.play = false; st.frame = (st.frame + 1) % N(); }
     if (a === 'fpsreset') st.fps = 0;
-    if (a === 'runseq' && st.seq) { seqRun = { list: st.seq.split('>'), i: 0, f: 0 }; st.play = true; }
+    if (a === 'runseq' && st.seq) { seqRun = buildSeq(st.seq, DIRS[st.dir]); st.play = true; }
     if (a === 'dress') st.fig = Object.assign(JSON.parse(JSON.stringify(P().DEFAULT)), { skin: st.fig.skin });
     if (a === 'undress') st.fig = { skin: st.fig.skin, hd: 'pl_base', colors: {} };
     if (b.dataset.off && !locked) { const [x, y] = b.dataset.off.split(',').map(Number), e = E(); setOff(k, [e.off[0] + x, e.off[1] + y]); }
@@ -393,6 +397,18 @@
     if (ev.type === 'input' && k !== 'frame') return;
     side(); draw();
   }
+  // a chain 'a>b*N>c' as a flat list of [entry, frame]: one-shots once, a looping entry with *N plays its intro once
+  // (actions[...].loopFrom[dir]) and then its loop part N times; the last entry keeps looping
+  function buildSeq(q, dir) {
+    const ent = q.split('>').map(x => { const [a, n] = x.split('*'); return { a, n: n ? +n : 1 }; }), flat = [];
+    let loopAt = 0;
+    ent.forEach((e, i) => { const A = M().actions[e.a], l = (A.loopFrom && A.loopFrom[dir]) || 0;
+      if (i === ent.length - 1) loopAt = flat.length + (A.loop ? l : A.frames - 1);
+      if (!A.loop) { for (let f = 0; f < A.frames; f++) flat.push([i, f]); return; }
+      for (let f = 0; f < l; f++) flat.push([i, f]);
+      for (let r = 0; r < e.n; r++) for (let f = l; f < A.frames; f++) flat.push([i, f]); });
+    return { list: ent.map(e => e.a), flat, k: 0, i: 0, f: 0, loopAt };
+  }
   function loop(now) {
     raf = requestAnimationFrame(loop);
     const dt = now - last; last = now; if (!st.play || !M()) return;
@@ -400,12 +416,13 @@
     const cur = seqRun ? seqRun.list[seqRun.i] : st.action, step = 1000 / (st.fps || M().actions[cur].fps);
     if (acc < step) return; acc %= step;
     if (seqRun) {
-      const Ac = M().actions[cur]; seqRun.f++;
-      if (seqRun.f >= Ac.frames) { if (seqRun.i < seqRun.list.length - 1) { seqRun.i++; seqRun.f = 0; } else { seqRun.f = Ac.loop ? 0 : Ac.frames - 1; } }
+      seqRun.k++;
+      if (seqRun.k >= seqRun.flat.length) seqRun.k = seqRun.loopAt;   // the last action keeps looping (its loop part only)
+      [seqRun.i, seqRun.f] = seqRun.flat[seqRun.k];
     } else { st.frame = (st.frame + 1) % N(); }
     const i = ov && ov.querySelector('input[data-k="frame"]'); if (i && !seqRun) { i.value = st.frame; if (i.nextElementSibling) i.nextElementSibling.textContent = `${st.frame + 1}/${N()}`; }
     draw();
   }
 
-  window.SAEPL = { open, close, state: st, selfTest, perfTest, renderFrame, fixes: () => fx };
+  window.SAEPL = { open, close, state: st, selfTest, perfTest, renderFrame, buildSeq, fixes: () => fx, seq: () => seqRun };
 })();

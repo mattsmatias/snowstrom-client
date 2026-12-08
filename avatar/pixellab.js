@@ -6,7 +6,8 @@
  *   await SAPL.load('avatar/');                          // manifest + FigureData + FigureMap + base atlases
  *   await SAPL.ensure(fig);                              // lazy-loads only the garment atlases this figure wears
  *   SAPL.draw(ctx, fig, { action, dir, frame, x, y, scale });   // x, y = ground point on screen
- *   SAPL.frameAt(action, elapsedMs) -> { frame, done, next }     // deterministic: same elapsed time = same frame everywhere
+ *   SAPL.frameAt(action, elapsedMs, fps?, dir?) -> { frame, done, next }  // deterministic: same elapsed time = same frame everywhere
+ *                                                     // dir: loops with an intro (loopFrom) play the intro once
  *   SAPL.release(action, dir) -> { frame, anchor }               // spawn the flying ball as a game object at this frame
  *   SAPL.rootMotion(action, dir) -> [dx, dy]                     // move the avatar's ground point when the action ends
  * fig: { skin, hd, hr, hat, ch, lg, sh, gl, colors: { hr: 3, ch: 2, ... } }  or a figure string "hd-pl_base-1.ch-pl_jacket-3"
@@ -199,10 +200,15 @@
     return true;
   }
 
-  function frameAt(action, ms, fps) {
+  // dir (optional): a looping action can play its first frames once (a raise into the pose) and then loop only the rest:
+  // A.loopFrom[dir] = first frame of the loop (e.g. snow_aim SW: frames 1–3 raise the arm once, 4–8 loop)
+  function frameAt(action, ms, fps, dir) {
     const A = R.M.actions[action]; if (!A) return { frame: 0, done: true };
     const n = A.frames, f = Math.floor(Math.max(0, ms) * (fps || A.fps) / 1000);
-    if (A.loop) return { frame: f % n, done: false };
+    if (A.loop) {
+      const l = dir != null && A.loopFrom ? (A.loopFrom[dirCode(dir)] || 0) : 0;
+      return { frame: f < n || !l ? f % n : l + (f - l) % (n - l), done: false, intro: l && f < l };
+    }
     return { frame: Math.min(f, n - 1), done: f >= n, next: A.next };
   }
   // Release point of a throw, read live from the frame data (so Avatar Studio edits apply at once):

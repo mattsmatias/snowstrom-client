@@ -2,7 +2,7 @@
 SNOWSTORM – PIXELLAB-AVATARIJÄRJESTELMÄ, VAIHE 2 – RAPORTTI (8.12.2026)
 
 TILA: Korjaustyökalut, esinejärjestelmä, pukukaappi, import ja lobby-testi on tehty ja testattu.
-EI VIELÄ PELIIN: alla olevat 18 ryhmää (67 pakollista + 28 valinnaista ruutua = 95) pitää
+EI VIELÄ PELIIN: alla olevat 17 ryhmää (59 pakollista + 28 valinnaista ruutua = 87) pitää
 generoida uudelleen, ja 20 ruudun käsiankkuri pitää asettaa käsin. Tuotantopelin hahmot, aula, areenat,
 käyttöliittymä ja mekaniikat ovat koskemattomia.
 
@@ -45,11 +45,9 @@ uudelleengenerointilistalla. Mukin ja koripallon mallit on leikattu valmiiksi
 (items/mug.png, items/basketball.png) myöhempää käyttöä varten.
 
 3. PIXELLABISSA UUDELLEEN GENEROITAVAT SPRITET (vain nämä framet)
-Pakolliset (14 ryhmää, 67 ruutua):
+Pakolliset (13 ryhmää, 59 ruutua):
   snow_hold NW       framet 1–8  oikea käsi (nyt NE:n peilikuva, pallo vasemmassa)
   snow_hold W        framet 1–8  oikea käsi (nyt E:n peilikuva)
-  snow_hold SW       framet 1–8  oikea käsi (PixelLabin SW on SE:n peilikuva; väliaikaisesti
-                                 poiminnan ruutu 9 paikallaan, ks. kohta 12)
   snow_throw NW      frame 5     lumipallo vartalon väreillä
   cocoa_drink E      framet 1–8  muki vartalon harmaalla, ei tummansininen
   cocoa_drink NW     framet 3, 6 muki vartalon väreillä
@@ -159,7 +157,7 @@ Muiden animaatioiden offsetit muuttuivat 27 ruudussa (pieniä tasauksia, liukuma
 siirtymät 28/29, heittohetket ja root motion ennallaan).
 
 SW-ketjussa PixelLabissa uuden spriten vaativat ruudut:
-  snow_hold SW  ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva) – väliaikaisratkaisu kohdassa 12
+  snow_hold SW  ruudut 1–8 – TEHTY 8.12.2026, ks. kohta 13
   snow_aim SW   ruudut 1–8 – TEHTY 8.12.2026, ks. kohta 11
   Poiminta SW ja heitto SW eivät vaadi uutta spriteä.
 11. UUSI SW-TÄHTÄYS (snow_aim SW, 8.12.2026, vertailukohta 4aa8d7b)
@@ -213,4 +211,24 @@ Koripallo: puuttuvat ankkurit asetettu: E 3–4, N 1–4 ja NW 5. Heittohetket e
   E ruudut 5–8: piirretty pallo jää käsiin heittohetken jälkeen, ja ruudussa 8 se palaa
     lantiolle. Pallo on vartalon väreillä ja peittää pipoa, joten sitä ei voi poistaa →
     uudelleengenerointilistalle.
+13. UUSI SW-PITO JA PITKÄ TÄHTÄYS (8.12.2026, vertailukohta c8860c8)
+Pito: snow_hold_SW.gif (PixelLab, 8 ruutua, pallo oikeassa kädessä vyötäröllä) on
+tuotu 1:1 kansioon source/regen/snow_hold_sw. Väliaikainen poiminta-ruutu on poistettu.
+Vaatteet otettiin ruudusta kaakao SW 1 (sama asento), siirto 0,0. Käsi piirtyy hihan
+päälle. Käsiankkuri (57,76) kaikissa ruuduissa. Piirretty pallo poistetaan ääriviivoineen
+ja tilalle piirretään yksi 11×11-malli kämmenelle.
+Korjattu samalla: pallon poisto ei enää vie kättä, jos käsi oli kiinni vartalossa vain
+pallon kautta. Kämmenen ääriviiva palautetaan mallipallon ulkopuolelle (koskee myös
+SW-tähtäyksen ruutuja 2–8).
+Pitkä tähtäys: SW-tähtäyksen ruudut 1–3 (nosto) toistetaan kerran, ja silmukka toistaa vain
+valmista tähtäysasentoa (ruudut 4–8). Asetus fixes.json → loopFrom; runtime
+SAPL.frameAt(action, ms, fps, dir). Muut suunnat ennallaan.
+Tähtäys → heitto: heiton ruudussa 1 ei ole piirrettyä palloa eikä näkyvää heittokättä.
+Pallo siirrettiin poskelta rintakorkeudelle tähtäysasennon ja ruudun 2 väliin.
+Käden siirtymä: tähtäys → heitto 1 12,7 → 9,1 px, heitto 1 → 2 10,8 → 6,1 px.
+Pallo irtoaa edelleen heiton ruudussa 5 kohdasta (52,47).
+Ketju Avatar Studiossa ("Lumipallo, pitkä tähtäys" = poiminta → pito → tähtäys ×4 → heitto):
+  48 ruutua. Käsi on oikeassa kädessä koko ajan, maalinja rivillä 114 kaikissa
+  ruuduissa, jalat ≤ 1,2 px. Pallo irtoaa täsmälleen kerran (palloja 1 → 0 yhden kerran).
+  Itsetesti 3132 ok / 0 virhettä, heittoankkurit 16/16.
 ```

@@ -1,0 +1,23 @@
+{
+ "format": "snowstorm-pixellab-regen",
+ "version": 1,
+ "animation": 15,
+ "action": "snow_hold",
+ "direction": "south-west",
+ "frames": 8,
+ "source": "snow_hold_SW.gif",
+ "source_note": "PixelLab export of the base figure, 8 frames 144x144, snowball in the right hand at the waist (supplied 8.12.2026)",
+ "base": "base/NN.png = GIF frames 1:1 (palette -> RGBA, alpha 0/255)",
+ "garments_from": {
+  "animation": 9,
+  "direction": "south-west",
+  "frame": 0,
+  "action": "cocoa_drink",
+  "note": "canonical garment layers of cocoa_drink SW frame 1 (same pose: hand holding an object in front of the waist), unshifted; pixels over the new hand + snowball removed so the hand is drawn on top"
+ },
+ "hair_fit_from": [
+  9,
+  "south-west",
+  0
+ ]
+}
