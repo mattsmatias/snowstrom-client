@@ -250,4 +250,29 @@ Testi (headless Chrome, ottelukamera): 4 ajoa (työpöytä 1280×800 ja mobiili 
   täsmälleen käsiankkurin ruutupisteessä (ero 0,0 px).
 Normaali ottelu, osumat, sankarit ja verkkopeli: koodi ennallaan. Ilman lippua
 kehittäjäskripti ei asennu. Verkko-ottelussa paneelia ei näytetä.
+15. KEHITTÄJÄTILAN VIIMEISTELY (9.12.2026, pohja a42d8ee)
+Hahmo: oma pelaaja näkyy PixelLab-hahmona koko paikallisen ottelun ajan, kun lippu on päällä:
+lepo, kävely, heitto, poiminta, osuma, kaatuminen ja nousu pelin 8 suuntaan. Testiketju
+päättyy saman hahmon SW-lepoasentoon. Kun aineisto latautuu, näkyy pelin oma sankari.
+Paneelissa on PixelLab-hahmo ON/OFF, ja paneeli on siirretty oikeaan yläkulmaan
+hahmon päältä.
+Mittaus (sama zoom, offscreen-piirto):
+  sankarit 85–88 px, PixelLab 93–96 px (myös tupsu) eli 8–12 % pidempi. Mittakaava on
+    1 (kokonaisluku), mittasuhteet ennallaan.
+  maakosketus: sankarit 1 px ja PixelLab 2 px maapisteen yllä → PixelLabia lasketaan 1 px
+    (FY = 1), jolloin kengät ovat samalla rivillä.
+  rengas: kenkien keskikohta SW +2 px, S 0, E −0,9 ja W +1,8 px renkaan keskeltä
+    (sankarit −2,3 … +1,5 px).
+Ote: pallo peitti sormet. Piirtojärjestystä on korjattu niin, että esineen syvyys 'back'
+(uusi) piirtää pallon ennen vartaloa. SW-pidossa ja -tähtäyksessä (ruudut 1–8) sormet ovat
+nyt pallon päällä kuten PixelLab-piirroksessa. Pidon ankkuri siirtyi 1 px vasemmalle
+(56,76). Heiton irtoamisruutu 5 ja irtoamispiste (52,47) ennallaan. Studion
+syvyyspainike kiertää front/mid/back.
+Vapautus latauksen aikana: painalluksen tila (J tai kosketuspainike) tallentuu heti
+D.holdDown-muuttujaan, ja ketju lukee sen käynnistyessään.
+  Ennen (a42d8ee): vapautus latauksen aikana jäi huomaamatta → tähtäys jumissa (10 s+).
+  Nyt: ketju heittää 3,0 s kohdalla, 1 pallo ruudussa 5 (J ja kosketus, lataus +3 s).
+Testit: itsetesti 3132/0, heittoankkurit 16/16. 4 ottelutestiä: nosto 1×, käsi oikealla
+100 %, pallo näkyy ankkurin kohdalla 100 %, lentäviä palloja 1, ensimmäinen piirto
+heiton ruudussa 5 täsmälleen ankkurin ruutupisteessä (0,0 px).
 ```

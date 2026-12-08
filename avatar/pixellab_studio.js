@@ -127,7 +127,7 @@
           <button data-a="offall"${locked ? ' disabled' : ''} title="${T('sama offset tämän suunnan kaikkiin frameihin', 'same offset for every frame of this direction')}">${T('→ kaikki framet', '→ all frames')}</button></div>
         <div class="row" style="margin-top:4px">${T('Klikkaa kuvaa', 'Click picture')}: <button data-edit="ground" class="${st.edit === 'ground' ? 'on' : ''}"${locked ? ' disabled' : ''}>${T('maa-ankkuri', 'ground anchor')}</button><button data-edit="hand" class="${st.edit === 'hand' ? 'on' : ''}"${locked ? ' disabled' : ''}>${T('käsiankkuri', 'hand anchor')}</button></div>
         <div class="row" style="margin-top:4px">${T('Esine', 'Item')}: <b>${e.item ? `${e.item.kind} @ ${e.item.anchor} · ${e.item.depth || 'front'} · ${e.item.src}${e.item.baked ? ' · baked' : ''}` : '–'}</b></div>
-        <div class="row"><button data-a="depth"${locked || !e.item ? ' disabled' : ''}>${T('syvyys', 'depth')} front/mid</button><button data-a="noitem"${locked ? ' disabled' : ''}>${fx.noItem[k] ? T('palauta esine', 'restore item') : T('ei esinettä', 'no item')}</button></div>
+        <div class="row"><button data-a="depth"${locked || !e.item ? ' disabled' : ''}>${T('syvyys', 'depth')} front/mid/back</button><button data-a="noitem"${locked ? ' disabled' : ''}>${fx.noItem[k] ? T('palauta esine', 'restore item') : T('ei esinettä', 'no item')}</button></div>
         ${A().release && Object.keys(A().release).length ? `<div class="row" style="margin-top:4px">${T('Heittohetki', 'Release')} ${dc().toUpperCase()}: <b>${rel == null ? '–' : rel + 1}</b> <small class="note">${(A().releaseSrc || {})[dc()] || ''}</small><button data-a="setrelease"${locked ? ' disabled' : ''}>${T('tämä frame', 'this frame')}</button></div>` : ''}
         <div class="row" style="margin-top:4px"><button data-a="lock" class="${locked ? 'no' : 'ok'}">${locked ? T('Avaa lukitus', 'Unlock') : '🔒 ' + T('Hyväksy ja lukitse', 'Approve & lock')}</button><button data-a="lockdir">🔒 ${T('koko suunta', 'whole direction')}</button></div>
         <div class="row" style="margin-top:4px"><button data-a="exportfix">💾 ${T('Tallenna fixes.json', 'Save fixes.json')}</button><button data-a="cleardraft">${T('Hylkää luonnos', 'Discard draft')}</button></div>
@@ -354,7 +354,7 @@
     if (b.dataset.off && !locked) { const [x, y] = b.dataset.off.split(',').map(Number), e = E(); setOff(k, [e.off[0] + x, e.off[1] + y]); }
     if (a === 'offall' && !locked) { const o = E().off; A().dirs[dc()].forEach((e, f) => { if (!fx.locked[key(st.action, dc(), f)]) setOff(key(st.action, dc(), f), o.slice()); }); }
     if (b.dataset.edit) st.edit = st.edit === b.dataset.edit ? '' : b.dataset.edit;
-    if (a === 'depth' && !locked && E().item) { const v = (E().item.depth || 'front') === 'front' ? 'mid' : 'front'; fx.depth[k] = v; E().item.depth = v; }
+    if (a === 'depth' && !locked && E().item) { const v = { front: 'mid', mid: 'back', back: 'front' }[E().item.depth || 'front']; fx.depth[k] = v; E().item.depth = v; }
     if (a === 'noitem' && !locked) { if (fx.noItem[k]) { delete fx.noItem[k]; } else { fx.noItem[k] = true; E().item = null; } }
     if (a === 'setrelease' && !locked) { (fx.release[st.action] = fx.release[st.action] || {})[dc()] = st.frame; applyDraft(); }
     if (a === 'lock') { if (locked) delete fx.locked[k]; else { const e = E(); fx.locked[k] = { off: e.off.slice(), anchor: e.item ? e.item.anchor.slice() : null }; } }

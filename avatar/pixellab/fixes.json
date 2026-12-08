@@ -182,35 +182,35 @@
    38
   ],
   "snow_hold/sw/0": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/1": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/2": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/3": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/4": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/5": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/6": [
-   57,
+   56,
    76
   ],
   "snow_hold/sw/7": [
-   57,
+   56,
    76
   ]
  },
@@ -237,7 +237,24 @@
   }
  },
  "locked": {},
- "depth": {},
+ "depth": {
+  "snow_hold/sw/0": "back",
+  "snow_hold/sw/1": "back",
+  "snow_hold/sw/2": "back",
+  "snow_hold/sw/3": "back",
+  "snow_hold/sw/4": "back",
+  "snow_hold/sw/5": "back",
+  "snow_hold/sw/6": "back",
+  "snow_hold/sw/7": "back",
+  "snow_aim/sw/0": "back",
+  "snow_aim/sw/1": "back",
+  "snow_aim/sw/2": "back",
+  "snow_aim/sw/3": "back",
+  "snow_aim/sw/4": "back",
+  "snow_aim/sw/5": "back",
+  "snow_aim/sw/6": "back",
+  "snow_aim/sw/7": "back"
+ },
  "noItem": {
   "snow_aim/ne/1": true,
   "snow_aim/ne/2": true,
@@ -266,7 +283,8 @@
   "snow_aim/sw/1-7": "regenerated SW aim (snow_aim_SW.gif): the drawn ball is ~13 px; the 11x11 model is set on the palm (bottom of the drawn ball) so no hole is left between ball and fingers",
   "basketball_shoot/e,n,nw": "anchors set by eye on the drawn ball (E 3–4 ball in both hands above the head, N 1–2 ball at the chest behind the back, N 3–4 ball above the head behind the beanie, NW 5 ball behind the head); NW 6 flying ball erased (eraseItem)",
   "snow_hold/sw": "regenerated SW hold (snow_hold_SW.gif): ball in the right hand at the waist; the 11x11 model is set on the palm (bottom of the drawn ball)",
-  "snow_aim/sw loop": "long aim: frames 1–3 raise the arm once, the loop plays only the ready pose (frames 4–8)"
+  "snow_aim/sw loop": "long aim: frames 1–3 raise the arm once, the loop plays only the ready pose (frames 4–8)",
+  "snow_hold/sw, snow_aim/sw depth": "ball drawn behind the hand (depth back): the fingers wrap over the 11x11 model as in the PixelLab art"
  },
  "eraseItem": {
   "basketball_shoot/nw/5": [

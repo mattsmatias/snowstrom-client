@@ -162,6 +162,14 @@
     const orig = o.mode === 'original', hidden = o.hidden, out = [];
     const off = orig ? [0, 0] : [e.off[0] + ((o.offset && o.offset[0]) || 0), e.off[1] + ((o.offset && o.offset[1]) || 0)];
     const A = R.M.actions[action], k = Math.max(0, Math.min(A.frames - 1, o.frame | 0));
+    // item depth: 'front' (after the hat), 'mid' (after the body), 'back' (before the body: fingers wrap over the ball)
+    const item = layer => {
+      if (orig || o.items === false || (hidden && hidden.has('items')) || !e.item || e.item.baked) return;   // baked = drawn in the art already
+      const want = layer === 'item_front' ? 'front' : layer === 'item_back' ? 'back' : 'mid'; if ((e.item.depth || 'front') !== want) return;
+      const im = R.itemImg[e.item.kind]; if (!im) return;
+      out.push({ layer, img: im, r: [0, 0, im.width, im.height, e.item.anchor[0] - (im.width >> 1), e.item.anchor[1] - (im.height >> 1)], off });
+    };
+    item('item_back');
     for (const layer of R.M.depth[dir]) {
       if (layer === 'hd') {
         if (hidden && hidden.has('hd')) continue;
@@ -172,13 +180,7 @@
         if (sr) out.push({ layer, img: sr.img, r: sr.r, off });
         continue;
       }
-      if (layer === 'item_mid' || layer === 'item_front') {
-        if (orig || o.items === false || (hidden && hidden.has('items')) || !e.item || e.item.baked) continue;   // baked = drawn in the art already
-        const want = layer === 'item_front' ? 'front' : 'mid'; if ((e.item.depth || 'front') !== want) continue;
-        const im = R.itemImg[e.item.kind]; if (!im) continue;
-        out.push({ layer, img: im, r: [0, 0, im.width, im.height, e.item.anchor[0] - (im.width >> 1), e.item.anchor[1] - (im.height >> 1)], off });
-        continue;
-      }
+      if (layer === 'item_mid' || layer === 'item_front') { item(layer); continue; }
       if (!fig[layer] || (hidden && hidden.has(layer))) continue;
       const lib = libFor(layer === 'hr' ? hairLib(fig, hidden, o.hairMode) : fig[layer]); if (!lib) continue;
       const fr = lib.frames[action] && lib.frames[action][dir]; const r = fr && fr[k]; if (!r) continue;

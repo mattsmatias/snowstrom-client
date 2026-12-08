@@ -801,7 +801,9 @@ def main():
                                 foot = (xx - ac[0]) ** 2 + (yy - ac[1]) ** 2 <= 5.5 ** 2
                                 warm = (b[..., 3] > 0) & ~erase & ~neutral
                                 dark = rgb.sum(axis=2) < 210
-                                erase &= ~(dark & ~foot & ndimage.binary_dilation(warm, structure=K8))
+                                # ball drawn behind the hand (depth 'back'): the finger outline over the ball comes back too
+                                behind = fixes['depth'].get(key) == 'back'
+                                erase &= ~(dark & (np.ones_like(foot) if behind else ~foot) & ndimage.binary_dilation(warm, structure=K8))
                                 e['flags'].append('erased_ball_outline')
                         it = {'kind': item, 'anchor': [int(round(main['cx'])), int(round(main['cy']))], 'src': 'detected', 'baked': item not in UNIFY}
                     elif grey_big >= 40 and code not in ('snow_aim',):
