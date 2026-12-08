@@ -5,6 +5,9 @@ Sources (never changed): avatar/pixellab/source/*.zip
   base_character.zip     – bald base figure (inventory check only)
   paperdoll_outfit.zip   – canonical Paperdoll pack: base + garments (the base of every other pack must match it)
   packs/*.zip            – garment packs added with tools/pixellab_import.py
+  regen/<name>/          – regenerated frames of the canonical pack (regen.json + base/NN.png + fitted garment
+                           layers <slot>__<variant>/NN.png). They replace those frames of paperdoll_outfit.zip;
+                           the ZIP itself stays untouched.
 
 Editable inputs (written by the Avatar Studio export / by hand):
   pixellab/catalog.json  – packs, garment sets, approval status, rarity, price, names
@@ -156,6 +159,27 @@ class Pack:
                 self.slots.append({'slot': s['name'], 'variant': vf, 'name': v['name'], 'key': key, 'present': present})
         self.prompts = {i: a['action'] for i, a in enumerate(self.doll['animations'], 1)}
         self.cache = {}
+        self.over = {}                                    # (no, dir) -> regen folder (canonical pack only)
+
+    def load_regen(self, root):
+        if not os.path.isdir(root):
+            return []
+        out = []
+        for name in sorted(os.listdir(root)):
+            f = os.path.join(root, name, 'regen.json')
+            if not os.path.exists(f):
+                continue
+            m = json.load(open(f))
+            no, d = int(m['animation']), m['direction']
+            n = self.nframes(no, d)
+            for key in ['base'] + [s['key'] for s in self.slots if s['present']]:
+                for i in range(n):
+                    if not os.path.exists(os.path.join(root, name, key, f'{i:02d}.png')):
+                        raise SystemExit(f'regen {name}: missing {key}/{i:02d}.png')
+            self.over[(no, d)] = (os.path.join(root, name), m)
+            out.append({'name': name, 'animation': no, 'direction': CODE[d], 'frames': n, 'source': m.get('source'),
+                        'garments_from': m.get('garments_from')})
+        return out
 
     def nframes(self, no, d):
         if no == 0:
@@ -172,6 +196,15 @@ class Pack:
         return f'layers/animations/{self.folder[no]}/{d}/{key}/{i:02d}.png'
 
     def get(self, no, d, key, i):
+        if (no, d) in self.over:
+            p = os.path.join(self.over[(no, d)][0], key, f'{i:02d}.png')
+            if not os.path.exists(p):
+                return None
+            if p not in self.cache:
+                a = np.array(Image.open(p).convert('RGBA'))
+                a[a[..., 3] == 0] = 0
+                self.cache[p] = a
+            return self.cache[p]
         p = self.path_of(no, d, key, i)
         if p not in self.names:
             return None
@@ -229,6 +262,7 @@ def main():
             continue
         packs.append((p, Pack(f)))
     canon_p, P0 = next(((p, k) for p, k in packs if p.get('canonical')), packs[0])
+    regen_used = P0.load_regen(os.path.join(SRC, 'regen'))
 
     # ---------- inventory of the canonical pack + base ZIP ----------
     inv = {'packs': {}, 'animations': []}
@@ -407,6 +441,8 @@ def main():
                 issue('warn', 'sheet_missing', f'animation {no}: no PixelLab outfit sheet – hair under the beanie not fitted')
                 continue
             for r, d in enumerate(PL_DIRS):
+                if (no, d) in P0.over:
+                    continue                                # regenerated frames: PixelLab's sheet shows the old pose
                 for i in range(P0.nframes(no, d)):
                     ref = sheet[:, r * CANVAS:(r + 1) * CANVAS] if no == 0 else sheet[r * CANVAS:(r + 1) * CANVAS, i * CANVAS:(i + 1) * CANVAS]
                     hr = P0.get(no, d, hair_slot['key'], i)
@@ -423,6 +459,20 @@ def main():
                         m = a[..., 3] > 0
                         c2[m] = a[m]
                     fit_stats['residual_px'] += int(np.any(c2 != ref, axis=2).sum())
+        # regenerated frames: fitted hair of the frame the garments were taken from, limited to the fitted hair layer
+        for (no, d), (folder, m) in P0.over.items():
+            src = m.get('hair_fit_from')
+            for i in range(P0.nframes(no, d)):
+                hr = P0.get(no, d, hair_slot['key'], i)
+                f2 = np.zeros_like(hr)
+                if src and tuple([src[0], src[1], src[2]]) in fit:
+                    rf = fit[(src[0], src[1], src[2])]
+                    keep = (hr[..., 3] > 0) & (rf[..., 3] > 0)
+                    f2[keep] = hr[keep]
+                else:
+                    f2 = hr.copy()
+                fit[(no, d, i)] = f2
+                fit_stats['frames'] += 1
 
     # ---------- per action / direction / frame ----------
     acts = {}
@@ -715,6 +765,19 @@ def main():
                         if item in UNIFY:
                             for c in inhand:
                                 erase |= c['mask']
+                            if (A['src'], d) in P0.over:
+                                # regenerated frames: the drawn ball is larger than the model – also erase its outline and
+                                # shading ring (neutral colours around the ball; warm finger pixels stay), then any crumbs
+                                # left detached from the figure
+                                rgb = b[..., :3].astype(int)
+                                neutral = (rgb[..., 0] - rgb[..., 2]) < 25
+                                ring = ndimage.binary_dilation(erase, structure=K8, iterations=2) & (b[..., 3] > 0) & neutral
+                                erase |= ring
+                                al = (b[..., 3] > 0) & ~erase
+                                loose = al & ~main_piece(al)
+                                if loose.any() and loose.sum() <= 40:
+                                    erase |= loose
+                                e['flags'].append('erased_ball_outline')
                         it = {'kind': item, 'anchor': [int(round(main['cx'])), int(round(main['cy']))], 'src': 'detected', 'baked': item not in UNIFY}
                     elif grey_big >= 40 and code not in ('snow_aim',):
                         e['flags'].append('item_in_body_colours')
@@ -1153,7 +1216,7 @@ def main():
     regen.sort(key=lambda r: (REQUIRED.index(r['action']), DC.index(r['dir']), r['frame']))
     report = {'inventory': inv, 'issues': issues, 'issueCounts': dict(Counter(i['code'] for i in issues)), 'transitions': trans,
               'slides': {'before': slides_before, 'after': slides_after}, 'mirrors': mirrors, 'hairFit': fit_stats, 'compat': compat,
-              'models': models, 'stats': dict(stats), 'regenerate': regen, 'packs': pack_reports, 'atlas': atlas_meta,
+              'models': models, 'stats': dict(stats), 'regenerate': regen, 'regenFrames': regen_used, 'packs': pack_reports, 'atlas': atlas_meta,
               'release': {c: {'frames': acts[c]['release'], 'source': acts[c].get('releaseSrc')} for c in THROWS}}
     json.dump(report, open(os.path.join(ROOT, 'report.json'), 'w'), indent=1)
     print('stats', dict(stats))

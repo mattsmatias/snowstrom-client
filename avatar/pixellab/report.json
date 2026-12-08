@@ -620,9 +620,9 @@
      0.58
     ],
     "sw": [
-     -2,
-     1,
-     0.62
+     0,
+     0,
+     1.0
     ]
    },
    "after": {
@@ -664,7 +664,7 @@
     "sw": [
      0,
      0,
-     0.89
+     1.0
     ]
    },
    "worstBefore": [
@@ -2788,9 +2788,9 @@
      0.59
     ],
     "sw": [
-     0,
-     0,
-     0.97
+     3,
+     -1,
+     0.6
     ]
    },
    "after": {
@@ -2832,7 +2832,7 @@
     "sw": [
      0,
      0,
-     0.97
+     0.86
     ]
    },
    "worstBefore": [
@@ -2891,9 +2891,9 @@
      0.69
     ],
     "sw": [
-     1,
      -1,
-     0.66
+     1,
+     0.65
     ]
    },
    "after": {
@@ -2935,7 +2935,7 @@
     "sw": [
      0,
      0,
-     0.82
+     0.89
     ]
    },
    "worstBefore": [
@@ -3295,13 +3295,6 @@
     8
    ]
   ],
-  "snow_aim": [
-   [
-    "sw",
-    "se",
-    8
-   ]
-  ],
   "wave": [
    [
     "w",
@@ -3323,7 +3316,7 @@
  "hairFit": {
   "frames": 976,
   "residual_px": 0,
-  "hair_px_removed": 588249
+  "hair_px_removed": 583917
  },
  "compat": [
   {
@@ -3357,13 +3350,14 @@
  },
  "stats": {
   "frames": 984,
-  "offset_frames": 562,
-  "derived_frames": 144,
-  "erased_px": 10701,
+  "offset_frames": 554,
+  "derived_frames": 152,
+  "erased_px": 12021,
   "flag_erased_ground_snow": 17,
   "item_detected": 237,
-  "item_hand": 157,
-  "item_manual": 37,
+  "item_hand": 156,
+  "item_manual": 38,
+  "flag_erased_ball_outline": 8,
   "flag_erased_detached_piece": 6,
   "flag_anchor_needed": 20,
   "flag_item_in_body_colours": 29,
@@ -3512,54 +3506,6 @@
   },
   {
    "action": "snow_hold",
-   "dir": "sw",
-   "frame": 7,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 0,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 1,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 2,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 3,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 4,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 5,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
-   "dir": "sw",
-   "frame": 6,
-   "reason": "mirror of se: item in the left hand"
-  },
-  {
-   "action": "snow_aim",
    "dir": "sw",
    "frame": 7,
    "reason": "mirror of se: item in the left hand"
@@ -3973,6 +3919,22 @@
    "reason": "basketball still drawn in the hands after the release frame 5"
   }
  ],
+ "regenFrames": [
+  {
+   "name": "snow_aim_sw",
+   "animation": 4,
+   "direction": "sw",
+   "frames": 8,
+   "source": "snow_aim_SW.gif",
+   "garments_from": {
+    "animation": 9,
+    "direction": "south-west",
+    "frame": 3,
+    "action": "cocoa_drink",
+    "note": "canonical garment layers of cocoa_drink SW frame 4 (same pose: hand raised in front of the chest), unshifted; pixels over the new hand + snowball removed so the hand is drawn on top"
+   }
+  }
+ ],
  "packs": {
   "outfit1": {
    "file": "paperdoll_outfit.zip",
@@ -4036,14 +3998,14 @@
    "file": "pixellab/atlas/hdx.png",
    "w": 2048,
    "h": 512,
-   "images": 144,
+   "images": 152,
    "bytes": 4194304
   },
   "pl_pants": {
    "file": "pixellab/atlas/pl_pants.png",
    "w": 2048,
    "h": 512,
-   "images": 971,
+   "images": 963,
    "bytes": 4194304
   },
   "pl_shoes": {
@@ -4057,7 +4019,7 @@
    "file": "pixellab/atlas/pl_jacket.png",
    "w": 2048,
    "h": 1024,
-   "images": 976,
+   "images": 971,
    "bytes": 8388608
   },
   "pl_hair": {

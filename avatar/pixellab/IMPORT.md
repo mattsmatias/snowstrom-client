@@ -38,3 +38,10 @@ and white details are never touched. Allowed colours per set: `colors` in catalo
 ## Hair under headwear
 For a hair + headwear pair from the same pack the build derives a fitted hair layer from PixelLab's own outfit composite
 (0 px difference). A new headwear without a fitted version shows the original hair under it; the Studio flags the pair.
+
+## Regenerated frames of the base figure (source/regen/)
+A single animation direction regenerated in PixelLab (for example `snow_aim` SW) goes to `source/regen/<name>/`:
+the exported GIF unchanged, `base/NN.png` (its frames 1:1), one folder per canonical garment layer
+(`<slot>__<variant>/NN.png`, fitted to the new pose) and `regen.json` (animation number, direction, where the garments
+came from). The build replaces only those frames of `paperdoll_outfit.zip`; the ZIP stays untouched. Garment packs
+imported later need their own fitted frames for such a direction.

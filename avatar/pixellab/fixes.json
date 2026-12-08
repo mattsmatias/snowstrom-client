@@ -113,34 +113,6 @@
    92,
    53
   ],
-  "snow_aim/sw/1": [
-   92,
-   63
-  ],
-  "snow_aim/sw/2": [
-   86,
-   59
-  ],
-  "snow_aim/sw/3": [
-   86,
-   59
-  ],
-  "snow_aim/sw/4": [
-   86,
-   59
-  ],
-  "snow_aim/sw/5": [
-   86,
-   59
-  ],
-  "snow_aim/sw/6": [
-   86,
-   59
-  ],
-  "snow_aim/sw/7": [
-   86,
-   59
-  ],
   "snow_throw/sw/0": [
    63,
    56
@@ -148,6 +120,38 @@
   "snow_throw/se/0": [
    91,
    70
+  ],
+  "snow_aim/sw/0": [
+   57,
+   69
+  ],
+  "snow_aim/sw/1": [
+   57,
+   66
+  ],
+  "snow_aim/sw/2": [
+   55,
+   64
+  ],
+  "snow_aim/sw/3": [
+   55,
+   64
+  ],
+  "snow_aim/sw/4": [
+   55,
+   64
+  ],
+  "snow_aim/sw/5": [
+   55,
+   64
+  ],
+  "snow_aim/sw/6": [
+   55,
+   64
+  ],
+  "snow_aim/sw/7": [
+   55,
+   64
   ]
  },
  "release": {
@@ -189,14 +193,15 @@
   "basketball": "basketball_dribble/s/11",
   "mug": "cocoa_drink/w/3"
  },
- "note": "Manual corrections. Edited in Avatar Studio \u2192 PixelLab \u2192 Export fixes. Release frames confirmed visually 2026-12-08 (frame where the ball leaves the hand). Aim anchors set by hand: the raised hand touches the face so it cannot be found automatically.",
+ "note": "Manual corrections. Edited in Avatar Studio → PixelLab → Export fixes. Release frames confirmed visually 2026-12-08 (frame where the ball leaves the hand). Aim anchors set by hand: the raised hand touches the face so it cannot be found automatically.",
  "review": {
-  "sit/sw/5-7": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually",
-  "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+  "sit/sw/5-7": "dark bench drawn into the base figure (prompt: invisible bench) – checked visually",
+  "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat – checked visually"
  },
  "notes": {
-  "snow_pickup/sw/2": "2026-12-08: white cheek pixels were detected as a snowball (ball drawn on the face) \u2013 no item",
-  "snow_throw/sw/0": "2026-12-08: ball missing at the start of the throw \u2013 hand at the cheek (fixed-view 64,55)",
-  "snow_throw/se/0": "2026-12-08: ball was in the back hand and jumped 41 px to the front hand in frame 2 \u2013 front fist (fixed-view 94,68)"
+  "snow_pickup/sw/2": "2026-12-08: white cheek pixels were detected as a snowball (ball drawn on the face) – no item",
+  "snow_throw/sw/0": "2026-12-08: ball missing at the start of the throw – hand at the cheek (fixed-view 64,55)",
+  "snow_throw/se/0": "2026-12-08: ball was in the back hand and jumped 41 px to the front hand in frame 2 – front fist (fixed-view 94,68)",
+  "snow_aim/sw/1-7": "regenerated SW aim (snow_aim_SW.gif): the drawn ball is ~13 px; the 11x11 model is set on the palm (bottom of the drawn ball) so no hole is left between ball and fingers"
  }
 }

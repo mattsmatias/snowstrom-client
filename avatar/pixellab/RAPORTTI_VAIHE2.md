@@ -2,14 +2,14 @@
 SNOWSTORM – PIXELLAB-AVATARIJÄRJESTELMÄ, VAIHE 2 – RAPORTTI (8.12.2026)
 
 TILA: Korjaustyökalut, esinejärjestelmä, pukukaappi, import ja lobby-testi on tehty ja testattu.
-EI VIELÄ PELIIN: alla olevat 19 ryhmää (72 pakollista + 28 valinnaista ruutua = 100) pitää
+EI VIELÄ PELIIN: alla olevat 18 ryhmää (64 pakollista + 28 valinnaista ruutua = 92) pitää
 generoida uudelleen, ja 20 ruudun käsiankkuri pitää asettaa käsin. Tuotantopelin hahmot, aula, areenat,
 käyttöliittymä ja mekaniikat ovat koskemattomia.
 
 1. KORJATUT ONGELMAT
 - Alkuperäiset PixelLab-tiedostot ovat muuttamattomina (source/*.zip). Korjaukset ovat
-  johdettuja: framekohtaiset X/Y-offsetit (562/984 framea) ja 144 johdettua pohjaframea,
-  joista on poistettu ylimääräinen lumi tai lumipallo (10 701 px, ei yhtään ihopikseliä).
+  johdettuja: framekohtaiset X/Y-offsetit (554/984 framea) ja 152 johdettua pohjaframea,
+  joista on poistettu ylimääräinen lumi tai lumipallo (12 021 px, ei yhtään ihopikseliä).
 - Maa-ankkuri: alin vartalorivi (esineet pois laskusta) asetetaan jokaisessa framessa
   lepoasennon maaviivalle. Leijuminen ja uppoaminen on poistettu.
 - Liukumat animaatioiden sisällä: 27 → 0. Jalkapohjat rekisteröidään edelliseen frameen,
@@ -28,7 +28,7 @@ käyttöliittymä ja mekaniikat ovat koskemattomia.
 - Heittohetket vahvistettu silmämääräisesti kaikkiin 8 suuntaan:
   Lumipallo (frame, 1 = ensimmäinen): S 4, SE 4, E 5, NE 4, N 5, NW 5, W 6, SW 5
   Koripallo:                          S 4, SE 5, E 5, NE 7, N 5, NW 6, W 7, SW 7
-- Käsiankkurit: 237 tunnistettu esineestä, 157 kädestä, 37 käsin (tähtäys: nostettu käsi
+- Käsiankkurit: 237 tunnistettu esineestä, 156 kädestä, 38 käsin (tähtäys: nostettu käsi
   koskee kasvoja, joten sitä ei voi tunnistaa automaattisesti), 3 interpoloitu.
 - Syvyysjärjestys: pohja → esine (mid) → housut → kengät → takki → hanskat → hiukset →
   päähine → esine (front). Ratkaistaan framekohtaisesti ja voi muuttaa Studiossa.
@@ -45,11 +45,10 @@ uudelleengenerointilistalla. Mukin ja koripallon mallit on leikattu valmiiksi
 (items/mug.png, items/basketball.png) myöhempää käyttöä varten.
 
 3. PIXELLABISSA UUDELLEEN GENEROITAVAT SPRITET (vain nämä framet)
-Pakolliset (15 ryhmää, 72 ruutua):
+Pakolliset (14 ryhmää, 64 ruutua):
   snow_hold NW       framet 1–8  oikea käsi (nyt NE:n peilikuva, pallo vasemmassa)
   snow_hold W        framet 1–8  oikea käsi (nyt E:n peilikuva)
   snow_hold SW       framet 1–8  oikea käsi (nyt SE:n peilikuva)
-  snow_aim SW        framet 1–8  oikea käsi (nyt SE:n peilikuva)
   snow_throw NW      frame 5     lumipallo vartalon väreillä
   cocoa_drink E      framet 1–8  muki vartalon harmaalla, ei tummansininen
   cocoa_drink NW     framet 3, 6 muki vartalon väreillä
@@ -159,6 +158,31 @@ siirtymät 28/29, heittohetket ja root motion ennallaan).
 
 SW-ketjussa PixelLabissa uuden spriten vaativat ruudut:
   snow_hold SW  ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva)
-  snow_aim SW   ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva)
+  snow_aim SW   ruudut 1–8 – TEHTY 8.12.2026, ks. kohta 11
   Poiminta SW ja heitto SW eivät vaadi uutta spriteä.
+11. UUSI SW-TÄHTÄYS (snow_aim SW, 8.12.2026, vertailukohta 4aa8d7b)
+Lähde: snow_aim_SW.gif (PixelLab, pohjahahmo, 8 ruutua 144×144, pallo oikeassa kädessä).
+Tallennettu muuttamattomana: source/regen/snow_aim_sw/snow_aim_SW.gif. Ruudut on purettu
+1:1 läpinäkyviksi PNG:iksi (base/00–07.png). paperdoll_outfit.zip on edelleen koskematon.
+Build korvaa vain animaation 4 SW-ruudut (source/regen/*/regen.json). Muut suunnat ja
+animaatiot ovat bitilleen ennallaan (0 muutosta offseteissa, esineissä, lipuissa ja poistoissa).
+Vaatekerrokset: pipo, hiukset, takki, housut ja kengät on otettu sellaisenaan ruudusta
+cocoa_drink SW 4, jossa asento on sama (käsi koholla rinnan edessä). Siirtoa ei tarvittu
+(0,0). Vartalo ja jalat vastaavat 100 % (IoU 1,00), pää 0,96. Uuden käden ja pallon
+päältä on poistettu vaatepikselit, joten käsi piirtyy hihan päälle. Pipon alle sovitetut
+hiukset ovat samasta ruudusta.
+Käsivarsi: ruudussa 1 hihansuu on kämmenen yläpuolella. Ruuduissa 2–8 kyynärvarsi tulee
+kohti katsojaa: hiha kulkee kämmenen alta vartaloon ja käsi on hihan päällä.
+Lumipallo: piirretty pallo (~13 px) poistetaan ääriviivoineen. Tilalle piirretään
+hyväksytty 11×11-malli kämmenelle. Käsiankkurit: 1 (57,69), 2 (57,66), 3–8 (55,64).
+Jokaisessa ruudussa on 1 pallo, eikä yhtään ihopikseliä poistettu.
+Maakosketus: rivi 114 kuten lepoasennossa, offset 0,0 kaikissa ruuduissa.
+Ketjutesti SW poiminta → tähtäys → heitto (Avatar Studio ja headless Chrome):
+  käsi poiminta 9 → tähtäys 1: 7 px (ennen kättä vaihtava hyppy), tähtäys 1→2→3: 3 ja 3 px,
+  3–8: 0 px, tähtäys 8 → heitto 1: 13 px (pallo nousee poskelle, sama käsi).
+  Maassa oleva jalka ≤ 1,2 px koko ketjussa. Pallon irtoaminen heiton ruudussa 5 on
+  ennallaan, kohdasta (52,47).
+  Itsetesti 3130 ok / 0 virhettä, 16/16 heittoankkuria, Studion muokkaustestit ok.
+Huom: snow_hold SW on yhä SE:n peilikuva (pallo vasemmassa kädessä). Pelissä ketju
+poiminta → pito → tähtäys vaihtaa siksi kättä pidon ajaksi.
 ```
