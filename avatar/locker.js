@@ -43,6 +43,7 @@
 #lkOv .b.o{border-color:#a24c06;background:#ff8a1f;box-shadow:0 3px 0 #a24c06;text-shadow:0 1px 0 #a24c06}
 #lkOv .b.n{border-color:#2f4757;background:#5b7a93;box-shadow:0 3px 0 #2f4757;text-shadow:none}
 #lkOv .b:disabled{opacity:.45;cursor:default}
+#lkOv .lobsw{display:flex;gap:6px;align-items:center;justify-content:center;font:500 13px 'Ubuntu',sans-serif;width:100%}#lkOv .lobsw:empty{display:none}
 #lkOv .cur{width:100%;font-size:12px;line-height:1.35;background:#fff;border:2px solid #c4dbe9;border-radius:9px;padding:6px 8px}
 #lkOv .cur b{color:#2a54a8}
 #lkOv .lkright{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -120,7 +121,7 @@
       <div class="lkbar"><span class="cr"><img src="${ui}ic_crown.png" alt=""><span id="lkCr"></span></span><b>${T('PUKUKAAPPI', 'LOCKER')}</b><button class="x" data-a="close" aria-label="${T('Sulje', 'Close')}"><img src="${ui}x.png" alt=""></button></div>
       <div class="lkmain"><div class="lkprev"><div class="stagebox"><canvas id="lkCv" width="288" height="288"></canvas><button class="rot l" data-a="rotl" aria-label="${T('Käännä', 'Turn')}">‹</button><button class="rot r" data-a="rotr" aria-label="${T('Käännä', 'Turn')}">›</button></div>
         <div class="side2" style="width:100%;display:flex;flex-direction:column;gap:6px"><div class="btns"><button class="b o" data-a="save">${T('Tallenna asu', 'Save Outfit')}</button><button class="b" data-a="random">${T('Satunnainen', 'Random')}</button><button class="b n" data-a="reset">${T('Palauta', 'Reset')}</button></div>
-        <div class="cur" id="lkCur"></div></div></div>
+        <div class="lobsw" id="lkLob"></div><div class="cur" id="lkCur"></div></div></div>
       <div class="lkright"><div class="tabs" id="lkTabs"></div><div class="panel"><div class="filters" id="lkFil"></div><div class="grid" id="lkGrid"></div></div></div></div></div></div>`);
     document.body.appendChild(ov);
     ov.addEventListener('click', onClick); ov.addEventListener('input', onInput);
@@ -156,6 +157,8 @@
 
   function tabCount(cat) { if (cat === 'fx') return EFX().length; if (!cat) return st.saved.length; if (cat === 'hd') return Object.keys(P().SKIN).length; return sets().filter(s => s.cat === cat).length; }
   function render() {
+    const lb = document.getElementById('lkLob');
+    if (lb) lb.innerHTML = opt.toggle ? `${T('Aulassa:', 'In the lobby:')} <button class="chip${opt.toggle.get() ? ' on' : ''}" data-lob="1">${T('Avatar', 'Avatar')}</button><button class="chip${opt.toggle.get() ? '' : ' on'}" data-lob="0">${T('Sankari', 'Hero')}</button>` : '';
     const c = crowns(); document.getElementById('lkCr').textContent = c == null ? '—' : c;
     document.getElementById('lkTabs').innerHTML = TABS.map(([id, f, e, cat]) => `<button class="tab${st.tab === id ? ' on' : ''}" data-tab="${id}">${fi() ? f : e}<small>${tabCount(cat)}</small></button>`).join('');
     const tab = TABS.find(t => t[0] === st.tab), cat = tab[3];
@@ -233,7 +236,8 @@
   }
 
   async function onClick(ev) {
-    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-own],[data-set],[data-none],[data-skin],[data-fxsel],[data-wearsaved],[data-delsaved],[data-fx]'); if (!b) return;
+    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-own],[data-set],[data-none],[data-skin],[data-fxsel],[data-wearsaved],[data-delsaved],[data-fx],[data-lob]'); if (!b) return;
+    if (b.dataset.lob && opt.toggle) { opt.toggle.set(b.dataset.lob === '1'); if (b.dataset.lob === '1') persistFigure(); toast(b.dataset.lob === '1' ? T('Avatar näkyy aulassa', 'Your avatar shows in the lobby') : T('Sankari näkyy aulassa', 'Your hero shows in the lobby')); render(); return; }
     const a = b.dataset.a;
     if (a === 'close') return close();
     if (a === 'rotl') st.dir = (st.dir + 7) % 8;

@@ -121,7 +121,7 @@ h1{font-size:34px;letter-spacing:2px;margin:10px 0 2px;color:#fff;text-shadow:3p
 .gplay{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:62px;border:3px solid #1e3f0b;border-radius:8px;background:linear-gradient(#6ed12b,#46a314 55%,#3a8e10);box-shadow:inset 0 3px 0 #9be95f,inset 0 -4px 0 #2f760b,0 3px 0 #1e3f0b;color:#fff;font:800 30px 'Ubuntu',system-ui,sans-serif;letter-spacing:1px;text-shadow:0 3px 0 #23520b;cursor:pointer}
 .gplay:active{transform:translateY(2px)}
 .gplay .tri{width:0;height:0;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;filter:drop-shadow(0 3px 0 #23520b)}
-.nav{flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px 6px calc(14px + env(safe-area-inset-bottom));background:#1c252d;border-top:3px solid #0d1318}
+.nav{flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px 6px calc(14px + env(safe-area-inset-bottom));background:#1c252d;border-top:3px solid #0d1318}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:84px;background:linear-gradient(#2c3843,#232d36);border:3px solid #10171d;border-radius:8px;color:#fff;font:700 17px 'Ubuntu',system-ui,sans-serif;text-shadow:0 2px 0 #000;cursor:pointer;padding:4px 2px 6px}
 .nav button img{height:calc(40px*var(--k,1));margin:calc(20px*(1 - var(--k,1))) 0;max-width:92%;object-fit:contain}
 .nav button.on{background:linear-gradient(#1f7f91,#176a7b);border-color:#56e3ef;box-shadow:inset 0 0 0 2px #0e4e5b}
@@ -1542,6 +1542,7 @@ button.lbrow{width:100%;border:0;background:transparent;text-align:left;cursor:p
     <button data-tab="hahmot"><img src="ui/nav_hahmot2.png" alt="" style="--k:1.11"><span>Heroes</span></button>
     <button id="navFr" type="button"><img src="ui/nav_friends.png?v=e052a697" alt="" style="--k:1.05"><span>Friends</span><b class="frn" hidden></b></button>
     <button data-tab="skinit"><img src="ui/nav_cosm.png" alt="" style="--k:1.12"><span>Collection</span></button>
+    <button id="navLk" type="button"><img src="ui/nav_skinit.png" alt="" style="--k:1.05"><span>Locker</span></button>
     <button data-tab="ranks"><img src="ui/nav_ranks2.png" alt="" style="--k:.94"><span>Ranks</span></button>
     <button data-tab="news"><img src="ui/nav_news2.png" alt=""><span>News</span><img class="nbadge" id="newsDot" hidden alt=""></button>
   </nav>
@@ -3608,8 +3609,11 @@ function drawLobbyChar(c,K){
  const idle=c.state!=='walk',bw=idle?(c._bw=Math.min(1,(c._bw||0)+0.05)):(c._bw=Math.max(0,(c._bw||0)-0.15)),tt=performance.now()/1000;
  const br=Math.sin(tt*(c.afk?1.9:2.6)+c._ph)*bw,amp=c.afk?0.035:0.022;
  g.save();g.translate(c.x,c.y);{const L=c._land||0,q=Math.sin(L*Math.PI)*0.055;g.scale((1-br*amp*0.45)*(1+q*0.6),(1+br*amp)*(1-q));}if(c.afk)g.rotate(Math.sin(tt*0.9+c._ph)*0.025);g.translate(-c.x,-c.y);
+ const PLAV=typeof plLobbyFig==='function'?plLobbyFig(c):null;
+ if(PLAV){g.restore();plDrawLobby(g,c,PLAV,af);}else{
  const ks=key[0]==='4'&&key[1]===','?LOBBY_THROW_S:1;   // throw cells are drawn larger in the sheet than the lobby's standing poses
  const cupS=HWS*fxPop(c)*ks*LOBBY_SCALE;c._dk=c.cocoa&&!(c.fx&&fxTint(c))&&ov===c?drinkFrame(c,key):null;c._wk=!!(c.cocoa&&hasCocoa(c)&&c.state==='walk'&&/^[012],/.test(key)&&!(c.fx&&fxTint(c)));c._wkD=c._wk?drinkHoldFrame(c,key):null;const cupKey=c._wk?'1,'+key.split(',')[1]:key;if(c.cocoa)drawHeldCup(g,c,ov,cupKey,flip,cupS,af,'back');if(c._dk){drawDrinkFrame(g,c._dk,c.x,c.y,cupS,af);}else if(c._wk){drawCarryWalk(g,c,ov,key,flip,cupS,af);}else if(c.fx&&fxTint(c)){drawTinted(g,c,ov,key,flip,HWS*ks,af);}else{drawFrame(g,ov.ch,ov.skin,key,c.x,c.y,flip,HWS*fxPop(c)*ks,af);}if(c.cocoa)drawHeldCup(g,c,ov,cupKey,flip,cupS,af,'front');if(!c.fx&&!c._dk)drawTalk(g,c,ov.ch,key,flip,HWS*fxPop(c)*LOBBY_SCALE*ks,af);g.restore();
+ }
  // cut away the parts hidden behind benches/railings that stand in front of this character
  if(false&&LOBBY.db){const M=OCC.m;if(M.width!==RW||M.height!==RH){M.width=RW;M.height=RH;}const id=OCC.mg.createImageData(RW,RH),D=id.data,db=LOBBY.db,fy=(c._ly!=null?c._ly:c.y);let any=false;
   for(let y=0;y<RH;y++){const wy=ry+y;if(wy<0||wy>=HALL_H)continue;for(let x=0;x<RW;x++){const wx=rx+x;if(wx<0||wx>=HALL_W)continue;const b=db[wy*HALL_W+wx];if(b&&b>fy+1){D[(y*RW+x)*4+3]=255;any=true;}}}
@@ -5322,7 +5326,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   o.x=p.x;o.y=p.y;o.path=(p.path||[]).map(q=>[q[0],q[1]]);o.mod=!!p.mod;o.typing=p.typing?performance.now():0;applySt(o,p.st||{});
  }
  // what others see on a player besides walking: worn effect, afk, cocoa cup
- function applySt(o,s){if('efx' in s)o.efx=s.efx||null;
+ function applySt(o,s){if('efx' in s)o.efx=s.efx||null;if('fig' in s)o.fig=typeof s.fig==='string'?s.fig:null;
   if('afk' in s){if(s.afk&&!o.afk)goAfk(o);else if(!s.afk&&o.afk)o.afk=null;}
   if('dir' in s&&!(o.path&&o.path.length)){o.dir=s.dir;if(s.fx)o.faceX=s.fx;}
   if('cocoa' in s){if(s.cocoa&&!(o.cocoa&&o.cocoa.until>Date.now()))o.cocoa={until:Date.now()+3600e3,got:performance.now(),sip:performance.now()+4000+Math.random()*3000};else if(!s.cocoa)o.cocoa=null;}}
@@ -5532,7 +5536,7 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
   const ty=!!me.typing;if(ty!==N.sentTyping){N.sentTyping=ty;send({h:'typing',on:ty});}
   const look=me.ch+':'+me.skin;if(look!==N.sentLook){if(N.sentLook)send({h:'look',char:me.ch,skin:me.skin});N.sentLook=look;}
   if(!(me.path&&me.path.length)){N.idleDir=me.dir|0;N.idleFx=me.faceX<0?-1:1;}
-  {const st={efx:(typeof SAVE!=='undefined'&&SAVE.fxOn)||null,afk:!!me.afk,cocoa:!!(me.cocoa&&me.cocoa.until>Date.now()),dir:N.idleDir|0,fx:N.idleFx||1},k=JSON.stringify(st);if(k!==N.sentSt){N.sentSt=k;send({h:'st',s:st});}}
+  {const st={efx:(typeof SAVE!=='undefined'&&SAVE.fxOn)||null,fig:(typeof SAVE!=='undefined'&&SAVE.avatarOn&&SAVE.avatarFigure)||null,afk:!!me.afk,cocoa:!!(me.cocoa&&me.cocoa.until>Date.now()),dir:N.idleDir|0,fx:N.idleFx||1},k=JSON.stringify(st);if(k!==N.sentSt){N.sentSt=k;send({h:'st',s:st});}}
   // snowball machine and party beacon: their own animations start from a timestamp; send when mine starts
   if(typeof VEND!=='undefined'&&VEND.anim>0&&VEND.anim!==N.vendSeen){N.vendSeen=VEND.anim;if(performance.now()-VEND.anim<1000)actSend('vend');}
   if(typeof BEACON!=='undefined'&&BEACON.useT&&BEACON.useT!==N.beaconSeen){N.beaconSeen=BEACON.useT;if(performance.now()/1000-BEACON.useT<2)actSend('beacon',here(me));}
@@ -6210,10 +6214,56 @@ window.SS={floorParse,floorCode,roomClone,RED,openRoomEditor,COCOA,hasCocoa,coco
  window.addEventListener('online',poll);
 })();
 </script>
+<script>// PixelLab avatars for players: Locker (menu → Locker) and the player's own avatar in the lobby.
+// The figure is part of the save (synced to the server) and goes to the other players in the lobby state (st.fig).
+// Heroes stay as they are: a player without an avatar (or with "Hero" chosen in the Locker) is drawn as before.
+(function(){
+ const V='v=f3828630';
+ let loading=null;
+ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+ function plLoad(){if(window.SAPL&&SAPL.R.ready)return Promise.resolve();
+  if(!loading)loading=(window.SAPL?Promise.resolve():load('avatar/pixellab.js?'+V)).then(()=>SAPL.load('avatar/')).catch(e=>{loading=null;throw e;});
+  return loading;}
+ window.plLoad=plLoad;
+ const cache=new Map();
+ // the figure a lobby character wears, or null (hero). Starts loading the avatar system the first time one is needed.
+ window.plLobbyFig=function(c){
+  const str=c.me?((typeof SAVE!=='undefined'&&SAVE.avatarOn&&SAVE.avatarFigure)||null):(c.fig||null);
+  if(!str)return null;
+  if(!(window.SAPL&&SAPL.R.ready)){plLoad().catch(()=>{});return null;}
+  let e=cache.get(str);
+  if(!e){const f=SAPL.parseFigure(str);e={fig:f,ok:!SAPL.validate(f).length};cache.set(str,e);if(e.ok)SAPL.ensure(f);if(cache.size>200)cache.delete(cache.keys().next().value);}
+  return e.ok?e.fig:null;};
+ const PLD=['e','se','s','sw','w','nw','n','ne'];      // lobby dir 0..7 (dirFromVec) -> avatar direction
+ window.plDrawLobby=function(g,c,fig,alpha){
+  const now=performance.now();let act='idle',fr=0;
+  if(!c.alive){const t=c.t||0;act=t<0.8?'fall':'knocked_out';fr=Math.min(7,Math.floor(t*10));}
+  else if(c.state==='walk'){act='walk';fr=Math.floor((c.walkT||0)*8)%4;}
+  else if(c.state==='throw'){act='snow_throw';fr=Math.min(7,Math.floor((c.t||0)*16));}
+  else if(c.state==='pick'){act='snow_pickup';fr=Math.min(8,Math.floor((c.t||0)*18));}
+  else if(c.hitT>0){act='hit';fr=Math.min(7,Math.floor((0.45-c.hitT)*18));}
+  else if(c.cocoa&&c.cocoa.until>Date.now()){act='cocoa_drink';const sip=c.cocoa.sip||0;fr=now>sip&&now<sip+1000?Math.min(7,Math.floor((now-sip)/125)):0;}
+  if(act==='knocked_out')fr=0;
+  g.save();if(alpha!=null)g.globalAlpha=alpha;g.imageSmoothingEnabled=false;
+  SAPL.draw(g,fig,{action:act,dir:PLD[((c.dir|0)%8+8)%8],frame:fr,x:Math.round(c.x),y:Math.round(c.y),scale:1});
+  g.restore();};
+ // Locker
+ window.openLocker=function(){
+  const fi=typeof LANG!=='undefined'&&LANG==='fi';
+  plLoad().then(()=>window.SALOCKER?null:load('avatar/locker.js?'+V)).then(()=>SALOCKER.open({base:'avatar/',ui:'ui/',
+    store:{load:()=>(SAVE.avatarOutfits||[]).slice(0,10),save:o=>{SAVE.avatarOutfits=o.slice(0,10);persist();}},
+    onSave:s=>{SAVE.avatarFigure=s;if(SAVE.avatarOn==null)SAVE.avatarOn=true;persist();},
+    toggle:{get:()=>!!(SAVE.avatarOn&&SAVE.avatarFigure),set:v=>{if(v&&!SAVE.avatarFigure)SAVE.avatarFigure=SAPL.figureString(SAPL.DEFAULT);SAVE.avatarOn=!!v;persist();}}}))
+   .catch(()=>toast2(fi?'Pukukaapin lataus epäonnistui':'Could not load the Locker'));};
+ document.addEventListener('click',e=>{if(e.target.closest('#navLk')){e.stopPropagation();openLocker();}},true);
+ // players who already wear an avatar: start loading early so the lobby shows it at once
+ setTimeout(()=>{try{if(typeof SAVE!=='undefined'&&SAVE.avatarOn&&SAVE.avatarFigure)plLoad().catch(()=>{});}catch(e){}},1500);
+})();
+</script>
 <script>// Avatar Studio: loads the isolated Avatar Engine and the studio on demand
 function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(window.SAESTUDIO)return go();
  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
- load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=acf9db3f')).then(()=>load('avatar/figure.js?v=6b185b59')).then(()=>load('avatar/importer.js?v=3b2368d4')).then(()=>load('avatar/figure_editor.js?v=1948eed7')).then(()=>load('avatar/parts.js?v=83c79e68')).then(()=>load('avatar/parts_editor.js?v=c76406f4')).then(()=>load('avatar/sprite_editor.js?v=75ecfbed')).then(()=>load('avatar/pixellab.js?v=29617987')).then(()=>load('avatar/pixellab_studio.js?v=ef3e4c5c')).then(()=>load('avatar/locker.js?v=78470e1c')).then(()=>load('avatar/lobby_test.js?v=3eb8b05f')).then(()=>load('avatar/studio.js?v=179e5447')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
+ load('avatar/engine.js?v=78422873').then(()=>load('avatar/runtime.js?v=acf9db3f')).then(()=>load('avatar/figure.js?v=6b185b59')).then(()=>load('avatar/importer.js?v=3b2368d4')).then(()=>load('avatar/figure_editor.js?v=1948eed7')).then(()=>load('avatar/parts.js?v=83c79e68')).then(()=>load('avatar/parts_editor.js?v=c76406f4')).then(()=>load('avatar/sprite_editor.js?v=75ecfbed')).then(()=>load('avatar/pixellab.js?v=29617987')).then(()=>load('avatar/pixellab_studio.js?v=ef3e4c5c')).then(()=>load('avatar/locker.js?v=b793bb34')).then(()=>load('avatar/lobby_test.js?v=3eb8b05f')).then(()=>load('avatar/studio.js?v=179e5447')).then(go).catch(()=>toast2(LANG==='fi'?'Avatar Studion lataus epäonnistui':'Could not load the Avatar Studio'));}
 </script>
 </body>
 </html>
