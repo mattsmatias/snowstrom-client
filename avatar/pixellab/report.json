@@ -1441,7 +1441,7 @@
     "w": [
      -1,
      1,
-     0.31
+     0.62
     ],
     "sw": [
      14,
@@ -1483,7 +1483,7 @@
     "w": [
      0,
      0,
-     0.4
+     0.86
     ],
     "sw": [
      -14,
@@ -1506,10 +1506,9 @@
    "ok": true,
    "poseDiffers": [
     "s",
-    "w",
     "sw"
    ],
-   "note": "pose differs in s,w,sw (different stance, not a slide)"
+   "note": "pose differs in s,sw (different stance, not a slide)"
   },
   {
    "from": "idle",
@@ -1517,13 +1516,13 @@
    "before": {
     "s": [
      0,
-     3,
-     0.27
+     0,
+     0.45
     ],
     "se": [
      -4,
-     4,
-     0.13
+     2,
+     0.34
     ],
     "e": [
      4,
@@ -1558,14 +1557,14 @@
    },
    "after": {
     "s": [
-     1,
      0,
-     0.28
+     0,
+     0.45
     ],
     "se": [
      0,
      0,
-     0.38
+     0.65
     ],
     "e": [
      0,
@@ -1601,21 +1600,20 @@
    "worstBefore": [
     "se",
     -4,
-    4,
-    0.13
+    2,
+    0.34
    ],
    "worstAfter": [
     "s",
-    1,
     0,
-    0.28
+    0,
+    0.45
    ],
    "ok": true,
    "poseDiffers": [
-    "s",
-    "se"
+    "s"
    ],
-   "note": "pose differs in s,se (different stance, not a slide)"
+   "note": "pose differs in s (different stance, not a slide)"
   },
   {
    "from": "idle",
@@ -2664,7 +2662,7 @@
     "e": [
      0,
      0,
-     0.95
+     0.99
     ],
     "ne": [
      0,
@@ -2706,7 +2704,7 @@
     "e": [
      0,
      0,
-     0.95
+     0.99
     ],
     "ne": [
      0,
@@ -3064,14 +3062,14 @@
    "to": "basketball_dribble",
    "before": {
     "s": [
+     1,
      0,
-     3,
-     0.29
+     0.44
     ],
     "se": [
-     0,
-     4,
-     0.12
+     -1,
+     2,
+     0.34
     ],
     "e": [
      0,
@@ -3106,14 +3104,14 @@
    },
    "after": {
     "s": [
-     -9,
+     -8,
      0,
-     0.3
+     0.44
     ],
     "se": [
      0,
      0,
-     0.37
+     0.61
     ],
     "e": [
      0,
@@ -3148,22 +3146,21 @@
    },
    "worstBefore": [
     "se",
-    0,
-    4,
-    0.12
+    -1,
+    2,
+    0.34
    ],
    "worstAfter": [
     "s",
-    -9,
+    -8,
     0,
-    0.3
+    0.44
    ],
    "ok": true,
    "poseDiffers": [
-    "s",
-    "se"
+    "s"
    ],
-   "note": "pose differs in s,se (different stance, not a slide)"
+   "note": "pose differs in s (different stance, not a slide)"
   },
   {
    "from": "basketball_dribble",
@@ -3176,13 +3173,13 @@
     ],
     "se": [
      0,
-     -2,
-     0.37
+     0,
+     0.75
     ],
     "e": [
      -1,
      -1,
-     0.67
+     0.68
     ],
     "ne": [
      0,
@@ -3217,14 +3214,14 @@
      1.0
     ],
     "se": [
-     -1,
      0,
-     0.47
+     0,
+     0.75
     ],
     "e": [
      0,
      0,
-     0.91
+     0.93
     ],
     "ne": [
      0,
@@ -3259,20 +3256,18 @@
     0.7
    ],
    "worstAfter": [
-    "se",
-    -1,
+    "w",
+    1,
     0,
-    0.47
+    0.9
    ],
    "ok": true,
-   "poseDiffers": [
-    "se"
-   ],
-   "note": "pose differs in se (different stance, not a slide)"
+   "poseDiffers": [],
+   "note": ""
   }
  ],
  "slides": {
-  "before": 37,
+  "before": 27,
   "after": 0
  },
  "mirrors": {
@@ -3362,14 +3357,15 @@
  },
  "stats": {
   "frames": 984,
-  "offset_frames": 564,
-  "derived_frames": 142,
-  "erased_px": 10486,
+  "offset_frames": 562,
+  "derived_frames": 144,
+  "erased_px": 10701,
   "flag_erased_ground_snow": 17,
-  "item_detected": 238,
-  "item_hand": 158,
-  "item_manual": 35,
-  "flag_anchor_needed": 21,
+  "item_detected": 237,
+  "item_hand": 157,
+  "item_manual": 37,
+  "flag_erased_detached_piece": 6,
+  "flag_anchor_needed": 20,
   "flag_item_in_body_colours": 29,
   "item_interp": 3,
   "flag_baked_furniture": 5,
@@ -4040,7 +4036,7 @@
    "file": "pixellab/atlas/hdx.png",
    "w": 2048,
    "h": 512,
-   "images": 142,
+   "images": 144,
    "bytes": 4194304
   },
   "pl_pants": {

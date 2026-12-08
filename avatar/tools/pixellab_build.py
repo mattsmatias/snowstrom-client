@@ -439,15 +439,22 @@ def main():
                     det[(no, d, i)] = detect(no, d, i)
 
     # offsets
+    def main_piece(alpha):
+        """largest 8-connected piece of an alpha mask = the figure; smaller detached pieces are balls / trails"""
+        lab, n = ndimage.label(alpha, structure=K8)
+        if n <= 1:
+            return alpha
+        sz = ndimage.sum(alpha, lab, range(1, n + 1))
+        return lab == (1 + int(np.argmax(sz)))
+
     def body_only(no, d, i):
-        """base frame without detected item pixels (a ball on the ground must not count as a foot)"""
-        b = base0(no, d, i)
-        comps = det[(no, d, i)][0]
-        if not comps:
-            return b
-        b = b.copy()
-        for c in comps:
+        """base frame without detected item pixels and without detached pieces (a ball or a motion trail on the
+        ground must not count as a foot)"""
+        b = base0(no, d, i).copy()
+        for c in det[(no, d, i)][0]:
             b[c['mask']] = 0
+        keep = main_piece(b[..., 3] > 0)
+        b[~keep] = 0
         return b
 
     def soles(a, rows=6):
@@ -688,6 +695,14 @@ def main():
                         e['flags'].append('erased_flying_ball')
                         continue
                     inhand.append(c)
+                if code in THROWS:
+                    # whatever is left detached from the figure in a throw frame (outline of a flying ball, a motion
+                    # trail on the ground) is not part of the character: erase the whole detached piece
+                    al = (b[..., 3] > 0) & ~erase
+                    loose = al & ~main_piece(al)
+                    if loose.any() and loose.sum() <= 300:
+                        erase |= loose
+                        e['flags'].append('erased_detached_piece')
                 if item and len([c for c in inhand if c['px'] >= 0.5 * models.get(item, {}).get('core', 40)]) > 1:
                     e['flags'].append('duplicate_item')
                     if item == 'basketball':

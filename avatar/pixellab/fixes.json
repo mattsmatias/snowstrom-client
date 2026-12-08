@@ -140,6 +140,14 @@
   "snow_aim/sw/7": [
    86,
    59
+  ],
+  "snow_throw/sw/0": [
+   63,
+   56
+  ],
+  "snow_throw/se/0": [
+   91,
+   70
   ]
  },
  "release": {
@@ -173,7 +181,8 @@
   "snow_aim/ne/4": true,
   "snow_aim/ne/5": true,
   "snow_aim/ne/6": true,
-  "snow_aim/ne/7": true
+  "snow_aim/ne/7": true,
+  "snow_pickup/sw/2": true
  },
  "itemModel": {
   "snowball": "snow_throw/s/3",
@@ -184,5 +193,10 @@
  "review": {
   "sit/sw/5-7": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually",
   "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+ },
+ "notes": {
+  "snow_pickup/sw/2": "2026-12-08: white cheek pixels were detected as a snowball (ball drawn on the face) \u2013 no item",
+  "snow_throw/sw/0": "2026-12-08: ball missing at the start of the throw \u2013 hand at the cheek (fixed-view 64,55)",
+  "snow_throw/se/0": "2026-12-08: ball was in the back hand and jumped 41 px to the front hand in frame 2 \u2013 front fist (fixed-view 94,68)"
  }
 }

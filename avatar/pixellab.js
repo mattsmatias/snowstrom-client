@@ -205,11 +205,16 @@
     if (A.loop) return { frame: f % n, done: false };
     return { frame: Math.min(f, n - 1), done: f >= n, next: A.next };
   }
+  // Release point of a throw, read live from the frame data (so Avatar Studio edits apply at once):
+  // the hand anchor of the frame BEFORE the release frame plus that same frame's X/Y offset, in canvas pixels.
+  // anchor is null when the throw releases at frame 0 or the frame before has no hand anchor.
   function release(action, dir) {
     const A = R.M.actions[action]; if (!A || !A.release) return null;
     const d = dirCode(dir), f = A.release[d]; if (f == null) return null;
-    const a = A.releaseAnchor && A.releaseAnchor[d], e = A.dirs[d][Math.max(0, f - 1)];
-    return { frame: f, anchor: a ? [a[0] + e.off[0], a[1] + e.off[1]] : null, source: A.releaseSrc && A.releaseSrc[d] };
+    const list = A.dirs[d] || [], prev = f > 0 ? list[f - 1] : null, it = prev && prev.item;
+    const off = (prev && prev.off) || [0, 0];
+    const anchor = it && it.anchor ? [it.anchor[0] + off[0], it.anchor[1] + off[1]] : null;
+    return { frame: f, anchor, source: A.releaseSrc && A.releaseSrc[d] };
   }
   function rootMotion(action, dir) { const A = R.M.actions[action]; return (A && A.rootMotion && A.rootMotion[dirCode(dir)]) || [0, 0]; }
   function textureBytes() {             // decoded atlases + recoloured frame copies

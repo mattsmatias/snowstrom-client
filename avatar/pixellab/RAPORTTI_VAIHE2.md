@@ -2,17 +2,17 @@
 SNOWSTORM – PIXELLAB-AVATARIJÄRJESTELMÄ, VAIHE 2 – RAPORTTI (8.12.2026)
 
 TILA: Korjaustyökalut, esinejärjestelmä, pukukaappi, import ja lobby-testi on tehty ja testattu.
-EI VIELÄ PELIIN: alla olevat 19 ryhmää (86 + 14 valinnaista framea) pitää generoida uudelleen,
-ja 21 framen käsiankkuri pitää asettaa käsin. Tuotantopelin hahmot, aula, areenat,
+EI VIELÄ PELIIN: alla olevat 19 ryhmää (72 pakollista + 28 valinnaista ruutua = 100) pitää
+generoida uudelleen, ja 20 ruudun käsiankkuri pitää asettaa käsin. Tuotantopelin hahmot, aula, areenat,
 käyttöliittymä ja mekaniikat ovat koskemattomia.
 
 1. KORJATUT ONGELMAT
 - Alkuperäiset PixelLab-tiedostot ovat muuttamattomina (source/*.zip). Korjaukset ovat
-  johdettuja: framekohtaiset X/Y-offsetit (564/984 framea) ja 142 johdettua pohjaframea,
-  joista on poistettu ylimääräinen lumi tai lumipallo (10 486 px, ei yhtään ihopikseliä).
+  johdettuja: framekohtaiset X/Y-offsetit (562/984 framea) ja 144 johdettua pohjaframea,
+  joista on poistettu ylimääräinen lumi tai lumipallo (10 701 px, ei yhtään ihopikseliä).
 - Maa-ankkuri: alin vartalorivi (esineet pois laskusta) asetetaan jokaisessa framessa
   lepoasennon maaviivalle. Leijuminen ja uppoaminen on poistettu.
-- Liukumat animaatioiden sisällä: 37 → 0. Jalkapohjat rekisteröidään edelliseen frameen,
+- Liukumat animaatioiden sisällä: 27 → 0. Jalkapohjat rekisteröidään edelliseen frameen,
   joten maassa oleva jalka ei liiku.
 - Siirtymät: 28/29 kunnossa (ennen 12/29). Animaatiot, jotka palaavat idleen tai jatkuvat
   toiseen animaatioon, suljetaan enintään 1 px/frame. Kävely kohdistetaan ylävartaloon.
@@ -28,7 +28,7 @@ käyttöliittymä ja mekaniikat ovat koskemattomia.
 - Heittohetket vahvistettu silmämääräisesti kaikkiin 8 suuntaan:
   Lumipallo (frame, 1 = ensimmäinen): S 4, SE 4, E 5, NE 4, N 5, NW 5, W 6, SW 5
   Koripallo:                          S 4, SE 5, E 5, NE 7, N 5, NW 6, W 7, SW 7
-- Käsiankkurit: 238 tunnistettu esineestä, 158 kädestä, 35 käsin (tähtäys: nostettu käsi
+- Käsiankkurit: 237 tunnistettu esineestä, 157 kädestä, 37 käsin (tähtäys: nostettu käsi
   koskee kasvoja, joten sitä ei voi tunnistaa automaattisesti), 3 interpoloitu.
 - Syvyysjärjestys: pohja → esine (mid) → housut → kengät → takki → hanskat → hiukset →
   päähine → esine (front). Ratkaistaan framekohtaisesti ja voi muuttaa Studiossa.
@@ -45,7 +45,7 @@ uudelleengenerointilistalla. Mukin ja koripallon mallit on leikattu valmiiksi
 (items/mug.png, items/basketball.png) myöhempää käyttöä varten.
 
 3. PIXELLABISSA UUDELLEEN GENEROITAVAT SPRITET (vain nämä framet)
-Pakolliset:
+Pakolliset (15 ryhmää, 72 ruutua):
   snow_hold NW       framet 1–8  oikea käsi (nyt NE:n peilikuva, pallo vasemmassa)
   snow_hold W        framet 1–8  oikea käsi (nyt E:n peilikuva)
   snow_hold SW       framet 1–8  oikea käsi (nyt SE:n peilikuva)
@@ -61,13 +61,15 @@ Pakolliset:
   basketball_dribble E frame 5   kaksi koripalloa samassa framessa
   basketball_shoot SE  framet 5–6 pallo yhä käsissä heittohetken jälkeen
   basketball_shoot NW  frame 6   pallo yhä käsissä heittohetken jälkeen
-Valinnaiset:
+Valinnaiset (4 ryhmää, 28 ruutua):
   sit S              framet 5–8  edestä näyttää kyykyltä, lantio ei laskeudu
-  wave NW, W, SW     framet 1–8  vilkuttaa vasemmalla kädellä (peilikuva)
+  wave NW            framet 1–8  vilkuttaa vasemmalla kädellä (NE:n peilikuva)
+  wave W             framet 1–8  vilkuttaa vasemmalla kädellä (E:n peilikuva)
+  wave SW            framet 1–8  vilkuttaa vasemmalla kädellä (SE:n peilikuva)
 Täysi lista on Studiossa: paneeli "Uudelleengenerointi" (linkit suoraan frameihin).
 
 4. JÄLJELLÄ OLEVAT VIRHEET
-- 21 framea tarvitsee käsiankkurin käsin (käsi piilossa N-, NE- ja NW-suunnissa, mm.
+- 20 ruutua tarvitsee käsiankkurin käsin (käsi piilossa N-, NE- ja NW-suunnissa, mm.
   heitto N f1–3 ja koripalloheitto E/W f3–4). Paneeli "Virheelliset framet",
   suodatin anchor_needed.
 - Hanskakerros puuttuu edelleen. Accessories-kategoriassa ei ole vielä sisältöä.
@@ -119,13 +121,44 @@ kävelyruudukko (A*). Kaikki tulokset headless Chromella (ohjelmistorenderöinti
   lataus: manifesti + pohja-atlakset 59 ms, aulan kuvat 77 ms,
   vaate-atlakset 12–24 ms kukin (vain puetut ladataan)
   animaatiosynkronointi: 1853/1853 samaa framea kahdella eri kellolla
-  itsetesti: 3117 ok, 0 virhettä. Konsolivirheitä: 0.
+  itsetesti: 3130 ok, 0 virhettä (päivitetty 10. kohdassa). Konsolivirheitä: 0.
 Ei testattu oikealla puhelimella.
 
 9. ENNEN PELIIN INTEGROINTIA
 1) Generoi kohdan 3 framet ja tuo ne import-työkalulla. Build ottaa ne käyttöön
    ja säilyttää lukitut korjaukset.
-2) Aseta 21 puuttuvaa käsiankkuria Studiossa, tallenna fixes.json ja aja build.
+2) Aseta 20 puuttuvaa käsiankkuria Studiossa, tallenna fixes.json ja aja build.
 3) Lisää palvelimelle vaatteiden omistus ja osto sekä tallennetut asut (emulaattori).
 4) Päätä avatarien skaala aulassa (nyt 1:1, hahmo noin 86 px korkea).
+10. TARKISTUS 8.12.2026: HEITTOHETKI JA SW-LUMIPALLOKETJU (ruutu 1 = ensimmäinen)
+release() korjattu: irtoamispiste luetaan nyt suoraan ruutudatasta, eli heittoruutua
+edeltävän ruudun käsiankkuri + saman ruudun X/Y-offset. Studion muutokset näkyvät heti.
+Jos heitto alkaa ruudusta 1 tai edeltävällä ruudulla ei ole käsiankkuria, anchor = null.
+Testit: 16/16 alkuperäistä heittoankkuria, lisäksi heittohetken, käsiankkurin ja
+offsetin muokkaus sekä "ei esinettä" ja heitto ruudusta 1 (null). Itsetesti 3130 ok.
+
+poiminta SW (9 ruutua): alkuperäisessä maassa on lumipallo ruuduissa 2–6, korjatussa se
+  on poistettu. Ruudussa 3 kasvoille osunut väärä pallo poistettu (ei esinettä).
+  Ruuduissa 7–9 yksi pallo kädessä. Hahmo ei siirry, maassa oleva jalka 0 px.
+tähtäys SW (8 ruutua): yksi pallo joka ruudussa (1 lantiolla, 2 ojennetussa kädessä,
+  3–8 nostetussa kädessä). Pallo on vasemmassa kädessä, koska suunta on SE:n peilikuva.
+heitto SW (8 ruutua): ruuduissa 1–3 pallo poskella tai rinnalla. Ruudusta 1 puuttui
+  käsiankkuri, nyt asetettu. Ruudussa 4 pallo nostettuna pään takana, ja se irtoaa
+  ruudussa 5 pisteestä (52,47). Ruuduissa 5–8 ei palloa. Ruudun 5 hyppy (8 px ylös)
+  johtui irrallisesta jälkipalasta. Pala poistetaan nyt, ja jalka pysyy paikallaan (≤1 px).
+  Pallo vaihtaa kättä tähtäyksen (vasen) ja heiton (oikea) välillä.
+heitto NW ruutu 6: alkuperäisessä on lentävän pallon ääriviivapala, korjatussa 0 palloa.
+  Hahmo pysyy paikallaan.
+heitto SE ruutu 1: pallo oli takakädessä ja hyppäsi 41 px ruutuun 2. Ankkuri on nyt
+  etunyrkissä, joten ruuduissa 1–4 on yksi pallo samassa kädessä. Ruudussa 5 heiton
+  jälkeen näkyy pieni sinertävä jäänne (kosmeettinen).
+Muutokset: build poistaa heitoista irralliset palat (6 ruutua) ja laskee maa-ankkurin
+vain vartalosta. fixes.json: noItem poiminta SW 3, ankkurit heitto SW 1 ja SE 1.
+Muiden animaatioiden offsetit muuttuivat 27 ruudussa (pieniä tasauksia, liukumat 0,
+siirtymät 28/29, heittohetket ja root motion ennallaan).
+
+SW-ketjussa PixelLabissa uuden spriten vaativat ruudut:
+  snow_hold SW  ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva)
+  snow_aim SW   ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva)
+  Poiminta SW ja heitto SW eivät vaadi uutta spriteä.
 ```

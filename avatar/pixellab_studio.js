@@ -285,7 +285,26 @@
     ok(changed > 0 && wrong === 0, `jacket colour swap: ${changed} px changed, ${wrong} outside the material ramp`);
     ok(P().frameAt('walk', 1000).frame === (8 % m.actions.walk.frames), 'frameAt loop');
     ok(P().frameAt('snow_throw', 99999).done === true, 'frameAt one-shot end');
-    for (const d of DIRS) ok(P().release('snow_throw', d) && P().release('basketball_shoot', d), `release ${d}`);
+    // release(): 16 throw anchors = build's anchor of the frame before the release + that frame's offset (null if none)
+    const same = (a, b) => (a === null && b === null) || (!!a && !!b && a[0] === b[0] && a[1] === b[1]);
+    let relChecked = 0;
+    for (const act of ['snow_throw', 'basketball_shoot']) for (const d of DIRS) {
+      const Ac = m.actions[act], f = Ac.release[d], prev = f > 0 ? Ac.dirs[d][f - 1] : null, ba = Ac.releaseAnchor && Ac.releaseAnchor[d];
+      const drafted = prev && (fx.anchors[`${act}/${d}/${f - 1}`] || fx.offsets[`${act}/${d}/${f - 1}`] || fx.noItem[`${act}/${d}/${f - 1}`]) || (fx.release[act] && fx.release[act][d] != null);
+      const want = drafted ? (prev && prev.item ? [prev.item.anchor[0] + prev.off[0], prev.item.anchor[1] + prev.off[1]] : null) : (ba && prev ? [ba[0] + prev.off[0], ba[1] + prev.off[1]] : null);
+      const r = P().release(act, d); ok(r && r.frame === f && same(r.anchor, want), `release ${act} ${d}: ${JSON.stringify(r && r.anchor)} vs ${JSON.stringify(want)}`); relChecked++;
+    }
+    // edits apply at once (temporary, restored): release frame, hand anchor, offset, frame 0, missing anchor
+    { const Ac = m.actions.snow_throw, d = 'sw', keep = { rel: Ac.release[d], dirs: JSON.parse(JSON.stringify(Ac.dirs[d])) };
+      try {
+        Ac.release[d] = 5; const p = Ac.dirs[d][4]; p.item = { kind: 'snowball', anchor: [60, 50], depth: 'front', src: 'manual' }; p.off = [2, -1];
+        ok(same(P().release('snow_throw', d).anchor, [62, 49]) && P().release('snow_throw', d).frame === 5, 'release edit: frame + hand anchor + offset');
+        p.item.anchor = [61, 52]; ok(same(P().release('snow_throw', d).anchor, [63, 51]), 'release edit: hand anchor moved');
+        p.off = [3, -1]; ok(same(P().release('snow_throw', d).anchor, [64, 51]), 'release edit: offset moved');
+        p.item = null; ok(P().release('snow_throw', d).anchor === null, 'release: frame before has no hand anchor -> null');
+        Ac.release[d] = 0; ok(P().release('snow_throw', d).frame === 0 && P().release('snow_throw', d).anchor === null, 'release at frame 0 -> null');
+      } finally { Ac.release[d] = keep.rel; Ac.dirs[d].forEach((e, i) => { e.item = keep.dirs[i].item; e.off = keep.dirs[i].off; }); } }
+    lines.push(['ok', `release: ${relChecked} ${T('heittoankkuria + 5 muokkaustestiä', 'throw anchors + 5 edit tests')}`]);
     lines.unshift(['ok', `${frames} frames × 2 modes, ${layers} ${T('kerroskuvaa', 'layer images')}`]);
     window.SAEPL_LAST_TEST = { pass, fail };
     return `<b>${T('Itsetesti', 'Self-test')}: ${pass} ${T('ok', 'passed')}, ${fail} ${T('virhettä', 'failed')}</b>\n` + lines.slice(0, 200).map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('\n');
