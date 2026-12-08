@@ -1,55 +1,6 @@
 {
  "inventory": {
-  "base_zip": {
-   "files": 977,
-   "export_date": "2026-12-08T03:12:40.465830",
-   "export_version": "3.1",
-   "character": {
-    "id": "517f4ce8-ffbb-43e7-b40b-6a2a4a7cd21b",
-    "name": "Idle",
-    "prompt": "completely bald, wearing only plain grey underwear (a fitted sleeveless top and briefs), barefoot, plain skin, relaxed neutral standing pose",
-    "size": {
-     "width": 144,
-     "height": 144
-    },
-    "template_id": "mannequin",
-    "directions": 8,
-    "view": "low top-down",
-    "created_at": "2026-12-07T16:01:59.119944+00:00"
-   }
-  },
-  "paperdoll_zip": {
-   "files": 6081,
-   "size": {
-    "width": 144,
-    "height": 144
-   },
-   "directions": [
-    "south",
-    "south-east",
-    "east",
-    "north-east",
-    "north",
-    "north-west",
-    "west",
-    "south-west"
-   ],
-   "slots": [
-    "bottoms",
-    "shoes",
-    "top",
-    "hands",
-    "hair",
-    "head"
-   ],
-   "present_slots": [
-    "bottoms",
-    "shoes",
-    "top",
-    "hair",
-    "head"
-   ]
-  },
+  "packs": {},
   "animations": [
    {
     "no": 1,
@@ -277,9 +228,22 @@
     }
    }
   ],
-  "base_zip_vs_paperdoll_base": {
-   "compared": 976,
-   "identical": 976
+  "base_zip": {
+   "files": 977,
+   "export_date": "2026-12-08T03:12:40.465830",
+   "character": {
+    "id": "517f4ce8-ffbb-43e7-b40b-6a2a4a7cd21b",
+    "name": "Idle",
+    "prompt": "completely bald, wearing only plain grey underwear (a fitted sleeveless top and briefs), barefoot, plain skin, relaxed neutral standing pose",
+    "size": {
+     "width": 144,
+     "height": 144
+    },
+    "template_id": "mannequin",
+    "directions": 8,
+    "view": "low top-down",
+    "created_at": "2026-12-07T16:01:59.119944+00:00"
+   }
   },
   "png_sizes": {
    "144x144": 5856
@@ -297,1116 +261,3875 @@
   },
   {
    "severity": "warn",
-   "code": "release_unknown",
-   "text": "snow_throw s: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "release_unknown",
-   "text": "snow_throw sw: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "release_unknown",
-   "text": "basketball_shoot e: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "release_unknown",
-   "text": "basketball_shoot n: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "release_unknown",
-   "text": "basketball_shoot w: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "release_unknown",
-   "text": "basketball_shoot sw: release frame not detected \u2013 set it in the Studio"
-  },
-  {
-   "severity": "warn",
-   "code": "mirrored_hand",
-   "text": "snow_hold: w=e mirrored (8/8); sw=se mirrored (8/8); nw=ne mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
-  },
-  {
-   "severity": "warn",
-   "code": "mirrored_hand",
-   "text": "snow_aim: sw=se mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
-  },
-  {
-   "severity": "warn",
-   "code": "mirrored_hand",
-   "text": "wave: w=e mirrored (8/8); sw=se mirrored (8/8); nw=ne mirrored (8/8) \u2013 the right hand becomes the left hand in the mirrored directions"
-  },
-  {
-   "severity": "warn",
    "code": "transition",
-   "text": "idle \u2192 walk: worst sw ground +3 px, feet -10.2 px, height +2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 snow_hold: worst se ground +1 px, feet -3.0 px, height +1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 snow_aim: worst w ground +1 px, feet -4.5 px, height -1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 snow_throw: worst w ground +2 px, feet -6.4 px, height -2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 hit: worst se ground +2 px, feet -3.0 px, height +7 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 fall: worst se ground +2 px, feet -3.5 px, height +2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 victory: worst se ground +2 px, feet -3.9 px, height +2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 cocoa_drink: worst w ground +1 px, feet -2.5 px, height +1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 sit: worst w ground +4 px, feet -4.1 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 wave: worst nw ground +0 px, feet -4.3 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 basketball_pickup: worst sw ground +7 px, feet -21.7 px, height +1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 basketball_dribble: worst se ground +4 px, feet +6.2 px, height +3 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "idle \u2192 basketball_shoot: worst se ground +2 px, feet -3.1 px, height +1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "walk \u2192 idle: worst w ground +0 px, feet +8.0 px, height +2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "snow_throw \u2192 idle: worst w ground -2 px, feet +3.3 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "hit \u2192 idle: worst w ground -2 px, feet +4.3 px, height -1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "getup \u2192 idle: worst w ground -1 px, feet +2.9 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "victory \u2192 idle: worst se ground -2 px, feet +3.9 px, height -2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "cocoa_drink \u2192 idle: worst w ground -1 px, feet +2.5 px, height -1 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "wave \u2192 idle: worst nw ground +0 px, feet +4.3 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "basketball_shoot \u2192 idle: worst w ground -3 px, feet +2.6 px, height -2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "snow_hold \u2192 idle: worst nw ground +0 px, feet +4.3 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "snow_pickup \u2192 snow_hold: worst se ground +1 px, feet -3.1 px, height +3 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "snow_hold \u2192 snow_aim: worst nw ground +0 px, feet +4.3 px, height +0 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "snow_aim \u2192 snow_throw: worst nw ground -1 px, feet -3.0 px, height -2 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "fall \u2192 getup: worst e ground +1 px, feet +39.7 px, height -8 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "basketball_pickup \u2192 basketball_dribble: worst se ground +4 px, feet +9.2 px, height +9 px"
-  },
-  {
-   "severity": "warn",
-   "code": "transition",
-   "text": "basketball_dribble \u2192 basketball_shoot: worst se ground -2 px, feet -9.3 px, height -3 px"
-  },
-  {
-   "severity": "info",
-   "code": "ground_change",
-   "text": "basketball_dribble s: feet line moves 3 px inside the animation"
-  },
-  {
-   "severity": "info",
-   "code": "ground_change",
-   "text": "snow_throw s: feet line moves 5 px inside the animation"
-  },
-  {
-   "severity": "info",
-   "code": "ground_change",
-   "text": "snow_throw nw: feet line moves 3 px inside the animation"
-  },
-  {
-   "severity": "info",
-   "code": "ground_change",
-   "text": "snow_throw sw: feet line moves 8 px inside the animation"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup s frame 4"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup se frame 1"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup se frame 2"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup se frame 3"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup se frame 4"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup se frame 5"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup w frame 3"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup w frame 4"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup sw frame 1"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup sw frame 2"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup sw frame 3"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup sw frame 4"
-  },
-  {
-   "severity": "warn",
-   "code": "snow_on_ground",
-   "text": "snow_pickup sw frame 5"
-  },
-  {
-   "severity": "warn",
-   "code": "duplicate_snowball",
-   "text": "snow_throw se frame 1"
-  },
-  {
-   "severity": "warn",
-   "code": "artifact_chair",
-   "text": "sit w frame 4"
-  },
-  {
-   "severity": "warn",
-   "code": "artifact_chair",
-   "text": "sit w frame 5"
-  },
-  {
-   "severity": "warn",
-   "code": "artifact_chair",
-   "text": "sit w frame 6"
-  },
-  {
-   "severity": "warn",
-   "code": "artifact_chair",
-   "text": "sit w frame 7"
+   "text": "fall \u2192 getup: after fixes worst sw -2,+1 px (overlap 0.65)",
+   "where": "fall>getup"
   }
  ],
  "issueCounts": {
   "slot_missing": 1,
-  "release_unknown": 6,
-  "mirrored_hand": 3,
-  "transition": 28,
-  "ground_change": 4,
-  "snow_on_ground": 13,
-  "duplicate_snowball": 1,
-  "artifact_chair": 4
+  "transition": 1
  },
  "transitions": [
   {
    "from": "idle",
    "to": "walk",
-   "ok": false,
-   "worst_dir": "sw",
-   "ground_dy": 3,
-   "feet_dx": -10.2,
-   "height_dh": 2
+   "before": {
+    "s": [
+     0,
+     3,
+     1.0
+    ],
+    "se": [
+     2,
+     3,
+     1.0
+    ],
+    "e": [
+     1,
+     0,
+     1.0
+    ],
+    "ne": [
+     1,
+     -2,
+     1.0
+    ],
+    "n": [
+     -1,
+     1,
+     1.0
+    ],
+    "nw": [
+     -4,
+     3,
+     1.0
+    ],
+    "w": [
+     -7,
+     1,
+     1.0
+    ],
+    "sw": [
+     -6,
+     3,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     -1,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     1.0
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "sw",
+    -6,
+    3,
+    1.0
+   ],
+   "worstAfter": [
+    "n",
+    -1,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "snow_pickup",
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     1.0
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     1.0
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
    "ok": true,
-   "worst_dir": "s",
-   "ground_dy": 0,
-   "feet_dx": 0.0,
-   "height_dh": 0
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "snow_hold",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 1,
-   "feet_dx": -3.0,
-   "height_dh": 1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -2,
+     1,
+     0.6
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -4,
+     0,
+     0.94
+    ],
+    "w": [
+     -4,
+     0,
+     0.99
+    ],
+    "sw": [
+     -2,
+     1,
+     0.59
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.92
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.99
+    ],
+    "sw": [
+     0,
+     0,
+     0.87
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    -4,
+    0,
+    0.94
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "snow_aim",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": 1,
-   "feet_dx": -4.5,
-   "height_dh": -1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -2,
+     1,
+     0.63
+    ],
+    "e": [
+     2,
+     1,
+     0.61
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     -5,
+     1,
+     0.58
+    ],
+    "sw": [
+     -2,
+     1,
+     0.62
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.92
+    ],
+    "e": [
+     0,
+     0,
+     0.9
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.85
+    ],
+    "sw": [
+     0,
+     0,
+     0.89
+    ]
+   },
+   "worstBefore": [
+    "w",
+    -5,
+    1,
+    0.58
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "snow_throw",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": 2,
-   "feet_dx": -6.4,
-   "height_dh": -2
+   "before": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     -3,
+     2,
+     0.32
+    ],
+    "e": [
+     4,
+     2,
+     0.38
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -2,
+     -1,
+     0.5
+    ],
+    "w": [
+     -5,
+     2,
+     0.38
+    ],
+    "sw": [
+     -1,
+     1,
+     0.65
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     0,
+     0,
+     0.74
+    ],
+    "e": [
+     0,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.77
+    ],
+    "w": [
+     0,
+     0,
+     0.87
+    ],
+    "sw": [
+     0,
+     0,
+     0.89
+    ]
+   },
+   "worstBefore": [
+    "w",
+    -5,
+    2,
+    0.38
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.99
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "hit",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 2,
-   "feet_dx": -3.0,
-   "height_dh": 7
+   "before": {
+    "s": [
+     0,
+     0,
+     0.94
+    ],
+    "se": [
+     -1,
+     2,
+     0.36
+    ],
+    "e": [
+     1,
+     0,
+     0.92
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -1,
+     -1,
+     0.67
+    ],
+    "w": [
+     -2,
+     2,
+     0.38
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.94
+    ],
+    "se": [
+     0,
+     0,
+     0.85
+    ],
+    "e": [
+     0,
+     0,
+     0.92
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.88
+    ],
+    "w": [
+     0,
+     0,
+     0.87
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "worstBefore": [
+    "w",
+    -2,
+    2,
+    0.38
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.94
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "fall",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 2,
-   "feet_dx": -3.5,
-   "height_dh": 2
+   "before": {
+    "s": [
+     0,
+     0,
+     0.97
+    ],
+    "se": [
+     -2,
+     2,
+     0.4
+    ],
+    "e": [
+     2,
+     3,
+     0.28
+    ],
+    "ne": [
+     0,
+     0,
+     0.97
+    ],
+    "n": [
+     0,
+     -1,
+     0.66
+    ],
+    "nw": [
+     -1,
+     0,
+     0.91
+    ],
+    "w": [
+     -2,
+     2,
+     0.44
+    ],
+    "sw": [
+     1,
+     1,
+     0.69
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.97
+    ],
+    "se": [
+     0,
+     0,
+     0.71
+    ],
+    "e": [
+     0,
+     0,
+     0.81
+    ],
+    "ne": [
+     0,
+     0,
+     0.97
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.91
+    ],
+    "w": [
+     0,
+     0,
+     0.78
+    ],
+    "sw": [
+     0,
+     0,
+     0.83
+    ]
+   },
+   "worstBefore": [
+    "e",
+    2,
+    3,
+    0.28
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.97
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "victory",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 2,
-   "feet_dx": -3.9,
-   "height_dh": 2
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -2,
+     2,
+     0.35
+    ],
+    "e": [
+     3,
+     1,
+     0.59
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -1,
+     0,
+     1.0
+    ],
+    "w": [
+     -2,
+     2,
+     0.44
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.77
+    ],
+    "e": [
+     0,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.81
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "se",
+    -2,
+    2,
+    0.35
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "cocoa_drink",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": 1,
-   "feet_dx": -2.5,
-   "height_dh": 1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.94
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     -2,
+     1,
+     0.66
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.94
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.83
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    -2,
+    1,
+    0.66
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "sit",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": 4,
-   "feet_dx": -4.1,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     0.92
+    ],
+    "se": [
+     -1,
+     1,
+     0.65
+    ],
+    "e": [
+     3,
+     2,
+     0.42
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.99
+    ],
+    "w": [
+     -1,
+     4,
+     0.13
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.92
+    ],
+    "se": [
+     0,
+     0,
+     0.86
+    ],
+    "e": [
+     0,
+     0,
+     0.84
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.99
+    ],
+    "w": [
+     0,
+     0,
+     0.86
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "e",
+    3,
+    2,
+    0.42
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.92
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "wave",
-   "ok": false,
-   "worst_dir": "nw",
-   "ground_dy": 0,
-   "feet_dx": -4.3,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -1,
+     0,
+     0.98
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -4,
+     0,
+     0.94
+    ],
+    "w": [
+     -4,
+     0,
+     0.99
+    ],
+    "sw": [
+     -3,
+     0,
+     0.93
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.98
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.99
+    ],
+    "sw": [
+     0,
+     0,
+     0.93
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    -4,
+    0,
+    0.94
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "idle",
    "to": "basketball_pickup",
-   "ok": false,
-   "worst_dir": "sw",
-   "ground_dy": 7,
-   "feet_dx": -21.7,
-   "height_dh": 1
+   "before": {
+    "s": [
+     14,
+     8,
+     0.0
+    ],
+    "se": [
+     -3,
+     0,
+     0.88
+    ],
+    "e": [
+     0,
+     2,
+     0.47
+    ],
+    "ne": [
+     -1,
+     0,
+     0.94
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.96
+    ],
+    "w": [
+     -1,
+     1,
+     0.31
+    ],
+    "sw": [
+     14,
+     7,
+     0.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.46
+    ],
+    "se": [
+     0,
+     0,
+     0.88
+    ],
+    "e": [
+     0,
+     0,
+     0.75
+    ],
+    "ne": [
+     0,
+     0,
+     0.94
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.96
+    ],
+    "w": [
+     0,
+     0,
+     0.4
+    ],
+    "sw": [
+     -14,
+     0,
+     0.23
+    ]
+   },
+   "worstBefore": [
+    "s",
+    14,
+    8,
+    0.0
+   ],
+   "worstAfter": [
+    "sw",
+    -14,
+    0,
+    0.23
+   ],
+   "ok": true,
+   "poseDiffers": [
+    "s",
+    "w",
+    "sw"
+   ],
+   "note": "pose differs in s,w,sw (different stance, not a slide)"
   },
   {
    "from": "idle",
    "to": "basketball_dribble",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 4,
-   "feet_dx": 6.2,
-   "height_dh": 3
+   "before": {
+    "s": [
+     0,
+     3,
+     0.27
+    ],
+    "se": [
+     -4,
+     4,
+     0.13
+    ],
+    "e": [
+     4,
+     1,
+     0.58
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     -4,
+     1,
+     0.57
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     1,
+     0,
+     0.28
+    ],
+    "se": [
+     0,
+     0,
+     0.38
+    ],
+    "e": [
+     0,
+     0,
+     0.81
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.86
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "se",
+    -4,
+    4,
+    0.13
+   ],
+   "worstAfter": [
+    "s",
+    1,
+    0,
+    0.28
+   ],
+   "ok": true,
+   "poseDiffers": [
+    "s",
+    "se"
+   ],
+   "note": "pose differs in s,se (different stance, not a slide)"
   },
   {
    "from": "idle",
    "to": "basketball_shoot",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 2,
-   "feet_dx": -3.1,
-   "height_dh": 1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -1,
+     2,
+     0.35
+    ],
+    "e": [
+     2,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -1,
+     0,
+     0.92
+    ],
+    "w": [
+     -1,
+     2,
+     0.4
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.83
+    ],
+    "e": [
+     0,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.92
+    ],
+    "w": [
+     0,
+     0,
+     0.9
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "worstBefore": [
+    "se",
+    -1,
+    2,
+    0.35
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "walk",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": 0,
-   "feet_dx": 8.0,
-   "height_dh": 2
+   "before": {
+    "s": [
+     2,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     1,
+     1.0
+    ],
+    "e": [
+     -1,
+     -1,
+     1.0
+    ],
+    "ne": [
+     -1,
+     -1,
+     1.0
+    ],
+    "n": [
+     -1,
+     0,
+     1.0
+    ],
+    "nw": [
+     4,
+     2,
+     1.0
+    ],
+    "w": [
+     7,
+     0,
+     1.0
+    ],
+    "sw": [
+     4,
+     1,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     1,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     -1,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     1.0
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    7,
+    0,
+    1.0
+   ],
+   "worstAfter": [
+    "s",
+    1,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "snow_throw",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": -2,
-   "feet_dx": 3.3,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     2,
+     -1,
+     0.66
+    ],
+    "e": [
+     0,
+     -2,
+     0.39
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     4,
+     -2,
+     0.39
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     0,
+     0,
+     0.87
+    ],
+    "e": [
+     0,
+     0,
+     0.83
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.88
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    4,
+    -2,
+    0.39
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.99
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "hit",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": -2,
-   "feet_dx": 4.3,
-   "height_dh": -1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     4,
+     -2,
+     0.37
+    ],
+    "e": [
+     -1,
+     -1,
+     0.67
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.99
+    ],
+    "w": [
+     5,
+     -2,
+     0.38
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.84
+    ],
+    "e": [
+     0,
+     0,
+     0.84
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.99
+    ],
+    "w": [
+     0,
+     0,
+     0.87
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    5,
+    -2,
+    0.38
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "getup",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": -1,
-   "feet_dx": 2.9,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     3,
+     0,
+     0.96
+    ],
+    "e": [
+     0,
+     -1,
+     0.63
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     1,
+     0,
+     0.89
+    ],
+    "nw": [
+     2,
+     0,
+     1.0
+    ],
+    "w": [
+     3,
+     -1,
+     0.57
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.96
+    ],
+    "e": [
+     0,
+     0,
+     0.94
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     0.89
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.94
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    3,
+    -1,
+    0.57
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "victory",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": -2,
-   "feet_dx": 3.9,
-   "height_dh": -2
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     4,
+     -2,
+     0.35
+    ],
+    "e": [
+     -2,
+     -1,
+     0.59
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     1,
+     0,
+     1.0
+    ],
+    "w": [
+     3,
+     -2,
+     0.45
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.77
+    ],
+    "e": [
+     1,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.8
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "se",
+    4,
+    -2,
+    0.35
+   ],
+   "worstAfter": [
+    "e",
+    1,
+    0,
+    0.86
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "cocoa_drink",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": -1,
-   "feet_dx": 2.5,
-   "height_dh": -1
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     1,
+     0,
+     0.96
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     3,
+     -1,
+     0.69
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.96
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     1.0
+    ],
+    "w": [
+     0,
+     0,
+     0.78
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "w",
+    3,
+    -1,
+    0.69
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "wave",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "nw",
-   "ground_dy": 0,
-   "feet_dx": 4.3,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     1,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     4,
+     0,
+     0.94
+    ],
+    "w": [
+     4,
+     0,
+     0.99
+    ],
+    "sw": [
+     3,
+     0,
+     0.93
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     1.0
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.99
+    ],
+    "sw": [
+     0,
+     0,
+     0.93
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    4,
+    0,
+    0.94
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "basketball_shoot",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "w",
-   "ground_dy": -3,
-   "feet_dx": 2.6,
-   "height_dh": -2
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     4,
+     -2,
+     0.36
+    ],
+    "e": [
+     -1,
+     -1,
+     0.61
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     1,
+     0,
+     0.97
+    ],
+    "w": [
+     3,
+     -3,
+     0.27
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.84
+    ],
+    "e": [
+     0,
+     0,
+     0.86
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.97
+    ],
+    "w": [
+     0,
+     0,
+     0.84
+    ],
+    "sw": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "worstBefore": [
+    "se",
+    4,
+    -2,
+    0.36
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "snow_hold",
    "to": "idle",
-   "ok": false,
-   "worst_dir": "nw",
-   "ground_dy": 0,
-   "feet_dx": 4.3,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     2,
+     -1,
+     0.61
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     4,
+     0,
+     0.94
+    ],
+    "w": [
+     4,
+     0,
+     0.99
+    ],
+    "sw": [
+     3,
+     -1,
+     0.6
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.91
+    ],
+    "e": [
+     0,
+     0,
+     1.0
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.99
+    ],
+    "sw": [
+     0,
+     0,
+     0.86
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    4,
+    0,
+    0.94
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "snow_pickup",
    "to": "snow_hold",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 1,
-   "feet_dx": -3.1,
-   "height_dh": 3
+   "before": {
+    "s": [
+     0,
+     0,
+     0.97
+    ],
+    "se": [
+     -2,
+     1,
+     0.6
+    ],
+    "e": [
+     0,
+     0,
+     0.95
+    ],
+    "ne": [
+     0,
+     0,
+     0.93
+    ],
+    "n": [
+     0,
+     0,
+     0.89
+    ],
+    "nw": [
+     -4,
+     0,
+     0.75
+    ],
+    "w": [
+     -3,
+     0,
+     0.85
+    ],
+    "sw": [
+     -2,
+     1,
+     0.59
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.97
+    ],
+    "se": [
+     0,
+     0,
+     0.9
+    ],
+    "e": [
+     0,
+     0,
+     0.95
+    ],
+    "ne": [
+     0,
+     0,
+     0.93
+    ],
+    "n": [
+     0,
+     0,
+     0.89
+    ],
+    "nw": [
+     0,
+     0,
+     0.75
+    ],
+    "w": [
+     0,
+     0,
+     0.85
+    ],
+    "sw": [
+     0,
+     0,
+     0.85
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    -4,
+    0,
+    0.75
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    0.97
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "snow_hold",
    "to": "snow_aim",
-   "ok": false,
-   "worst_dir": "nw",
-   "ground_dy": 0,
-   "feet_dx": 4.3,
-   "height_dh": 0
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.97
+    ],
+    "e": [
+     2,
+     1,
+     0.61
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     4,
+     0,
+     0.94
+    ],
+    "w": [
+     -1,
+     1,
+     0.59
+    ],
+    "sw": [
+     0,
+     0,
+     0.97
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     0,
+     0.97
+    ],
+    "e": [
+     0,
+     0,
+     0.9
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.94
+    ],
+    "w": [
+     0,
+     0,
+     0.84
+    ],
+    "sw": [
+     0,
+     0,
+     0.97
+    ]
+   },
+   "worstBefore": [
+    "nw",
+    4,
+    0,
+    0.94
+   ],
+   "worstAfter": [
+    "s",
+    0,
+    0,
+    1.0
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "snow_aim",
    "to": "snow_throw",
-   "ok": false,
-   "worst_dir": "nw",
-   "ground_dy": -1,
-   "feet_dx": -3.0,
-   "height_dh": -2
+   "before": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     -2,
+     0,
+     0.75
+    ],
+    "e": [
+     2,
+     1,
+     0.65
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -2,
+     -1,
+     0.49
+    ],
+    "w": [
+     -2,
+     1,
+     0.69
+    ],
+    "sw": [
+     1,
+     -1,
+     0.66
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.99
+    ],
+    "se": [
+     -1,
+     0,
+     0.75
+    ],
+    "e": [
+     1,
+     0,
+     0.93
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.76
+    ],
+    "w": [
+     0,
+     0,
+     0.95
+    ],
+    "sw": [
+     0,
+     0,
+     0.82
+    ]
+   },
+   "worstBefore": [
+    "e",
+    2,
+    1,
+    0.65
+   ],
+   "worstAfter": [
+    "se",
+    -1,
+    0,
+    0.75
+   ],
+   "ok": true,
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "fall",
    "to": "getup",
+   "before": {
+    "s": [
+     0,
+     5,
+     0.59
+    ],
+    "se": [
+     1,
+     -1,
+     0.63
+    ],
+    "e": [
+     0,
+     0,
+     0.68
+    ],
+    "ne": [
+     8,
+     -4,
+     0.72
+    ],
+    "n": [
+     0,
+     14,
+     0.51
+    ],
+    "nw": [
+     1,
+     0,
+     0.75
+    ],
+    "w": [
+     -5,
+     2,
+     0.71
+    ],
+    "sw": [
+     -1,
+     2,
+     0.65
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     0.59
+    ],
+    "se": [
+     0,
+     0,
+     0.63
+    ],
+    "e": [
+     0,
+     0,
+     0.68
+    ],
+    "ne": [
+     0,
+     0,
+     0.72
+    ],
+    "n": [
+     0,
+     0,
+     0.51
+    ],
+    "nw": [
+     0,
+     0,
+     0.75
+    ],
+    "w": [
+     0,
+     0,
+     0.71
+    ],
+    "sw": [
+     -2,
+     1,
+     0.65
+    ]
+   },
+   "worstBefore": [
+    "n",
+    0,
+    14,
+    0.51
+   ],
+   "worstAfter": [
+    "sw",
+    -2,
+    1,
+    0.65
+   ],
    "ok": false,
-   "worst_dir": "e",
-   "ground_dy": 1,
-   "feet_dx": 39.7,
-   "height_dh": -8
+   "poseDiffers": [],
+   "note": ""
   },
   {
    "from": "basketball_pickup",
    "to": "basketball_dribble",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": 4,
-   "feet_dx": 9.2,
-   "height_dh": 9
+   "before": {
+    "s": [
+     0,
+     3,
+     0.29
+    ],
+    "se": [
+     0,
+     4,
+     0.12
+    ],
+    "e": [
+     0,
+     -1,
+     0.67
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     1,
+     0,
+     0.96
+    ],
+    "w": [
+     -1,
+     0,
+     0.98
+    ],
+    "sw": [
+     0,
+     0,
+     0.89
+    ]
+   },
+   "after": {
+    "s": [
+     -9,
+     0,
+     0.3
+    ],
+    "se": [
+     0,
+     0,
+     0.37
+    ],
+    "e": [
+     0,
+     0,
+     0.87
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.96
+    ],
+    "w": [
+     0,
+     0,
+     0.98
+    ],
+    "sw": [
+     1,
+     0,
+     0.89
+    ]
+   },
+   "worstBefore": [
+    "se",
+    0,
+    4,
+    0.12
+   ],
+   "worstAfter": [
+    "s",
+    -9,
+    0,
+    0.3
+   ],
+   "ok": true,
+   "poseDiffers": [
+    "s",
+    "se"
+   ],
+   "note": "pose differs in s,se (different stance, not a slide)"
   },
   {
    "from": "basketball_dribble",
    "to": "basketball_shoot",
-   "ok": false,
-   "worst_dir": "se",
-   "ground_dy": -2,
-   "feet_dx": -9.3,
-   "height_dh": -3
+   "before": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     0,
+     -2,
+     0.37
+    ],
+    "e": [
+     -1,
+     -1,
+     0.67
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     -1,
+     0,
+     0.92
+    ],
+    "w": [
+     2,
+     1,
+     0.7
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "after": {
+    "s": [
+     0,
+     0,
+     1.0
+    ],
+    "se": [
+     -1,
+     0,
+     0.47
+    ],
+    "e": [
+     0,
+     0,
+     0.91
+    ],
+    "ne": [
+     0,
+     0,
+     1.0
+    ],
+    "n": [
+     0,
+     0,
+     1.0
+    ],
+    "nw": [
+     0,
+     0,
+     0.92
+    ],
+    "w": [
+     1,
+     0,
+     0.9
+    ],
+    "sw": [
+     0,
+     0,
+     0.99
+    ]
+   },
+   "worstBefore": [
+    "w",
+    2,
+    1,
+    0.7
+   ],
+   "worstAfter": [
+    "se",
+    -1,
+    0,
+    0.47
+   ],
+   "ok": true,
+   "poseDiffers": [
+    "se"
+   ],
+   "note": "pose differs in se (different stance, not a slide)"
   }
  ],
+ "slides": {
+  "before": 37,
+  "after": 0
+ },
  "mirrors": {
   "walk": [
-   "sw=se mirrored (4/4)"
+   [
+    "sw",
+    "se",
+    4
+   ]
   ],
   "snow_hold": [
-   "w=e mirrored (8/8)",
-   "sw=se mirrored (8/8)",
-   "nw=ne mirrored (8/8)"
+   [
+    "w",
+    "e",
+    8
+   ],
+   [
+    "sw",
+    "se",
+    8
+   ],
+   [
+    "nw",
+    "ne",
+    8
+   ]
   ],
   "snow_aim": [
-   "sw=se mirrored (8/8)"
+   [
+    "sw",
+    "se",
+    8
+   ]
   ],
   "wave": [
-   "w=e mirrored (8/8)",
-   "sw=se mirrored (8/8)",
-   "nw=ne mirrored (8/8)"
+   [
+    "w",
+    "e",
+    8
+   ],
+   [
+    "sw",
+    "se",
+    8
+   ],
+   [
+    "nw",
+    "ne",
+    8
+   ]
   ]
  },
- "itemConsistency": {
-  "snow_hold": {
-   "s": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 45,
-    "px_max": 46
-   },
-   "se": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 84,
-    "px_max": 85
-   },
-   "e": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 73,
-    "px_max": 77
-   },
-   "ne": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 31,
-    "px_max": 34
-   },
-   "n": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 38,
-    "px_max": 40
-   },
-   "nw": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 31,
-    "px_max": 34
-   },
-   "w": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 73,
-    "px_max": 77
-   },
-   "sw": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 84,
-    "px_max": 85
-   }
-  },
-  "snow_aim": {
-   "s": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "se": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "e": {
-    "detected": 7,
-    "of": 8,
-    "px_min": 22,
-    "px_max": 23
-   },
-   "ne": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "n": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "nw": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "w": {
-    "detected": 5,
-    "of": 8,
-    "px_min": 85,
-    "px_max": 89
-   },
-   "sw": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   }
-  },
-  "snow_throw": {
-   "s": {
-    "detected": 3,
-    "of": 8,
-    "px_min": 13,
-    "px_max": 66
-   },
-   "se": {
-    "detected": 2,
-    "of": 8,
-    "px_min": 18,
-    "px_max": 43
-   },
-   "e": {
-    "detected": 3,
-    "of": 8,
-    "px_min": 55,
-    "px_max": 97
-   },
-   "ne": {
-    "detected": 1,
-    "of": 8,
-    "px_min": 61,
-    "px_max": 61
-   },
-   "n": {
-    "detected": 1,
-    "of": 8,
-    "px_min": 64,
-    "px_max": 64
-   },
-   "nw": {
-    "detected": 2,
-    "of": 8,
-    "px_min": 59,
-    "px_max": 87
-   },
-   "w": {
-    "detected": 6,
-    "of": 8,
-    "px_min": 52,
-    "px_max": 142
-   },
-   "sw": {
-    "detected": 3,
-    "of": 8,
-    "px_min": 8,
-    "px_max": 156
-   }
-  },
-  "cocoa_drink": {
-   "s": {
-    "detected": 5,
-    "of": 8,
-    "px_min": 61,
-    "px_max": 77
-   },
-   "se": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 73,
-    "px_max": 111
-   },
-   "e": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "ne": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "n": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "nw": {
-    "detected": 3,
-    "of": 8,
-    "px_min": 77,
-    "px_max": 114
-   },
-   "w": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 55,
-    "px_max": 94
-   },
-   "sw": {
-    "detected": 5,
-    "of": 8,
-    "px_min": 8,
-    "px_max": 10
-   }
-  },
-  "basketball_pickup": {
-   "s": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "se": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "e": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "ne": {
-    "detected": 4,
-    "of": 8,
-    "px_min": 43,
-    "px_max": 231
-   },
-   "n": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "nw": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "w": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "sw": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 45,
-    "px_max": 88
-   }
-  },
-  "basketball_dribble": {
-   "s": {
-    "detected": 12,
-    "of": 12,
-    "px_min": 220,
-    "px_max": 399
-   },
-   "se": {
-    "detected": 12,
-    "of": 12,
-    "px_min": 175,
-    "px_max": 288
-   },
-   "e": {
-    "detected": 10,
-    "of": 12,
-    "px_min": 119,
-    "px_max": 418
-   },
-   "ne": {
-    "detected": 2,
-    "of": 12,
-    "px_min": 91,
-    "px_max": 164
-   },
-   "n": {
-    "detected": 3,
-    "of": 12,
-    "px_min": 49,
-    "px_max": 68
-   },
-   "nw": {
-    "detected": 1,
-    "of": 12,
-    "px_min": 23,
-    "px_max": 23
-   },
-   "w": {
-    "detected": 12,
-    "of": 12,
-    "px_min": 184,
-    "px_max": 329
-   },
-   "sw": {
-    "detected": 12,
-    "of": 12,
-    "px_min": 196,
-    "px_max": 444
-   }
-  },
-  "basketball_shoot": {
-   "s": {
-    "detected": 2,
-    "of": 8,
-    "px_min": 406,
-    "px_max": 461
-   },
-   "se": {
-    "detected": 6,
-    "of": 8,
-    "px_min": 385,
-    "px_max": 429
-   },
-   "e": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "ne": {
-    "detected": 5,
-    "of": 8,
-    "px_min": 244,
-    "px_max": 349
-   },
-   "n": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "nw": {
-    "detected": 4,
-    "of": 8,
-    "px_min": 76,
-    "px_max": 529
-   },
-   "w": {
-    "detected": 0,
-    "of": 8,
-    "px_min": 0,
-    "px_max": 0
-   },
-   "sw": {
-    "detected": 8,
-    "of": 8,
-    "px_min": 10,
-    "px_max": 411
-   }
-  }
- },
  "hairFit": {
-  "hair_px_removed": 588249,
   "frames": 976,
-  "residual_px": 0
+  "residual_px": 0,
+  "hair_px_removed": 588249
  },
- "hairCompat": {
-  "s": {
-   "hair_px": 606,
-   "under_hat": 506,
-   "outside_hat_raw": 100,
-   "outside_hat_fitted": 86
+ "compat": [
+  {
+   "hair": "pl_hair",
+   "hat": "pl_beanie",
+   "fitted": true
+  }
+ ],
+ "models": {
+  "snowball": {
+   "from": "snow_throw/s/3",
+   "free": false,
+   "w": 11,
+   "h": 11,
+   "core": 65
   },
-  "se": {
-   "hair_px": 658,
-   "under_hat": 528,
-   "outside_hat_raw": 130,
-   "outside_hat_fitted": 87
+  "basketball": {
+   "from": "basketball_dribble/s/11",
+   "free": false,
+   "w": 20,
+   "h": 21,
+   "core": 204
   },
-  "e": {
-   "hair_px": 616,
-   "under_hat": 494,
-   "outside_hat_raw": 122,
-   "outside_hat_fitted": 95
-  },
-  "ne": {
-   "hair_px": 795,
-   "under_hat": 730,
-   "outside_hat_raw": 65,
-   "outside_hat_fitted": 45
-  },
-  "n": {
-   "hair_px": 809,
-   "under_hat": 738,
-   "outside_hat_raw": 71,
-   "outside_hat_fitted": 60
-  },
-  "nw": {
-   "hair_px": 777,
-   "under_hat": 713,
-   "outside_hat_raw": 64,
-   "outside_hat_fitted": 59
-  },
-  "w": {
-   "hair_px": 626,
-   "under_hat": 504,
-   "outside_hat_raw": 122,
-   "outside_hat_fitted": 108
-  },
-  "sw": {
-   "hair_px": 660,
-   "under_hat": 525,
-   "outside_hat_raw": 135,
-   "outside_hat_fitted": 117
+  "mug": {
+   "from": "cocoa_drink/w/3",
+   "free": false,
+   "w": 15,
+   "h": 16,
+   "core": 94
   }
  },
- "rest": {
-  "s": {
-   "top": 29,
-   "bot": 114,
-   "h": 86,
-   "fx": 73.0
-  },
-  "se": {
-   "top": 29,
-   "bot": 114,
-   "h": 86,
-   "fx": 72.8
-  },
-  "e": {
-   "top": 28,
-   "bot": 114,
-   "h": 87,
-   "fx": 72.1
-  },
-  "ne": {
-   "top": 27,
-   "bot": 115,
-   "h": 89,
-   "fx": 78.6
-  },
-  "n": {
-   "top": 29,
-   "bot": 114,
-   "h": 86,
-   "fx": 73.0
-  },
-  "nw": {
-   "top": 27,
-   "bot": 115,
-   "h": 89,
-   "fx": 68.7
-  },
-  "w": {
-   "top": 28,
-   "bot": 114,
-   "h": 87,
-   "fx": 74.8
-  },
-  "sw": {
-   "top": 29,
-   "bot": 114,
-   "h": 86,
-   "fx": 74.3
-  }
+ "stats": {
+  "frames": 984,
+  "offset_frames": 564,
+  "derived_frames": 142,
+  "erased_px": 10486,
+  "flag_erased_ground_snow": 17,
+  "item_detected": 238,
+  "item_hand": 158,
+  "item_manual": 35,
+  "flag_anchor_needed": 21,
+  "flag_item_in_body_colours": 29,
+  "item_interp": 3,
+  "flag_baked_furniture": 5,
+  "flag_duplicate_item": 1
  },
- "ground": {
-  "x": 73,
-  "y": 116
+ "regenerate": [
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 0,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 1,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 2,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 3,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 4,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 5,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 6,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "nw",
+   "frame": 7,
+   "reason": "mirror of ne: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 0,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 1,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 2,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 3,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 4,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 5,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 6,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "w",
+   "frame": 7,
+   "reason": "mirror of e: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 0,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 1,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 2,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 3,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 4,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 5,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 6,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_hold",
+   "dir": "sw",
+   "frame": 7,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 0,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 1,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 2,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 3,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 4,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 5,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 6,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_aim",
+   "dir": "sw",
+   "frame": 7,
+   "reason": "mirror of se: item in the left hand"
+  },
+  {
+   "action": "snow_throw",
+   "dir": "nw",
+   "frame": 4,
+   "reason": "snowball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 0,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 1,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 2,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 3,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 4,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 5,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 6,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "e",
+   "frame": 7,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "nw",
+   "frame": 2,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "nw",
+   "frame": 5,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 0,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 1,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 2,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 3,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 4,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 5,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 6,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "cocoa_drink",
+   "dir": "sw",
+   "frame": 7,
+   "reason": "mug drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "sit",
+   "dir": "s",
+   "frame": 4,
+   "reason": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "s",
+   "frame": 5,
+   "reason": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "s",
+   "frame": 6,
+   "reason": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "s",
+   "frame": 7,
+   "reason": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "w",
+   "frame": 4,
+   "reason": "chair / bench drawn into the base figure (prompt: invisible bench)"
+  },
+  {
+   "action": "sit",
+   "dir": "w",
+   "frame": 5,
+   "reason": "chair / bench drawn into the base figure (prompt: invisible bench)"
+  },
+  {
+   "action": "sit",
+   "dir": "w",
+   "frame": 6,
+   "reason": "chair / bench drawn into the base figure (prompt: invisible bench)"
+  },
+  {
+   "action": "sit",
+   "dir": "w",
+   "frame": 7,
+   "reason": "chair / bench drawn into the base figure (prompt: invisible bench)"
+  },
+  {
+   "action": "sit",
+   "dir": "sw",
+   "frame": 5,
+   "reason": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "sw",
+   "frame": 6,
+   "reason": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually"
+  },
+  {
+   "action": "sit",
+   "dir": "sw",
+   "frame": 7,
+   "reason": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 0,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 1,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 2,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 3,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 4,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 5,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 6,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "nw",
+   "frame": 7,
+   "reason": "mirror of ne: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 0,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 1,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 2,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 3,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 4,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 5,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 6,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "w",
+   "frame": 7,
+   "reason": "mirror of e: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 0,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 1,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 2,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 3,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 4,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 5,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 6,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "wave",
+   "dir": "sw",
+   "frame": 7,
+   "reason": "mirror of se: waving hand in the left hand (optional)"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "ne",
+   "frame": 6,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "ne",
+   "frame": 7,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 0,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 1,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 2,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 3,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 4,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 5,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 6,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_pickup",
+   "dir": "w",
+   "frame": 7,
+   "reason": "basketball drawn in body colours \u2013 cannot be separated"
+  },
+  {
+   "action": "basketball_dribble",
+   "dir": "e",
+   "frame": 4,
+   "reason": "two basketballs drawn in one frame"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "se",
+   "frame": 4,
+   "reason": "basketball still drawn in the hands after the release frame 4"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "se",
+   "frame": 5,
+   "reason": "basketball still drawn in the hands after the release frame 4"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "nw",
+   "frame": 5,
+   "reason": "basketball still drawn in the hands after the release frame 5"
+  }
+ ],
+ "packs": {
+  "outfit1": {
+   "file": "paperdoll_outfit.zip",
+   "slots": [
+    {
+     "set": "pl_pants",
+     "cat": "lg",
+     "frames": 984,
+     "of": 984,
+     "missing": [],
+     "missingCount": 0
+    },
+    {
+     "set": "pl_shoes",
+     "cat": "sh",
+     "frames": 984,
+     "of": 984,
+     "missing": [],
+     "missingCount": 0
+    },
+    {
+     "set": "pl_jacket",
+     "cat": "ch",
+     "frames": 984,
+     "of": 984,
+     "missing": [],
+     "missingCount": 0
+    },
+    {
+     "set": "pl_hair",
+     "cat": "hr",
+     "frames": 984,
+     "of": 984,
+     "missing": [],
+     "missingCount": 0
+    },
+    {
+     "set": "pl_beanie",
+     "cat": "hat",
+     "frames": 984,
+     "of": 984,
+     "missing": [],
+     "missingCount": 0
+    }
+   ],
+   "baseMismatch": 0,
+   "baseCompared": 0,
+   "missing": [],
+   "animations": 15
+  }
  },
  "atlas": {
   "hd": {
    "file": "pixellab/atlas/hd.png",
    "w": 2048,
    "h": 2048,
-   "images": 968
+   "images": 968,
+   "bytes": 16777216
   },
-  "lg": {
-   "file": "pixellab/atlas/lg.png",
+  "hdx": {
+   "file": "pixellab/atlas/hdx.png",
    "w": 2048,
    "h": 512,
-   "images": 971
+   "images": 142,
+   "bytes": 4194304
   },
-  "sh": {
-   "file": "pixellab/atlas/sh.png",
+  "pl_pants": {
+   "file": "pixellab/atlas/pl_pants.png",
+   "w": 2048,
+   "h": 512,
+   "images": 971,
+   "bytes": 4194304
+  },
+  "pl_shoes": {
+   "file": "pixellab/atlas/pl_shoes.png",
    "w": 2048,
    "h": 256,
-   "images": 454
+   "images": 454,
+   "bytes": 2097152
   },
-  "ch": {
-   "file": "pixellab/atlas/ch.png",
+  "pl_jacket": {
+   "file": "pixellab/atlas/pl_jacket.png",
    "w": 2048,
    "h": 1024,
-   "images": 976
+   "images": 976,
+   "bytes": 8388608
   },
-  "hr": {
-   "file": "pixellab/atlas/hr.png",
+  "pl_hair": {
+   "file": "pixellab/atlas/pl_hair.png",
    "w": 2048,
    "h": 512,
-   "images": 611
+   "images": 611,
+   "bytes": 4194304
   },
-  "hrf": {
-   "file": "pixellab/atlas/hrf.png",
+  "pl_beanie": {
+   "file": "pixellab/atlas/pl_beanie.png",
+   "w": 2048,
+   "h": 512,
+   "images": 547,
+   "bytes": 4194304
+  },
+  "hrfit_pl_hair": {
+   "file": "pixellab/atlas/hrfit_pl_hair.png",
    "w": 2048,
    "h": 256,
-   "images": 431
-  },
-  "hat": {
-   "file": "pixellab/atlas/hat.png",
-   "w": 2048,
-   "h": 512,
-   "images": 547
+   "images": 431,
+   "bytes": 2097152
   }
  },
- "missing": [
-  "gloves / hands layer (declared in paperdoll.json, no PNGs)",
-  "idle: only a static rest pose (rotations); no breathing idle animation"
- ],
- "sheets": {
-  "0": "with the outfit/Idle-Rotations-S-SE-E-NE-N-NW-W-SW.png",
-  "1": "with the outfit/Idle-Walking_Alt_4-S-SE-E-NE-N-NW-W-SW.png",
-  "2": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW.png",
-  "3": "with the outfit/Idle-The_character_holds_a_small_wh-S-SE-E-NE-N-NW-W-SW.png",
-  "4": "with the outfit/Idle-The_character_holds_a_small_wh-S-SE-E-NE-N-NW-W-SW-2.png",
-  "5": "with the outfit/Idle-The_character_briefly_recoils-S-SE-E-NE-N-NW-W-SW.png",
-  "6": "with the outfit/Idle-The_character_loses_its_balanc-S-SE-E-NE-N-NW-W-SW.png",
-  "7": "with the outfit/Idle-The_character_starts_lying_fla-S-SE-E-NE-N-NW-W-SW.png",
-  "8": "with the outfit/Idle-The_character_celebrates_a_vic-S-SE-E-NE-N-NW-W-SW.png",
-  "9": "with the outfit/Idle-The_character_holds_a_small_da-S-SE-E-NE-N-NW-W-SW.png",
-  "10": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW-2.png",
-  "11": "with the outfit/Idle-The_character_raises_its_right-S-SE-E-NE-N-NW-W-SW.png",
-  "12": "with the outfit/Idle-The_character_bends_its_knees-S-SE-E-NE-N-NW-W-SW-3.png",
-  "13": "with the outfit/Idle-The_character_stands_in_place-S-SE-E-NE-N-NW-W-SW.png",
-  "14": "with the outfit/Idle-The_character_holds_a_small_or-S-SE-E-NE-N-NW-W-SW.png",
-  "15": "with the outfit/Idle-The_character_stands_naturally-S-SE-E-NE-N-NW-W-SW.png"
+ "release": {
+  "snow_throw": {
+   "frames": {
+    "s": 3,
+    "se": 3,
+    "e": 4,
+    "ne": 3,
+    "n": 4,
+    "nw": 4,
+    "w": 5,
+    "sw": 4
+   },
+   "source": {
+    "s": "confirmed",
+    "se": "confirmed",
+    "e": "confirmed",
+    "ne": "confirmed",
+    "n": "confirmed",
+    "nw": "confirmed",
+    "w": "confirmed",
+    "sw": "confirmed"
+   }
+  },
+  "basketball_shoot": {
+   "frames": {
+    "s": 3,
+    "se": 4,
+    "e": 4,
+    "ne": 6,
+    "n": 4,
+    "nw": 5,
+    "w": 6,
+    "sw": 6
+   },
+   "source": {
+    "s": "confirmed",
+    "se": "confirmed",
+    "e": "confirmed",
+    "ne": "confirmed",
+    "n": "confirmed",
+    "nw": "confirmed",
+    "w": "confirmed",
+    "sw": "confirmed"
+   }
+  }
  }
 }

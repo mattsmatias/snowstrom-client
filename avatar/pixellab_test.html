@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Snowstorm – PixelLab avatar test</title>
+<style>
+@font-face{font-family:'Ubuntu';font-weight:300 450;src:url(../fonts/ubuntu-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Ubuntu';font-weight:451 600;src:url(../fonts/ubuntu-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Ubuntu';font-weight:601 900;src:url(../fonts/ubuntu-latin-700-normal.woff2) format('woff2')}
+body{margin:0;background:#0b1424;color:#dfe9f7;font:14px system-ui,sans-serif}
+main{padding:20px;max-width:640px}
+button{background:#1a2b4a;color:#dfe9f7;border:1px solid #2c4470;border-radius:8px;padding:8px 14px;margin:4px 6px 4px 0;cursor:pointer;font:inherit}
+p{color:#8fa6c8}
+</style>
+</head>
+<body>
+<main>
+<h2>PixelLab avatar – testinäkymät</h2>
+<p>Erillinen kehittäjäsivu. Peli, sen hahmot ja aula eivät muutu. Pelin sisällä samat näkymät aukeavat Avatar Studiosta.</p>
+<button onclick="SAEPL.open()">Avatar Studio 2.0</button>
+<button onclick="SALOCKER.open({test:true,base:'',ui:'../ui/'})">Pukukaappi / Locker</button>
+<button onclick="SALOBBY.open({root:'../'})">Lobby-testi</button>
+</main>
+<script>var LANG = (new URLSearchParams(location.search).get('lang')) || 'fi'; window.SAPL_BASE = '';</script>
+<script src="pixellab.js"></script>
+<script src="pixellab_studio.js"></script>
+<script src="locker.js"></script>
+<script src="lobby_test.js"></script>
+</body>
+</html>

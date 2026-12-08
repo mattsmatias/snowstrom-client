@@ -1,0 +1,188 @@
+{
+ "offsets": {},
+ "anchors": {
+  "snow_aim/s/1": [
+   49,
+   60
+  ],
+  "snow_aim/s/2": [
+   58,
+   52
+  ],
+  "snow_aim/s/3": [
+   58,
+   52
+  ],
+  "snow_aim/s/4": [
+   58,
+   52
+  ],
+  "snow_aim/s/5": [
+   58,
+   52
+  ],
+  "snow_aim/s/6": [
+   58,
+   52
+  ],
+  "snow_aim/s/7": [
+   58,
+   52
+  ],
+  "snow_aim/se/1": [
+   50,
+   64
+  ],
+  "snow_aim/se/2": [
+   54,
+   57
+  ],
+  "snow_aim/se/3": [
+   54,
+   57
+  ],
+  "snow_aim/se/4": [
+   54,
+   57
+  ],
+  "snow_aim/se/5": [
+   54,
+   57
+  ],
+  "snow_aim/se/6": [
+   54,
+   57
+  ],
+  "snow_aim/se/7": [
+   54,
+   57
+  ],
+  "snow_aim/n/1": [
+   99,
+   63
+  ],
+  "snow_aim/n/2": [
+   86,
+   56
+  ],
+  "snow_aim/n/3": [
+   86,
+   56
+  ],
+  "snow_aim/n/4": [
+   86,
+   56
+  ],
+  "snow_aim/n/5": [
+   86,
+   56
+  ],
+  "snow_aim/n/6": [
+   86,
+   56
+  ],
+  "snow_aim/n/7": [
+   86,
+   56
+  ],
+  "snow_aim/nw/1": [
+   98,
+   60
+  ],
+  "snow_aim/nw/2": [
+   92,
+   53
+  ],
+  "snow_aim/nw/3": [
+   92,
+   53
+  ],
+  "snow_aim/nw/4": [
+   92,
+   53
+  ],
+  "snow_aim/nw/5": [
+   92,
+   53
+  ],
+  "snow_aim/nw/6": [
+   92,
+   53
+  ],
+  "snow_aim/nw/7": [
+   92,
+   53
+  ],
+  "snow_aim/sw/1": [
+   92,
+   63
+  ],
+  "snow_aim/sw/2": [
+   86,
+   59
+  ],
+  "snow_aim/sw/3": [
+   86,
+   59
+  ],
+  "snow_aim/sw/4": [
+   86,
+   59
+  ],
+  "snow_aim/sw/5": [
+   86,
+   59
+  ],
+  "snow_aim/sw/6": [
+   86,
+   59
+  ],
+  "snow_aim/sw/7": [
+   86,
+   59
+  ]
+ },
+ "release": {
+  "snow_throw": {
+   "s": 3,
+   "se": 3,
+   "e": 4,
+   "ne": 3,
+   "n": 4,
+   "nw": 4,
+   "w": 5,
+   "sw": 4
+  },
+  "basketball_shoot": {
+   "s": 3,
+   "se": 4,
+   "e": 4,
+   "ne": 6,
+   "n": 4,
+   "nw": 5,
+   "w": 6,
+   "sw": 6
+  }
+ },
+ "locked": {},
+ "depth": {},
+ "noItem": {
+  "snow_aim/ne/1": true,
+  "snow_aim/ne/2": true,
+  "snow_aim/ne/3": true,
+  "snow_aim/ne/4": true,
+  "snow_aim/ne/5": true,
+  "snow_aim/ne/6": true,
+  "snow_aim/ne/7": true
+ },
+ "itemModel": {
+  "snowball": "snow_throw/s/3",
+  "basketball": "basketball_dribble/s/11",
+  "mug": "cocoa_drink/w/3"
+ },
+ "note": "Manual corrections. Edited in Avatar Studio \u2192 PixelLab \u2192 Export fixes. Release frames confirmed visually 2026-12-08 (frame where the ball leaves the hand). Aim anchors set by hand: the raised hand touches the face so it cannot be found automatically.",
+ "review": {
+  "sit/sw/5-7": "dark bench drawn into the base figure (prompt: invisible bench) \u2013 checked visually",
+  "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat \u2013 checked visually"
+ }
+}

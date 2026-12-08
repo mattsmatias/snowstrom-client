@@ -190,5 +190,8 @@ logos go on the piece's badge anchor, so both follow every view and pose. A new 
 `tools/pixellab_build.py` reads the original PixelLab exports in `pixellab/source/` (never changed, not deployed – see
 `.vercelignore`) and writes `pixellab/atlas/*.png`, `pixellab/pixellab.json` and `pixellab/report.json`. Runtime: `pixellab.js`
 (SAPL – nearest neighbour, integer scale, skin swap, fitted hair under headwear, deterministic `frameAt`, `release`). Studio:
-Avatar Studio → **PixelLab** (`pixellab_studio.js`). Anchor / release edits → *Export JSON* → save as
-`pixellab/anchors_override.json` → `python3 tools/pixellab_build.py`. Findings and open work: `pixellab/RAPORTTI.md`.
+Avatar Studio → **PixelLab** (`pixellab_studio.js`, Studio 2.0 fix tools). Edits → *Save fixes.json* → save over
+`pixellab/fixes.json` → `python3 tools/pixellab_build.py`. Garment packs: `tools/pixellab_import.py` (see `pixellab/IMPORT.md`),
+approval in `pixellab/catalog.json`. Generated: `pixellab/FigureData.json`, `pixellab/FigureMap.json`.
+Locker: `locker.js` (SALOCKER). Lobby test: `lobby_test.js` (SALOBBY) + `pixellab/lobby_snapshot.json` (`tools/lobby_snapshot.py`).
+Standalone dev page: `avatar/pixellab_test.html`. Reports: `pixellab/RAPORTTI.md` (phase 1), `pixellab/RAPORTTI_VAIHE2.md` (phase 2).
