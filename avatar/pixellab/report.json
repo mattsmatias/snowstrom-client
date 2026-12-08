@@ -3310,7 +3310,7 @@
  },
  "hairFit": {
   "frames": 976,
-  "residual_px": 0,
+  "residual_px": 7301,
   "hair_px_removed": 579573
  },
  "compat": [
@@ -3917,6 +3917,13 @@
    "interim": false
   }
  ],
+ "pixelFixes": {
+  "sets": [
+   "10_face",
+   "20_outfit"
+  ],
+  "patches": 1227
+ },
  "packs": {
   "outfit1": {
    "file": "paperdoll_outfit.zip",
@@ -4008,7 +4015,7 @@
    "file": "pixellab/atlas/pl_hair.png",
    "w": 2048,
    "h": 512,
-   "images": 611,
+   "images": 650,
    "bytes": 4194304
   },
   "pl_beanie": {
@@ -4022,7 +4029,7 @@
    "file": "pixellab/atlas/hrfit_pl_hair.png",
    "w": 2048,
    "h": 256,
-   "images": 431,
+   "images": 491,
    "bytes": 2097152
   }
  },

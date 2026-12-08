@@ -275,4 +275,29 @@ D.holdDown-muuttujaan, ja ketju lukee sen käynnistyessään.
 Testit: itsetesti 3132/0, heittoankkurit 16/16. 4 ottelutestiä: nosto 1×, käsi oikealla
 100 %, pallo näkyy ankkurin kohdalla 100 %, lentäviä palloja 1, ensimmäinen piirto
 heiton ruudussa 5 täsmälleen ankkurin ruutupisteessä (0,0 px).
+16. HAHMON KOKONAISKORJAUS (9.12.2026, pohja db79ad8)
+Uusi kerros: source/fix/<sarja>/<animaatio>/<suunta>/<kerros>/<ruutu>.png. Nämä pikselipaikat
+luetaan lähdekerrosten päälle buildissa (läpinäkymätön = korvaa, #ff00ff = poista).
+Alkuperäiset PixelLab-viennit ovat koskemattomat. Paikat tuottavat skriptit:
+  tools/pixellab_facefix.py   10_face: 1 px ihonsävyinen rivi silmän ja otsatukan väliin
+                              kaikissa ruuduissa, joissa tukka koskee silmään (259 ruutua).
+                              Silmän koko, pään muoto ja ilme ennallaan. Iho on otettu
+                              pohjan omasta paletista, joten ihonsävyvaihto toimii.
+  tools/pixellab_outfitfix.py 20_outfit: SW-lepoasennon takin etumus piirretty uudelleen
+                              (vetoketju, kaksi nyöriä, vinot taskut, saumat, tumma helma,
+                              tummat resorihihansuut) sekä tummat hihansuut automaattisesti
+                              708 ruutuun, joissa käsi tulee hihan alta. Värit ovat takin
+                              paletista, joten värivariaatiot sävyttävät myös nämä.
+Tarkistus: kaikki 984 ruutua piirretty ajonaikaisella SAPL.draw-funktiolla ennen ja jälkeen.
+  725 muuttui, ja jokaisella on oma paikkansa lähdekerroksessa. Offsetit, ankkurit, liput,
+  poistot, irtoamispisteet ja silmukat ovat ennallaan (0 eroa).
+Peilikuvatunnistus tehdään nyt alkuperäisistä vienneistä, jotta pikselikorjaus ei piilota
+peilisuuntia uusittavien listalta.
+Kehittäjätila: PixelLab-aineisto ladataan heti sivun mukana, joten oma pelaaja on
+PixelLab-hahmo jo ottelun alusta.
+Kävely: syklit kävelevät paikallaan. Ottelussa hahmo liikkuu 118 px/s ja animaatio on
+8 ruutua/s, joten maassa oleva jalka liukuu sivusuunnissa noin 2–8 px ruudussa (S/N lähes
+paikallaan). Korjaus vaatisi uudet kävelyspritet tai askelpituuteen sidotun ajastuksen.
+Testit: itsetesti 3132/0, heittoankkurit 16/16, pukukaapin suodattimet ok, paikallinen 3v3
+työpöydällä ja mobiilissa (lepo, kävely, SW-ketju, SW-lepo). Pallo irtoaa kerran ruudussa 5.
 ```

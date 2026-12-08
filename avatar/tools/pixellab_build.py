@@ -160,6 +160,34 @@ class Pack:
         self.prompts = {i: a['action'] for i, a in enumerate(self.doll['animations'], 1)}
         self.cache = {}
         self.over = {}                                    # (no, dir) -> regen folder (canonical pack only)
+        self.fixdirs = []                                 # pixel patches over the source layers (canonical pack only)
+
+    def load_fix(self, root):
+        """source/fix/<set>/<anim no>/<PixelLab dir>/<layer key>/<frame>.png – pixel patches applied over the source
+        layers when they are read (originals untouched). Opaque pixels replace, magenta #ff00ff erases. Sets are applied
+        in name order (e.g. 10_face before 20_outfit)."""
+        if os.path.isdir(root):
+            self.fixdirs = [os.path.join(root, n) for n in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, n))]
+        n = 0
+        for fd in self.fixdirs:
+            for _, _, fs in os.walk(fd):
+                n += sum(1 for f in fs if f.endswith('.png'))
+        return {'sets': [os.path.basename(f) for f in self.fixdirs], 'patches': n}
+
+    def patched(self, no, d, key, i, a):
+        for fd in self.fixdirs:
+            p = os.path.join(fd, str(no), d, key, f'{i:02d}.png')
+            if os.path.exists(p):
+                f = np.array(Image.open(p).convert('RGBA'))
+                if a is None:
+                    a = np.zeros_like(f)
+                a = a.copy()
+                m = f[..., 3] > 0
+                er = m & (f[..., 0] == 255) & (f[..., 1] == 0) & (f[..., 2] == 255)
+                a[m & ~er] = f[m & ~er]
+                a[m & ~er, 3] = 255
+                a[er] = 0
+        return a
 
     def load_regen(self, root):
         if not os.path.isdir(root):
@@ -196,6 +224,14 @@ class Pack:
         return f'layers/animations/{self.folder[no]}/{d}/{key}/{i:02d}.png'
 
     def get(self, no, d, key, i):
+        ck = ('fix', no, d, key, i)
+        if self.fixdirs:
+            if ck not in self.cache:
+                self.cache[ck] = self.patched(no, d, key, i, self.get_raw(no, d, key, i))
+            return self.cache[ck]
+        return self.get_raw(no, d, key, i)
+
+    def get_raw(self, no, d, key, i):
         if (no, d) in self.over:
             p = os.path.join(self.over[(no, d)][0], key, f'{i:02d}.png')
             if not os.path.exists(p):
@@ -263,6 +299,7 @@ def main():
         packs.append((p, Pack(f)))
     canon_p, P0 = next(((p, k) for p, k in packs if p.get('canonical')), packs[0])
     regen_used = P0.load_regen(os.path.join(SRC, 'regen'))
+    fix_used = P0.load_fix(os.path.join(SRC, 'fix'))
 
     # ---------- inventory of the canonical pack + base ZIP ----------
     inv = {'packs': {}, 'animations': []}
@@ -941,7 +978,7 @@ def main():
     for code, A in acts.items():
         no = A['src']
         for p, q in (('east', 'west'), ('south-east', 'south-west'), ('north-east', 'north-west')):
-            k = sum(np.array_equal(base0(no, p, i)[:, ::-1], base0(no, q, i)) for i in A['sel'])
+            k = sum(np.array_equal(P0.get_raw(no, p, 'base', i)[:, ::-1], P0.get_raw(no, q, 'base', i)) for i in A['sel'])   # as exported (before pixel fixes)
             if k:
                 mirrors.setdefault(code, []).append([CODE[q], CODE[p], int(k)])
                 if A['item'] or code == 'wave':
@@ -1250,7 +1287,7 @@ def main():
     regen.sort(key=lambda r: (REQUIRED.index(r['action']), DC.index(r['dir']), r['frame']))
     report = {'inventory': inv, 'issues': issues, 'issueCounts': dict(Counter(i['code'] for i in issues)), 'transitions': trans,
               'slides': {'before': slides_before, 'after': slides_after}, 'mirrors': mirrors, 'hairFit': fit_stats, 'compat': compat,
-              'models': models, 'stats': dict(stats), 'regenerate': regen, 'regenFrames': regen_used, 'packs': pack_reports, 'atlas': atlas_meta,
+              'models': models, 'stats': dict(stats), 'regenerate': regen, 'regenFrames': regen_used, 'pixelFixes': fix_used, 'packs': pack_reports, 'atlas': atlas_meta,
               'release': {c: {'frames': acts[c]['release'], 'source': acts[c].get('releaseSrc')} for c in THROWS}}
     json.dump(report, open(os.path.join(ROOT, 'report.json'), 'w'), indent=1)
     print('stats', dict(stats))

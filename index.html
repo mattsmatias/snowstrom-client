@@ -6341,6 +6341,7 @@ function openAvatarStudio(){const go=()=>window.SAESTUDIO&&SAESTUDIO.open();if(w
    <button data-pl="anc" style="font:inherit;padding:4px">${fi()?'Käsiankkuri':'Hand anchor'}: ${D.showAnchor?'ON':'OFF'}</button>
    <button data-pl="av" style="font:inherit;padding:4px">${fi()?'PixelLab-hahmo':'PixelLab avatar'}: ${D.avatar?'ON':'OFF'}</button>
    <small id="devPLs">${!D.loaded?(fi()?'ladataan…':'loading…'):ch?`${ch.phase} · ${(ch.aimT||0).toFixed(1)} s`:r?`${fi()?'nosto':'raise'} ${r.raises}× · ${fi()?'tähtäys':'aim'} ${r.aimSeconds} s · ${fi()?'palloja':'balls'} ${r.spawned} @ ${fi()?'ruutu':'frame'} ${r.release?r.release.frame+1:'–'}`:''}</small>`;}
+ setTimeout(()=>ensure().catch(()=>{}),0);                         // preload with the page: the avatar is ready when the match starts
  setInterval(()=>{if(!document.getElementById('devPL')||!local())panel();const s=document.getElementById('devPLs');if(!s)return;
   if(D.chain)s.textContent=`${D.chain.phase} · ${D.chain.aimT.toFixed(1)} s${held(D.chain)?' · '+(fi()?'pidetään':'holding'):''}`;
   else if(!D.loaded)s.textContent=(fi()?'ladataan…':'loading…')+(D.holdDown?' · '+(fi()?'pidetään':'holding'):'');
