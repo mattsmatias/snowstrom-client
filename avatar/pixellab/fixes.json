@@ -152,6 +152,34 @@
   "snow_aim/sw/7": [
    55,
    64
+  ],
+  "basketball_shoot/e/2": [
+   93,
+   40
+  ],
+  "basketball_shoot/e/3": [
+   87,
+   34
+  ],
+  "basketball_shoot/n/0": [
+   72,
+   72
+  ],
+  "basketball_shoot/n/1": [
+   72,
+   72
+  ],
+  "basketball_shoot/n/2": [
+   73,
+   30
+  ],
+  "basketball_shoot/n/3": [
+   73,
+   30
+  ],
+  "basketball_shoot/nw/4": [
+   50,
+   38
   ]
  },
  "release": {
@@ -196,12 +224,23 @@
  "note": "Manual corrections. Edited in Avatar Studio → PixelLab → Export fixes. Release frames confirmed visually 2026-12-08 (frame where the ball leaves the hand). Aim anchors set by hand: the raised hand touches the face so it cannot be found automatically.",
  "review": {
   "sit/sw/5-7": "dark bench drawn into the base figure (prompt: invisible bench) – checked visually",
-  "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat – checked visually"
+  "sit/s/4-7": "optional: front view reads as a squat, hips do not drop onto a seat – checked visually",
+  "snow_hold/sw/0-7": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then",
+  "basketball_shoot/e/4-7": "new sprite needed: the basketball stays drawn in the hands after the release (frames 5–7) and returns to the hip in frame 8; it is drawn in body colours and overlaps the beanie, so it cannot be erased"
  },
  "notes": {
   "snow_pickup/sw/2": "2026-12-08: white cheek pixels were detected as a snowball (ball drawn on the face) – no item",
   "snow_throw/sw/0": "2026-12-08: ball missing at the start of the throw – hand at the cheek (fixed-view 64,55)",
   "snow_throw/se/0": "2026-12-08: ball was in the back hand and jumped 41 px to the front hand in frame 2 – front fist (fixed-view 94,68)",
-  "snow_aim/sw/1-7": "regenerated SW aim (snow_aim_SW.gif): the drawn ball is ~13 px; the 11x11 model is set on the palm (bottom of the drawn ball) so no hole is left between ball and fingers"
+  "snow_aim/sw/1-7": "regenerated SW aim (snow_aim_SW.gif): the drawn ball is ~13 px; the 11x11 model is set on the palm (bottom of the drawn ball) so no hole is left between ball and fingers",
+  "basketball_shoot/e,n,nw": "anchors set by eye on the drawn ball (E 3–4 ball in both hands above the head, N 1–2 ball at the chest behind the back, N 3–4 ball above the head behind the beanie, NW 5 ball behind the head); NW 6 flying ball erased (eraseItem)"
+ },
+ "eraseItem": {
+  "basketball_shoot/nw/5": [
+   12,
+   18,
+   46,
+   48
+  ]
  }
 }

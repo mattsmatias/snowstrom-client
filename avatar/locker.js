@@ -160,7 +160,8 @@
     document.getElementById('lkTabs').innerHTML = TABS.map(([id, f, e, cat]) => `<button class="tab${st.tab === id ? ' on' : ''}" data-tab="${id}">${fi() ? f : e}<small>${tabCount(cat)}</small></button>`).join('');
     const tab = TABS.find(t => t[0] === st.tab), cat = tab[3];
     const fil = document.getElementById('lkFil');
-    fil.innerHTML = (cat && cat !== 'hd') ? `${['all', 'common', 'rare', 'ltd'].map(r => `<button class="chip${st.rar === r ? ' on' : ''}" data-rar="${r}">${{ all: T('Kaikki', 'All'), common: 'Basic', rare: 'Rare', ltd: 'LTD' }[r]}</button>`).join('')}
+    // effects have no rarity tiers: that view shows only the filters it supports (owned / locked + search)
+    fil.innerHTML = (cat && cat !== 'hd') ? `${cat === 'fx' ? '' : ['all', 'common', 'rare', 'ltd'].map(r => `<button class="chip${st.rar === r ? ' on' : ''}" data-rar="${r}">${{ all: T('Kaikki', 'All'), common: 'Basic', rare: 'Rare', ltd: 'LTD' }[r]}</button>`).join('')}
       ${['all', 'owned', 'locked'].map(r => `<button class="chip${st.own === r ? ' on' : ''}" data-own="${r}">${{ all: T('Omat + lukitut', 'Owned + locked'), owned: T('Omat', 'Owned'), locked: T('Lukitut', 'Locked') }[r]}</button>`).join('')}
       <input class="search" data-k="q" placeholder="${T('Hae…', 'Search…')}" value="${esc(st.q)}">` : '';
     const grid = document.getElementById('lkGrid'); grid.innerHTML = '';
@@ -175,25 +176,39 @@
     const b = document.getElementById('lkCur'); if (!b) return;
     b.innerHTML = `<b>${T('Nykyinen asu', 'Current outfit')}</b><br>${[['hat', T('Päähine', 'Headwear')], ['hr', T('Hiukset', 'Hair')], ['ch', T('Yläosa', 'Top')], ['lg', T('Alaosa', 'Bottoms')], ['sh', T('Kengät', 'Shoes')]].map(([c, l]) => `${l}: ${renderCur(c)}`).join('<br>')}<br>${T('Iho', 'Skin')}: ${esc(st.fig.skin)}${st.fx ? `<br>${T('Efekti', 'Effect')}: ${esc(st.fx)}` : ''}`;
   }
+  // filters work per colour variant: a set is listed when at least one of its colours passes rarity + owned/locked,
+  // the card shows such a colour (rarity label, lock) and only the matching colour swatches
+  const passes = (s, c) => (st.rar === 'all' || rarityOf(s, c) === st.rar) &&
+    (st.own === 'all' || (st.own === 'owned') === owns(s.id, c));
+  const filtered = () => st.rar !== 'all' || st.own !== 'all';
+  function emptyText(cat) {
+    if (cat === 'gl' || cat === 'ac') return T('Tähän kategoriaan ei ole vielä vaatteita. Ne tulevat seuraavissa vaatepaketeissa.', 'No items in this category yet. They will come with the next clothing packs.');
+    if (st.q.trim() && !filtered()) return T('Ei hakutuloksia.', 'No results.');
+    const r = { common: 'Basic', rare: 'Rare', ltd: 'LTD' }[st.rar];
+    if (st.own === 'owned') return r ? T(`Sinulla ei ole vielä ${r}-vaatteita tässä kategoriassa.`, `You don't own any ${r} items in this category yet.`) : T('Sinulla ei ole vielä vaatteita tässä kategoriassa.', "You don't own any items in this category yet.");
+    if (st.own === 'locked') return r ? T(`Kaikki tämän kategorian ${r}-vaatteet ovat jo sinun.`, `You already own every ${r} item in this category.`) : T('Kaikki tämän kategorian vaatteet ovat jo sinun.', 'You already own every item in this category.');
+    return r ? T(`Tässä kategoriassa ei ole ${r}-vaatteita.`, `No ${r} items in this category.`) : T('Ei hakutuloksia.', 'No results.');
+  }
   function renderCat(grid, cat) {
     const q = st.q.trim().toLowerCase();
     let list = sets().filter(s => s.cat === cat);
     if (q) list = list.filter(s => (s.name + ' ' + (s.nameFi || '')).toLowerCase().includes(q));
     const cards = [];
     for (const s of list) {
-      const cid = st.fig[cat] === s.id ? ((st.fig.colors || {})[cat] || 1) : (s.colors.find(c => owns(s.id, c)) || s.colors[0]);
-      const rar = rarityOf(s, cid), own = owns(s.id, cid);
-      if (st.rar !== 'all' && rar !== st.rar && !s.colors.some(c => rarityOf(s, c) === st.rar)) continue;
-      if (st.own === 'owned' && !s.colors.some(c => owns(s.id, c))) continue;
-      if (st.own === 'locked' && s.colors.every(c => owns(s.id, c))) continue;
-      cards.push({ s, cid, rar, own });
+      const cols = s.colors.filter(c => passes(s, c));
+      if (!cols.length) continue;
+      const worn = st.fig[cat] === s.id ? ((st.fig.colors || {})[cat] || 1) : null;
+      const cid = cols.includes(worn) ? worn : (cols.find(c => owns(s.id, c)) || cols[0]);
+      cards.push({ s, cid, cols, rar: rarityOf(s, cid), own: owns(s.id, cid) });
     }
-    const none = `<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}"><canvas width="80" height="80"></canvas><span class="nm">${T('Ei mitään', 'None')}</span></div>`;
-    if (!cards.length) { grid.innerHTML = (cat !== 'gl' && cat !== 'ac' ? none : '') + `<div class="empty">${cat === 'gl' || cat === 'ac' ? T('Tähän kategoriaan ei ole vielä vaatteita. Ne tulevat seuraavissa vaatepaketeissa.', 'No items in this category yet. They will come with the next clothing packs.') : T('Ei hakutuloksia.', 'No results.')}</div>`; return; }
+    // "None" is a basic, always-owned choice: shown only where such a choice fits the filters
+    const showNone = cat !== 'gl' && cat !== 'ac' && (st.rar === 'all' || st.rar === 'common') && st.own !== 'locked' && !q;
+    const none = showNone ? `<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}"><canvas width="80" height="80"></canvas><span class="nm">${T('Ei mitään', 'None')}</span></div>` : '';
+    if (!cards.length) { grid.innerHTML = (filtered() || q ? '' : none) + `<div class="empty">${emptyText(cat)}</div>`; return; }
     grid.innerHTML = none;
-    for (const { s, cid, rar, own } of cards) {
-      const on = st.fig[cat] === s.id;
-      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${cid}"><span class="rar ${rar}">${{ common: 'BASIC', rare: 'RARE', ltd: 'LTD' }[rar]}</span>${own ? '' : '<span class="lock">🔒</span>'}<span class="nm">${esc(fi() && s.nameFi || s.name)}</span><div class="cols">${s.colors.map(c => { const co = colour(cat, c); return `<span class="col${c === cid ? ' on' : ''}${owns(s.id, c) ? '' : ' lk'}" data-set="${s.id}" data-col="${c}" title="${esc(co ? (fi() && co.nameFi || co.name) : c)}" style="background:${co && co.hex ? co.hex : 'conic-gradient(#ccc 0 25%,#fff 0 50%,#ccc 0 75%,#fff 0)'}"></span>`; }).join('')}</div></div>`);
+    for (const { s, cid, cols, rar, own } of cards) {
+      const on = st.fig[cat] === s.id && ((st.fig.colors || {})[cat] || 1) === cid;
+      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${cid}"><span class="rar ${rar}">${{ common: 'BASIC', rare: 'RARE', ltd: 'LTD' }[rar]}</span>${own ? '' : '<span class="lock">🔒</span>'}<span class="nm">${esc(fi() && s.nameFi || s.name)}</span><div class="cols">${cols.map(c => { const co = colour(cat, c); return `<span class="col${c === cid ? ' on' : ''}${owns(s.id, c) ? '' : ' lk'}" data-set="${s.id}" data-col="${c}" title="${esc(co ? (fi() && co.nameFi || co.name) : c)}" style="background:${co && co.hex ? co.hex : 'conic-gradient(#ccc 0 25%,#fff 0 50%,#ccc 0 75%,#fff 0)'}"></span>`; }).join('')}</div></div>`);
       card.insertBefore(thumb(Object.assign({ skin: st.fig.skin, colors: { [cat]: cid } }, { [cat]: s.id }), 3, true), card.children[own ? 1 : 2]);
       grid.appendChild(card);
     }
@@ -205,9 +220,11 @@
     }
   }
   function renderFx(grid) {
-    const list = EFX();
-    const none = el(`<div class="card${!st.fx ? ' on' : ''}" data-fxsel=""><canvas width="80" height="80"></canvas><span class="nm">${T('Ei efektiä', 'No effect')}</span></div>`); grid.appendChild(none);
-    if (!list.length) { grid.appendChild(el(`<div class="empty">${T('Efektit ladataan pelistä. Avaa pukukaappi pelissä nähdäksesi omat efektisi.', 'Effects come from the game. Open the Locker in the game to see your effects.')}</div>`)); return; }
+    const all = EFX(), q = st.q.trim().toLowerCase();
+    const list = all.filter(e => (st.own === 'all' || (st.own === 'owned') === fxOwnedG(e.id)) && (!q || (e.fi + ' ' + e.en).toLowerCase().includes(q)));
+    if (st.own !== 'locked' && !q) grid.appendChild(el(`<div class="card${!st.fx ? ' on' : ''}" data-fxsel=""><canvas width="80" height="80"></canvas><span class="nm">${T('Ei efektiä', 'No effect')}</span></div>`));
+    if (!all.length) { grid.appendChild(el(`<div class="empty">${T('Efektit ladataan pelistä. Avaa pukukaappi pelissä nähdäksesi omat efektisi.', 'Effects come from the game. Open the Locker in the game to see your effects.')}</div>`)); return; }
+    if (!list.length) { grid.appendChild(el(`<div class="empty">${q ? T('Ei hakutuloksia.', 'No results.') : st.own === 'owned' ? T('Sinulla ei ole vielä efektejä.', "You don't own any effects yet.") : T('Kaikki efektit ovat jo sinun.', 'You already own every effect.')}</div>`)); return; }
     for (const e of list) {
       const own = fxOwnedG(e.id), c = crowns();
       const card = el(`<div class="card${st.fx === e.id ? ' on' : ''}${own ? '' : ' locked'}" ${own ? `data-fxsel="${e.id}"` : `data-fx="${e.id}"`}><span class="rar common">FX</span>${own ? '' : '<span class="lock">🔒</span>'}<img src="${ui}fx_${e.id}.png" alt="" style="width:64px;height:64px;object-fit:contain"><span class="nm">${esc(fi() ? e.fi : e.en)}</span>${own ? '' : `<span class="nm" style="color:${c != null && c >= e.cost ? '#2a54a8' : '#a24c06'}"><img src="${ui}ic_crown.png" alt="" style="width:14px;vertical-align:-2px"> ${e.cost}</span>`}</div>`);

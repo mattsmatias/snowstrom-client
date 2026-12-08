@@ -178,7 +178,7 @@ class Pack:
                         raise SystemExit(f'regen {name}: missing {key}/{i:02d}.png')
             self.over[(no, d)] = (os.path.join(root, name), m)
             out.append({'name': name, 'animation': no, 'direction': CODE[d], 'frames': n, 'source': m.get('source'),
-                        'garments_from': m.get('garments_from')})
+                        'garments_from': m.get('garments_from'), 'interim': bool(m.get('interim'))})
         return out
 
     def nframes(self, no, d):
@@ -251,7 +251,7 @@ def main():
         fixes.setdefault('anchors', {}).update(lo.get('anchors', {}))
         for a, m in lo.get('release', {}).items():
             fixes.setdefault('release', {}).setdefault(a, {}).update(m)
-    for k in ('offsets', 'anchors', 'release', 'locked', 'depth', 'noItem', 'itemModel', 'approved'):
+    for k in ('offsets', 'anchors', 'release', 'locked', 'depth', 'noItem', 'itemModel', 'approved', 'eraseItem'):
         fixes.setdefault(k, {})
 
     packs = []
@@ -753,6 +753,19 @@ def main():
                     if loose.any() and loose.sum() <= 300:
                         erase |= loose
                         e['flags'].append('erased_detached_piece')
+                if key in fixes['eraseItem']:
+                    # manual: an item drawn by PixelLab after it should have left the hand (e.g. a basketball drawn in flight)
+                    # inside the given box: pixels in non-body colours + the outline left detached from the figure
+                    x0, y0, x1, y1 = fixes['eraseItem'][key]
+                    box = np.zeros(b.shape[:2], bool)
+                    box[y0:y1 + 1, x0:x1 + 1] = True
+                    al = b[..., 3] > 0
+                    foreign = al & box & ~np.isin(keyof(b[..., :3]), rest_keys)
+                    erase |= foreign
+                    al2 = al & ~erase
+                    loose = al2 & ~main_piece(al2) & ndimage.binary_dilation(box, structure=K8, iterations=2)
+                    erase |= loose
+                    e['flags'].append('erased_manual_item')
                 if item and len([c for c in inhand if c['px'] >= 0.5 * models.get(item, {}).get('core', 40)]) > 1:
                     e['flags'].append('duplicate_item')
                     if item == 'basketball':
@@ -765,7 +778,7 @@ def main():
                         if item in UNIFY:
                             for c in inhand:
                                 erase |= c['mask']
-                            if (A['src'], d) in P0.over:
+                            if (A['src'], d) in P0.over and not P0.over[(A['src'], d)][1].get('interim'):
                                 # regenerated frames: the drawn ball is larger than the model – also erase its outline and
                                 # shading ring (neutral colours around the ball; warm finger pixels stay), then any crumbs
                                 # left detached from the figure
@@ -862,6 +875,8 @@ def main():
             if kind not in UNIFY:
                 d_ = [p for p in PL_DIRS if CODE[p] == dc][0]
                 for k in range(rel, len(out)):
+                    if f'{code}/{dc}/{k}' in fixes['eraseItem']:
+                        continue
                     if any(not c['free'] and c['px'] >= 40 for c in det[(A['src'], d_, out[k]['src'])][0]):
                         add_regen(code, d_, k, f'{kind} still drawn in the hands after the release frame {rel}')
             A['releaseAnchor'] = A.get('releaseAnchor', {})
@@ -872,7 +887,7 @@ def main():
         if A['item'] and A['item'] not in UNIFY:
             for out in A['dirs'].values():
                 for e in out:
-                    if e['item'] and e['item']['src'] not in ('manual', 'locked'):
+                    if e['item']:                       # mug / basketball stay as drawn (or hidden): never add the model on top
                         e['item']['baked'] = True
     # depth: in front of the garments unless the hand itself is hidden behind the body
     for code, A in acts.items():

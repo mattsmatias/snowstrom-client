@@ -2,14 +2,14 @@
 SNOWSTORM – PIXELLAB-AVATARIJÄRJESTELMÄ, VAIHE 2 – RAPORTTI (8.12.2026)
 
 TILA: Korjaustyökalut, esinejärjestelmä, pukukaappi, import ja lobby-testi on tehty ja testattu.
-EI VIELÄ PELIIN: alla olevat 18 ryhmää (64 pakollista + 28 valinnaista ruutua = 92) pitää
+EI VIELÄ PELIIN: alla olevat 18 ryhmää (67 pakollista + 28 valinnaista ruutua = 95) pitää
 generoida uudelleen, ja 20 ruudun käsiankkuri pitää asettaa käsin. Tuotantopelin hahmot, aula, areenat,
 käyttöliittymä ja mekaniikat ovat koskemattomia.
 
 1. KORJATUT ONGELMAT
 - Alkuperäiset PixelLab-tiedostot ovat muuttamattomina (source/*.zip). Korjaukset ovat
-  johdettuja: framekohtaiset X/Y-offsetit (554/984 framea) ja 152 johdettua pohjaframea,
-  joista on poistettu ylimääräinen lumi tai lumipallo (12 021 px, ei yhtään ihopikseliä).
+  johdettuja: framekohtaiset X/Y-offsetit (555/984 framea) ja 153 johdettua pohjaframea,
+  joista on poistettu ylimääräinen lumi tai lumipallo (12 668 px, ei yhtään ihopikseliä).
 - Maa-ankkuri: alin vartalorivi (esineet pois laskusta) asetetaan jokaisessa framessa
   lepoasennon maaviivalle. Leijuminen ja uppoaminen on poistettu.
 - Liukumat animaatioiden sisällä: 27 → 0. Jalkapohjat rekisteröidään edelliseen frameen,
@@ -28,7 +28,7 @@ käyttöliittymä ja mekaniikat ovat koskemattomia.
 - Heittohetket vahvistettu silmämääräisesti kaikkiin 8 suuntaan:
   Lumipallo (frame, 1 = ensimmäinen): S 4, SE 4, E 5, NE 4, N 5, NW 5, W 6, SW 5
   Koripallo:                          S 4, SE 5, E 5, NE 7, N 5, NW 6, W 7, SW 7
-- Käsiankkurit: 237 tunnistettu esineestä, 156 kädestä, 38 käsin (tähtäys: nostettu käsi
+- Käsiankkurit: 237 tunnistettu esineestä, 155 kädestä, 45 käsin (tähtäys: nostettu käsi
   koskee kasvoja, joten sitä ei voi tunnistaa automaattisesti), 3 interpoloitu.
 - Syvyysjärjestys: pohja → esine (mid) → housut → kengät → takki → hanskat → hiukset →
   päähine → esine (front). Ratkaistaan framekohtaisesti ja voi muuttaa Studiossa.
@@ -45,10 +45,11 @@ uudelleengenerointilistalla. Mukin ja koripallon mallit on leikattu valmiiksi
 (items/mug.png, items/basketball.png) myöhempää käyttöä varten.
 
 3. PIXELLABISSA UUDELLEEN GENEROITAVAT SPRITET (vain nämä framet)
-Pakolliset (14 ryhmää, 64 ruutua):
+Pakolliset (14 ryhmää, 67 ruutua):
   snow_hold NW       framet 1–8  oikea käsi (nyt NE:n peilikuva, pallo vasemmassa)
   snow_hold W        framet 1–8  oikea käsi (nyt E:n peilikuva)
-  snow_hold SW       framet 1–8  oikea käsi (nyt SE:n peilikuva)
+  snow_hold SW       framet 1–8  oikea käsi (PixelLabin SW on SE:n peilikuva; väliaikaisesti
+                                 poiminnan ruutu 9 paikallaan, ks. kohta 12)
   snow_throw NW      frame 5     lumipallo vartalon väreillä
   cocoa_drink E      framet 1–8  muki vartalon harmaalla, ei tummansininen
   cocoa_drink NW     framet 3, 6 muki vartalon väreillä
@@ -59,7 +60,8 @@ Pakolliset (14 ryhmää, 64 ruutua):
   basketball_pickup W  framet 1–8 harmaa pallo
   basketball_dribble E frame 5   kaksi koripalloa samassa framessa
   basketball_shoot SE  framet 5–6 pallo yhä käsissä heittohetken jälkeen
-  basketball_shoot NW  frame 6   pallo yhä käsissä heittohetken jälkeen
+  basketball_shoot E   framet 5–8 pallo yhä käsissä heittohetken jälkeen (vartalon väreillä,
+                                 peittää pipoa – ei poistettavissa)
 Valinnaiset (4 ryhmää, 28 ruutua):
   sit S              framet 5–8  edestä näyttää kyykyltä, lantio ei laskeudu
   wave NW            framet 1–8  vilkuttaa vasemmalla kädellä (NE:n peilikuva)
@@ -68,8 +70,8 @@ Valinnaiset (4 ryhmää, 28 ruutua):
 Täysi lista on Studiossa: paneeli "Uudelleengenerointi" (linkit suoraan frameihin).
 
 4. JÄLJELLÄ OLEVAT VIRHEET
-- 20 ruutua tarvitsee käsiankkurin käsin (käsi piilossa N-, NE- ja NW-suunnissa, mm.
-  heitto N f1–3 ja koripalloheitto E/W f3–4). Paneeli "Virheelliset framet",
+- 14 ruutua tarvitsee käsiankkurin käsin (käsi piilossa N-, NE- ja NW-suunnissa, mm.
+  heitto N f1–3 ja koripalloheitto W f3–4). Paneeli "Virheelliset framet",
   suodatin anchor_needed.
 - Hanskakerros puuttuu edelleen. Accessories-kategoriassa ei ole vielä sisältöä.
 - Kaatuminen → ylösnousu SW: 2 px ero.
@@ -126,7 +128,7 @@ Ei testattu oikealla puhelimella.
 9. ENNEN PELIIN INTEGROINTIA
 1) Generoi kohdan 3 framet ja tuo ne import-työkalulla. Build ottaa ne käyttöön
    ja säilyttää lukitut korjaukset.
-2) Aseta 20 puuttuvaa käsiankkuria Studiossa, tallenna fixes.json ja aja build.
+2) Aseta 14 puuttuvaa käsiankkuria Studiossa, tallenna fixes.json ja aja build.
 3) Lisää palvelimelle vaatteiden omistus ja osto sekä tallennetut asut (emulaattori).
 4) Päätä avatarien skaala aulassa (nyt 1:1, hahmo noin 86 px korkea).
 10. TARKISTUS 8.12.2026: HEITTOHETKI JA SW-LUMIPALLOKETJU (ruutu 1 = ensimmäinen)
@@ -157,7 +159,7 @@ Muiden animaatioiden offsetit muuttuivat 27 ruudussa (pieniä tasauksia, liukuma
 siirtymät 28/29, heittohetket ja root motion ennallaan).
 
 SW-ketjussa PixelLabissa uuden spriten vaativat ruudut:
-  snow_hold SW  ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva)
+  snow_hold SW  ruudut 1–8 (pallo vasemmassa kädessä, SE:n peilikuva) – väliaikaisratkaisu kohdassa 12
   snow_aim SW   ruudut 1–8 – TEHTY 8.12.2026, ks. kohta 11
   Poiminta SW ja heitto SW eivät vaadi uutta spriteä.
 11. UUSI SW-TÄHTÄYS (snow_aim SW, 8.12.2026, vertailukohta 4aa8d7b)
@@ -185,4 +187,30 @@ Ketjutesti SW poiminta → tähtäys → heitto (Avatar Studio ja headless Chrom
   Itsetesti 3130 ok / 0 virhettä, 16/16 heittoankkuria, Studion muokkaustestit ok.
 Huom: snow_hold SW on yhä SE:n peilikuva (pallo vasemmassa kädessä). Pelissä ketju
 poiminta → pito → tähtäys vaihtaa siksi kättä pidon ajaksi.
+12. KORJAUKSET 8.12.2026 (vertailukohta c8860c8)
+Pukukaappi: suodattimet toimivat nyt värivariaatioittain. Setti näkyy, jos ainakin yksi sen
+väreistä täyttää harvinaisuus- ja omistussuodattimen. Kortti näyttää sopivan värin,
+merkinnän (BASIC/RARE) ja lukon, ja värinapeista näkyvät vain sopivat värit.
+  Rare + Lukitut: Toppatakki, kultaväri, RARE ja lukko.
+  Rare + Omat (kultaa ei omisteta): tyhjä tila ja selittävä teksti.
+  Basic + Omat: 9 perusväriä. Basic + Lukitut: tyhjä tila.
+  Kun tilillä on kulta: Rare + Omat näyttää kullan ilman lukkoa.
+  Efektit: harvinaisuussuodattimia ei enää näytetä (efekteillä ei ole tasoja).
+  Omat / Lukitut / haku toimivat.
+snow_hold SW: kaikki 8 ruutua on SE:n peilikuva, eli pallo on anatomisessa vasemmassa
+kädessä. Väliaikaisesti pito käyttää poiminnan SW-ruutua 9 (pallo oikeassa kädessä,
+seisova asento, liikkumaton silmukka). Ruudut ovat kansiossa source/regen/snow_hold_sw_interim.
+Kansio poistetaan, kun uusi sprite tuodaan. Pito SW 1–8 on uudelleengenerointilistalla.
+Ketju poiminta → pito → tähtäys → heitto pysyy oikeassa kädessä. Käden siirtymä:
+poiminta 9 → pito 0 px, pito 0 px, pito → tähtäys 8 px, tähtäys → heitto 13 px.
+Jalat ≤ 1,2 px. Tähtäysaineisto (c8860c8) on ennallaan.
+Koripallo: puuttuvat ankkurit asetettu: E 3–4, N 1–4 ja NW 5. Heittohetket ennallaan.
+  release(): E (85,34), N (73,30), NW (51,38), eli 8/8 suuntaa antaa nyt irtoamispisteen.
+  NW ruutu 6: PixelLabin piirtämä lentävä pallo poistettu (fixes.json → eraseItem).
+    Heiton jälkeen näkyy vain pelin oma lentävä pallo.
+  N: pallo on selän takana piilossa ruuduissa 1–2 ja 4. Ruudussa 3 näkyy reuna pipon yllä.
+    Heiton jälkeen palloa ei näy.
+  E ruudut 5–8: piirretty pallo jää käsiin heittohetken jälkeen, ja ruudussa 8 se palaa
+    lantiolle. Pallo on vartalon väreillä ja peittää pipoa, joten sitä ei voi poistaa →
+    uudelleengenerointilistalle.
 ```

@@ -517,9 +517,9 @@
      0.99
     ],
     "sw": [
-     -2,
      1,
-     0.59
+     0,
+     0.88
     ]
    },
    "after": {
@@ -561,7 +561,7 @@
     "sw": [
      0,
      0,
-     0.87
+     0.88
     ]
    },
    "worstBefore": [
@@ -2582,9 +2582,9 @@
      0.99
     ],
     "sw": [
-     3,
      -1,
-     0.6
+     0,
+     0.88
     ]
    },
    "after": {
@@ -2626,7 +2626,7 @@
     "sw": [
      0,
      0,
-     0.86
+     0.88
     ]
    },
    "worstBefore": [
@@ -2685,9 +2685,9 @@
      0.85
     ],
     "sw": [
-     -2,
-     1,
-     0.59
+     0,
+     0,
+     1.0
     ]
    },
    "after": {
@@ -2729,7 +2729,7 @@
     "sw": [
      0,
      0,
-     0.85
+     1.0
     ]
    },
    "worstBefore": [
@@ -2788,9 +2788,9 @@
      0.59
     ],
     "sw": [
-     3,
      -1,
-     0.6
+     0,
+     0.88
     ]
    },
    "after": {
@@ -2832,7 +2832,7 @@
     "sw": [
      0,
      0,
-     0.86
+     0.88
     ]
    },
    "worstBefore": [
@@ -3285,11 +3285,6 @@
     8
    ],
    [
-    "sw",
-    "se",
-    8
-   ],
-   [
     "nw",
     "ne",
     8
@@ -3316,7 +3311,7 @@
  "hairFit": {
   "frames": 976,
   "residual_px": 0,
-  "hair_px_removed": 583917
+  "hair_px_removed": 579573
  },
  "compat": [
   {
@@ -3350,20 +3345,21 @@
  },
  "stats": {
   "frames": 984,
-  "offset_frames": 554,
-  "derived_frames": 152,
-  "erased_px": 12021,
+  "offset_frames": 555,
+  "derived_frames": 153,
+  "erased_px": 12668,
   "flag_erased_ground_snow": 17,
   "item_detected": 237,
-  "item_hand": 156,
-  "item_manual": 38,
+  "item_hand": 155,
+  "item_manual": 45,
   "flag_erased_ball_outline": 8,
   "flag_erased_detached_piece": 6,
-  "flag_anchor_needed": 20,
+  "flag_anchor_needed": 14,
   "flag_item_in_body_colours": 29,
   "item_interp": 3,
   "flag_baked_furniture": 5,
-  "flag_duplicate_item": 1
+  "flag_duplicate_item": 1,
+  "flag_erased_manual_item": 1
  },
  "regenerate": [
   {
@@ -3466,49 +3462,49 @@
    "action": "snow_hold",
    "dir": "sw",
    "frame": 0,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 1,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 2,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 3,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 4,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 5,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 6,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_hold",
    "dir": "sw",
    "frame": 7,
-   "reason": "mirror of se: item in the left hand"
+   "reason": "new sprite needed: PixelLab hold SW is a mirror of SE (ball in the left hand); a temporary still of snow_pickup SW frame 9 is used until then"
   },
   {
    "action": "snow_throw",
@@ -3914,9 +3910,27 @@
   },
   {
    "action": "basketball_shoot",
-   "dir": "nw",
+   "dir": "e",
+   "frame": 4,
+   "reason": "new sprite needed: the basketball stays drawn in the hands after the release (frames 5\u20137) and returns to the hip in frame 8; it is drawn in body colours and overlaps the beanie, so it cannot be erased"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "e",
    "frame": 5,
-   "reason": "basketball still drawn in the hands after the release frame 5"
+   "reason": "new sprite needed: the basketball stays drawn in the hands after the release (frames 5\u20137) and returns to the hip in frame 8; it is drawn in body colours and overlaps the beanie, so it cannot be erased"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "e",
+   "frame": 6,
+   "reason": "new sprite needed: the basketball stays drawn in the hands after the release (frames 5\u20137) and returns to the hip in frame 8; it is drawn in body colours and overlaps the beanie, so it cannot be erased"
+  },
+  {
+   "action": "basketball_shoot",
+   "dir": "e",
+   "frame": 7,
+   "reason": "new sprite needed: the basketball stays drawn in the hands after the release (frames 5\u20137) and returns to the hip in frame 8; it is drawn in body colours and overlaps the beanie, so it cannot be erased"
   }
  ],
  "regenFrames": [
@@ -3932,7 +3946,22 @@
     "frame": 3,
     "action": "cocoa_drink",
     "note": "canonical garment layers of cocoa_drink SW frame 4 (same pose: hand raised in front of the chest), unshifted; pixels over the new hand + snowball removed so the hand is drawn on top"
-   }
+   },
+   "interim": false
+  },
+  {
+   "name": "snow_hold_sw_interim",
+   "animation": 15,
+   "direction": "sw",
+   "frames": 8,
+   "source": "paperdoll_outfit.zip: snow_pickup SW frame 9 (base + garments, 1:1)",
+   "garments_from": {
+    "animation": 2,
+    "direction": "south-west",
+    "frame": 8,
+    "action": "snow_pickup"
+   },
+   "interim": true
   }
  ],
  "packs": {
@@ -3991,21 +4020,21 @@
    "file": "pixellab/atlas/hd.png",
    "w": 2048,
    "h": 2048,
-   "images": 968,
+   "images": 960,
    "bytes": 16777216
   },
   "hdx": {
    "file": "pixellab/atlas/hdx.png",
    "w": 2048,
    "h": 512,
-   "images": 152,
+   "images": 145,
    "bytes": 4194304
   },
   "pl_pants": {
    "file": "pixellab/atlas/pl_pants.png",
    "w": 2048,
    "h": 512,
-   "images": 963,
+   "images": 955,
    "bytes": 4194304
   },
   "pl_shoes": {
@@ -4019,7 +4048,7 @@
    "file": "pixellab/atlas/pl_jacket.png",
    "w": 2048,
    "h": 1024,
-   "images": 971,
+   "images": 963,
    "bytes": 8388608
   },
   "pl_hair": {
