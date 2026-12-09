@@ -1,6 +1,7 @@
 /* Snowstorm Locker (SALOCKER) – avatar customisation for players, built on the PixelLab avatar system (pixellab.js).
- * Snowstorm's own look (ice panels, blue title bar, teal buttons, Ubuntu). Only approved PixelLab sets are shown; there is
- * no placeholder clothing. Currency: the game's Crowns (SAVE.crowns), nothing else.
+ * Winter-night look: icy frame, avatar on an ice pedestal in a snowy scene, 8-direction preview, icon category tabs,
+ * rarity chips (All / Basic / Rare / LTD), one card per item colour, and "My Outfits" (10 slots).
+ * Only approved PixelLab sets are shown; there is no placeholder clothing. Currency: the game's Crowns (SAVE.crowns).
  *
  *   SALOCKER.open({ inventory, crowns, store, onSave, test })
  *     inventory.owns(setId, colourId) -> bool       (default: free sets in non-rare colours = starter wardrobe)
@@ -15,76 +16,127 @@
   const fi = () => typeof LANG !== 'undefined' ? LANG === 'fi' : (document.documentElement.lang || 'fi') === 'fi';
   const T = (f, e) => fi() ? f : e;
   const DIRS = ['s', 'sw', 'w', 'nw', 'n', 'ne', 'e', 'se'];         // turn order for the rotate buttons
+  // [id, fi, en, category]  – icon tabs in the order of the reference layout
   const TABS = [
-    ['body', 'Vartalo', 'Body', 'hd'], ['hair', 'Hiukset', 'Hair', 'hr'], ['headwear', 'Päähineet', 'Headwear', 'hat'], ['tops', 'Yläosat', 'Tops', 'ch'],
-    ['bottoms', 'Alaosat', 'Bottoms', 'lg'], ['shoes', 'Kengät', 'Shoes', 'sh'], ['gloves', 'Hanskat', 'Gloves', 'gl'], ['acc', 'Asusteet', 'Accessories', 'ac'],
-    ['fx', 'Efektit', 'Effects', 'fx'], ['saved', 'Tallennetut', 'Saved Outfits', null]];
+    ['hair', 'Hiukset', 'Hair', 'hr'], ['headwear', 'Päähineet', 'Headwear', 'hat'], ['tops', 'Yläosat', 'Tops', 'ch'],
+    ['bottoms', 'Alaosat', 'Bottoms', 'lg'], ['shoes', 'Kengät', 'Shoes', 'sh'], ['acc', 'Asusteet', 'Accessories', 'ac'],
+    ['gloves', 'Hanskat', 'Gloves', 'gl'], ['body', 'Iho', 'Skin', 'hd'], ['fx', 'Efektit', 'Effects', 'fx']];
   const MAX_OUTFITS = 10;
   const LS = 'snowstorm_locker_outfits_v1';
   let ov = null, opt = {}, st = null, raf = 0, base = '', ui = 'ui/';
 
-  const css = `#lkOv{position:fixed;inset:0;z-index:100001;background:rgba(8,16,32,.62);display:flex;align-items:center;justify-content:center;padding:12px;font-family:'Ubuntu',system-ui,sans-serif;color:#173a63}
+  // ---- art in CSS / SVG (no new bitmaps): icicles, pines, street lamp, ice tiles, pedestal ----
+  const svg = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  const ICICLES = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="22" shape-rendering="crispEdges"><path fill="#eaf6ff" d="M0 0h120v6H0z"/><path fill="#cfeaff" d="M4 6h8v6H4zM6 12h4v6H6zM22 6h6v4h-6zM38 6h10v8H38zM40 14h6v6h-6zM42 20h2v2h-2zM60 6h6v5h-6zM74 6h10v6H74zM76 12h6v4h-6zM96 6h8v9h-8zM98 15h4v5h-4zM112 6h6v4h-6z"/><path fill="#ffffff" d="M0 0h120v3H0zM5 6h2v8H5zM39 6h2v10h-2zM75 6h2v8h-2zM97 6h2v10h-2z"/><path fill="#8fc4ea" d="M0 6h120v1H0z"/></svg>`);
+  const PINES = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" shape-rendering="crispEdges"><g fill="#16335e"><path d="M30 20l16 30h-8l14 26h-9l16 30H6l16-30h-9l14-26h-8z"/><path d="M200 34l13 24h-6l11 22h-7l13 26h-48l13-26h-7l11-22h-6z"/></g><g fill="#e6f3ff"><path d="M30 20l7 13h-14zM24 50h12l-4 4h-6zM200 34l6 11h-12zM196 58h10l-3 3h-5z"/><path d="M14 104h34v2H14zM180 104h26v2h-26z"/></g><path fill="#22457a" d="M28 106h6v10h-6zM198 106h5v8h-5z"/></svg>`);
+  const LAMP = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="150" shape-rendering="crispEdges"><path fill="#1b2a44" d="M18 30h4v120h-4zM12 140h16v6H12z"/><path fill="#26385a" d="M12 18h16v14H12zM14 14h12v4H14z"/><path fill="#ffe38a" d="M14 20h12v10H14z"/><path fill="#fff6c8" d="M16 22h8v6h-8z"/><path fill="#e8f4ff" d="M12 12h16v3H12z"/></svg>`);
+  const PEDESTAL = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="70" shape-rendering="crispEdges"><path fill="#7fc0ec" d="M10 20h160v34H10z"/><path fill="#b9e3ff" d="M18 10h144v12H18zM10 18h160v6H10z"/><path fill="#e9f7ff" d="M24 12h132v4H24zM10 18h20v2H10zM150 18h20v2h-20z"/><path fill="#4f97cf" d="M10 46h160v8H10zM26 54h128v8H26z"/><path fill="#cfeeff" d="M30 26h8v14h-8zM70 30h6v8h-6zM120 26h10v12h-10z"/><path fill="#ffffff" d="M14 54h8v6h-8zM40 54h6v10h-6zM92 54h6v8h-6zM150 54h8v6h-8z"/></svg>`);
+  const TILES = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" shape-rendering="crispEdges"><path fill="#cfe2f6" d="M0 0h64v32H0z"/><path fill="#b4cfeb" d="M0 16L32 0l32 16-32 16z"/><path fill="#e6f1fc" d="M30 1h4v2h-4zM2 15h4v2H2zM58 15h4v2h-4zM30 29h4v2h-4z"/></svg>`);
+  const GLASSES_SRC = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="12" shape-rendering="crispEdges"><path fill="#e8f2ff" d="M1 2h9v7H1zM14 2h9v7h-9zM10 4h4v2h-4z"/><path fill="#2a3b58" d="M3 4h5v3H3zM16 4h5v3h-5z"/></svg>`);
+  const MALE = '♂', FEMALE = '♀';
+
+  const css = `#lkOv{position:fixed;inset:0;z-index:100001;background:rgba(4,10,24,.72);display:flex;align-items:center;justify-content:center;padding:12px;font-family:'Ubuntu',system-ui,sans-serif;color:#e6f1ff}
 #lkOv *{box-sizing:border-box}
-#lkOv .lkwin{width:min(100%,980px);height:min(100%,680px);display:flex;flex-direction:column;background:#eef3f7;border:3px solid #2f4757;border-radius:14px;box-shadow:0 5px 0 #2f4757;overflow:hidden}
-#lkOv .lkbar{position:relative;flex:none;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#3a6fd0,#2a54a8);border-bottom:3px solid #1b3a78}
-#lkOv .lkbar b{font:400 25px 'Ubuntu Condensed','Ubuntu',sans-serif;color:#fff;text-shadow:0 2px 0 #1b3a78;letter-spacing:.02em}
-#lkOv .lkbar .cr{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;background:#173a63;border:2px solid #0f2747;border-radius:20px;padding:2px 10px 2px 4px;color:#ffe08a;font:600 15px 'Ubuntu',sans-serif}
-#lkOv .lkbar .cr img{width:22px;height:22px}
-#lkOv .lkbar .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer}
-#lkOv .lkbar .x img{width:100%;height:100%}
-#lkOv .lkmain{flex:1;display:flex;min-height:0;background:linear-gradient(#dff1fb 0%,#f2f9fd 55%,#fff 100%)}
-#lkOv .lkprev{width:300px;flex:none;display:flex;flex-direction:column;align-items:center;padding:10px;border-right:3px solid #c4dbe9;gap:8px}
-#lkOv .stagebox{position:relative;width:100%;flex:1;min-height:200px;border-radius:12px;background:radial-gradient(ellipse 60% 14% at 50% 86%,rgba(23,58,99,.16),transparent 70%),linear-gradient(#bfe6f5,#e9f6fc);border:2px solid #9cc7de;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#lkOv .stagebox canvas{image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%;max-height:100%}
-#lkOv .rot{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:2px solid #0d6f78;background:#1fb9c2;color:#fff;font:700 18px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0d6f78}
-#lkOv .rot.l{left:6px}#lkOv .rot.r{right:6px}
-#lkOv .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%}
-#lkOv .b{border:2px solid #0d6f78;background:#1fb9c2;color:#fff;border-radius:9px;padding:7px 6px;font:500 14px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0d6f78;text-shadow:0 1px 0 #0d6f78}
-#lkOv .b.o{border-color:#a24c06;background:#ff8a1f;box-shadow:0 3px 0 #a24c06;text-shadow:0 1px 0 #a24c06}
-#lkOv .b.n{border-color:#2f4757;background:#5b7a93;box-shadow:0 3px 0 #2f4757;text-shadow:none}
-#lkOv .b:disabled{opacity:.45;cursor:default}
-#lkOv .cur{width:100%;font-size:12px;line-height:1.35;background:#fff;border:2px solid #c4dbe9;border-radius:9px;padding:6px 8px}
-#lkOv .cur b{color:#2a54a8}
-#lkOv .lkright{flex:1;display:flex;flex-direction:column;min-width:0}
-#lkOv .tabs{flex:none;display:flex;gap:4px;padding:8px 8px 0;overflow-x:auto;scrollbar-width:none}
-#lkOv .tab{flex:none;border:2px solid #2f4757;border-bottom:0;border-radius:9px 9px 0 0;background:#c9dcea;color:#2f4757;padding:6px 10px;font:500 13px 'Ubuntu',sans-serif;cursor:pointer}
-#lkOv .tab.on{background:#fff;color:#2a54a8}
-#lkOv .tab small{display:inline-block;min-width:18px;margin-left:4px;padding:0 4px;border-radius:8px;background:#2a54a8;color:#fff;font-size:11px}
-#lkOv .panel{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border-top:2px solid #2f4757}
-#lkOv .filters{flex:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px}
-#lkOv .chip{border:2px solid #9cc7de;background:#eef7fc;color:#173a63;border-radius:14px;padding:3px 10px;font:500 12px 'Ubuntu',sans-serif;cursor:pointer}
-#lkOv .chip.on{background:#2a54a8;border-color:#1b3a78;color:#fff}
-#lkOv .search{flex:1;min-width:120px;border:2px solid #9cc7de;border-radius:14px;padding:4px 10px;font:14px 'Ubuntu',sans-serif;color:#173a63}
-#lkOv .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;padding:4px 8px 10px;align-content:start}
-#lkOv .card{position:relative;border:2px solid #9cc7de;border-radius:11px;background:linear-gradient(#f5fbff,#e1f0f8);padding:6px 6px 5px;cursor:pointer;text-align:center;min-height:132px;display:flex;flex-direction:column;align-items:center;gap:3px}
-#lkOv .card.on{border-color:#1fb9c2;box-shadow:0 0 0 2px #1fb9c2 inset}
-#lkOv .card.locked{background:linear-gradient(#eef1f4,#dde3e8);color:#6a7d8c}
-#lkOv .card canvas{image-rendering:pixelated;width:80px;height:80px}
-#lkOv .card .nm{font:500 12px/1.2 'Ubuntu',sans-serif}
-#lkOv .card .rar{position:absolute;left:5px;top:5px;font:700 9px 'Ubuntu',sans-serif;padding:1px 5px;border-radius:6px;color:#fff;background:#5b7a93}
-#lkOv .rar.rare{background:#7a4ac8}#lkOv .rar.ltd{background:#d4a72c}
-#lkOv .card .lock{position:absolute;right:5px;top:4px;font-size:13px}
-#lkOv .card .own{position:absolute;right:5px;top:5px;width:16px;height:16px}
-#lkOv .cols{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
-#lkOv .col{width:16px;height:16px;border-radius:5px;border:2px solid #fff;box-shadow:0 0 0 1px #9cc7de;cursor:pointer;position:relative}
-#lkOv .col.on{box-shadow:0 0 0 2px #2a54a8}
-#lkOv .col.lk::after{content:'🔒';position:absolute;right:-6px;top:-8px;font-size:9px}
-#lkOv .empty{grid-column:1/-1;padding:28px 12px;text-align:center;color:#5b7a93;font-size:14px;line-height:1.5}
-#lkOv .slot{border:2px dashed #9cc7de;border-radius:11px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:150px;background:#f5fbff}
-#lkOv .slot.full{border-style:solid;cursor:pointer}
-#lkOv .slot .row{display:flex;gap:4px}
-#lkOv .slot .s{font-size:11px;padding:2px 7px;border-radius:7px;box-shadow:0 2px 0 #0d6f78}
-#lkOv .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#173a63;color:#fff;padding:7px 14px;border-radius:10px;font-size:13px;pointer-events:none}
-#lkOv .tag{display:inline-block;font:600 10px 'Ubuntu',sans-serif;background:#ffe08a;color:#6a4a00;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-@media (max-width:720px){#lkOv{padding:0}#lkOv .lkwin{height:100%;border-radius:0;border-width:0}
- #lkOv .lkmain{flex-direction:column}#lkOv .lkprev{width:100%;flex:none;border-right:0;border-bottom:3px solid #c4dbe9;padding:6px 8px;gap:6px}
- #lkOv .stagebox{flex:none;min-height:0;height:30vh}#lkOv .btns{grid-template-columns:1fr 1fr 1fr}#lkOv .b{padding:6px 4px;font-size:13px}
- #lkOv .cur{display:none}#lkOv .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}#lkOv .filters{padding:6px}
- #lkOv .lkbar b{font-size:21px}}`;
+#lkOv button{font-family:inherit}
+#lkOv .lkwin{position:relative;width:min(100%,1120px);height:min(100%,800px);display:grid;grid-template-columns:minmax(230px,25%) 1fr;gap:12px;padding:16px 14px 14px;border-radius:18px;
+ background:radial-gradient(120% 80% at 50% 0%,#17305d 0%,#0c1c3a 60%,#091530 100%);border:3px solid #5aa7e6;box-shadow:0 0 0 3px #10264d,0 0 26px rgba(90,167,230,.45),inset 0 0 0 2px #1d3d72}
+#lkOv .lkwin::before{content:'';position:absolute;left:10px;right:10px;top:-6px;height:22px;background:${ICICLES} repeat-x;background-size:120px 22px;pointer-events:none;image-rendering:pixelated;z-index:2}
+#lkOv .lkwin::after{content:'';position:absolute;left:24px;right:24px;bottom:-5px;height:12px;background:${ICICLES} repeat-x;background-size:80px 14px;transform:scaleY(-1);pointer-events:none;opacity:.9}
+#lkOv .x{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer;z-index:3}
+#lkOv .x img{width:100%;height:100%}
+#lkOv .pane{background:linear-gradient(#132a52,#0f2245);border:2px solid #2d5b98;border-radius:14px;box-shadow:inset 0 0 0 1px #0a1a36}
+/* left column */
+#lkOv .lkl{display:flex;flex-direction:column;gap:10px;min-height:0}
+#lkOv .stage{position:relative;flex:1;min-height:250px;border-radius:14px;overflow:hidden;border:2px solid #2d5b98;
+ background:${PINES} left 0 bottom 52px/100% auto no-repeat,radial-gradient(60% 30% at 78% 22%,rgba(255,226,140,.28),transparent 70%),linear-gradient(#0f2650 0%,#1b3f78 55%,#2a5a96 100%)}
+#lkOv .stage .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#dff0ff 1px,transparent 1.5px);background-size:38px 38px,57px 57px;background-position:0 0,19px 23px;opacity:.55;animation:lkSnow 9s linear infinite}
+@keyframes lkSnow{to{background-position:0 380px,19px 593px}}
+#lkOv .stage .lamp{position:absolute;right:10%;top:8%;width:28px;height:62%;background:${LAMP} center top/100% auto no-repeat;image-rendering:pixelated}
+#lkOv .stage .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:${TILES} 0 0/48px 24px;image-rendering:pixelated;box-shadow:inset 0 10px 14px rgba(15,38,80,.45)}
+#lkOv .stage .ped{position:absolute;left:50%;bottom:6%;width:72%;max-width:190px;aspect-ratio:180/70;transform:translateX(-50%);background:${PEDESTAL} center/100% 100% no-repeat;image-rendering:pixelated}
+#lkOv .stage canvas{position:absolute;left:50%;bottom:50%;transform:translateX(-50%);image-rendering:pixelated;image-rendering:crisp-edges;height:var(--ch,264px);width:auto}
+#lkOv .rotrow{display:flex;justify-content:center;gap:42px;margin-top:-4px}
+#lkOv .rot{width:56px;height:38px;border-radius:10px;border:2px solid #5aa7e6;background:linear-gradient(#1d3f78,#13305f);color:#fff;font:700 22px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0a1a36}
+#lkOv .rot:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1a36}
+#lkOv .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}
+#lkOv .dirs button{border:2px solid transparent;border-radius:8px;background:rgba(255,255,255,.03);padding:2px;cursor:pointer;display:flex;justify-content:center}
+#lkOv .dirs button.on{border-color:#5ad1ff;background:rgba(90,209,255,.12)}
+#lkOv .dirs canvas{image-rendering:pixelated;width:100%;max-width:44px;height:auto}
+#lkOv .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 10px;border-radius:14px;border:2px solid #7fd0ff;background:linear-gradient(#3b86d6,#245fae);color:#fff;font:700 20px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 4px 0 #123a72,inset 0 2px 0 rgba(255,255,255,.25);text-shadow:0 2px 0 #123a72}
+#lkOv .save:active{transform:translateY(2px);box-shadow:0 2px 0 #123a72}
+#lkOv .save i{font-style:normal;font-size:24px}
+/* right column */
+#lkOv .lkr{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+#lkOv .top{display:flex;gap:8px;align-items:stretch}
+#lkOv .gender{flex:none;display:flex;padding:3px;gap:3px;border-radius:12px;background:#0b1a35;border:2px solid #2d5b98}
+#lkOv .gender button{width:44px;border:0;border-radius:9px;background:transparent;color:#8fb2da;font:700 24px 'Ubuntu',sans-serif;cursor:pointer}
+#lkOv .gender button.on{background:linear-gradient(#5fbff2,#3a8fd4);color:#fff;box-shadow:inset 0 0 0 2px #bfe8ff}
+#lkOv .gender button.fem{color:#e78bc8}
+#lkOv .gender button:disabled{cursor:not-allowed;opacity:.55}
+#lkOv .tabs{flex:1;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px 2px}
+#lkOv .tabs::-webkit-scrollbar{display:none}
+#lkOv .tab{position:relative;flex:1 0 62px;max-width:96px;height:62px;border-radius:12px;border:2px solid #2d5b98;background:linear-gradient(#183563,#112a51);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#lkOv .tab.on{border-color:#7fd8ff;background:linear-gradient(#245191,#183c72);box-shadow:0 0 0 2px #2f8fd6,0 0 14px rgba(127,216,255,.55)}
+#lkOv .tab canvas,#lkOv .tab img,#lkOv .tab .ic{image-rendering:pixelated;width:46px;height:46px;object-fit:contain}
+#lkOv .tab .ic{display:block;background:center/contain no-repeat}
+#lkOv .tab .glyph{font-size:28px;line-height:1}
+#lkOv .row2{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#lkOv .cr{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:20px;background:#0b1a35;border:2px solid #2d5b98;color:#ffe08a;font:700 16px 'Ubuntu',sans-serif}
+#lkOv .cr img{width:24px;height:24px}
+#lkOv .rar{display:flex;gap:6px;padding:4px;border-radius:14px;background:#0b1a35;border:2px solid #2d5b98}
+#lkOv .rar button{min-width:62px;padding:6px 12px;border-radius:10px;border:2px solid #3a6aa8;background:#142c55;color:#dce9fb;font:600 16px 'Ubuntu',sans-serif;cursor:pointer}
+#lkOv .rar button.on{background:linear-gradient(#4aa3ea,#2f78c6);border-color:#bfe8ff;color:#fff}
+#lkOv .rar button.r-rare{border-color:#4f86e0}
+#lkOv .rar button.r-ltd{border-color:#d4a72c;color:#ffd77a;background:#2a2410}
+#lkOv .rar button.r-ltd.on{background:linear-gradient(#e0b43c,#b88a1c);color:#2a1d00;border-color:#ffe7a0}
+#lkOv .gridbox{flex:1;min-height:0;padding:10px;display:flex}
+#lkOv .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;align-content:start;padding:2px;scrollbar-width:thin;scrollbar-color:#3a6aa8 transparent}
+#lkOv .card{position:relative;aspect-ratio:1;border-radius:12px;border:2px solid #2a548f;background:linear-gradient(#183563,#10264b);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
+#lkOv .card:hover{border-color:#4f8ad0}
+#lkOv .card.on{border-color:#8fe0ff;box-shadow:0 0 0 2px #3aa0e6,0 0 16px rgba(143,224,255,.6)}
+#lkOv .card canvas,#lkOv .card > img{image-rendering:pixelated;width:86%;height:86%;object-fit:contain}
+#lkOv .card.locked canvas,#lkOv .card.locked > img{filter:saturate(.75) brightness(.8)}
+#lkOv .card .ok{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#3aa0e6;border:2px solid #dff4ff;color:#fff;font:700 14px/20px 'Ubuntu',sans-serif;text-align:center}
+#lkOv .card .crown{position:absolute;right:5px;top:5px;width:24px;height:auto;image-rendering:pixelated}
+#lkOv .card .ltd{position:absolute;right:4px;top:4px;padding:1px 6px;border-radius:7px;border:2px solid #f2c94c;background:#2a2410;color:#ffd77a;font:700 11px 'Ubuntu',sans-serif;letter-spacing:.04em}
+#lkOv .card .lock{position:absolute;left:5px;bottom:5px;width:18px;height:auto;image-rendering:pixelated}
+#lkOv .card .price{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;font:700 11px 'Ubuntu',sans-serif;color:#ffe08a;white-space:nowrap}
+#lkOv .card .price img{width:13px;height:13px}
+#lkOv .empty{grid-column:1/-1;padding:40px 14px;text-align:center;color:#9dbbe0;font-size:15px;line-height:1.5}
+#lkOv .outfits{flex:none;padding:10px 12px 12px}
+#lkOv .outfits h3{margin:0 0 8px;font:700 18px 'Ubuntu',sans-serif;color:#fff;padding-bottom:7px;border-bottom:2px solid #22487f}
+#lkOv .orow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;scrollbar-color:#3a6aa8 transparent}
+#lkOv .ocard{position:relative;flex:none;width:86px;height:112px;border-radius:12px;border:2px solid #2a548f;background:linear-gradient(#183563,#10264b);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:4px}
+#lkOv .ocard.on{border-color:#8fe0ff;box-shadow:0 0 0 2px #3aa0e6,0 0 14px rgba(143,224,255,.55)}
+#lkOv .ocard canvas{image-rendering:pixelated;width:100%;height:100%;object-fit:contain}
+#lkOv .ocard .del{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:2px solid #dff4ff;background:#c8323c;color:#fff;font:700 12px/16px 'Ubuntu',sans-serif;cursor:pointer;padding:0;display:none}
+#lkOv .ocard:hover .del,#lkOv .ocard.on .del{display:block}
+#lkOv .ocard.add{align-items:center;flex-direction:column;justify-content:center;gap:6px;border-style:dashed;color:#9dc4ee;font:700 30px 'Ubuntu',sans-serif}
+#lkOv .ocard.add img{width:26px;height:auto;image-rendering:pixelated;opacity:.85}
+#lkOv .ocard.add[disabled]{cursor:default;opacity:.55}
+#lkOv .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1a35;border:2px solid #5aa7e6;color:#fff;padding:8px 16px;border-radius:12px;font-size:14px;pointer-events:none;z-index:5}
+@media (max-width:760px){
+ #lkOv{padding:0}
+ #lkOv .lkwin{width:100%;height:100%;border-radius:0;border-width:0;box-shadow:none;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:10px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ #lkOv .lkwin::after{display:none}
+ #lkOv .x{right:6px;top:6px;width:34px;height:34px}
+ #lkOv .lkl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px}
+ #lkOv .stage{grid-row:1/3;min-height:0;height:min(36vh,300px)}
+ #lkOv .rotrow{grid-column:2;gap:10px;margin:0;align-self:start;padding-top:40px}
+ #lkOv .dirs{display:none}
+ #lkOv .save{grid-column:2;align-self:end;font-size:17px;padding:11px 6px}
+ #lkOv .top{gap:6px}
+ #lkOv .gender button{width:34px;font-size:20px}
+ #lkOv .tab{flex:0 0 54px;height:54px}#lkOv .tab canvas,#lkOv .tab img,#lkOv .tab .ic{width:38px;height:38px}
+ #lkOv .row2{gap:6px}#lkOv .rar button{min-width:0;padding:5px 9px;font-size:14px}#lkOv .cr{font-size:14px}
+ #lkOv .grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:7px}
+ #lkOv .gridbox{padding:7px}
+ #lkOv .outfits{padding:8px}#lkOv .outfits h3{font-size:15px;margin-bottom:6px;padding-bottom:5px}
+ #lkOv .ocard{width:64px;height:84px}}`;
 
   const P = () => window.SAPL;
   const el = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
-  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const inGame = () => typeof SAVE !== 'undefined' && SAVE;
   const crowns = () => typeof opt.crowns === 'function' ? opt.crowns() : opt.crowns != null ? opt.crowns : inGame() ? SAVE.crowns : null;
   const sets = () => P().R.FD.sets.filter(s => s.status === 'approved');
@@ -100,6 +152,7 @@
   const store = () => opt.store || { load() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch (e) { return []; } }, save(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { /* private mode */ } } };
   const EFX = () => (typeof EFFECTS !== 'undefined' ? EFFECTS : []);
   const fxOwnedG = id => typeof fxOwned === 'function' ? fxOwned(id) : false;
+  const itemName = (s, c) => { const co = colour(s.cat, c); return `${fi() && s.nameFi || s.name}${co && co.id !== 1 ? ' · ' + (fi() && co.nameFi || co.name) : ''}`; };
 
   function startFigure() {
     let f = null;
@@ -111,137 +164,180 @@
 
   async function open(o = {}) {
     if (ov) return;
-    opt = o; base = o.base != null ? o.base : window.SAPL_BASE != null ? window.SAPL_BASE : 'avatar/'; ui = o.ui || (base.replace(/avatar\/$/, '') + 'ui/');
+    opt = o; base = o.base != null ? o.base : window.SAPL_BASE != null ? window.SAPL_BASE : 'avatar/'; ui = o.ui || (base === '' ? '../ui/' : base.replace(/avatar\/$/, '') + 'ui/');   // '' = pages inside avatar/
     await P().load(base);
     if (!document.getElementById('lkCss')) { const s = document.createElement('style'); s.id = 'lkCss'; s.textContent = css; document.head.appendChild(s); }
-    st = { tab: 'tops', dir: 0, fig: startFigure(), saved: store().load().slice(0, MAX_OUTFITS), rar: 'all', own: 'all', q: '', fx: inGame() ? (SAVE.fxOn || null) : null, t0: performance.now(), anim: 'idle', toast: null };
+    st = { tab: 'hair', dir: 1, fig: startFigure(), saved: store().load().slice(0, MAX_OUTFITS), rar: 'all', fx: inGame() ? (SAVE.fxOn || null) : null, t0: performance.now(), anim: 'idle' };
     await P().ensure(st.fig); for (const s of sets()) await P().ensure({ [s.cat]: s.id });
-    ov = el(`<div id="lkOv" role="dialog" aria-label="Locker"><div class="lkwin">
-      <div class="lkbar"><span class="cr"><img src="${ui}ic_crown.png" alt=""><span id="lkCr"></span></span><b>${T('PUKUKAAPPI', 'LOCKER')}</b><button class="x" data-a="close" aria-label="${T('Sulje', 'Close')}"><img src="${ui}x.png" alt=""></button></div>
-      <div class="lkmain"><div class="lkprev"><div class="stagebox"><canvas id="lkCv" width="288" height="288"></canvas><button class="rot l" data-a="rotl" aria-label="${T('Käännä', 'Turn')}">‹</button><button class="rot r" data-a="rotr" aria-label="${T('Käännä', 'Turn')}">›</button></div>
-        <div class="side2" style="width:100%;display:flex;flex-direction:column;gap:6px"><div class="btns"><button class="b o" data-a="save">${T('Tallenna asu', 'Save Outfit')}</button><button class="b" data-a="random">${T('Satunnainen', 'Random')}</button><button class="b n" data-a="reset">${T('Palauta', 'Reset')}</button></div>
-        <div class="cur" id="lkCur"></div></div></div>
-      <div class="lkright"><div class="tabs" id="lkTabs"></div><div class="panel"><div class="filters" id="lkFil"></div><div class="grid" id="lkGrid"></div></div></div></div></div></div>`);
+    ov = el(`<div id="lkOv" role="dialog" aria-label="${T('Pukukaappi', 'Locker')}"><div class="lkwin">
+      <button class="x" data-a="close" aria-label="${T('Sulje', 'Close')}"><img src="${ui}x.png" alt=""></button>
+      <div class="lkl">
+        <div class="stage"><div class="snow"></div><div class="lamp"></div><div class="floor"></div><div class="ped"><canvas id="lkCv" width="112" height="132"></canvas></div></div>
+        <div class="rotrow"><button class="rot" data-a="rotl" aria-label="${T('Käännä vasemmalle', 'Turn left')}">‹</button><button class="rot" data-a="rotr" aria-label="${T('Käännä oikealle', 'Turn right')}">›</button></div>
+        <div class="dirs pane" id="lkDirs"></div>
+        <button class="save" data-a="save"><i>✔</i>${T('Tallenna asu', 'Save Outfit')}</button>
+      </div>
+      <div class="lkr">
+        <div class="top"><div class="gender" role="group" aria-label="${T('Vartalo', 'Body')}"><button class="on" aria-pressed="true" title="${T('Poika', 'Male')}">${MALE}</button><button class="fem" disabled title="${T('Tulossa myöhemmin', 'Coming later')}">${FEMALE}</button></div><div class="tabs" id="lkTabs" role="tablist"></div></div>
+        <div class="row2"><span class="cr" title="${T('Kruunut', 'Crowns')}"><img src="${ui}ic_crown.png" alt=""><span id="lkCr"></span></span><div class="rar" id="lkRar"></div></div>
+        <div class="gridbox pane"><div class="grid" id="lkGrid"></div></div>
+        <div class="outfits pane"><h3 id="lkOt"></h3><div class="orow" id="lkOut"></div></div>
+      </div></div></div>`);
     document.body.appendChild(ov);
-    ov.addEventListener('click', onClick); ov.addEventListener('input', onInput);
-    render(); raf = requestAnimationFrame(loop);
+    ov.addEventListener('click', onClick);
+    renderTabs(); render(); raf = requestAnimationFrame(loop);
   }
   function close() { cancelAnimationFrame(raf); if (ov) ov.remove(); ov = null; }
 
-  // ---------- rendering ----------
-  function thumb(fig, scale = 2, hideBody) {
-    const cv = document.createElement('canvas'); cv.width = 80; cv.height = 80; const g = cv.getContext('2d');
+  // ---------- pictures ----------
+  function figCanvas(fig, dir = 's', o = {}) {
     const full = document.createElement('canvas'); full.width = full.height = 144; const fg = full.getContext('2d');
-    P().draw(fg, fig, { action: 'idle', dir: 's', frame: 0, x: P().R.M.ground.x, y: P().R.M.ground.y, hidden: hideBody ? new Set(['hd']) : null, items: false });
-    const d = fg.getImageData(0, 0, 144, 144).data; let x0 = 144, y0 = 144, x1 = 0, y1 = 0;
-    for (let y = 0; y < 144; y++) for (let x = 0; x < 144; x++) if (d[(y * 144 + x) * 4 + 3]) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
-    if (x1 < x0) return cv;
-    const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.max(1, Math.min(scale, Math.floor(78 / Math.max(w, h))));
-    g.imageSmoothingEnabled = false; g.drawImage(full, x0, y0, w, h, Math.floor((80 - w * s) / 2), Math.floor((80 - h * s) / 2), w * s, h * s);
+    P().draw(fg, fig, Object.assign({ action: 'idle', dir, frame: 0, x: P().R.M.ground.x, y: P().R.M.ground.y, items: false }, o));
+    return full;
+  }
+  function bbox(cv) {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
+    return x1 < 0 ? null : { x0, y0, x1, y1 };
+  }
+  // crop (x0,y0,w,h) of a 144 px figure canvas into a square canvas, integer scale, centred
+  function crop(src, b, size) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = size; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (!b) return cv;
+    const w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, s = Math.max(1, Math.floor((size - 2) / Math.max(w, h)));
+    g.drawImage(src, b.x0, b.y0, w, h, Math.floor((size - w * s) / 2), Math.floor((size - h * s) / 2), w * s, h * s);
     return cv;
   }
+  // head (with hair / headwear): the top of the figure, square
+  function headThumb(fig, size = 64) {
+    const full = figCanvas(fig, 's'), b = bbox(full); if (!b) return crop(full, null, size);
+    const h = Math.min(46, b.y1 - b.y0 + 1), bb = bbox(cropRows(full, b.y0, b.y0 + h));
+    return crop(full, bb ? { x0: bb.x0, y0: b.y0, x1: bb.x1, y1: b.y0 + h - 1 } : b, size);
+  }
+  function cropRows(src, ya, yb) { const c = document.createElement('canvas'); c.width = c.height = 144; c.getContext('2d').drawImage(src, 0, ya, 144, yb - ya, 0, ya, 144, yb - ya); return c; }
+  function itemThumb(cat, setId, col, size = 64) {
+    const skin = st.fig.skin;
+    if (cat === 'hr' || cat === 'hat') return headThumb({ skin, hd: 'pl_base', [cat]: setId, colors: { [cat]: col } }, size);
+    const full = figCanvas({ skin, [cat]: setId, colors: { [cat]: col } }, 's', { hidden: new Set(['hd']) });
+    return crop(full, bbox(full), size);
+  }
+  function outfitThumb(fig, size = 80) { const full = figCanvas(fig, 's'); return crop(full, bbox(full), size); }
+
   function drawPreview(now) {
     const cv = document.getElementById('lkCv'); if (!cv) return;
-    const g = cv.getContext('2d'), M = P().R.M, sc = 2;
+    const g = cv.getContext('2d'), M = P().R.M, fig = st.peek || st.fig;
     g.clearRect(0, 0, cv.width, cv.height);
     const fr = P().frameAt(st.anim, now - st.t0, 0, DIRS[st.dir]);
     if (fr.done) { st.anim = 'idle'; st.t0 = now; }
-    P().draw(g, st.fig, { action: st.anim, dir: DIRS[st.dir], frame: fr.frame, x: cv.width / 2 + (M.ground.x - 72) * sc, y: cv.height - 26, scale: sc, items: false });
+    // canvas 112×132 shows the figure 1:1; CSS scales it up crisply (integer-looking pixels)
+    const stg = cv.parentNode.parentNode, want = Math.max(132, Math.min(stg.clientHeight * 0.8, 132 * 2.6));        // integer-ish upscale that fits the stage
+    if (Math.abs((st.ch || 0) - want) > 1) { st.ch = want; cv.style.setProperty('--ch', Math.round(want) + 'px'); }
+    P().draw(g, fig, { action: st.anim, dir: DIRS[st.dir], frame: fr.frame, x: cv.width / 2 + (M.ground.x - 72), y: cv.height - 2, scale: 1, items: false });
     if (st.fx && typeof FXIMG !== 'undefined' && FXIMG[st.fx] && FXIMG[st.fx].complete) {   // the game's own effect art, above the head
-      const im = FXIMG[st.fx], w = 70, h = w * im.height / im.width, bob = Math.sin(now / 400) * 3;
-      g.imageSmoothingEnabled = true; g.drawImage(im, cv.width / 2 - w / 2, cv.height - 26 - 92 * sc - h + bob, w, h); g.imageSmoothingEnabled = false;
+      const im = FXIMG[st.fx], w = 30, h = w * im.height / im.width, bob = Math.sin(now / 400) * 1.5;
+      g.imageSmoothingEnabled = true; g.drawImage(im, cv.width / 2 - w / 2, cv.height - 2 - 98 - h + bob, w, h); g.imageSmoothingEnabled = false;
     }
   }
   function loop(now) { raf = requestAnimationFrame(loop); drawPreview(now); }
 
-  function tabCount(cat) { if (cat === 'fx') return EFX().length; if (!cat) return st.saved.length; if (cat === 'hd') return Object.keys(P().SKIN).length; return sets().filter(s => s.cat === cat).length; }
+  // ---------- rendering ----------
+  function renderTabs() {
+    const box = document.getElementById('lkTabs'); box.innerHTML = '';
+    for (const [id, f, e, cat] of TABS) {
+      const b = el(`<button class="tab${st.tab === id ? ' on' : ''}" data-tab="${id}" role="tab" aria-selected="${st.tab === id}" title="${fi() ? f : e}" aria-label="${fi() ? f : e}"></button>`);
+      const s = sets().find(x => x.cat === cat);
+      if (s) b.appendChild(itemThumb(cat, s.id, cat === 'hat' ? 3 : cat === 'ch' ? 1 : 1, 48));
+      else if (cat === 'hd') b.appendChild(headThumb({ skin: st.fig.skin, hd: 'pl_base' }, 48));
+      else if (cat === 'gl') b.appendChild(el(`<img src="${ui}ic_mitten.png" alt="">`));
+      else if (cat === 'ac') b.appendChild(el(`<img src="${GLASSES_SRC}" alt="">`));
+      else if (cat === 'fx') b.appendChild(el(`<img src="${ui}g_flake.png" alt="">`));
+      box.appendChild(b);
+    }
+  }
   function render() {
     const c = crowns(); document.getElementById('lkCr').textContent = c == null ? '—' : c;
-    document.getElementById('lkTabs').innerHTML = TABS.map(([id, f, e, cat]) => `<button class="tab${st.tab === id ? ' on' : ''}" data-tab="${id}">${fi() ? f : e}<small>${tabCount(cat)}</small></button>`).join('');
-    const tab = TABS.find(t => t[0] === st.tab), cat = tab[3];
-    const fil = document.getElementById('lkFil');
-    // effects have no rarity tiers: that view shows only the filters it supports (owned / locked + search)
-    fil.innerHTML = (cat && cat !== 'hd') ? `${cat === 'fx' ? '' : ['all', 'common', 'rare', 'ltd'].map(r => `<button class="chip${st.rar === r ? ' on' : ''}" data-rar="${r}">${{ all: T('Kaikki', 'All'), common: 'Basic', rare: 'Rare', ltd: 'LTD' }[r]}</button>`).join('')}
-      ${['all', 'owned', 'locked'].map(r => `<button class="chip${st.own === r ? ' on' : ''}" data-own="${r}">${{ all: T('Omat + lukitut', 'Owned + locked'), owned: T('Omat', 'Owned'), locked: T('Lukitut', 'Locked') }[r]}</button>`).join('')}
-      <input class="search" data-k="q" placeholder="${T('Hae…', 'Search…')}" value="${esc(st.q)}">` : '';
-    const grid = document.getElementById('lkGrid'); grid.innerHTML = '';
-    if (!cat && st.tab === 'saved') renderSaved(grid);
-    else if (cat === 'hd') renderBody(grid);
-    else if (cat === 'fx') renderFx(grid);
-    else renderCat(grid, cat);
-    renderCurrent();
+    ov.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab === st.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    const cat = TABS.find(t => t[0] === st.tab)[3];
+    const rar = document.getElementById('lkRar');
+    rar.style.visibility = cat === 'fx' || cat === 'hd' ? 'hidden' : 'visible';         // effects / skin have no rarity tiers
+    rar.innerHTML = ['all', 'common', 'rare', 'ltd'].map(r => `<button class="r-${r}${st.rar === r ? ' on' : ''}" data-rar="${r}">${{ all: T('Kaikki', 'All'), common: 'Basic', rare: 'Rare', ltd: 'LTD' }[r]}</button>`).join('');
+    const grid = document.getElementById('lkGrid'); grid.innerHTML = ''; grid.scrollTop = 0;
+    if (cat === 'hd') renderSkin(grid); else if (cat === 'fx') renderFx(grid); else renderCat(grid, cat);
+    renderOutfits(); renderDirs();
   }
-  function renderCur(cat) { const s = P().R.setById[st.fig[cat]]; if (!s) return T('ei mitään', 'nothing'); const c = colour(cat, (st.fig.colors || {})[cat] || 1); return `${esc(fi() && s.nameFi || s.name)}${c && c.id !== 1 ? ' · ' + esc(fi() && c.nameFi || c.name) : ''}`; }
-  function renderCurrent() {
-    const b = document.getElementById('lkCur'); if (!b) return;
-    b.innerHTML = `<b>${T('Nykyinen asu', 'Current outfit')}</b><br>${[['hat', T('Päähine', 'Headwear')], ['hr', T('Hiukset', 'Hair')], ['ch', T('Yläosa', 'Top')], ['lg', T('Alaosa', 'Bottoms')], ['sh', T('Kengät', 'Shoes')]].map(([c, l]) => `${l}: ${renderCur(c)}`).join('<br>')}<br>${T('Iho', 'Skin')}: ${esc(st.fig.skin)}${st.fx ? `<br>${T('Efekti', 'Effect')}: ${esc(st.fx)}` : ''}`;
+  function renderDirs() {
+    const box = document.getElementById('lkDirs'); if (!box) return;
+    const key = P().figureString(st.fig) + '|' + st.dir; if (box.dataset.key === key) return; box.dataset.key = key; box.innerHTML = '';
+    // two rows in turn order, like the reference: front views on top, back views below
+    [0, 1, 7, 6, 2, 3, 4, 5].forEach(i => {
+      const b = el(`<button class="${st.dir === i ? 'on' : ''}" data-dir="${i}" aria-label="${DIRS[i].toUpperCase()}"></button>`);
+      const full = figCanvas(st.fig, DIRS[i]); b.appendChild(crop(full, { x0: 44, y0: 18, x1: 99, y1: 117 }, 100)); box.appendChild(b);
+    });
   }
-  // filters work per colour variant: a set is listed when at least one of its colours passes rarity + owned/locked,
-  // the card shows such a colour (rarity label, lock) and only the matching colour swatches
-  const passes = (s, c) => (st.rar === 'all' || rarityOf(s, c) === st.rar) &&
-    (st.own === 'all' || (st.own === 'owned') === owns(s.id, c));
-  const filtered = () => st.rar !== 'all' || st.own !== 'all';
   function emptyText(cat) {
     if (cat === 'gl' || cat === 'ac') return T('Tähän kategoriaan ei ole vielä vaatteita. Ne tulevat seuraavissa vaatepaketeissa.', 'No items in this category yet. They will come with the next clothing packs.');
-    if (st.q.trim() && !filtered()) return T('Ei hakutuloksia.', 'No results.');
     const r = { common: 'Basic', rare: 'Rare', ltd: 'LTD' }[st.rar];
-    if (st.own === 'owned') return r ? T(`Sinulla ei ole vielä ${r}-vaatteita tässä kategoriassa.`, `You don't own any ${r} items in this category yet.`) : T('Sinulla ei ole vielä vaatteita tässä kategoriassa.', "You don't own any items in this category yet.");
-    if (st.own === 'locked') return r ? T(`Kaikki tämän kategorian ${r}-vaatteet ovat jo sinun.`, `You already own every ${r} item in this category.`) : T('Kaikki tämän kategorian vaatteet ovat jo sinun.', 'You already own every item in this category.');
-    return r ? T(`Tässä kategoriassa ei ole ${r}-vaatteita.`, `No ${r} items in this category.`) : T('Ei hakutuloksia.', 'No results.');
+    return r ? T(`Tässä kategoriassa ei ole ${r}-vaatteita.`, `No ${r} items in this category.`) : T('Ei vaatteita.', 'No items.');
   }
+  // one card per item colour, so rarity (e.g. the gold colour = Rare) and the lock are per variant
   function renderCat(grid, cat) {
-    const q = st.q.trim().toLowerCase();
-    let list = sets().filter(s => s.cat === cat);
-    if (q) list = list.filter(s => (s.name + ' ' + (s.nameFi || '')).toLowerCase().includes(q));
     const cards = [];
-    for (const s of list) {
-      const cols = s.colors.filter(c => passes(s, c));
-      if (!cols.length) continue;
-      const worn = st.fig[cat] === s.id ? ((st.fig.colors || {})[cat] || 1) : null;
-      const cid = cols.includes(worn) ? worn : (cols.find(c => owns(s.id, c)) || cols[0]);
-      cards.push({ s, cid, cols, rar: rarityOf(s, cid), own: owns(s.id, cid) });
+    for (const s of sets().filter(s => s.cat === cat)) for (const c of s.colors) {
+      const rar = rarityOf(s, c);
+      if (st.rar !== 'all' && rar !== st.rar) continue;
+      cards.push({ s, c, rar, own: owns(s.id, c) });
     }
-    // "None" is a basic, always-owned choice: shown only where such a choice fits the filters
-    const showNone = cat !== 'gl' && cat !== 'ac' && (st.rar === 'all' || st.rar === 'common') && st.own !== 'locked' && !q;
-    const none = showNone ? `<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}"><canvas width="80" height="80"></canvas><span class="nm">${T('Ei mitään', 'None')}</span></div>` : '';
-    if (!cards.length) { grid.innerHTML = (filtered() || q ? '' : none) + `<div class="empty">${emptyText(cat)}</div>`; return; }
-    grid.innerHTML = none;
-    for (const { s, cid, cols, rar, own } of cards) {
-      const on = st.fig[cat] === s.id && ((st.fig.colors || {})[cat] || 1) === cid;
-      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${cid}"><span class="rar ${rar}">${{ common: 'BASIC', rare: 'RARE', ltd: 'LTD' }[rar]}</span>${own ? '' : '<span class="lock">🔒</span>'}<span class="nm">${esc(fi() && s.nameFi || s.name)}</span><div class="cols">${cols.map(c => { const co = colour(cat, c); return `<span class="col${c === cid ? ' on' : ''}${owns(s.id, c) ? '' : ' lk'}" data-set="${s.id}" data-col="${c}" title="${esc(co ? (fi() && co.nameFi || co.name) : c)}" style="background:${co && co.hex ? co.hex : 'conic-gradient(#ccc 0 25%,#fff 0 50%,#ccc 0 75%,#fff 0)'}"></span>`; }).join('')}</div></div>`);
-      card.insertBefore(thumb(Object.assign({ skin: st.fig.skin, colors: { [cat]: cid } }, { [cat]: s.id }), 3, true), card.children[own ? 1 : 2]);
+    cards.sort((a, b) => (b.own - a.own) || 0);
+    const showNone = cat !== 'gl' && cat !== 'ac' && cat !== 'hr' && (st.rar === 'all' || st.rar === 'common');
+    if (showNone) {
+      const n = el(`<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}" title="${T('Ei mitään', 'None')}" aria-label="${T('Ei mitään', 'None')}"><span style="font:700 30px 'Ubuntu';color:#6d8fbd">⦸</span>${st.fig[cat] ? '' : '<span class="ok">✔</span>'}</div>`);
+      grid.appendChild(n);
+    }
+    if (!cards.length) { grid.appendChild(el(`<div class="empty">${emptyText(cat)}</div>`)); return; }
+    for (const { s, c, rar, own } of cards) {
+      const on = st.fig[cat] === s.id && ((st.fig.colors || {})[cat] || 1) === c, nm = esc(itemName(s, c));
+      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${c}" title="${nm}${own ? '' : ' – ' + T('lukittu', 'locked')}" aria-label="${nm}"></div>`);
+      card.appendChild(itemThumb(cat, s.id, c, 72));
+      if (rar === 'rare') card.appendChild(el(`<img class="crown" src="${ui}crown.png" alt="Rare">`));
+      if (rar === 'ltd') card.appendChild(el(`<span class="ltd">LTD</span>`));
+      if (!own) card.appendChild(el(`<img class="lock" src="${ui}lock.png" alt="${T('Lukittu', 'Locked')}">`));
+      if (on) card.appendChild(el('<span class="ok">✔</span>'));
       grid.appendChild(card);
     }
   }
-  function renderBody(grid) {
+  function renderSkin(grid) {
     for (const t of Object.keys(P().SKIN)) {
-      const card = el(`<div class="card${st.fig.skin === t ? ' on' : ''}" data-skin="${t}"><span class="rar common">BASIC</span><span class="nm">${esc(T({ base: 'Perus', porcelain: 'Posliini', light: 'Vaalea', warm: 'Lämmin', tan: 'Ruskettunut', brown: 'Ruskea', deep: 'Tumma' }[t], t[0].toUpperCase() + t.slice(1)))}</span></div>`);
-      card.insertBefore(thumb({ skin: t, hd: 'pl_base' }, 2), card.children[1]); grid.appendChild(card);
+      const nm = T({ base: 'Perus', porcelain: 'Posliini', light: 'Vaalea', warm: 'Lämmin', tan: 'Ruskettunut', brown: 'Ruskea', deep: 'Tumma' }[t], t[0].toUpperCase() + t.slice(1));
+      const card = el(`<div class="card${st.fig.skin === t ? ' on' : ''}" data-skin="${t}" title="${esc(nm)}" aria-label="${esc(nm)}"></div>`);
+      card.appendChild(headThumb({ skin: t, hd: 'pl_base' }, 72)); if (st.fig.skin === t) card.appendChild(el('<span class="ok">✔</span>'));
+      grid.appendChild(card);
     }
   }
   function renderFx(grid) {
-    const all = EFX(), q = st.q.trim().toLowerCase();
-    const list = all.filter(e => (st.own === 'all' || (st.own === 'owned') === fxOwnedG(e.id)) && (!q || (e.fi + ' ' + e.en).toLowerCase().includes(q)));
-    if (st.own !== 'locked' && !q) grid.appendChild(el(`<div class="card${!st.fx ? ' on' : ''}" data-fxsel=""><canvas width="80" height="80"></canvas><span class="nm">${T('Ei efektiä', 'No effect')}</span></div>`));
+    const all = EFX();
+    grid.appendChild(el(`<div class="card${!st.fx ? ' on' : ''}" data-fxsel="" title="${T('Ei efektiä', 'No effect')}"><img src="${ui}fx_none.png" alt="">${!st.fx ? '<span class="ok">✔</span>' : ''}</div>`));
     if (!all.length) { grid.appendChild(el(`<div class="empty">${T('Efektit ladataan pelistä. Avaa pukukaappi pelissä nähdäksesi omat efektisi.', 'Effects come from the game. Open the Locker in the game to see your effects.')}</div>`)); return; }
-    if (!list.length) { grid.appendChild(el(`<div class="empty">${q ? T('Ei hakutuloksia.', 'No results.') : st.own === 'owned' ? T('Sinulla ei ole vielä efektejä.', "You don't own any effects yet.") : T('Kaikki efektit ovat jo sinun.', 'You already own every effect.')}</div>`)); return; }
-    for (const e of list) {
-      const own = fxOwnedG(e.id), c = crowns();
-      const card = el(`<div class="card${st.fx === e.id ? ' on' : ''}${own ? '' : ' locked'}" ${own ? `data-fxsel="${e.id}"` : `data-fx="${e.id}"`}><span class="rar common">FX</span>${own ? '' : '<span class="lock">🔒</span>'}<img src="${ui}fx_${e.id}.png" alt="" style="width:64px;height:64px;object-fit:contain"><span class="nm">${esc(fi() ? e.fi : e.en)}</span>${own ? '' : `<span class="nm" style="color:${c != null && c >= e.cost ? '#2a54a8' : '#a24c06'}"><img src="${ui}ic_crown.png" alt="" style="width:14px;vertical-align:-2px"> ${e.cost}</span>`}</div>`);
+    for (const e of all) {
+      const own = fxOwnedG(e.id), on = st.fx === e.id, nm = esc(fi() ? e.fi : e.en);
+      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" ${own ? `data-fxsel="${e.id}"` : `data-fx="${e.id}"`} title="${nm}" aria-label="${nm}"><img src="${ui}fx_${e.id}.png" alt=""></div>`);
+      if (!own) { card.appendChild(el(`<img class="lock" src="${ui}lock.png" alt="">`)); card.appendChild(el(`<span class="price"><img src="${ui}ic_crown.png" alt="">${e.cost}</span>`)); }
+      if (on) card.appendChild(el('<span class="ok">✔</span>'));
       grid.appendChild(card);
     }
   }
-  function renderSaved(grid) {
-    for (let i = 0; i < MAX_OUTFITS; i++) {
-      const o = st.saved[i];
-      if (!o) { grid.appendChild(el(`<div class="slot"><span style="margin-top:44px;color:#5b7a93;font-size:12px">${T('Tyhjä paikka', 'Empty slot')} ${i + 1}</span></div>`)); continue; }
-      const f = P().parseFigure(o.figure), ok = !P().validate(f, owns).length;
-      const s = el(`<div class="slot full"><b style="font-size:12px">${esc(o.name || T('Asu', 'Outfit') + ' ' + (i + 1))}</b><div class="row"><button class="b s" data-wearsaved="${i}"${ok ? '' : ' disabled'}>${T('Pue', 'Wear')}</button><button class="b n s" data-delsaved="${i}">${T('Poista', 'Delete')}</button></div>${ok ? '' : `<small style="color:#a24c06">${T('sisältää lukittuja vaatteita', 'has locked items')}</small>`}</div>`);
-      s.insertBefore(thumb(f, 1), s.children[1]); grid.appendChild(s);
-    }
+  function renderOutfits() {
+    document.getElementById('lkOt').textContent = `${T('Omat asut', 'My Outfits')} (${st.saved.length}/${MAX_OUTFITS})`;
+    const row = document.getElementById('lkOut'); row.innerHTML = '';
+    const cur = P().figureString(st.fig);
+    st.saved.forEach((o, i) => {
+      const t = el(`<div class="ocard${o.figure === cur ? ' on' : ''}" data-wearsaved="${i}" title="${esc(o.name || '')}" aria-label="${T('Pue asu', 'Wear outfit')} ${i + 1}"><button class="del" data-delsaved="${i}" aria-label="${T('Poista asu', 'Delete outfit')}">✕</button></div>`);
+      t.appendChild(outfitThumb(P().parseFigure(o.figure), 96)); row.appendChild(t);
+    });
+    const full = st.saved.length >= MAX_OUTFITS;
+    row.appendChild(el(`<button class="ocard add" data-a="addoutfit"${full ? ' disabled' : ''} aria-label="${T('Tallenna nykyinen asu uuteen paikkaan', 'Save the current outfit to a new slot')}"><img src="${ui}lock.png" alt="">${full ? '' : '+'}</button>`));
   }
 
-  function toast(msg) { const t = el(`<div class="toast">${esc(msg)}</div>`); ov.querySelector('.lkwin').style.position = 'relative'; ov.querySelector('.lkwin').appendChild(t); setTimeout(() => t.remove(), 2200); }
+  function toast(msg) { const w = ov.querySelector('.lkwin'), t = el(`<div class="toast">${esc(msg)}</div>`); w.appendChild(t); setTimeout(() => t.remove(), 2200); }
   function persistFigure() {
     const s = P().figureString(st.fig);
     if (opt.onSave) opt.onSave(s, st.fx);
@@ -250,33 +346,26 @@
   }
 
   async function onClick(ev) {
-    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-own],[data-set],[data-none],[data-skin],[data-fxsel],[data-wearsaved],[data-delsaved],[data-fx]'); if (!b) return;
+    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-set],[data-none],[data-skin],[data-fxsel],[data-delsaved],[data-wearsaved],[data-fx],[data-dir]'); if (!b || b.disabled) return;
     const a = b.dataset.a;
     if (a === 'close') return close();
     if (a === 'rotl') st.dir = (st.dir + 7) % 8;
     if (a === 'rotr') st.dir = (st.dir + 1) % 8;
-    if (a === 'reset') { st.fig = JSON.parse(JSON.stringify(P().DEFAULT)); st.fig.skin = 'base'; toast(T('Asu palautettu', 'Outfit reset')); }
-    if (a === 'random') {
-      const f = { skin: Object.keys(P().SKIN)[Math.floor(Math.random() * 7)], hd: 'pl_base', colors: {} };
-      for (const cat of ['hr', 'hat', 'ch', 'lg', 'sh', 'gl']) {
-        const opts = []; for (const s of sets().filter(s => s.cat === cat)) for (const c of s.colors) if (owns(s.id, c)) opts.push([s.id, c]);
-        if (!opts.length || (cat === 'hat' && Math.random() < 0.3)) continue;
-        const [sid, c] = opts[Math.floor(Math.random() * opts.length)]; f[cat] = sid; f.colors[cat] = c;
-      }
-      st.fig = f; await P().ensure(f); st.anim = 'victory'; st.t0 = performance.now();
-    }
+    if (b.dataset.dir) st.dir = +b.dataset.dir;
     if (a === 'save') {
-      const errs = P().validate(st.fig, owns);
-      if (errs.length) { toast(T('Asussa on lukittuja vaatteita', 'The outfit has locked items')); return; }
-      if (st.saved.length >= MAX_OUTFITS) { toast(T('Kaikki 10 paikkaa käytössä – poista ensin yksi', 'All 10 slots are used – delete one first')); st.tab = 'saved'; render(); return; }
-      st.saved.push({ name: T('Asu', 'Outfit') + ' ' + (st.saved.length + 1), figure: P().figureString(st.fig), fx: st.fx, at: Date.now() });
-      store().save(st.saved); persistFigure(); st.anim = 'wave'; st.t0 = performance.now(); toast(T('Asu tallennettu', 'Outfit saved'));
+      if (P().validate(st.fig, owns).length) { toast(T('Asussa on lukittuja vaatteita', 'The outfit has locked items')); return; }
+      persistFigure(); st.anim = 'wave'; st.t0 = performance.now(); toast(T('Asu tallennettu', 'Outfit saved'));
     }
-    if (b.dataset.tab) { st.tab = b.dataset.tab; st.q = ''; }
+    if (a === 'addoutfit') {
+      if (P().validate(st.fig, owns).length) { toast(T('Asussa on lukittuja vaatteita', 'The outfit has locked items')); return; }
+      if (st.saved.length >= MAX_OUTFITS) { toast(T('Kaikki 10 paikkaa käytössä – poista ensin yksi', 'All 10 slots are used – delete one first')); return; }
+      st.saved.push({ name: T('Asu', 'Outfit') + ' ' + (st.saved.length + 1), figure: P().figureString(st.fig), fx: st.fx, at: Date.now() });
+      store().save(st.saved); toast(T('Asu lisätty omiin asuihin', 'Added to My Outfits'));
+    }
+    if (b.dataset.tab) st.tab = b.dataset.tab;
     if (b.dataset.rar) st.rar = b.dataset.rar;
-    if (b.dataset.own) st.own = b.dataset.own;
     if (b.dataset.none) { st.fig[b.dataset.none] = null; persistFigure(); }
-    if (b.dataset.skin) { st.fig.skin = b.dataset.skin; persistFigure(); }
+    if (b.dataset.skin) { st.fig.skin = b.dataset.skin; await P().ensure(st.fig); persistFigure(); renderTabs(); }
     if (b.dataset.set) {
       const s = P().R.setById[b.dataset.set], c = +b.dataset.col;
       if (!owns(s.id, c)) {
@@ -284,20 +373,15 @@
         toast(T(`Lukittu: ${co && co.rarity === 'rare' ? 'harvinainen väri' : s.rarity.toUpperCase()} – kauppa avautuu palvelimen kautta myöhemmin`, `Locked: ${co && co.rarity === 'rare' ? 'rare colour' : s.rarity.toUpperCase()} – the shop opens through the server later`));
         // preview only, not equipped
         const prev = JSON.parse(JSON.stringify(st.fig)); prev[s.cat] = s.id; (prev.colors = prev.colors || {})[s.cat] = c; await P().ensure(prev);
-        st.peek = prev; setTimeout(() => { st.peek = null; }, 1800);
+        st.peek = prev; clearTimeout(st.peekT); st.peekT = setTimeout(() => { st.peek = null; }, 1800);
       } else { st.fig[s.cat] = s.id; (st.fig.colors = st.fig.colors || {})[s.cat] = c; await P().ensure(st.fig); persistFigure(); }
     }
     if (b.dataset.fxsel !== undefined) { st.fx = b.dataset.fxsel || null; if (inGame()) { SAVE.fxOn = st.fx; if (typeof persist === 'function') persist(); } }
     if (b.dataset.fx && inGame()) setTimeout(() => { st.fx = SAVE.fxOn || st.fx; render(); }, 50);   // the game's own handler bought / equipped it
-    if (b.dataset.wearsaved) { const o = st.saved[+b.dataset.wearsaved]; st.fig = P().parseFigure(o.figure); st.fx = o.fx || null; await P().ensure(st.fig); persistFigure(); toast(T('Asu puettu', 'Outfit on')); }
-    if (b.dataset.delsaved) { st.saved.splice(+b.dataset.delsaved, 1); store().save(st.saved); }
+    if (b.dataset.delsaved) { ev.stopPropagation(); st.saved.splice(+b.dataset.delsaved, 1); store().save(st.saved); }
+    else if (b.dataset.wearsaved) { const o = st.saved[+b.dataset.wearsaved]; st.fig = P().parseFigure(o.figure); st.fx = o.fx || null; await P().ensure(st.fig); persistFigure(); st.anim = 'victory'; st.t0 = performance.now(); toast(T('Asu puettu', 'Outfit on')); }
     render();
   }
-  function onInput(ev) { if (ev.target.dataset.k === 'q') { st.q = ev.target.value; const pos = ev.target.selectionStart; render(); const i = ov.querySelector('.search'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } }
-
-  // preview shows a locked item for a moment without equipping it
-  const _draw = drawPreview;
-  drawPreview = function (now) { if (st && st.peek) { const keep = st.fig; st.fig = st.peek; _draw(now); st.fig = keep; } else _draw(now); };
 
   window.SALOCKER = { open, close, state: () => st };
 })();
