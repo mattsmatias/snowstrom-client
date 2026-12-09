@@ -1,6 +1,6 @@
 /* Snowstorm Locker (SALOCKER) – avatar customisation for players, built on the PixelLab avatar system (pixellab.js).
- * Winter-night look: icy frame, avatar on an ice pedestal in a snowy scene, 8-direction preview, icon category tabs,
- * rarity chips (All / Basic / Rare / LTD), one card per item colour, and "My Outfits" (10 slots).
+ * Winter-night look: avatar on an ice pedestal in a snowy scene, rotate buttons, icon category tabs,
+ * rarity chips (All / Basic / Rare / LTD), one card per item + a colour palette, and "My Outfits" (10 slots).
  * Only approved PixelLab sets are shown; there is no placeholder clothing. Currency: the game's Crowns (SAVE.crowns).
  *
  *   SALOCKER.open({ inventory, crowns, store, onSave, test })
@@ -27,7 +27,6 @@
 
   // ---- art in CSS / SVG (no new bitmaps): icicles, pines, street lamp, ice tiles, pedestal ----
   const svg = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-  const ICICLES = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="22" shape-rendering="crispEdges"><path fill="#eaf6ff" d="M0 0h120v6H0z"/><path fill="#cfeaff" d="M4 6h8v6H4zM6 12h4v6H6zM22 6h6v4h-6zM38 6h10v8H38zM40 14h6v6h-6zM42 20h2v2h-2zM60 6h6v5h-6zM74 6h10v6H74zM76 12h6v4h-6zM96 6h8v9h-8zM98 15h4v5h-4zM112 6h6v4h-6z"/><path fill="#ffffff" d="M0 0h120v3H0zM5 6h2v8H5zM39 6h2v10h-2zM75 6h2v8h-2zM97 6h2v10h-2z"/><path fill="#8fc4ea" d="M0 6h120v1H0z"/></svg>`);
   const PINES = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" shape-rendering="crispEdges"><g fill="#16335e"><path d="M30 20l16 30h-8l14 26h-9l16 30H6l16-30h-9l14-26h-8z"/><path d="M200 34l13 24h-6l11 22h-7l13 26h-48l13-26h-7l11-22h-6z"/></g><g fill="#e6f3ff"><path d="M30 20l7 13h-14zM24 50h12l-4 4h-6zM200 34l6 11h-12zM196 58h10l-3 3h-5z"/><path d="M14 104h34v2H14zM180 104h26v2h-26z"/></g><path fill="#22457a" d="M28 106h6v10h-6zM198 106h5v8h-5z"/></svg>`);
   const LAMP = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="150" shape-rendering="crispEdges"><path fill="#1b2a44" d="M18 30h4v120h-4zM12 140h16v6H12z"/><path fill="#26385a" d="M12 18h16v14H12zM14 14h12v4H14z"/><path fill="#ffe38a" d="M14 20h12v10H14z"/><path fill="#fff6c8" d="M16 22h8v6h-8z"/><path fill="#e8f4ff" d="M12 12h16v3H12z"/></svg>`);
   const PEDESTAL = svg(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="70" shape-rendering="crispEdges"><path fill="#7fc0ec" d="M10 20h160v34H10z"/><path fill="#b9e3ff" d="M18 10h144v12H18zM10 18h160v6H10z"/><path fill="#e9f7ff" d="M24 12h132v4H24zM10 18h20v2H10zM150 18h20v2h-20z"/><path fill="#4f97cf" d="M10 46h160v8H10zM26 54h128v8H26z"/><path fill="#cfeeff" d="M30 26h8v14h-8zM70 30h6v8h-6zM120 26h10v12h-10z"/><path fill="#ffffff" d="M14 54h8v6h-8zM40 54h6v10h-6zM92 54h6v8h-6zM150 54h8v6h-8z"/></svg>`);
@@ -40,15 +39,13 @@
 #lkOv button{font-family:inherit}
 #lkOv .lkwin{position:relative;width:min(100%,1120px);height:min(100%,800px);display:grid;grid-template-columns:minmax(230px,25%) 1fr;gap:12px;padding:16px 14px 14px;border-radius:18px;
  background:radial-gradient(120% 80% at 50% 0%,#17305d 0%,#0c1c3a 60%,#091530 100%);border:3px solid #5aa7e6;box-shadow:0 0 0 3px #10264d,0 0 26px rgba(90,167,230,.45),inset 0 0 0 2px #1d3d72}
-#lkOv .lkwin::before{content:'';position:absolute;left:10px;right:10px;top:-6px;height:22px;background:${ICICLES} repeat-x;background-size:120px 22px;pointer-events:none;image-rendering:pixelated;z-index:2}
-#lkOv .lkwin::after{content:'';position:absolute;left:24px;right:24px;bottom:-5px;height:12px;background:${ICICLES} repeat-x;background-size:80px 14px;transform:scaleY(-1);pointer-events:none;opacity:.9}
 #lkOv .x{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer;z-index:3}
 #lkOv .x img{width:100%;height:100%}
 #lkOv .pane{background:linear-gradient(#132a52,#0f2245);border:2px solid #2d5b98;border-radius:14px;box-shadow:inset 0 0 0 1px #0a1a36}
 /* left column */
 #lkOv .lkl{display:flex;flex-direction:column;gap:10px;min-height:0}
 #lkOv .stage{position:relative;flex:1;min-height:250px;border-radius:14px;overflow:hidden;border:2px solid #2d5b98;
- background:${PINES} left 0 bottom 52px/100% auto no-repeat,radial-gradient(60% 30% at 78% 22%,rgba(255,226,140,.28),transparent 70%),linear-gradient(#0f2650 0%,#1b3f78 55%,#2a5a96 100%)}
+ background:${PINES} left 0 bottom 28%/100% auto no-repeat,radial-gradient(60% 30% at 78% 22%,rgba(255,226,140,.28),transparent 70%),linear-gradient(#0f2650 0%,#1b3f78 55%,#2a5a96 100%)}
 #lkOv .stage .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#dff0ff 1px,transparent 1.5px);background-size:38px 38px,57px 57px;background-position:0 0,19px 23px;opacity:.55;animation:lkSnow 9s linear infinite}
 @keyframes lkSnow{to{background-position:0 380px,19px 593px}}
 #lkOv .stage .lamp{position:absolute;right:10%;top:8%;width:28px;height:62%;background:${LAMP} center top/100% auto no-repeat;image-rendering:pixelated}
@@ -58,10 +55,6 @@
 #lkOv .rotrow{display:flex;justify-content:center;gap:42px;margin-top:-4px}
 #lkOv .rot{width:56px;height:38px;border-radius:10px;border:2px solid #5aa7e6;background:linear-gradient(#1d3f78,#13305f);color:#fff;font:700 22px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 3px 0 #0a1a36}
 #lkOv .rot:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1a36}
-#lkOv .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}
-#lkOv .dirs button{border:2px solid transparent;border-radius:8px;background:rgba(255,255,255,.03);padding:2px;cursor:pointer;display:flex;justify-content:center}
-#lkOv .dirs button.on{border-color:#5ad1ff;background:rgba(90,209,255,.12)}
-#lkOv .dirs canvas{image-rendering:pixelated;width:100%;max-width:44px;height:auto}
 #lkOv .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 10px;border-radius:14px;border:2px solid #7fd0ff;background:linear-gradient(#3b86d6,#245fae);color:#fff;font:700 20px 'Ubuntu',sans-serif;cursor:pointer;box-shadow:0 4px 0 #123a72,inset 0 2px 0 rgba(255,255,255,.25);text-shadow:0 2px 0 #123a72}
 #lkOv .save:active{transform:translateY(2px);box-shadow:0 2px 0 #123a72}
 #lkOv .save i{font-style:normal;font-size:24px}
@@ -89,7 +82,16 @@
 #lkOv .rar button.r-rare{border-color:#4f86e0}
 #lkOv .rar button.r-ltd{border-color:#d4a72c;color:#ffd77a;background:#2a2410}
 #lkOv .rar button.r-ltd.on{background:linear-gradient(#e0b43c,#b88a1c);color:#2a1d00;border-color:#ffe7a0}
-#lkOv .gridbox{flex:1;min-height:0;padding:10px;display:flex}
+#lkOv .gridbox{flex:1;min-height:0;padding:10px;display:flex;flex-direction:column;gap:10px}
+#lkOv .pal{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#0b1a35;border:2px solid #2d5b98}
+#lkOv .pal[hidden]{display:none}
+#lkOv .pal .pl{font:700 15px 'Ubuntu',sans-serif;color:#cfe3ff;margin-right:4px}
+#lkOv .pal .sw{position:relative;width:34px;height:34px;border-radius:50%;border:3px solid #0b1a35;background:var(--c);box-shadow:0 0 0 2px #3a6aa8;cursor:pointer;padding:0}
+#lkOv .pal .sw.on{box-shadow:0 0 0 3px #8fe0ff,0 0 12px rgba(143,224,255,.7)}
+#lkOv .pal .sw.lk{filter:saturate(.7) brightness(.85)}
+#lkOv .pal .sw img{position:absolute;image-rendering:pixelated;pointer-events:none}
+#lkOv .pal .sw img.rc{width:18px;right:-8px;top:-9px}
+#lkOv .pal .sw img.lk{width:13px;right:-5px;bottom:-5px}
 #lkOv .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;align-content:start;padding:2px;scrollbar-width:thin;scrollbar-color:#3a6aa8 transparent}
 #lkOv .card{position:relative;aspect-ratio:1;border-radius:12px;border:2px solid #2a548f;background:linear-gradient(#183563,#10264b);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
 #lkOv .card:hover{border-color:#4f8ad0}
@@ -118,12 +120,10 @@
 @media (max-width:760px){
  #lkOv{padding:0}
  #lkOv .lkwin{width:100%;height:100%;border-radius:0;border-width:0;box-shadow:none;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:10px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
- #lkOv .lkwin::after{display:none}
  #lkOv .x{right:6px;top:6px;width:34px;height:34px}
  #lkOv .lkl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px}
  #lkOv .stage{grid-row:1/3;min-height:0;height:min(36vh,300px)}
  #lkOv .rotrow{grid-column:2;gap:10px;margin:0;align-self:start;padding-top:40px}
- #lkOv .dirs{display:none}
  #lkOv .save{grid-column:2;align-self:end;font-size:17px;padding:11px 6px}
  #lkOv .top{gap:6px}
  #lkOv .gender button{width:34px;font-size:20px}
@@ -131,6 +131,7 @@
  #lkOv .row2{gap:6px}#lkOv .rar button{min-width:0;padding:5px 9px;font-size:14px}#lkOv .cr{font-size:14px}
  #lkOv .grid{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:7px}
  #lkOv .gridbox{padding:7px}
+ #lkOv .pal{gap:6px;padding:6px 8px}#lkOv .pal .sw{width:28px;height:28px}
  #lkOv .outfits{padding:8px}#lkOv .outfits h3{font-size:15px;margin-bottom:6px;padding-bottom:5px}
  #lkOv .ocard{width:64px;height:84px}}`;
 
@@ -174,13 +175,12 @@
       <div class="lkl">
         <div class="stage"><div class="snow"></div><div class="lamp"></div><div class="floor"></div><div class="ped"><canvas id="lkCv" width="112" height="132"></canvas></div></div>
         <div class="rotrow"><button class="rot" data-a="rotl" aria-label="${T('Käännä vasemmalle', 'Turn left')}">‹</button><button class="rot" data-a="rotr" aria-label="${T('Käännä oikealle', 'Turn right')}">›</button></div>
-        <div class="dirs pane" id="lkDirs"></div>
         <button class="save" data-a="save"><i>✔</i>${T('Tallenna asu', 'Save Outfit')}</button>
       </div>
       <div class="lkr">
         <div class="top"><div class="gender" role="group" aria-label="${T('Vartalo', 'Body')}"><button class="on" aria-pressed="true" title="${T('Poika', 'Male')}">${MALE}</button><button class="fem" disabled title="${T('Tulossa myöhemmin', 'Coming later')}">${FEMALE}</button></div><div class="tabs" id="lkTabs" role="tablist"></div></div>
         <div class="row2"><span class="cr" title="${T('Kruunut', 'Crowns')}"><img src="${ui}ic_crown.png" alt=""><span id="lkCr"></span></span><div class="rar" id="lkRar"></div></div>
-        <div class="gridbox pane"><div class="grid" id="lkGrid"></div></div>
+        <div class="gridbox pane"><div class="grid" id="lkGrid"></div><div class="pal" id="lkPal" hidden></div></div>
         <div class="outfits pane"><h3 id="lkOt"></h3><div class="orow" id="lkOut"></div></div>
       </div></div></div>`);
     document.body.appendChild(ov);
@@ -263,40 +263,25 @@
     rar.innerHTML = ['all', 'common', 'rare', 'ltd'].map(r => `<button class="r-${r}${st.rar === r ? ' on' : ''}" data-rar="${r}">${{ all: T('Kaikki', 'All'), common: 'Basic', rare: 'Rare', ltd: 'LTD' }[r]}</button>`).join('');
     const grid = document.getElementById('lkGrid'); grid.innerHTML = ''; grid.scrollTop = 0;
     if (cat === 'hd') renderSkin(grid); else if (cat === 'fx') renderFx(grid); else renderCat(grid, cat);
-    renderOutfits(); renderDirs();
-  }
-  function renderDirs() {
-    const box = document.getElementById('lkDirs'); if (!box) return;
-    const key = P().figureString(st.fig) + '|' + st.dir; if (box.dataset.key === key) return; box.dataset.key = key; box.innerHTML = '';
-    // two rows in turn order, like the reference: front views on top, back views below
-    [0, 1, 7, 6, 2, 3, 4, 5].forEach(i => {
-      const b = el(`<button class="${st.dir === i ? 'on' : ''}" data-dir="${i}" aria-label="${DIRS[i].toUpperCase()}"></button>`);
-      const full = figCanvas(st.fig, DIRS[i]); b.appendChild(crop(full, { x0: 44, y0: 18, x1: 99, y1: 117 }, 100)); box.appendChild(b);
-    });
+    renderOutfits();
   }
   function emptyText(cat) {
     if (cat === 'gl' || cat === 'ac') return T('Tähän kategoriaan ei ole vielä vaatteita. Ne tulevat seuraavissa vaatepaketeissa.', 'No items in this category yet. They will come with the next clothing packs.');
     const r = { common: 'Basic', rare: 'Rare', ltd: 'LTD' }[st.rar];
     return r ? T(`Tässä kategoriassa ei ole ${r}-vaatteita.`, `No ${r} items in this category.`) : T('Ei vaatteita.', 'No items.');
   }
-  // one card per item colour, so rarity (e.g. the gold colour = Rare) and the lock are per variant
+  // one card per item; its colours are picked from the palette under the cards (rarity / lock per colour)
+  const curCol = cat => (st.fig.colors || {})[cat] || 1;
+  const firstOwned = s => s.colors.find(c => owns(s.id, c)) || s.colors[0];
+  const setRar = s => s.colors.some(c => rarityOf(s, c) === 'ltd') ? 'ltd' : s.rarity === 'common' ? 'common' : s.rarity;
   function renderCat(grid, cat) {
-    const cards = [];
-    for (const s of sets().filter(s => s.cat === cat)) for (const c of s.colors) {
-      const rar = rarityOf(s, c);
-      if (st.rar !== 'all' && rar !== st.rar) continue;
-      cards.push({ s, c, rar, own: owns(s.id, c) });
-    }
-    cards.sort((a, b) => (b.own - a.own) || 0);
+    const list = sets().filter(s => s.cat === cat && (st.rar === 'all' || s.colors.some(c => rarityOf(s, c) === st.rar)));
     const showNone = cat !== 'gl' && cat !== 'ac' && cat !== 'hr' && (st.rar === 'all' || st.rar === 'common');
-    if (showNone) {
-      const n = el(`<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}" title="${T('Ei mitään', 'None')}" aria-label="${T('Ei mitään', 'None')}"><span style="font:700 30px 'Ubuntu';color:#6d8fbd">⦸</span>${st.fig[cat] ? '' : '<span class="ok">✔</span>'}</div>`);
-      grid.appendChild(n);
-    }
-    if (!cards.length) { grid.appendChild(el(`<div class="empty">${emptyText(cat)}</div>`)); return; }
-    for (const { s, c, rar, own } of cards) {
-      const on = st.fig[cat] === s.id && ((st.fig.colors || {})[cat] || 1) === c, nm = esc(itemName(s, c));
-      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${c}" title="${nm}${own ? '' : ' – ' + T('lukittu', 'locked')}" aria-label="${nm}"></div>`);
+    if (showNone) grid.appendChild(el(`<div class="card${st.fig[cat] ? '' : ' on'}" data-none="${cat}" title="${T('Ei mitään', 'None')}" aria-label="${T('Ei mitään', 'None')}"><span style="font:700 30px 'Ubuntu';color:#6d8fbd">⦸</span>${st.fig[cat] ? '' : '<span class="ok">✔</span>'}</div>`));
+    if (!list.length) { grid.appendChild(el(`<div class="empty">${emptyText(cat)}</div>`)); renderPalette(null); return; }
+    for (const s of list) {
+      const on = st.fig[cat] === s.id, c = on ? curCol(cat) : firstOwned(s), own = s.colors.some(x => owns(s.id, x)), nm = esc(fi() && s.nameFi || s.name), rar = setRar(s);
+      const card = el(`<div class="card${on ? ' on' : ''}${own ? '' : ' locked'}" data-set="${s.id}" data-col="${c}" title="${nm}" aria-label="${nm}"></div>`);
       card.appendChild(itemThumb(cat, s.id, c, 72));
       if (rar === 'rare') card.appendChild(el(`<img class="crown" src="${ui}crown.png" alt="Rare">`));
       if (rar === 'ltd') card.appendChild(el(`<span class="ltd">LTD</span>`));
@@ -304,6 +289,26 @@
       if (on) card.appendChild(el('<span class="ok">✔</span>'));
       grid.appendChild(card);
     }
+    renderPalette(st.fig[cat] ? P().R.setById[st.fig[cat]] : null);
+  }
+  // swatch colour for "as drawn" (no hex in the palette): the item's own average body colour
+  const drawnHex = {};
+  function asDrawn(s) {
+    if (drawnHex[s.id]) return drawnHex[s.id];
+    const cv = itemThumb(s.cat, s.id, 1, 48), d = cv.getContext('2d').getImageData(0, 0, 48, 48).data; let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; const l = (d[i] + d[i + 1] + d[i + 2]) / 3; if (l < 50 || l > 235) continue; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+    return (drawnHex[s.id] = n ? `rgb(${r / n | 0},${g / n | 0},${b / n | 0})` : '#888');
+  }
+  function renderPalette(s) {
+    const box = document.getElementById('lkPal');
+    if (!s || s.colors.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const cur = curCol(s.cat);
+    box.innerHTML = `<span class="pl">${T('Väri', 'Colour')}</span>` + s.colors.map(c => {
+      const co = colour(s.cat, c), own = owns(s.id, c), rar = rarityOf(s, c), nm = esc(co ? (fi() && co.nameFi || co.name) : c);
+      if (st.rar !== 'all' && rar !== st.rar) return '';
+      return `<button class="sw${c === cur ? ' on' : ''}${own ? '' : ' lk'}" data-pcol="${c}" data-pset="${s.id}" style="--c:${co && co.hex || asDrawn(s)}" title="${nm}${own ? '' : ' – ' + T('lukittu', 'locked')}" aria-label="${nm}">${rar === 'rare' ? `<img class="rc" src="${ui}crown.png" alt="">` : ''}${own ? '' : `<img class="lk" src="${ui}lock.png" alt="">`}</button>`;
+    }).join('');
   }
   function renderSkin(grid) {
     for (const t of Object.keys(P().SKIN)) {
@@ -346,12 +351,11 @@
   }
 
   async function onClick(ev) {
-    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-set],[data-none],[data-skin],[data-fxsel],[data-delsaved],[data-wearsaved],[data-fx],[data-dir]'); if (!b || b.disabled) return;
+    const b = ev.target.closest('[data-a],[data-tab],[data-rar],[data-set],[data-none],[data-skin],[data-fxsel],[data-delsaved],[data-wearsaved],[data-fx],[data-pcol]'); if (!b || b.disabled) return;
     const a = b.dataset.a;
     if (a === 'close') return close();
     if (a === 'rotl') st.dir = (st.dir + 7) % 8;
     if (a === 'rotr') st.dir = (st.dir + 1) % 8;
-    if (b.dataset.dir) st.dir = +b.dataset.dir;
     if (a === 'save') {
       if (P().validate(st.fig, owns).length) { toast(T('Asussa on lukittuja vaatteita', 'The outfit has locked items')); return; }
       persistFigure(); st.anim = 'wave'; st.t0 = performance.now(); toast(T('Asu tallennettu', 'Outfit saved'));
@@ -366,8 +370,8 @@
     if (b.dataset.rar) st.rar = b.dataset.rar;
     if (b.dataset.none) { st.fig[b.dataset.none] = null; persistFigure(); }
     if (b.dataset.skin) { st.fig.skin = b.dataset.skin; await P().ensure(st.fig); persistFigure(); renderTabs(); }
-    if (b.dataset.set) {
-      const s = P().R.setById[b.dataset.set], c = +b.dataset.col;
+    if (b.dataset.set || b.dataset.pcol) {
+      const s = P().R.setById[b.dataset.set || b.dataset.pset], c = +(b.dataset.pcol || b.dataset.col);
       if (!owns(s.id, c)) {
         const co = colour(s.cat, c);
         toast(T(`Lukittu: ${co && co.rarity === 'rare' ? 'harvinainen väri' : s.rarity.toUpperCase()} – kauppa avautuu palvelimen kautta myöhemmin`, `Locked: ${co && co.rarity === 'rare' ? 'rare colour' : s.rarity.toUpperCase()} – the shop opens through the server later`));
