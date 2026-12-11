@@ -89,27 +89,40 @@
     } catch (e) { btn.disabled = false; fail(e.message); }
   }
   // sisään huoneeseen: tilin nimi hahmolle; tunnus talteen, jos Muista minut
-  let memToken = null;   // tämän käynnin tunnus: yhteyden katketessa kirjaudutaan sillä takaisin, vaikka Muista minut ei olisi valittu
+  // Tunnukset: jokainen välilehti muistaa OMAN tilinsä (sessionStorage + muisti), joten kaksi eri tiliä saman selaimen
+  // välilehdissä eivät sekoitu katkoksen jälkeen tai sivua päivittäessä. "Muista minut" (localStorage) on vain uusia välilehtiä varten.
+  const TAB = 'snowstorm.tabToken';
+  const tab = { get() { try { return sessionStorage.getItem(TAB); } catch (e) { return null; } }, set(v) { try { sessionStorage.setItem(TAB, v); } catch (e) { /* - */ } }, del() { try { sessionStorage.removeItem(TAB); } catch (e) { /* - */ } } };
+  let memToken = null;
+  // remember: true = tallenna uusia välilehtiä varten, false = älä muista (poista vain oma), undefined = älä koske
   function enter(r, remember) {
-    if (r.token) memToken = r.token;
-    if (remember && r.token) store.set(TOKEN, r.token); else store.del(TOKEN);
+    if (r.token) { memToken = r.token; tab.set(r.token); }
+    if (remember === true && r.token) store.set(TOKEN, r.token);
+    else if (remember === false && store.get(TOKEN) === memToken) store.del(TOKEN);
     const R = ISO.app && ISO.app.renderer, a = R && R.actors[0]; if (a) a.name = r.user.name;
     ISO.auth.user = r.user; root.hidden = true; root.innerHTML = '';
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if (R) { R.dirty = true; ISO.app.draw(); }
     if (ISO.auth.onEnter) ISO.auth.onEnter(r.user);
   }
-  // hiljainen paluu katkoksen jälkeen: ei kirjautumissivua; virhe heitetään kutsujalle
-  async function reconnect() { const t = store.get(TOKEN) || memToken; if (!t) throw new Error('session_expired'); enter(await ISO.net.resume(t), !!store.get(TOKEN)); }
-  function logout() { memToken = null; ISO.net.logout(); store.del(TOKEN); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true }); }
-  // alussa: muistettu tunnus -> automaattinen kirjautuminen, muuten kirjautumissivu
+  // hiljainen paluu katkoksen jälkeen: aina tämän välilehden oma tili; ei kirjautumissivua; virhe heitetään kutsujalle
+  async function reconnect() { const t = memToken || tab.get() || store.get(TOKEN); if (!t) throw new Error('session_expired'); enter(await ISO.net.resume(t)); }
+  function logout() {
+    const mine = memToken || tab.get(); memToken = null; tab.del(); if (mine && store.get(TOKEN) === mine) store.del(TOKEN);
+    ISO.net.logout(); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true });
+  }
+  // alussa: tämän välilehden tili (päivitys) tai muistettu tili (uusi välilehti) -> automaattinen kirjautuminen, muuten kirjautumissivu
   async function start() {
-    const t = store.get(TOKEN);
+    const t = memToken || tab.get() || store.get(TOKEN);
     if (!t) { show('login'); return; }
     screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>SNOWSTORM</h1><h2>' + ISO.t('a_logging_in') + '</h2></div>';
-    try { enter(await ISO.net.resume(t), true); }
-    catch (e) { if (e.message === 'session_expired') store.del(TOKEN); show('login', MSG[e.message] ? { key: e.message } : { text: e.message }); }
+    try { enter(await ISO.net.resume(t)); }
+    catch (e) {
+      if (e.message === 'session_expired') { if (tab.get() === t) tab.del(); if (store.get(TOKEN) === t) store.del(TOKEN); if (memToken === t) memToken = null; }
+      show('login', MSG[e.message] ? { key: e.message } : { text: e.message });
+    }
   }
+
   ISO.auth = { show, logout, start, reconnect, el: root, user: null, get screen() { return screen; }, get MSG() { return Object.fromEntries(MSG_KEYS.map(k => [k, ISO.t(k)])); } };
   start();
 })(window.ISO = window.ISO || {});

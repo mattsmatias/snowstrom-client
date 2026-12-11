@@ -148,3 +148,6 @@ eikä omistajuusjärjestelmää.
   kuluessa, peli sulkee yhteyden itse ja yhdistää uudelleen. Tarkistus myös heti, kun sivu tulee näkyviin tai verkko palaa.
 - Uudelleenyhdistys avaa aina uuden yhteyden; vanhan yhteyden myöhästyneet viestit ja sulkeutuminen ohitetaan
   (aiemmin ne tyhjensivät huoneen ja kirjautuminen jäi jumiin, kunnes sivu päivitettiin).
+- Useampi välilehti (PC-testaus): jokainen välilehti muistaa oman tilinsä (sessionStorage 'snowstorm.tabToken' + muisti).
+  Katkoksen jälkeinen paluu ja sivun päivitys käyttävät aina välilehden omaa tiliä; "Muista minut" (localStorage) vain uusille
+  välilehdille. Uloskirjautuminen poistaa muistetun tunnuksen vain, jos se on tämän välilehden. Testi: tests/tabs_test.py (9).
