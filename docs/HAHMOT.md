@@ -144,3 +144,7 @@ eikä omistajuusjärjestelmää.
 - Ilmoita: syy (kiusaaminen, sopimaton kieli, huijaus, sopimaton nimi/motto, muu) pakollinen + lisätiedot (enintään 500 merkkiä);
   lähtee palvelimen report-pakettina (syy "pixeltown:<syy>") moderaattoreiden tietokantaan.
 - Testinapit (kääntö, zoomaus; vain Maestro) ovat oikeassa yläkulmassa; info vieressä tai kapealla näytöllä niiden alla.
+- Puolikuollut yhteys (palvelin katkaisi, selain ei huomannut – esim. puhelimen lepotila): jos pingiin ei tule vastausta 8 s
+  kuluessa, peli sulkee yhteyden itse ja yhdistää uudelleen. Tarkistus myös heti, kun sivu tulee näkyviin tai verkko palaa.
+- Uudelleenyhdistys avaa aina uuden yhteyden; vanhan yhteyden myöhästyneet viestit ja sulkeutuminen ohitetaan
+  (aiemmin ne tyhjensivät huoneen ja kirjautuminen jäi jumiin, kunnes sivu päivitettiin).

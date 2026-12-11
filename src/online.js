@@ -118,7 +118,7 @@
   async function retry() {
     if (connecting || tries < 0 || !ISO.auth.user) return;
     connecting = true;
-    try { await ISO.auth.reconnect(); tries = -1; say(ISO.t('o_back')); }     // auth.onEnter -> start() -> px_enter
+    try { ISO.net.drop(); await ISO.auth.reconnect(); tries = -1; say(ISO.t('o_back')); }   // aina uusi yhteys: vanha voi olla puolikuollut     // auth.onEnter -> start() -> px_enter
     catch (e) {
       if (e.message === 'session_expired' || e.message === 'banned' || e.message === 'maintenance') { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: e.message }); }
       else if (++tries > RETRY.length + 3) { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_gave_up' }); }
