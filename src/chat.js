@@ -38,7 +38,7 @@
     .bubble.typing.tail::after{display:none}
     .bubble.pop{animation:bubIn .18s ease-out}
     @keyframes bubIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
-    .bubble{transform-origin:50% 100%}
+    .bubble{transform-origin:50% 0}   /* translate(-50%,-100%) siirtää kuplan ylös: alkuperäinen yläreuna = näkyvä alareuna (häntä) */
     .bubble.fade{opacity:0}
     .bubble[hidden]{display:none!important}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
@@ -129,7 +129,7 @@
     // Habbo-tyyli: KAIKKI kuplat ovat yhdessä pinossa (ei puhujakohtaisia pinoja, jotka menisivät päällekkäin).
     // Pinon pohja on korkeimman pään (tai sen "…"-kuplan) yläpuolella; uusin kupla alimpana, vanhemmat omilla riveillään sen yllä.
     // Vaakasuunnassa kupla on puhujan kohdalla (seuraa kävellessä) ja häntä osoittaa puhujaan. Liike liukuu pehmeästi.
-    const vw = document.documentElement.clientWidth, k = Math.min(1, dt * ISO.CHAT.riseSpeed);
+    const vw = document.documentElement.clientWidth, k = Math.min(0.3, dt * ISO.CHAT.riseSpeed);   // enintään 30 % matkasta per kuva: hitaallakin laitteella ei hyppyjä
     let base = Infinity;
     for (const who of R.actors) {
       const h = headWorld(who), p = toCss(h.x, h.y), te = typingOf(who);

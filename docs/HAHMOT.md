@@ -158,3 +158,13 @@ eikä omistajuusjärjestelmää.
 - uutiset.png: kaverilistan nappi asetusten vieressä -> uutiset tiedostosta assets/news.json ([{date, fi:{title,text}, en:{title,text}}], uusin ensin).
 - Kuvakkeet päivitetty uuteen sarjaan (sama paikka). Uusi hyvaksy.png (vihreä merkki): profiilin "Kaverit" ja "Hyväksy kaveripyyntö",
   kaveripyyntöilmoituksen ja kaverilistan Hyväksy-napit.
+
+## Kaverilista v2 (src/friendbar.js)
+- Järjestys: Kaverilista · ◀ kortit ▶ · Kaveripyynnöt · Uutiset · Asetukset. Kaikki napit .pbtn: 40 px korkeat, kulmat 8 px,
+  reunus, pikselivarjo; hiiri päällä vaaleampi, painettu painuu 2 px alas. Kuvakkeet 28 × 28 px. Viestikentän napit samaa tyyliä.
+- Kaverikortit 120 × 40, välit 6 px. Paikalla: vihreä piste, kirkas pää. Ei paikalla: harmaa piste, himmennetty pää ja nimi.
+- Nuolet (oma pikselikuvake nuoli_vasen/oikea.png) näkyvät, kun kortit eivät mahdu; näkyvissä vain kokonaisia kortteja.
+- Kortin painallus avaa profiilin (poissa olevalle kaverille kortti nimellä). Poisto: Kaverilista-ikkunan kaverin valikosta.
+- Kaveripyynnöt (oma pikselikuvake kaveripyynnot.png, tools/ikonit.py): punainen numero = saapuneet; ikkunassa hyväksy/hylkää ja lisäys nimellä.
+- Uutiset: keltainen piste, kun news.json:ssa on uudempi uutinen kuin viimeksi luettu. Kaveri tulee paikalle: ilmoitus alapalkin yläpuolella.
+- Kuplan ilmestymisanimaation kohdistus korjattu (transform-origin 50% 0): ei enää hyppäystä animaation lopussa.
