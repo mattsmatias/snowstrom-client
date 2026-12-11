@@ -66,7 +66,7 @@
   function paintReq() {
     if (!cur) return;
     box.innerHTML = `<div class="txt">${ISO.t('fr_wants', { name: esc(cur.name) })}</div><div class="row"><button type="button" class="yes"></button><button type="button" class="no"></button></div>`;
-    box.querySelector('.yes').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.yes span').textContent = ISO.t('fr_yes'); box.querySelector('.no').textContent = ISO.t('fr_no');
+    box.querySelector('.yes').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.yes span').textContent = ISO.t('fr_yes'); box.querySelector('.no').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hylkaa.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.no span').textContent = ISO.t('fr_no');
     box.querySelector('.yes').onclick = () => answer(true); box.querySelector('.no').onclick = () => answer(false);
   }
   function answer(yes) {
@@ -133,8 +133,9 @@
   ISO.profileHook = (a, mine, card) => {
     const b = card.querySelector('.friend'), m2 = card.querySelector('.mod2');
     if (mine || !online() || !a.id) { b.hidden = true; m2.hidden = true; return; }
+    // mykistetty: kaiutinkuvake = poista mykistys
     m2.hidden = false; const mb = m2.querySelector('.mute'), rb = m2.querySelector('.report'), mu = isMuted(a.id);
-    mb.querySelector('span').textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
+    mb.querySelector('span').textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.querySelector('img').src = 'assets/ui/icons/' + (mu ? 'aani' : 'mykista') + '.png'; mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
     rb.querySelector('span').textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
     const st = friends.get(a.id);   // jo kavereita ('ok'): ei kaverinappia
     b.hidden = st === 'ok'; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');

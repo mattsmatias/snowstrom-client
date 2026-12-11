@@ -66,7 +66,7 @@
     .fpop .frow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.fpop .frow .st{margin:0;font-size:12px}
     .fpop .sec{margin:10px 0 2px;color:#9fb0c8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
     .fpop .req{display:flex;align-items:center;gap:6px;margin:4px 0}.fpop .req .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-    .fpop .req button{height:32px;padding:0 10px;display:flex;align-items:center;gap:4px;font-size:12px}.fpop .req .yes{background:linear-gradient(#36a05e,#2a8049);border-color:#6fbf8a}
+    .fpop .req button{height:32px;padding:0 10px;display:flex;align-items:center;gap:4px;font-size:12px}.fpop .req .ok-ic{width:18px;height:18px}.fpop .req .yes{background:linear-gradient(#36a05e,#2a8049);border-color:#6fbf8a}
     .fpop .scroll{max-height:min(50vh,360px);overflow-y:auto;margin:0 -4px;padding:0 4px}
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
     .fpop form{margin:0}.fpop .sep{height:1px;background:#2e3850;margin:12px 0 10px}`;
@@ -166,7 +166,7 @@
     const ins = [...ISO.social.info].filter(([id]) => ISO.social.friends.get(id) === 'in');
     const ok = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true">';
     show('add', addBtn, `<h3>${esc(ISO.t('fb_req_title'))}</h3>` +
-      (ins.length ? ins.map(([id, f]) => `<div class="req" data-id="${id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes">${ok}${esc(ISO.t('fr_yes'))}</button><button type="button" class="no">${esc(ISO.t('fr_no'))}</button></div>`).join('')
+      (ins.length ? ins.map(([id, f]) => `<div class="req" data-id="${id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes">${ok}${esc(ISO.t('fr_yes'))}</button><button type="button" class="no"><img class="ok-ic" src="assets/ui/icons/hylkaa.png" alt="" aria-hidden="true">${esc(ISO.t('fr_no'))}</button></div>`).join('')
         : `<div class="st">${esc(ISO.t('fb_req_none'))}</div>`) +
       `<div class="sep"></div><form><input name="n" type="text" maxlength="16" autocomplete="off" placeholder="${esc(ISO.t('fb_add_ph'))}" aria-label="${esc(ISO.t('fb_add_ph'))}">` +
       `<button type="submit" class="act main">${esc(ISO.t('fb_send'))}</button></form>`);

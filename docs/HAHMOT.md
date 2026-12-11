@@ -170,3 +170,4 @@ eikä omistajuusjärjestelmää.
 - Kuplan ilmestymisanimaation kohdistus korjattu (transform-origin 50% 0): ei enää hyppäystä animaation lopussa.
 - Huonekalukortin kuva: tarkat kortti_0..3.png (alkuperäisestä kuvasta, ~370×720), huoneessa edelleen pienet rot_0..3.png.
 - Merkin tietolaatikko: hiiri merkin päällä (puhelimessa napautus) näyttää nimen lihavoituna ja kuvauksen merkin yläpuolella (#badgeTip).
+- Kuvakkeet päivitetty taas uuteen sarjaan (sinisävyiset). Uudet: aani.png (Poista mykistys -napissa, kun pelaaja on mykistetty), hylkaa.png (Hylkää-napit). kaveripyynnot.png on nyt käyttäjän kuva.
