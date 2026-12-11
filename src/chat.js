@@ -10,7 +10,7 @@
  * - Puhuja: ISO.app.chatSpeaker() tai ensimmäinen hahmo. */
 (function (ISO) {
   'use strict';
-  ISO.CHAT = { typingAbove: 1, typingWidth: 32, fontSize: 12, mouthAbove: 41, headScale: 0.67, maxLength: 100, riseSeconds: 3, maxRows: 5, riseSpeed: 12, rowHeight: 22, headAbove: 66 };
+  ISO.CHAT = { typingAbove: 1, typingWidth: 32, fontSize: 12, mouthAbove: 41, headScale: 0.67, maxLength: 100, riseSeconds: 3, maxRows: 5, riseSpeed: 10, rowHeight: 22, headAbove: 66, stackGap: 3, tailSpace: 0, typingGap: 8 };
   const app = ISO.app, R = app.renderer;
   const css = `#chatBar{position:fixed;left:8px;right:8px;display:flex;gap:6px;max-width:520px;margin:0 auto;z-index:6}
     #chatBar input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a4256;background:#f4f6fa;color:#141820;font:16px 'Ubuntu',system-ui,sans-serif;outline:none}
@@ -36,6 +36,9 @@
     .bubble.typing{display:block;padding:0;border:0;border-image:none;width:var(--typingw,32px);height:calc(var(--typingw,32px) * 73 / 112);
       background:url("assets/ui/sprite2/kupla_kirjoittaa.png") 0 0/100% 100% no-repeat;transform:translate(-50%,-100%);font-size:0;color:transparent;transition:none}
     .bubble.typing.tail::after{display:none}
+    .bubble.pop{animation:bubIn .18s ease-out}
+    @keyframes bubIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+    .bubble{transform-origin:50% 100%}
     .bubble.fade{opacity:0}
     .bubble[hidden]{display:none!important}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
@@ -109,11 +112,12 @@
     const c = R.canvas, k = c.clientWidth ? c.width / c.clientWidth : 1, r = c.getBoundingClientRect();
     return { x: r.left + (R.ox + wx * R.scale) / k, y: r.top + (R.oy + wy * R.scale) / k };
   }
-  let lastPlace = performance.now();
+  let lastPlace = performance.now(), stackBase = null;
   function place() {
     const tnow = performance.now(), dt = Math.min(0.1, (tnow - lastPlace) / 1000); lastPlace = tnow;
     const a = speaker();
     typing.hidden = !(a && input.value.trim());                          // näkyy niin kauan kuin kentässä on tekstiä (myös kävellessä)
+    const typingOf = who => who === a ? (typing.hidden ? null : typing) : typingOthers.get(who) || null;
     const putTyping = (el, who) => { const h = headWorld(who), p = toCss(h.x, h.y + ISO.CHAT.typingAbove); el.style.left = Math.round(p.x) + 'px'; el.style.top = Math.round(p.y) + 'px'; };
     if (!typing.hidden) putTyping(typing, a);                             // hännän kärki keskelle pään yläpuolelle
     for (const [who, el] of typingOthers) { if (!R.actors.includes(who) || !who.typing) { el.remove(); typingOthers.delete(who); } }
@@ -121,31 +125,42 @@
       let el = typingOthers.get(who); if (!el) { el = typingEl(); el.hidden = false; typingOthers.set(who, el); }
       putTyping(el, who);
     }
-    const typingOf = who => who === a ? (typing.hidden ? null : typing) : typingOthers.get(who) || null;
-    // Kuplat seuraavat puhujaa: pino on aina puhujan pään yläpuolella, myös kävellessä.
-    // Uudemmat kuplat ovat alempana; monirivinen kupla vie oman korkeutensa verran tilaa.
-    const vw = document.documentElement.clientWidth;
-    for (const b of bubbles) {
+    
+    // Habbo-tyyli: KAIKKI kuplat ovat yhdessä pinossa (ei puhujakohtaisia pinoja, jotka menisivät päällekkäin).
+    // Pinon pohja on korkeimman pään (tai sen "…"-kuplan) yläpuolella; uusin kupla alimpana, vanhemmat omilla riveillään sen yllä.
+    // Vaakasuunnassa kupla on puhujan kohdalla (seuraa kävellessä) ja häntä osoittaa puhujaan. Liike liukuu pehmeästi.
+    const vw = document.documentElement.clientWidth, k = Math.min(1, dt * ISO.CHAT.riseSpeed);
+    let base = Infinity;
+    for (const who of R.actors) {
+      const h = headWorld(who), p = toCss(h.x, h.y), te = typingOf(who);
+      base = Math.min(base, p.y - (te ? te.offsetHeight + ISO.CHAT.typingGap : 0));
+    }
+    if (base !== Infinity) stackBase = stackBase === null ? base : stackBase + (base - stackBase) * k;
+    const order = [...bubbles].sort((p, q) => p.row - q.row);            // uusin ensin
+    let cursor = (stackBase === null ? 200 : stackBase) - ISO.CHAT.tailSpace, prevRow = -1, limit = Infinity;
+    for (const b of order) {
       const h = R.actors.includes(b.actor) ? headWorld(b.actor) : { x: b.wx, y: b.wy };   // puhuja poistunut: jää paikalleen
       b.wx = h.x; b.wy = h.y;
-      const p = toCss(h.x, h.y); let off = 0, newer = 0;
-      for (const n of bubbles) if (n.row < b.row) { off += n.el.offsetHeight + 3; newer++; }
-      off += (b.row - newer) * ISO.CHAT.rowHeight;
-      const te = typingOf(b.actor); if (te) off += te.offsetHeight + 8;   // "…" pään yllä: pino nousee sen yläpuolelle
+      const p = toCss(h.x, h.y);
+      cursor -= Math.max(0, b.row - prevRow - 1) * ISO.CHAT.rowHeight;   // ajastettu nousu: tyhjä rivi uusimman alle
+      const hgt = b.el.offsetHeight, target = cursor; cursor -= hgt + ISO.CHAT.stackGap; prevRow = b.row;
+      if (b.y === undefined) b.y = target + hgt + ISO.CHAT.stackGap;          // uusi kupla liukuu alhaalta paikalleen (vanhat eivät hyppää)
+      else b.y += (target - b.y) * k;
+      if (Math.abs(target - b.y) < 0.25) b.y = target;
+      if (b.y > limit) b.y = limit;                                         // ei koskaan uudemman kuplan päälle: työntyy ylös samaa tahtia
+      limit = b.y - hgt - ISO.CHAT.stackGap;
       const half = b.el.offsetWidth / 2, x = Math.min(Math.max(p.x, half + 4), vw - half - 4);   // pysyy näytöllä
-      // nousu liukuu pehmeästi kohti tavoitekorkeutta (riseSpeed); vaakasuunnassa kupla seuraa hahmoa heti
-      if (b.off === undefined) b.off = off; else b.off += (off - b.off) * Math.min(1, dt * ISO.CHAT.riseSpeed);
-      if (Math.abs(off - b.off) < 0.25) b.off = off;
-      b.el.style.left = Math.round(x) + 'px'; b.el.style.top = Math.round(p.y - b.off) + 'px';
+      b.el.style.left = Math.round(x) + 'px'; b.el.style.top = Math.round(b.y) + 'px';
       b.el.style.setProperty('--tx', Math.round(Math.max(-half + 10, Math.min(half - 10, p.x - x))) + 'px');   // häntä osoittaa puhujaan
       if (b.el.classList.contains('tail') !== (b.row === 0)) b.el.classList.toggle('tail', b.row === 0);
+      if (b.y - b.el.offsetHeight < -4 && !b.gone) { b.gone = true; b.el.classList.add('fade'); setTimeout(() => b.el.remove(), 400); bubbles.splice(bubbles.indexOf(b), 1); }   // yläreunan yli: pois
     }
   }
   function say(text, who, at) {
     text = String(text).replace(/\s+/g, ' ').trim().slice(0, ISO.CHAT.maxLength); const a = who || speaker();
     if (!text || !a) return null;
     for (const b of bubbles) b.row++;                                    // vanhat ylös
-    const el = document.createElement('div'); el.className = 'bubble tail ' + (a.bubble || 'valkoinen');
+    const el = document.createElement('div'); el.className = 'bubble tail pop ' + (a.bubble || 'valkoinen'); el.addEventListener('animationend', () => el.classList.remove('pop'), { once: true });
     const msg = document.createElement('span'); msg.className = 'msg';
     msg.append(Object.assign(document.createElement('b'), { textContent: (a.name || (ISO.SKINS[a.skin] ? ISO.skinName(a.skin) : ISO.t('p_char'))) + ':' }), document.createTextNode(text));
     const icon = headIcon(a.skin); if (icon) el.append(icon); el.append(msg);

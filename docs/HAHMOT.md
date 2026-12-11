@@ -114,3 +114,10 @@ eikä omistajuusjärjestelmää.
   näkyviin tai verkko palaa. Kirjautuminen toisessa ikkunassa: vanha näyttää ilmoituksen eikä jää kilpailemaan.
 - Keskusteluhistoria: nappi viestikentän vasemmalla puolella. Huoneeseen tullessa palvelin lähettää huoneen 100 viimeisintä
   viestiä; rivillä kellonaika, nimi ja viesti. Päivittyy auki ollessa. Esc / × / nappi sulkee.
+
+## Kuplat keskustelussa (src/chat.js)
+- Kaikki kuplat ovat yhdessä pinossa (Habbo): pinon pohja on korkeimman pään tai sen "…"-kuplan yläpuolella, uusin kupla alimpana,
+  vanhemmat omilla riveillään sen yllä. Eri kohdissa seisovien puhujien kuplat eivät mene päällekkäin.
+- Kupla on vaakasuunnassa puhujan kohdalla ja häntä (vain alimmassa) osoittaa puhujaan.
+- Uusi kupla liukuu alhaalta paikalleen ja työntää vanhoja ylös samaa tahtia; vanha ei koskaan ole uudemman päällä. Nousu 3 s välein.
+- Testi: tests/bubbles_test.py (kaksi puhujaa, pitkät viestit, kävely; jokainen kuva: ei päällekkäisyyttä, ei yli 14 px hyppäystä).
