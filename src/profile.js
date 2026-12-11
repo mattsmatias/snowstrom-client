@@ -14,7 +14,7 @@
     #profile header{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 10px;background:linear-gradient(#2c6fa8,#245c8c);font-weight:700;font-size:14px}
     #profile header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-    #profile .pic{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:1199/1312;box-sizing:border-box;padding:0 0 22%;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 50%/cover no-repeat}
+    #profile .pic{display:flex;justify-content:center;align-items:flex-end;height:160px;box-sizing:border-box;padding:0 0 13px;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 100%/cover no-repeat}
     #profile .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}#profile .badges img{width:40px;height:40px;display:block;image-rendering:auto}
     #profile .friend{display:block;width:100%;height:34px;margin-top:8px;border-radius:8px;border:1px solid #6fbf8a;background:#2f8a52;color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
     #profile .mod2{display:flex;flex-direction:column;gap:6px;margin-top:6px}#profile .mod2[hidden]{display:none}
