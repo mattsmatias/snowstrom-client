@@ -29,12 +29,12 @@
     #furniCard .pic{display:flex;justify-content:center;align-items:flex-end;height:96px;padding:6px 0 4px;background:linear-gradient(#1b2335,#141a28)}
     #furniCard .pic img{height:88px;width:auto;image-rendering:auto;object-fit:contain}
     #furniCard .rows{padding:6px 10px 10px;font-size:13px}
-    #furniCard .rot{color:#9fb0c8;font-size:12px}
+    #furniCard .rows[hidden]{display:none}
     #furniCard .turn[hidden]{display:none}
-    #furniCard .turn{display:block;width:100%;height:36px;margin-top:8px;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
+    #furniCard .turn{display:block;width:100%;height:36px;margin-top:0;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><span class="tier"><span class="rb"></span><span class="rs"></span></span><button type="button" class="close">×</button></header>
-    <div class="pic"><img alt=""></div><div class="rows"><div class="rot"></div><button type="button" class="turn"></button></div>`;
+    <div class="pic"><img alt=""></div><div class="rows"><button type="button" class="turn"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q);
   let current = null;
@@ -44,13 +44,12 @@
     box.style.setProperty('--furni-bottom', Math.max(8, Math.round(document.documentElement.clientHeight - top + 8)) + 'px'); }
   function render() {
     const f = current; if (!f) return; const d = ISO.FURNI[f.id], r = ((f.rot % d.rots) + d.rots) % d.rots;
-    $('.turn').hidden = !canRotate();                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
+    $('.turn').hidden = !canRotate(); $('.rows').hidden = $('.turn').hidden;   // ilman Käännä-nappia ei tyhjää aluetta                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
     // kortissa tarkka kuva (huoneessa pieni)
     const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + (d.card ? 'kortti_' : 'rot_') + r + '.png'; $('.pic img').alt = nm;
     const rar = ISO.FURNI_RARITY.includes(d.rarity) ? d.rarity : 'common';
     box.classList.remove(...ISO.FURNI_RARITY); box.classList.add(rar);
     $('.rb').textContent = ISO.t('rar_' + rar); const sub = ISO.t('rar_' + rar + '_sub'); $('.rs').textContent = sub; $('.rs').hidden = !sub;
-    $('.rot').textContent = ISO.t('f_angle', { n: r + 1, m: d.rots, r: ISO.has('rot' + r) ? ISO.t('rot' + r) : d.rotNames[r] });
   }
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }
   function close() { box.hidden = true; current = null; }
