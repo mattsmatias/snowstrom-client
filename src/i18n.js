@@ -38,6 +38,9 @@
       fr_add: 'Lisää kaveriksi', fr_sent: 'Kaveripyyntö lähetetty', fr_accept: 'Hyväksy kaveripyyntö', fr_ok: 'Kaverit ✓',
       fr_wants: '<b>{name}</b> haluaa olla kaverisi', fr_yes: 'Hyväksy', fr_no: 'Hylkää', fr_new: '{name} on nyt kaverisi',
       fr_exists: 'Olette jo kavereita tai pyyntö on jo lähetetty', fr_notfound: 'Pelaajaa ei löytynyt',
+      fb_list: 'Kaverit', fb_none: 'Ei vielä kavereita – lisää kaveri oikealta', fb_online: 'Paikalla', fb_offline: 'Ei paikalla', fb_here: 'Samassa huoneessa',
+      fb_profile: 'Näytä profiili', fb_remove: 'Poista kavereista', fb_remove_sure: 'Paina uudelleen: poista', fb_add: 'Lisää kaveri', fb_add_ph: 'Käyttäjänimi',
+      fb_send: 'Lähetä kaveripyyntö', fb_settings: 'Asetukset', fb_self: 'Et voi lisätä itseäsi',
       h_title: 'Keskusteluhistoria', h_open: 'Näytä keskusteluhistoria', h_close: 'Sulje historia', h_empty: 'Ei vielä viestejä tässä huoneessa',
     },
     en: {
@@ -66,6 +69,9 @@
       fr_add: 'Add friend', fr_sent: 'Friend request sent', fr_accept: 'Accept friend request', fr_ok: 'Friends ✓',
       fr_wants: '<b>{name}</b> wants to be your friend', fr_yes: 'Accept', fr_no: 'Decline', fr_new: '{name} is now your friend',
       fr_exists: 'You are already friends or a request is pending', fr_notfound: 'Player not found',
+      fb_list: 'Friends', fb_none: 'No friends yet – add one on the right', fb_online: 'Online', fb_offline: 'Offline', fb_here: 'In this room',
+      fb_profile: 'Show profile', fb_remove: 'Remove friend', fb_remove_sure: 'Tap again to remove', fb_add: 'Add friend', fb_add_ph: 'Username',
+      fb_send: 'Send friend request', fb_settings: 'Settings', fb_self: 'You cannot add yourself',
       h_title: 'Chat history', h_open: 'Show chat history', h_close: 'Close history', h_empty: 'No messages in this room yet',
     },
   };

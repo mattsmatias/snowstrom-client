@@ -12,7 +12,7 @@
   'use strict';
   ISO.CHAT = { typingAbove: 1, typingWidth: 32, fontSize: 12, mouthAbove: 41, headScale: 0.67, maxLength: 100, riseSeconds: 3, maxRows: 5, riseSpeed: 10, rowHeight: 22, headAbove: 66, stackGap: 3, tailSpace: 0, typingGap: 8 };
   const app = ISO.app, R = app.renderer;
-  const css = `#chatBar{position:fixed;left:8px;right:8px;display:flex;gap:6px;max-width:520px;margin:0 auto;z-index:6}
+  const css = `#chatBar{position:fixed;left:8px;right:8px;display:flex;gap:6px;max-width:760px;margin:0 auto;z-index:6}
     #chatBar input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #3a4256;background:#f4f6fa;color:#141820;font:16px 'Ubuntu',system-ui,sans-serif;outline:none}
     #chatBar input:focus{border-color:#77b3d5;box-shadow:0 0 0 2px rgba(119,179,213,.35)}
     #chatBar button{height:44px;padding:0 14px;border-radius:10px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 15px 'Ubuntu',system-ui,sans-serif}
@@ -200,8 +200,9 @@
   input.addEventListener('input', () => { place(); if (ISO.online && ISO.online.active) ISO.online.typing(!!input.value.trim()); });
   function said() { lastRise = performance.now(); }
   // pidä palkki paneelin yläpuolella
-  function layout() { const tp = document.getElementById('tp'); bar.style.bottom = `calc(${(tp ? tp.offsetHeight + 16 : 10)}px + env(safe-area-inset-bottom))`; }
+  // palkki testipaneelin ja kaverilistan (--fbar, src/friendbar.js) yläpuolelle
+  function layout() { const tp = document.getElementById('tp'), tpH = tp && getComputedStyle(tp).display !== 'none' ? tp.offsetHeight + 6 : 0; bar.style.bottom = `calc(${tpH + 10}px + var(--fbar, 0px) + env(safe-area-inset-bottom))`; }
   window.addEventListener('resize', layout); setTimeout(layout, 0); layout();
   { const tp = document.getElementById('tp'); if (tp && window.ResizeObserver) new ResizeObserver(layout).observe(tp); }   // paneelin korkeus muuttuu (rivitys)
-  ISO.chat = { say, said, bubbles, place, input, headCss: a => { const h = headWorld(a); return toCss(h.x, h.y); } };
+  ISO.chat = { say, said, bubbles, place, input, layout, headData: s => { headIcon(s); return headCache[s] || null; }, headCss: a => { const h = headWorld(a); return toCss(h.x, h.y); } };
 })(window.ISO = window.ISO || {});

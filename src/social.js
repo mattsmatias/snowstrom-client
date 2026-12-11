@@ -52,6 +52,8 @@
 
   // ---- kaverit ----
   const friends = new Map();            // pelaajan id -> 'ok' | 'in' | 'out'
+  const info = new Map();               // pelaajan id -> { name, on } (kaverilista, src/friendbar.js)
+  const subs = new Set(); const changed = () => { for (const fn of subs) fn(); };
   const shown = new Set(); const queue = [];
   const box = Object.assign(document.createElement('div'), { id: 'friendReq', hidden: true }); box.setAttribute('role', 'alertdialog'); document.body.appendChild(box);
   let cur = null;
@@ -67,8 +69,8 @@
   }
   function answer(yes) {
     const r = cur; cur = null; box.hidden = true;
-    if (yes) { ISO.net.send({ h: 'f_accept', id: r.id }); friends.set(r.id, 'ok'); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: r.name })); }
-    else { ISO.net.send({ h: 'f_del', id: r.id }); friends.delete(r.id); }
+    if (yes) { ISO.net.send({ h: 'f_accept', id: r.id }); friends.set(r.id, 'ok'); info.set(r.id, { name: r.name, on: true }); changed(); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: r.name })); }
+    else { ISO.net.send({ h: 'f_del', id: r.id }); friends.delete(r.id); info.delete(r.id); changed(); }
     refreshProfile(); setTimeout(showNext, 250);
   }
   function ask(r) { if (shown.has(r.id)) return; shown.add(r.id); queue.push(r); showNext(); }
@@ -76,17 +78,19 @@
   ISO.net.on(pk => {
     switch (pk.h) {
       case 'f_list':
-        friends.clear(); for (const f of pk.list || []) { friends.set(f.id, f.status); if (f.status === 'in') ask({ id: f.id, name: f.name }); }
-        refreshProfile(); break;
+        friends.clear(); info.clear();
+        for (const f of pk.list || []) { friends.set(f.id, f.status); info.set(f.id, { name: f.name, on: !!f.on }); if (f.status === 'in') ask({ id: f.id, name: f.name }); }
+        refreshProfile(); changed(); break;
+      case 'f_on': { const i = info.get(pk.id); if (i) { i.on = !!pk.on; changed(); } break; }
       case 'f_req': friends.set(pk.from.id, 'in'); ask({ id: pk.from.id, name: pk.from.name }); refreshProfile(); break;
-      case 'f_new': friends.set(pk.id, 'ok'); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: pk.name })); refreshProfile(); break;
+      case 'f_new': friends.set(pk.id, 'ok'); info.set(pk.id, { name: pk.name, on: true }); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: pk.name })); refreshProfile(); changed(); break;
       case 'notice':
         if (pk.key === 'f_sent') ISO.online && ISO.online.toast(ISO.t('fr_sent'));
         else if (pk.key === 'f_exists') ISO.online && ISO.online.toast(ISO.t('fr_exists'));
         else if (pk.key === 'f_now_friends') refreshProfile();
         else if (pk.key === 'f_not_found') ISO.online && ISO.online.toast(ISO.t('fr_notfound'));
         break;
-      case '_closed': cur = null; box.hidden = true; queue.length = 0; shown.clear(); break;
+      case '_closed': cur = null; box.hidden = true; queue.length = 0; shown.clear(); changed(); break;
     }
   });
   // profiilikortin nappi (toisen pelaajan kortissa, online)
@@ -97,11 +101,12 @@
     b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
     b.textContent = ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add');
     b.onclick = () => {
-      if (st === 'in') { ISO.net.send({ h: 'f_accept', id: a.id }); friends.set(a.id, 'ok'); const i = queue.findIndex(q => q.id === a.id); if (i >= 0) queue.splice(i, 1); if (cur && cur.id === a.id) { cur = null; box.hidden = true; showNext(); } }
+      if (st === 'in') { ISO.net.send({ h: 'f_accept', id: a.id }); friends.set(a.id, 'ok'); info.set(a.id, { name: a.name, on: true }); changed(); const i = queue.findIndex(q => q.id === a.id); if (i >= 0) queue.splice(i, 1); if (cur && cur.id === a.id) { cur = null; box.hidden = true; showNext(); } }
       else { ISO.net.send({ h: 'f_add', id: a.id }); friends.set(a.id, 'out'); }
       refreshProfile();
     };
   };
   ISO.onLang(() => { if (hoverA) tag.textContent = hoverA.name || ISO.skinName(hoverA.skin); paintReq(); });
-  ISO.social = { friends, get request() { return cur; } };
+  function remove(id) { ISO.net.send({ h: 'f_del', id }); friends.delete(id); info.delete(id); refreshProfile(); changed(); }
+  ISO.social = { friends, info, remove, onChange: fn => { subs.add(fn); return () => subs.delete(fn); }, get request() { return cur; } };
 })(window.ISO = window.ISO || {});

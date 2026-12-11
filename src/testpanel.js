@@ -14,7 +14,7 @@
     return cand.length ? [{ id: 'kissapatsas', x: cand[0].x, y: cand[0].y, rot: 0 }] : [];
   }
   const actors = [{ x: 2, y: 2, skin: 'neulepaita', state: 'idle', dir: 3 }];
-  const css = `#tp{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  const css = `#tp{position:fixed;left:8px;right:8px;bottom:calc(10px + var(--fbar, 0px) + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
     width:fit-content;max-width:calc(100% - 16px);margin:0 auto;padding:8px;border-radius:12px;background:rgba(10,12,18,.86);border:1px solid #2a3040;z-index:5;font:14px/1.2 'Ubuntu',system-ui,sans-serif;color:#dfe3ea}
     #tp button{min-width:44px;height:44px;padding:0 12px;border-radius:9px;border:1px solid #3a4256;background:#1b2130;color:#eef1f6;font:inherit;cursor:pointer}
     #tp button.on{background:#2c6fa8;border-color:#77b3d5}#tp button:active{transform:translateY(1px)}
