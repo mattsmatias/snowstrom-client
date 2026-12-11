@@ -93,9 +93,15 @@ eikä omistajuusjärjestelmää.
 - Testisivulla patsas on jokaisen huoneen takaoikeassa kulmaruudussa. Testit: tests/furni_test.py (36).
 
 ## Online (src/online.js, palvelin: emulaattorin src/rooms/pixel.ts)
-- Kirjautumisen jälkeen pelaaja astuu julkiseen huoneeseen Aula (10×10, ovi vasemmassa seinässä, kissapatsas takakulmassa).
+- Kirjautumisen jälkeen pelaaja astuu julkiseen huoneeseen Aula (5×5, ovi vasemmassa seinässä ruudussa 0,2, kissapatsas takakulmassa 4,0, enintään 25 pelaajaa).
 - Palvelin laskee reitit samalla algoritmilla ja lähettää jokaisen askeleen kaikille: kaikki näkevät saman kävelyn.
 - Kaikille näkyy: tulijat ja lähtijät, kävely, viestit (kupla, suu, :) ja :D), "…"-kupla, kääntyminen, motto ja patsaan kääntö.
 - Palvelimen hylkäämä viesti (liian nopea, koodi, linkki, yli 100 merkkiä) näyttää ilmoituksen ja palauttaa tekstin kenttään.
 - Puhelimella huone näytetään isompana (zoom ×2), reunat näkyvät vetämällä. Pelaajamäärä näkyy vasemmassa yläkulmassa.
 - Yhteyden katketessa yhdistetään uudelleen muistetulla tunnuksella. Testit: tests/online_test.py (25, kaksi selainta).
+
+## Kielet (src/i18n.js)
+- Suomi ja englanti. Valitsin (FI | EN) kirjautumis- ja rekisteröitymissivulla sekä oman hahmon profiilikortissa. Oletus suomi.
+- Vaihto on heti: kirjautumissivut (kirjoitettu teksti säilyy), palvelimen virheilmoitukset, viestikenttä, profiili, huonekalukortti,
+  pelaajamäärä, huoneen nimi (Aula / Lobby), asun ja huonekalun nimet sekä ilmoitukset. Valinta tallentuu selaimeen.
+- Infopalkki ja testinapit (vain Maestro) ovat edelleen suomeksi. Testit: tests/lang_test.py (20).

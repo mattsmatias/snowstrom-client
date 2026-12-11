@@ -9,15 +9,8 @@
 (function (ISO) {
   'use strict';
   const TOKEN = 'snowstorm.token';
-  const MSG = {
-    bad_name: 'Käyttäjänimessä 3–16 merkkiä: kirjaimia, numeroita, välilyönti, _ tai -',
-    bad_email: 'Tarkista sähköpostiosoite', short_pass: 'Salasanassa vähintään 6 merkkiä',
-    email_taken: 'Sähköpostilla on jo tili – kirjaudu sisään', name_taken: 'Käyttäjänimi on jo käytössä',
-    wrong_login: 'Väärä sähköposti tai salasana', slow_down: 'Liian monta yritystä – odota hetki',
-    session_expired: 'Kirjautuminen vanheni – kirjaudu uudelleen', banned: 'Tili on estetty', maintenance: 'Huoltokatko – yritä myöhemmin',
-    origin: 'Palvelin ei hyväksy yhteyttä tästä osoitteesta', no_connection: 'Palvelimeen ei saada yhteyttä', timeout: 'Palvelin ei vastaa',
-    error: 'Palvelimella tapahtui virhe – yritä uudelleen', mismatch: 'Salasanat eivät täsmää',
-  };
+  const MSG_KEYS = ['bad_name', 'bad_email', 'short_pass', 'email_taken', 'name_taken', 'wrong_login', 'slow_down', 'session_expired', 'banned', 'maintenance', 'origin', 'no_connection', 'timeout', 'error', 'mismatch'];
+  const MSG = new Proxy({}, { get: (o, k) => MSG_KEYS.includes(k) ? ISO.t(k) : undefined });   // palvelimen vastaukset valitulla kielellä
   const css = `#auth{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;
       background:radial-gradient(ellipse at 50% 30%,#1d3b66,#0a1424 70%);font-family:'Ubuntu',system-ui,sans-serif;color:#e8eef8;overflow:auto}
     #auth[hidden]{display:none!important}
@@ -34,7 +27,9 @@
     #auth .switch{margin:14px 0 0;text-align:center;font-size:14px;color:#9fb6d6}
     #auth .switch button{border:0;background:none;color:#7cd0ff;font:700 14px 'Ubuntu',system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
     #auth .msg{min-height:18px;margin-top:10px;font-size:14px;color:#ffd36b;text-align:center}
-    #auth .msg.ok{color:#8ef0a8}`;
+    #auth .msg.ok{color:#8ef0a8}
+    #auth .card{position:relative}
+    #auth .card .langpick{position:absolute;top:12px;right:12px}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const root = document.createElement('div'); root.id = 'auth'; root.setAttribute('role', 'dialog');
   document.body.appendChild(root);
@@ -43,31 +38,42 @@
   const $ = q => root.querySelector(q);
 
   function show(name, note) {
-    screen = name; root.hidden = false; root.setAttribute('aria-label', name === 'login' ? 'Kirjaudu' : 'Rekisteröidy');
+    screen = name; root.hidden = false; root.setAttribute('aria-label', ISO.t(name === 'login' ? 'a_dlg_login' : 'a_dlg_register')); const t = ISO.t;
     root.innerHTML = name === 'login' ? `<form class="card" novalidate>
-        <h1>SNOWSTORM</h1><h2>Kirjaudu sisään</h2>
-        <label for="a-email">Sähköposti</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-        <label for="a-pass">Salasana</label><input id="a-pass" name="pass" type="password" autocomplete="current-password" required>
-        <label class="row"><input name="remember" type="checkbox" checked> Muista minut</label>
-        <button class="main" type="submit">Kirjaudu</button><div class="msg" role="alert"></div>
-        <p class="switch">Eikö sinulla ole tiliä? <button type="button" data-to="register">Rekisteröidy</button></p></form>`
+        <h1>SNOWSTORM</h1><h2>${t('a_login_title')}</h2>
+        <label for="a-email">${t('a_email')}</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+        <label for="a-pass">${t('a_pass')}</label><input id="a-pass" name="pass" type="password" autocomplete="current-password" required>
+        <label class="row"><input name="remember" type="checkbox" checked> ${t('a_remember')}</label>
+        <button class="main" type="submit">${t('a_login_btn')}</button><div class="msg" role="alert"></div>
+        <p class="switch">${t('a_no_account')} <button type="button" data-to="register">${t('a_to_register')}</button></p></form>`
       : `<form class="card" novalidate>
-        <h1>SNOWSTORM</h1><h2>Luo tili</h2>
-        <label for="a-name">Käyttäjänimi</label><input id="a-name" name="name" type="text" autocomplete="username" maxlength="16" required>
-        <label for="a-email">Sähköposti</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
-        <label for="a-pass">Salasana</label><input id="a-pass" name="pass" type="password" autocomplete="new-password" required>
-        <label for="a-pass2">Vahvista salasana</label><input id="a-pass2" name="pass2" type="password" autocomplete="new-password" required>
-        <button class="main" type="submit">Luo tili</button><div class="msg" role="alert"></div>
-        <p class="switch">Onko sinulla jo tili? <button type="button" data-to="login">Kirjaudu</button></p></form>`;
+        <h1>SNOWSTORM</h1><h2>${t('a_register_title')}</h2>
+        <label for="a-name">${t('a_name')}</label><input id="a-name" name="name" type="text" autocomplete="username" maxlength="16" required>
+        <label for="a-email">${t('a_email')}</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+        <label for="a-pass">${t('a_pass')}</label><input id="a-pass" name="pass" type="password" autocomplete="new-password" required>
+        <label for="a-pass2">${t('a_pass2')}</label><input id="a-pass2" name="pass2" type="password" autocomplete="new-password" required>
+        <button class="main" type="submit">${t('a_register_btn')}</button><div class="msg" role="alert"></div>
+        <p class="switch">${t('a_have_account')} <button type="button" data-to="login">${t('a_to_login')}</button></p></form>`;
+    $('.card').prepend(ISO.langPicker());
     $('.switch button').addEventListener('click', e => show(e.target.dataset.to));
     $('form').addEventListener('submit', e => { e.preventDefault(); submit(); });
-    if (note) setMsg(note.text, note.ok);
+    if (note) setMsg(note.key ? ISO.t(note.key) : note.text, note.ok, note.key);
   }
-  function setMsg(t, ok) { const m = $('.msg'); if (m) { m.textContent = t || ''; m.classList.toggle('ok', !!ok); } }
+  // kielen vaihto kesken: sama sivu uudelleen, kentät ja viesti säilyvät (viesti käännetään, jos se on tunnettu)
+  let lastMsg = null;
+  ISO.onLang(() => {
+    if (root.hidden || (screen !== 'login' && screen !== 'register')) return;
+    const vals = {}; for (const i of root.querySelectorAll('input')) vals[i.name] = i.type === 'checkbox' ? i.checked : i.value;
+    const focus = document.activeElement && document.activeElement.name;
+    show(screen); for (const i of root.querySelectorAll('input')) if (i.name in vals) { if (i.type === 'checkbox') i.checked = vals[i.name]; else i.value = vals[i.name]; }
+    if (lastMsg) setMsg(lastMsg.key ? ISO.t(lastMsg.key) : lastMsg.text, lastMsg.ok);
+    if (focus) { const f = root.querySelector(`[name=${focus}]`); if (f) f.focus(); }
+  });
+  function setMsg(t, ok, key) { lastMsg = t ? { text: t, ok, key } : null; const m = $('.msg'); if (m) { m.textContent = t || ''; m.classList.toggle('ok', !!ok); } }
   const val = n => { const i = $(`[name=${n}]`); return i ? i.value : ''; };
   const NAME_RE = /^[A-Za-z0-9_ -]{3,16}$/, MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   async function submit() {
-    const fail = (why, field) => { setMsg(MSG[why] || why); if (field) $(`[name=${field}]`).focus(); };
+    const fail = (why, field) => { setMsg(MSG[why] || why, false, MSG[why] ? why : null); if (field) $(`[name=${field}]`).focus(); };
     const email = val('email').trim().toLowerCase(), pass = val('pass');
     if (screen === 'register' && !NAME_RE.test(val('name').trim())) return fail('bad_name', 'name');
     if (!MAIL_RE.test(email)) return fail('bad_email', 'email');
@@ -75,7 +81,7 @@
       if (pass.length < 6) return fail('short_pass', 'pass');
       if (pass !== val('pass2')) return fail('mismatch', 'pass2');
     } else if (!pass) return fail('wrong_login', 'pass');
-    const btn = $('button.main'); btn.disabled = true; setMsg(screen === 'login' ? 'Kirjaudutaan…' : 'Luodaan tiliä…', true);
+    const btn = $('button.main'); btn.disabled = true; { const k = screen === 'login' ? 'a_logging_in' : 'a_creating'; setMsg(ISO.t(k), true, k); }
     try {
       const r = screen === 'login' ? await ISO.net.login(email, pass) : await ISO.net.register(val('name').trim(), email, pass);
       const remember = screen === 'register' || $('[name=remember]').checked;
@@ -91,15 +97,15 @@
     if (R) { R.dirty = true; ISO.app.draw(); }
     if (ISO.auth.onEnter) ISO.auth.onEnter(r.user);
   }
-  function logout() { ISO.net.logout(); store.del(TOKEN); ISO.auth.user = null; show('login', { text: 'Kirjauduit ulos', ok: true }); }
+  function logout() { ISO.net.logout(); store.del(TOKEN); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true }); }
   // alussa: muistettu tunnus -> automaattinen kirjautuminen, muuten kirjautumissivu
   async function start() {
     const t = store.get(TOKEN);
     if (!t) { show('login'); return; }
-    screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>SNOWSTORM</h1><h2>Kirjaudutaan…</h2></div>';
+    screen = 'resume'; root.hidden = false; root.innerHTML = '<div class="card"><h1>SNOWSTORM</h1><h2>' + ISO.t('a_logging_in') + '</h2></div>';
     try { enter(await ISO.net.resume(t), true); }
-    catch (e) { if (e.message === 'session_expired') store.del(TOKEN); show('login', { text: MSG[e.message] || e.message }); }
+    catch (e) { if (e.message === 'session_expired') store.del(TOKEN); show('login', MSG[e.message] ? { key: e.message } : { text: e.message }); }
   }
-  ISO.auth = { show, logout, start, el: root, user: null, get screen() { return screen; }, MSG };
+  ISO.auth = { show, logout, start, el: root, user: null, get screen() { return screen; }, get MSG() { return Object.fromEntries(MSG_KEYS.map(k => [k, ISO.t(k)])); } };
   start();
 })(window.ISO = window.ISO || {});

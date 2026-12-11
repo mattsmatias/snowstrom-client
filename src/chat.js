@@ -44,10 +44,12 @@
   function setFontSize() { layer.style.setProperty('--chatfs', ISO.CHAT.fontSize + 'px'); layer.style.setProperty('--typingw', ISO.CHAT.typingWidth + 'px'); }
   setFontSize(); window.addEventListener('resize', setFontSize);
   const bar = document.createElement('form'); bar.id = 'chatBar';
-  bar.innerHTML = `<input id="chatInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="Kirjoita viesti…" aria-label="Viesti"><button type="submit">Lähetä</button>`;
+  bar.innerHTML = `<input id="chatInput" type="text" autocomplete="off" enterkeyhint="send"><button type="submit"></button>`;
+  function barTexts() { const i = bar.querySelector('input'); i.placeholder = ISO.t('c_placeholder'); i.setAttribute('aria-label', ISO.t('c_aria')); bar.querySelector('button').textContent = ISO.t('c_send'); }
+  barTexts(); ISO.onLang(() => { barTexts(); for (const el of layer.querySelectorAll('.bubble.typing')) el.setAttribute('aria-label', ISO.t('c_typing')); });
   document.body.appendChild(bar);
   const input = bar.querySelector('input'); input.maxLength = ISO.CHAT.maxLength;
-  function typingEl() { const el = document.createElement('div'); el.className = 'bubble tail typing'; el.style.zIndex = 2; el.textContent = '…'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'kirjoittaa'); el.hidden = true; layer.appendChild(el); return el; }
+  function typingEl() { const el = document.createElement('div'); el.className = 'bubble tail typing'; el.style.zIndex = 2; el.textContent = '…'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', ISO.t('c_typing')); el.hidden = true; layer.appendChild(el); return el; }
   const typing = typingEl();                // oman hahmon "…"
   const typingOthers = new Map();           // muiden pelaajien "…" (online): hahmo -> elementti
 
@@ -145,7 +147,7 @@
     for (const b of bubbles) b.row++;                                    // vanhat ylös
     const el = document.createElement('div'); el.className = 'bubble tail ' + (a.bubble || 'valkoinen');
     const msg = document.createElement('span'); msg.className = 'msg';
-    msg.append(Object.assign(document.createElement('b'), { textContent: (a.name || (ISO.SKINS[a.skin] ? ISO.SKINS[a.skin].name : 'Hahmo')) + ':' }), document.createTextNode(text));
+    msg.append(Object.assign(document.createElement('b'), { textContent: (a.name || (ISO.SKINS[a.skin] ? ISO.skinName(a.skin) : ISO.t('p_char'))) + ':' }), document.createTextNode(text));
     const icon = headIcon(a.skin); if (icon) el.append(icon); el.append(msg);
     layer.appendChild(el); const h = headWorld(a), b = { el, actor: a, wx: h.x, wy: h.y, row: 0, born: performance.now(), text };
     bubbles.push(b); prune(); place();

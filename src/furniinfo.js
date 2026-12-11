@@ -16,18 +16,19 @@
     #furniCard .rot{color:#9fb0c8;font-size:12px}
     #furniCard .turn{display:block;width:100%;height:36px;margin-top:8px;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
-  const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.setAttribute('aria-label', 'Huonekalu');
-  box.innerHTML = `<header><span class="name"></span><button type="button" class="close" aria-label="Sulje">×</button></header>
-    <div class="pic"><img alt=""></div><div class="rows"><div class="rot"></div><button type="button" class="turn">Käännä ↻</button></div>`;
+  const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
+    <div class="pic"><img alt=""></div><div class="rows"><div class="rot"></div><button type="button" class="turn"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q);
   let current = null;
+  function texts() { box.setAttribute('aria-label', ISO.t('f_aria')); $('.close').setAttribute('aria-label', ISO.t('f_close')); $('.turn').textContent = ISO.t('f_turn'); }
+  texts(); ISO.onLang(() => { texts(); render(); });
   function layout() { const bar = document.getElementById('chatBar') || document.getElementById('tp'); const top = bar ? bar.getBoundingClientRect().top : innerHeight - 10;
     box.style.setProperty('--furni-bottom', Math.max(8, Math.round(document.documentElement.clientHeight - top + 8)) + 'px'); }
   function render() {
     const f = current; if (!f) return; const d = ISO.FURNI[f.id], r = ((f.rot % d.rots) + d.rots) % d.rots;
-    $('.name').textContent = d.name; $('.pic img').src = d.base + 'rot_' + r + '.png'; $('.pic img').alt = d.name;
-    $('.rot').textContent = `Kulma ${r + 1}/${d.rots} (${d.rotNames[r]})`;
+    const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + 'rot_' + r + '.png'; $('.pic img').alt = nm;
+    $('.rot').textContent = ISO.t('f_angle', { n: r + 1, m: d.rots, r: ISO.has('rot' + r) ? ISO.t('rot' + r) : d.rotNames[r] });
   }
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }
   function close() { box.hidden = true; current = null; }

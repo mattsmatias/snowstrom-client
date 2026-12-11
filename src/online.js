@@ -22,16 +22,17 @@
   const count = Object.assign(document.createElement('div'), { id: 'pxCount', hidden: true }); document.body.appendChild(count);
   let toastT = 0;
   function say(text, ms = 2600) { toast.textContent = text; toast.hidden = false; clearTimeout(toastT); if (ms) toastT = setTimeout(() => { toast.hidden = true; }, ms); }
-  const FAIL = { 'Slow down a little': 'Hidasta vähän', 'Code is not allowed in chat': 'Koodia ei voi lähettää', 'Links are not allowed in chat': 'Linkkejä ei voi lähettää',
-    "Don't repeat the same message": 'Älä toista samaa viestiä', full: 'Huone on täynnä' };
-  const failText = why => FAIL[why] || (/^Max (\d+) characters$/.test(why) ? `Enintään ${why.match(/\d+/)[0]} merkkiä` : why);
+  const FAIL = { 'Slow down a little': 'o_slow', 'Code is not allowed in chat': 'o_code', 'Links are not allowed in chat': 'o_link', "Don't repeat the same message": 'o_repeat', full: 'o_full' };
+  const failText = why => FAIL[why] ? ISO.t(FAIL[why]) : (/^Max (\d+) characters$/.test(why) ? ISO.t('o_max', { n: why.match(/\d+/)[0] }) : why);
 
   function redraw() { R.dirty = true; app.draw(); }
   function placeCount() {                  // pelaajamäärä testipaneelin infon alle, ettei mene sen päälle
     const info = document.getElementById('tpInfo'), b = info && info.offsetParent ? info.getBoundingClientRect().bottom : 4; count.style.top = Math.round(b + 6) + 'px';
   }
   { const info = document.getElementById('tpInfo'); if (info && window.ResizeObserver) new ResizeObserver(placeCount).observe(info); addEventListener('resize', placeCount); }
-  function showCount() { placeCount(); count.hidden = !active; count.innerHTML = `${R.room.name} · <b>${byId.size}</b> ${byId.size === 1 ? 'pelaaja' : 'pelaajaa'} paikalla`; }
+  function showCount() { placeCount(); count.hidden = !active; const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+    count.innerHTML = ISO.t(byId.size === 1 ? 'o_count1' : 'o_count', { room: esc(ISO.roomName(R.room)), n: byId.size }); }
+  ISO.onLang(() => { if (active) showCount(); });
   function actorFor(u) {
     const a = u.id === meId() ? me : { skin: 'neulepaita' };
     Object.assign(a, { id: u.id, name: u.name, skin: ISO.SKINS[u.skin] ? u.skin : 'neulepaita', motto: u.motto || '', x: u.nx !== undefined ? u.nx : u.x, y: u.ny !== undefined ? u.ny : u.y,
@@ -99,7 +100,7 @@
   function lost() {
     const was = active; stop();
     if (!was || !ISO.auth.user) return;
-    say('Yhteys katkesi – yhdistetään uudelleen…', 0);
+    say(ISO.t('o_lost'), 0);
     setTimeout(() => { toast.hidden = true; ISO.auth.start(); }, 1500);
   }
   const prevEnter = ISO.auth.onEnter;

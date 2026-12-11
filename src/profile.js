@@ -22,15 +22,22 @@
     #profile input{width:100%;box-sizing:border-box;height:30px;margin-top:3px;padding:0 8px;border-radius:8px;border:1px solid #3a4560;background:#f4f6fa;color:#141820;font-size:14px}
     #profile .logout{display:block;width:100%;height:32px;margin-top:10px;border-radius:8px;border:1px solid #6b3a48;background:#3a1d29;color:#ffd5df;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
     #profile .logout[hidden]{display:none}
+    #profile .langrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}#profile .langrow[hidden]{display:none}#profile .langrow .lbl{margin:0}
     #profile .motto-view{margin-top:3px;font-style:italic;color:#dfe5ee;overflow-wrap:anywhere}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
-  const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.setAttribute('aria-label', 'Hahmon profiili');
-  box.innerHTML = `<header><span class="name"></span><button type="button" class="close" aria-label="Sulje profiili">×</button></header>
+  const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
     <div class="pic"><canvas width="1" height="1"></canvas></div>
-    <div class="rows"><div class="lbl">Motto</div><input class="motto" type="text" autocomplete="off" placeholder="Kirjoita motto…"><div class="motto-view"></div>
-    <div class="lbl">Asu</div><div class="skin"></div><button type="button" class="logout">Kirjaudu ulos</button></div>`;
+    <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
+    <div class="lbl l-skin"></div><div class="skin"></div><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
+  $('.langrow').appendChild(ISO.langPicker());
+  function texts() {
+    box.setAttribute('aria-label', ISO.t('p_aria')); $('.close').setAttribute('aria-label', ISO.t('p_close'));
+    $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph'); $('.l-skin').textContent = ISO.t('p_outfit');
+    $('.l-lang').textContent = ISO.t('lang'); $('.logout').textContent = ISO.t('p_logout');
+  }
+  texts(); ISO.onLang(() => { texts(); render(); });
   let current = null;
   const own = a => a === R.actors[0];                                     // testisivulla ensimmäinen hahmo on oma
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ei tallennusta */ } } };
@@ -52,9 +59,9 @@
   }
   function render() {
     const a = current; if (!a) return; const sk = ISO.SKINS[a.skin];
-    $('.name').textContent = a.name || (sk ? sk.name : 'Hahmo');
-    $('.skin').textContent = sk ? sk.name : '–';
-    const mine = own(a); mottoIn.hidden = !mine; $('.motto-view').hidden = mine; $('.logout').hidden = !(mine && ISO.auth && ISO.auth.user);
+    $('.name').textContent = a.name || (sk ? ISO.skinName(a.skin) : ISO.t('p_char'));
+    $('.skin').textContent = sk ? ISO.skinName(a.skin) : '–';
+    const mine = own(a); $('.langrow').hidden = !mine; mottoIn.hidden = !mine; $('.motto-view').hidden = mine; $('.logout').hidden = !(mine && ISO.auth && ISO.auth.user);
     if (mine) { if (document.activeElement !== mottoIn) mottoIn.value = a.motto || ''; } else $('.motto-view').textContent = a.motto || '–';
     drawPic(a);
   }
