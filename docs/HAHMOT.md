@@ -102,7 +102,7 @@ eikä omistajuusjärjestelmää.
 - Yhteyden katketessa yhdistetään uudelleen muistetulla tunnuksella. Testit: tests/online_test.py (25, kaksi selainta).
 
 ## Kielet (src/i18n.js)
-- Suomi ja englanti. Valitsin (FI | EN) kirjautumis- ja rekisteröitymissivulla sekä oman hahmon profiilikortissa. Oletus suomi.
+- Suomi ja englanti. Valitsin (FI | EN) kirjautumis- ja rekisteröitymissivulla sekä kaverilistan Asetuksissa (ratas). Oletus suomi.
 - Vaihto on heti: kirjautumissivut (kirjoitettu teksti säilyy), palvelimen virheilmoitukset, viestikenttä, profiili, huonekalukortti,
   pelaajamäärä, huoneen nimi (Aula / Lobby), asun ja huonekalun nimet sekä ilmoitukset. Valinta tallentuu selaimeen.
 - Infopalkki ja testinapit (vain Maestro) ovat edelleen suomeksi. Testit: tests/lang_test.py (20).
