@@ -136,8 +136,8 @@
     m2.hidden = false; const mb = m2.querySelector('.mute'), rb = m2.querySelector('.report'), mu = isMuted(a.id);
     mb.querySelector('span').textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
     rb.querySelector('span').textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
-    const st = friends.get(a.id);
-    b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
+    const st = friends.get(a.id);   // jo kavereita ('ok'): ei kaverinappia
+    b.hidden = st === 'ok'; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
     b.textContent = ''; if (st === 'ok' || st === 'in') b.insertAdjacentHTML('afterbegin', '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true">');
     b.append(ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add'));
     b.onclick = () => {
