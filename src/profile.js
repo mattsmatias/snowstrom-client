@@ -26,22 +26,20 @@
     #profile .lbl{color:#9fb0c8;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
     #profile .lbl:first-child{margin-top:0}
     #profile input{width:100%;box-sizing:border-box;height:30px;margin-top:3px;padding:0 8px;border-radius:8px;border:1px solid #3a4560;background:#f4f6fa;color:#141820;font-size:14px}
-    #profile .logout{display:block;width:100%;height:32px;margin-top:10px;border-radius:8px;border:1px solid #6b3a48;background:#3a1d29;color:#ffd5df;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
-    #profile .logout[hidden]{display:none}
     #profile .motto-view{margin-top:3px;font-style:italic;color:#dfe5ee;overflow-wrap:anywhere}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
     <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"></div>
-    <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"></button><button type="button" class="report"></button></div><button type="button" class="logout"></button></div>`;
+    <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"></button><button type="button" class="report"></button></div></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
   function texts() {
     box.setAttribute('aria-label', ISO.t('p_aria')); $('.close').setAttribute('aria-label', ISO.t('p_close'));
     $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph');
     $('.l-badges').textContent = ISO.t('p_badges');
-    const bi = $('.badges img'); bi.alt = ISO.t('badge_beta'); bi.title = ISO.t('badge_beta_desc'); $('.logout').textContent = ISO.t('p_logout');
+    const bi = $('.badges img'); bi.alt = ISO.t('badge_beta'); bi.title = ISO.t('badge_beta_desc');
   }
   texts(); ISO.onLang(() => { texts(); render(); });
   let current = null;
@@ -66,7 +64,7 @@
   function render() {
     const a = current; if (!a) return; const sk = ISO.SKINS[a.skin];
     $('.name').textContent = a.name || (sk ? ISO.skinName(a.skin) : ISO.t('p_char'));
-    const mine = own(a); mottoIn.hidden = !mine; $('.motto-view').hidden = mine; $('.logout').hidden = !(mine && ISO.auth && ISO.auth.user);
+    const mine = own(a); mottoIn.hidden = !mine; $('.motto-view').hidden = mine;
     if (mine) { if (document.activeElement !== mottoIn) mottoIn.value = a.motto || ''; } else $('.motto-view').textContent = a.motto || '–';
     drawPic(a);
     if (ISO.profileHook) ISO.profileHook(a, mine, box);                  // kaveripyyntö-nappi (src/social.js)
@@ -80,7 +78,6 @@
   mottoIn.addEventListener('input', () => { if (!current) return; current.motto = mottoIn.value.slice(0, ISO.PROFILE.mottoMax); if (own(current)) { if (ISO.online && ISO.online.active) ISO.online.motto(current.motto); else store.set('pikselihuone.motto', current.motto); } });
   mottoIn.addEventListener('keydown', e => { if (e.key === 'Enter') mottoIn.blur(); });
   $('.close').addEventListener('click', close);
-  $('.logout').addEventListener('click', () => { close(); if (ISO.auth) ISO.auth.logout(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
   // hahmon kosketus avaa profiilin; lattian kosketus sulkee sen ja toimii muuten kuten ennen
   app.onActorTap = a => { if (current === a && !box.hidden) close(); else open(a); };
