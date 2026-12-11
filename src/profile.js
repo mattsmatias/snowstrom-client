@@ -8,14 +8,19 @@
   'use strict';
   ISO.PROFILE = { mottoMax: 38, imgScale: 1.34 };
   const app = ISO.app, R = app.renderer;
-  const css = `#profile{position:fixed;right:8px;bottom:var(--profile-bottom,130px);width:min(176px,48vw);z-index:7;border-radius:12px;background:rgba(14,18,28,.94);
+  const css = `#profile{position:fixed;right:8px;bottom:var(--profile-bottom,130px);width:min(248px,calc(100vw - 16px));z-index:7;border-radius:12px;background:rgba(14,18,28,.94);
       border:1px solid #3a4560;box-shadow:0 6px 20px rgba(0,0,0,.45);color:#e8ecf3;overflow:hidden}
     #profile[hidden]{display:none!important}
     #profile header{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 10px;background:linear-gradient(#2c6fa8,#245c8c);font-weight:700;font-size:14px}
     #profile header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
     #profile .pic{display:flex;justify-content:center;align-items:flex-end;height:160px;box-sizing:border-box;padding:0 0 22.4%;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 100%/cover no-repeat}   /* jalat renkaan keskelle (25.8 %), käyttäjän pyynnöstä hieman alempana (~6 px) */
-    #profile .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}#profile .badges img{width:40px;height:40px;display:block;image-rendering:auto;cursor:help}
+    #profile .bhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    #profile .bcount{color:#8d9ab0;font-size:12px}
+    #profile .badges{display:flex;gap:6px;margin-top:8px}
+    #profile .badges img{width:40px;height:40px;display:block;image-rendering:auto;cursor:help}
+    #profile .badges .slot{flex:none;width:40px;height:40px;box-sizing:border-box;border-radius:8px;background:#1a2130;border:1px solid #2c354a;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+    #profile .sep{height:1px;background:#2a3348;margin:14px 0 12px}
     #badgeTip{position:fixed;z-index:30;width:max-content;max-width:min(220px,calc(100% - 16px));padding:7px 10px;border-radius:8px;background:rgba(14,18,28,.97);border:1px solid #4a5f86;
       box-shadow:0 2px 0 #0c101a,0 6px 16px rgba(0,0,0,.45);color:#dfe5ee;font:12px/1.35 'Ubuntu',system-ui,sans-serif;pointer-events:none}
     #badgeTip b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
@@ -27,23 +32,27 @@
     #profile .mod2 .mute.on{background:#6a4a1c;border-color:#c99a4a}#profile .mod2 .report{background:#5a2a32;border-color:#a8505e}
     #profile .friend:disabled{background:#26314a;border-color:#3a4560;color:#b9c6da;cursor:default}#profile .friend.accept{background:#c07a1c;border-color:#f0b35a}#profile .friend[hidden]{display:none}
     #profile .pic canvas{image-rendering:crisp-edges;image-rendering:pixelated}
-    #profile .rows{padding:6px 10px 10px;font-size:13px;line-height:1.3}
-    #profile .lbl{color:#9fb0c8;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+    #profile .rows{padding:12px 12px 12px;font-size:13px;line-height:1.3}
+    #profile .lbl{color:#a9b6ca;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
     #profile .lbl:first-child{margin-top:0}
-    #profile input{width:100%;box-sizing:border-box;height:30px;margin-top:3px;padding:0 8px;border-radius:8px;border:1px solid #3a4560;background:#f4f6fa;color:#141820;font-size:14px}
-    #profile .motto-view{margin-top:3px;font-style:italic;color:#dfe5ee;overflow-wrap:anywhere}`;
+    #profile input,#profile .motto-view{width:100%;box-sizing:border-box;min-height:40px;margin-top:8px;padding:0 12px;border-radius:8px;border:1px solid #2f3a52;background:#1b2232;
+      color:#eef2f8;font:15px 'Ubuntu',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+    #profile input{height:40px;outline:none}#profile input::placeholder{color:#76829a}#profile input:focus{border-color:#5f86b8}
+    #profile .motto-view{display:flex;align-items:center;padding:9px 12px;overflow-wrap:anywhere}
+    #profile .motto-view[hidden],#profile input[hidden]{display:none}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
-    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"></div>
+    <div class="sep"></div><div class="bhead"><div class="lbl l-badges" style="margin:0"></div><div class="bcount"></div></div>
+    <div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
     <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"><img src="assets/ui/icons/mykista.png" alt="" aria-hidden="true"><span></span></button><button type="button" class="report"><img src="assets/ui/icons/ilmoita.png" alt="" aria-hidden="true"><span></span></button></div></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
   function texts() {
     box.setAttribute('aria-label', ISO.t('p_aria')); $('.close').setAttribute('aria-label', ISO.t('p_close'));
     $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph');
-    $('.l-badges').textContent = ISO.t('p_badges');
+    $('.l-badges').textContent = ISO.t('p_badges'); { const n = box.querySelectorAll('.badges img').length; $('.bcount').textContent = ISO.t(n === 1 ? 'p_badge_n1' : 'p_badge_n', { n }); }
     const bi = $('.badges img'); bi.alt = ISO.t('badge_beta'); bi.removeAttribute('title'); bi.dataset.name = 'badge_beta'; bi.dataset.desc = 'badge_beta_desc';
   }
   texts(); ISO.onLang(() => { texts(); render(); });

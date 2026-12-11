@@ -172,3 +172,4 @@ eikä omistajuusjärjestelmää.
 - Merkin tietolaatikko: hiiri merkin päällä (puhelimessa napautus) näyttää nimen lihavoituna ja kuvauksen merkin yläpuolella (#badgeTip).
 - Kuvakkeet päivitetty taas uuteen sarjaan (sinisävyiset). Uudet: aani.png (Poista mykistys -napissa, kun pelaaja on mykistetty), hylkaa.png (Hylkää-napit). kaveripyynnot.png on nyt käyttäjän kuva.
 - Huonekalukortin otsikko harvinaisuuden mukaan (ISO.FURNI[id].rarity: common / rare / ltd): kaksisävyinen, ohut ääriviiva, hillitty pikselivarjo; merkki COMMON/RARE/LTD + teksti (Harvinainen / Limited Edition). LTD: kultainen alaraita, kultareunainen merkki ja ohut kultainen kortin reuna. Kissapatsas = LTD.
+- Profiilin alaosa: MOTTO-otsikko + tumma kenttä (oma muokattava, muiden luettava), erotinviiva, MERKIT + määrä oikealla ("1 merkki"), 5 merkkipaikkaa 40×40 (tyhjät tummina ruutuina). Kortti 248 px leveä, jotta 5 paikkaa mahtuu.
