@@ -203,5 +203,5 @@
   function layout() { const tp = document.getElementById('tp'); bar.style.bottom = `calc(${(tp ? tp.offsetHeight + 16 : 10)}px + env(safe-area-inset-bottom))`; }
   window.addEventListener('resize', layout); setTimeout(layout, 0); layout();
   { const tp = document.getElementById('tp'); if (tp && window.ResizeObserver) new ResizeObserver(layout).observe(tp); }   // paneelin korkeus muuttuu (rivitys)
-  ISO.chat = { say, said, bubbles, place, input };
+  ISO.chat = { say, said, bubbles, place, input, headCss: a => { const h = headWorld(a); return toCss(h.x, h.y); } };
 })(window.ISO = window.ISO || {});

@@ -45,7 +45,7 @@
   });
   cv.addEventListener('pointermove', e => {
     const p = ptrs.get(e.pointerId);
-    if (!p) { if (e.pointerType === 'mouse') setHover(R.pick(...devPx(e))); return; }
+    if (!p) { if (e.pointerType === 'mouse') { setHover(R.pick(...devPx(e))); actorHover(R.pickActor(...devPx(e))); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (pinch && ptrs.size === 2) {
       const [a, b] = [...ptrs.values()], s = Math.round(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
@@ -68,7 +68,10 @@
     if (ISO.app.onTileSelect) ISO.app.onTileSelect(t);                  // testipenkki (testi.html) kuuntelee valintoja
   };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !ptrs.size) setHover(null); });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !ptrs.size) { setHover(null); actorHover(null); } });
+  // hiiri hahmon päällä: ISO.app.onActorHover(hahmo | null), vain kun hahmo vaihtuu (nimilappu, src/social.js)
+  let hovered = null;
+  function actorHover(a) { if (a === hovered) return; hovered = a; cv.style.cursor = a ? 'pointer' : ''; if (ISO.app.onActorHover) ISO.app.onActorHover(a); }
   cv.addEventListener('wheel', e => { e.preventDefault(); setScale(R.scale + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
   addEventListener('keydown', e => {
     if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;   // kirjoittaminen ei liikuta kameraa eikä zoomaa

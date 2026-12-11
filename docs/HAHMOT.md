@@ -122,3 +122,11 @@ eikä omistajuusjärjestelmää.
 - Kupla on vaakasuunnassa puhujan kohdalla ja häntä (vain alimmassa) osoittaa puhujaan.
 - Uusi kupla liukuu alhaalta paikalleen ja työntää vanhoja ylös samaa tahtia; vanha ei koskaan ole uudemman päällä. Nousu 3 s välein.
 - Testi: tests/bubbles_test.py (kaksi puhujaa, pitkät viestit, kävely; jokainen kuva: ei päällekkäisyyttä, ei yli 14 px hyppäystä).
+
+## Muut pelaajat: nimilappu, kääntyminen, kaverit (src/social.js); profiilin tausta ja merkit
+- Hiiri hahmon päällä: käyttäjänimi tummassa lapussa pään yläpuolella (seuraa hahmoa), kursori osoitin.
+- Toisen hahmon painallus: oma hahmo kääntyy katsomaan sitä (lähin 8 suunnasta, online kaikille px_dir) ja profiili aukeaa.
+- Kaverit emulaattorin valmiilla järjestelmällä (f_list/f_add/f_accept/f_del/f_req/f_new): toisen profiilissa
+  Lisää kaveriksi → Kaveripyyntö lähetetty → Kaverit ✓; saaja näkee "X haluaa olla kaverisi" (Hyväksy / Hylkää), myös kirjautuessa.
+- Profiilikuvan tausta: assets/ui/profile/tausta_talvi.png (talviyö, hahmo jääympyrän päällä).
+- Merkit: Beta-merkki 40×40 (assets/ui/badges/beta.png, tarkoille näytöille beta@2x.png 80×80 samassa koossa), kaikilla pelaajilla.

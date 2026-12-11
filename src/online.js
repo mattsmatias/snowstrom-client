@@ -140,6 +140,6 @@
     dir: d => ISO.net.send({ h: 'px_dir', dir: d }),
     motto: (() => { let t = 0; return m => { clearTimeout(t); t = setTimeout(() => ISO.net.send({ h: 'px_motto', text: m }), 500); }; })(),
     rot: i => ISO.net.send({ h: 'px_rot', i }),
-    start, stop, applyDev, isDev,
+    start, stop, applyDev, isDev, toast: say,
   };
 })(window.ISO = window.ISO || {});

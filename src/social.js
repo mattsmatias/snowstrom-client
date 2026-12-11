@@ -1,0 +1,107 @@
+/* Muut pelaajat (Habbo-tyyli):
+ * - Nimilappu: hiiri hahmon päällä -> käyttäjänimi tummassa lapussa pään yläpuolella (seuraa hahmoa).
+ * - Kääntyminen: kun painat toista hahmoa, oma hahmo kääntyy katsomaan sitä (online: kaikki näkevät, px_dir).
+ * - Kaverit (emulaattorin valmis kaverijärjestelmä: f_list, f_add, f_accept, f_del, f_req, f_new):
+ *   toisen pelaajan profiilissa "Lisää kaveriksi" (tai Pyyntö lähetetty / Hyväksy kaveripyyntö / Kaverit ✓);
+ *   saaja näkee ilmoituksen "X haluaa olla kaverisi" ja napit Hyväksy / Hylkää. Avoimet pyynnöt näytetään myös kirjautuessa. */
+(function (ISO) {
+  'use strict';
+  const app = ISO.app, R = app.renderer;
+  const css = `#nameTag{position:fixed;z-index:7;transform:translate(-50%,-100%);padding:2px 7px 3px;border-radius:6px;background:rgba(10,12,18,.82);
+      border:1px solid rgba(255,255,255,.18);color:#fff;font:700 12px/1.25 'Ubuntu',system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+    #nameTag[hidden],#friendReq[hidden]{display:none!important}
+    #friendReq{position:fixed;left:50%;top:52px;transform:translateX(-50%);z-index:21;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
+      border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
+    #friendReq .row{display:flex;gap:8px;margin-top:10px}
+    #friendReq button{flex:1;height:38px;border-radius:9px;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer;border:1px solid #3a4560;background:#26314a;color:#fff}
+    #friendReq button.yes{background:#2f8a52;border-color:#6fbf8a}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+  const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  const online = () => ISO.online && ISO.online.active;
+
+  // ---- nimilappu ----
+  const tag = Object.assign(document.createElement('div'), { id: 'nameTag', hidden: true }); document.body.appendChild(tag);
+  let hoverA = null, raf = 0;
+  function placeTag() {
+    raf = 0; if (!hoverA || !R.actors.includes(hoverA)) { tag.hidden = true; hoverA = null; return; }
+    const p = ISO.chat.headCss(hoverA); tag.style.left = Math.round(p.x) + 'px'; tag.style.top = Math.round(p.y - 4) + 'px';
+    raf = requestAnimationFrame(placeTag);                               // seuraa kävellessä
+  }
+  app.onActorHover = a => {
+    hoverA = a; cancelAnimationFrame(raf); raf = 0;
+    if (!a) { tag.hidden = true; return; }
+    tag.textContent = a.name || ISO.skinName(a.skin); tag.hidden = false; placeTag();
+  };
+
+  // ---- oma hahmo kääntyy katsomaan painettua hahmoa ----
+  ISO.dirTowards = (from, to) => {
+    const dx = to.x - from.x, dy = to.y - from.y; if (!dx && !dy) return null;
+    const ang = Math.atan2(dy, dx); let best = 0, bd = Infinity;
+    ISO.DIRS.forEach((d, i) => { const e = Math.abs(Math.atan2(Math.sin(ang - Math.atan2(d.dy, d.dx)), Math.cos(ang - Math.atan2(d.dy, d.dx)))); if (e < bd - 1e-9) { bd = e; best = i; } });
+    return best;
+  };
+  const prevTap = app.onActorTap;
+  app.onActorTap = a => {
+    const me = R.actors[0];
+    if (me && a !== me && !me.step && !(me.path && me.path.length)) {
+      const d = ISO.dirTowards(me, a);
+      if (d !== null && d !== me.dir) { me.dir = d; R.dirty = true; app.draw(); if (online()) ISO.online.dir(d); }
+    }
+    if (prevTap) prevTap(a);
+  };
+
+  // ---- kaverit ----
+  const friends = new Map();            // pelaajan id -> 'ok' | 'in' | 'out'
+  const shown = new Set(); const queue = [];
+  const box = Object.assign(document.createElement('div'), { id: 'friendReq', hidden: true }); box.setAttribute('role', 'alertdialog'); document.body.appendChild(box);
+  let cur = null;
+  function showNext() {
+    if (cur || !queue.length) return;
+    cur = queue.shift(); box.hidden = false; paintReq();
+  }
+  function paintReq() {
+    if (!cur) return;
+    box.innerHTML = `<div class="txt">${ISO.t('fr_wants', { name: esc(cur.name) })}</div><div class="row"><button type="button" class="yes"></button><button type="button" class="no"></button></div>`;
+    box.querySelector('.yes').textContent = ISO.t('fr_yes'); box.querySelector('.no').textContent = ISO.t('fr_no');
+    box.querySelector('.yes').onclick = () => answer(true); box.querySelector('.no').onclick = () => answer(false);
+  }
+  function answer(yes) {
+    const r = cur; cur = null; box.hidden = true;
+    if (yes) { ISO.net.send({ h: 'f_accept', id: r.id }); friends.set(r.id, 'ok'); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: r.name })); }
+    else { ISO.net.send({ h: 'f_del', id: r.id }); friends.delete(r.id); }
+    refreshProfile(); setTimeout(showNext, 250);
+  }
+  function ask(r) { if (shown.has(r.id)) return; shown.add(r.id); queue.push(r); showNext(); }
+  function refreshProfile() { if (ISO.profile) ISO.profile.refresh(); }
+  ISO.net.on(pk => {
+    switch (pk.h) {
+      case 'f_list':
+        friends.clear(); for (const f of pk.list || []) { friends.set(f.id, f.status); if (f.status === 'in') ask({ id: f.id, name: f.name }); }
+        refreshProfile(); break;
+      case 'f_req': friends.set(pk.from.id, 'in'); ask({ id: pk.from.id, name: pk.from.name }); refreshProfile(); break;
+      case 'f_new': friends.set(pk.id, 'ok'); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: pk.name })); refreshProfile(); break;
+      case 'notice':
+        if (pk.key === 'f_sent') ISO.online && ISO.online.toast(ISO.t('fr_sent'));
+        else if (pk.key === 'f_exists') ISO.online && ISO.online.toast(ISO.t('fr_exists'));
+        else if (pk.key === 'f_now_friends') refreshProfile();
+        else if (pk.key === 'f_not_found') ISO.online && ISO.online.toast(ISO.t('fr_notfound'));
+        break;
+      case '_closed': cur = null; box.hidden = true; queue.length = 0; shown.clear(); break;
+    }
+  });
+  // profiilikortin nappi (toisen pelaajan kortissa, online)
+  ISO.profileHook = (a, mine, card) => {
+    const b = card.querySelector('.friend');
+    if (mine || !online() || !a.id) { b.hidden = true; return; }
+    const st = friends.get(a.id);
+    b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
+    b.textContent = ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add');
+    b.onclick = () => {
+      if (st === 'in') { ISO.net.send({ h: 'f_accept', id: a.id }); friends.set(a.id, 'ok'); const i = queue.findIndex(q => q.id === a.id); if (i >= 0) queue.splice(i, 1); if (cur && cur.id === a.id) { cur = null; box.hidden = true; showNext(); } }
+      else { ISO.net.send({ h: 'f_add', id: a.id }); friends.set(a.id, 'out'); }
+      refreshProfile();
+    };
+  };
+  ISO.onLang(() => { if (hoverA) tag.textContent = hoverA.name || ISO.skinName(hoverA.skin); paintReq(); });
+  ISO.social = { friends, get request() { return cur; } };
+})(window.ISO = window.ISO || {});

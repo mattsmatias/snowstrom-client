@@ -14,7 +14,10 @@
     #profile header{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 10px;background:linear-gradient(#2c6fa8,#245c8c);font-weight:700;font-size:14px}
     #profile header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-    #profile .pic{display:flex;justify-content:center;align-items:flex-end;padding:6px 0 4px;background:radial-gradient(ellipse at 50% 92%,#3b4a68 0 28%,transparent 30%),linear-gradient(#1b2335,#141a28)}
+    #profile .pic{display:flex;justify-content:center;align-items:flex-end;height:118px;box-sizing:border-box;padding:0 0 13px;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 100%/cover no-repeat}
+    #profile .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}#profile .badges img{width:40px;height:40px;display:block}
+    #profile .friend{display:block;width:100%;height:34px;margin-top:8px;border-radius:8px;border:1px solid #6fbf8a;background:#2f8a52;color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #profile .friend:disabled{background:#26314a;border-color:#3a4560;color:#b9c6da;cursor:default}#profile .friend.accept{background:#c07a1c;border-color:#f0b35a}#profile .friend[hidden]{display:none}
     #profile .pic canvas{image-rendering:crisp-edges;image-rendering:pixelated}
     #profile .rows{padding:6px 10px 10px;font-size:13px;line-height:1.3}
     #profile .lbl{color:#9fb0c8;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
@@ -28,14 +31,17 @@
   const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
-    <div class="lbl l-skin"></div><div class="skin"></div><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
+    <div class="lbl l-skin"></div><div class="skin"></div>
+    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" srcset="assets/ui/badges/beta@2x.png 2x" width="40" height="40" alt="Beta"></div>
+    <button type="button" class="friend" hidden></button><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
   $('.langrow').appendChild(ISO.langPicker());
   function texts() {
     box.setAttribute('aria-label', ISO.t('p_aria')); $('.close').setAttribute('aria-label', ISO.t('p_close'));
     $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph'); $('.l-skin').textContent = ISO.t('p_outfit');
-    $('.l-lang').textContent = ISO.t('lang'); $('.logout').textContent = ISO.t('p_logout');
+    $('.l-lang').textContent = ISO.t('lang'); $('.l-badges').textContent = ISO.t('p_badges');
+    const bi = $('.badges img'); bi.alt = ISO.t('badge_beta'); bi.title = ISO.t('badge_beta_desc'); $('.logout').textContent = ISO.t('p_logout');
   }
   texts(); ISO.onLang(() => { texts(); render(); });
   let current = null;
@@ -64,6 +70,7 @@
     const mine = own(a); $('.langrow').hidden = !mine; mottoIn.hidden = !mine; $('.motto-view').hidden = mine; $('.logout').hidden = !(mine && ISO.auth && ISO.auth.user);
     if (mine) { if (document.activeElement !== mottoIn) mottoIn.value = a.motto || ''; } else $('.motto-view').textContent = a.motto || '–';
     drawPic(a);
+    if (ISO.profileHook) ISO.profileHook(a, mine, box);                  // kaveripyyntö-nappi (src/social.js)
   }
   // paikka: oikea alakulma, kirjoituspalkin (tai paneelin) yläpuolella
   function layout() { const bar = document.getElementById('chatBar') || document.getElementById('tp'); const top = bar ? bar.getBoundingClientRect().top : innerHeight - 10;
