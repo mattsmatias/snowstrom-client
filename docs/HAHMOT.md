@@ -129,7 +129,7 @@ eikä omistajuusjärjestelmää.
 - Kaverit emulaattorin valmiilla järjestelmällä (f_list/f_add/f_accept/f_del/f_req/f_new): toisen profiilissa
   Lisää kaveriksi → Kaveripyyntö lähetetty → Kaverit ✓; saaja näkee "X haluaa olla kaverisi" (Hyväksy / Hylkää), myös kirjautuessa.
 - Profiilikuvan tausta: assets/ui/profile/tausta_talvi.png (talviyö, hahmo jääympyrän päällä).
-- Merkit: Beta-merkki näkyy 40×40; tiedostot beta.png (40), beta@2x (80), @3x (120), @4x (160) – tehty merkin omasta pikselitarkkuudesta (~154 px) ja terävöity, selain valitsee näytön mukaan.
+- Merkit: Beta-merkki näkyy 40×40; tiedosto assets/ui/badges/beta.png on käyttäjän alkuperäinen kuva sellaisenaan (1254×1254), selain pienentää näytölle.
 
 ## Kaverilista (src/friendbar.js)
 - Palkki ruudun alareunassa (online), viestikenttä sen yläpuolella (molemmat enintään 760 px leveät).
@@ -137,3 +137,10 @@ eikä omistajuusjärjestelmää.
   Paikalla olevat ensin, sitten aakkosissa; paljon kavereita: vierii vaakasuunnassa. Päivittyy heti (f_list, f_on, f_new).
 - Laatan painallus: nimi + tila (Samassa huoneessa / Paikalla / Ei paikalla), Näytä profiili (jos samassa huoneessa), Poista kavereista (vahvistus).
 - Oikealla: Lisää kaveri (käyttäjänimi -> kaveripyyntö) ja Asetukset (kieli FI/EN, kirjaudu ulos).
+
+## Mykistys, ilmoitus, testinapit
+- Toisen pelaajan profiilissa (online): Mykistä / Poista mykistys ja Ilmoita.
+- Mykistys on tilikohtainen ja tallentuu selaimeen: mykistetyn viestit, "…"-kupla ja historian viestit eivät näy.
+- Ilmoita: syy (kiusaaminen, sopimaton kieli, huijaus, sopimaton nimi/motto, muu) pakollinen + lisätiedot (enintään 500 merkkiä);
+  lähtee palvelimen report-pakettina (syy "pixeltown:<syy>") moderaattoreiden tietokantaan.
+- Testinapit (kääntö, zoomaus; vain Maestro) ovat oikeassa yläkulmassa; info vieressä tai kapealla näytöllä niiden alla.

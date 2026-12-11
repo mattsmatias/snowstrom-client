@@ -54,7 +54,7 @@
     const s = R.fitScale(), W = R.buffer.width, H = R.buffer.height, cw = R.canvas.width, ch = R.canvas.height;
     if (W * (s + 1) <= cw * 1.25 && H * (s + 1) <= ch * 0.95) app.setScale(s + 1);
     if (ISO.testpanel) ISO.testpanel.renderPanel();
-    if (ISO.chatlog) ISO.chatlog.set(pk.history || []);
+    if (ISO.chatlog) ISO.chatlog.set((pk.history || []).filter(m => !(ISO.social && ISO.social.isMuted(m.id))));
     applyDev();
     if (ISO.furniInfo) ISO.furniInfo.close(); if (ISO.profile) ISO.profile.close();
     redraw();
@@ -69,8 +69,9 @@
       case 'px_left': if (a && a !== me) { byId.delete(pk.id); setActors(); if (ISO.profile && ISO.profile.current === a) ISO.profile.close(); } break;
       case 'px_step': if (a) { ISO.netStep(a, pk.x, pk.y, pk.nx, pk.ny, pk.dir); app.kick(); } break;
       case 'px_stop': if (a) { ISO.netStop(a, { x: pk.x, y: pk.y, dir: pk.dir }); redraw(); app.kick(); } break;
-      case 'px_chat': if (a) { a.typing = false; if (ISO.chat.say(pk.text, a, pk.t)) ISO.chat.said(); if (a === me) lastChat = ''; } break;
-      case 'px_typing': if (a && a !== me) { a.typing = pk.on; ISO.chat.place(); } break;
+      case 'px_chat': if (a && ISO.social && ISO.social.isMuted(a.id)) break;   // mykistetty: ei kuplaa, ei historiaan
+        if (a) { a.typing = false; if (ISO.chat.say(pk.text, a, pk.t)) ISO.chat.said(); if (a === me) lastChat = ''; } break;
+      case 'px_typing': if (a && a !== me) { a.typing = pk.on && !(ISO.social && ISO.social.isMuted(a.id)); ISO.chat.place(); } break;
       case 'px_dir': if (a && !a.step) { a.dir = pk.dir; redraw(); } break;
       case 'px_motto': if (a) { a.motto = pk.motto; if (ISO.profile) ISO.profile.refresh(); } break;
       case 'px_rot': { const f = R.furni.find(x => x.i === pk.i); if (f) { f.rot = pk.rot; redraw(); if (ISO.furniInfo && ISO.furniInfo.current === f) ISO.furniInfo.refresh(); } break; }

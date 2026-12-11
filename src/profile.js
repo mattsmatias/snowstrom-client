@@ -15,8 +15,11 @@
     #profile header span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     #profile header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
     #profile .pic{display:flex;justify-content:center;align-items:flex-end;height:118px;box-sizing:border-box;padding:0 0 13px;background:#1b2a4a url(assets/ui/profile/tausta_talvi.png) 50% 100%/cover no-repeat}
-    #profile .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}#profile .badges img{width:40px;height:40px;display:block}
+    #profile .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}#profile .badges img{width:40px;height:40px;display:block;image-rendering:auto}
     #profile .friend{display:block;width:100%;height:34px;margin-top:8px;border-radius:8px;border:1px solid #6fbf8a;background:#2f8a52;color:#fff;font:700 13px 'Ubuntu',system-ui,sans-serif;cursor:pointer}
+    #profile .mod2{display:flex;gap:6px;margin-top:6px}#profile .mod2[hidden]{display:none}
+    #profile .mod2 button{flex:1;min-width:0;height:32px;border-radius:8px;border:1px solid #3a4560;background:#26314a;color:#fff;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer;padding:0 4px}
+    #profile .mod2 .mute.on{background:#6a4a1c;border-color:#c99a4a}#profile .mod2 .report{background:#5a2a32;border-color:#a8505e}
     #profile .friend:disabled{background:#26314a;border-color:#3a4560;color:#b9c6da;cursor:default}#profile .friend.accept{background:#c07a1c;border-color:#f0b35a}#profile .friend[hidden]{display:none}
     #profile .pic canvas{image-rendering:crisp-edges;image-rendering:pixelated}
     #profile .rows{padding:6px 10px 10px;font-size:13px;line-height:1.3}
@@ -32,8 +35,8 @@
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
     <div class="lbl l-skin"></div><div class="skin"></div>
-    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" srcset="assets/ui/badges/beta@2x.png 2x, assets/ui/badges/beta@3x.png 3x, assets/ui/badges/beta@4x.png 4x" width="40" height="40" alt="Beta"></div>
-    <button type="button" class="friend" hidden></button><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
+    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"></div>
+    <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"></button><button type="button" class="report"></button></div><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
   $('.langrow').appendChild(ISO.langPicker());

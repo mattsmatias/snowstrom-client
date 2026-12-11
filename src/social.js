@@ -93,10 +93,47 @@
       case '_closed': cur = null; box.hidden = true; queue.length = 0; shown.clear(); changed(); break;
     }
   });
+  // ---- mykistys (tässä selaimessa, tilikohtainen) ja ilmoitus moderaattoreille (palvelimen report-paketti) ----
+  const muteKey = () => 'pikselihuone.muted.' + (ISO.auth.user ? ISO.auth.user.id : 0);
+  let muted = new Set(), mutedFor = null;
+  function loadMuted() { const k = muteKey(); if (k === mutedFor) return; mutedFor = k; try { muted = new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { muted = new Set(); } }
+  const isMuted = id => { loadMuted(); return muted.has(id); };
+  function setMuted(a, on) {
+    loadMuted(); if (on) muted.add(a.id); else muted.delete(a.id);
+    try { localStorage.setItem(muteKey(), JSON.stringify([...muted])); } catch (e) { /* - */ }
+    if (on) { a.typing = false; for (const b of [...ISO.chat.bubbles]) if (b.actor === a) { b.el.remove(); ISO.chat.bubbles.splice(ISO.chat.bubbles.indexOf(b), 1); } ISO.chat.place(); }
+    ISO.online.toast(ISO.t(on ? 'mu_on' : 'mu_off', { name: a.name })); refreshProfile();
+  }
+  const REASONS = ['bully', 'lang', 'scam', 'name', 'other'];
+  const rp = Object.assign(document.createElement('div'), { className: 'fpop', id: 'reportBox', hidden: true }); rp.setAttribute('role', 'dialog'); document.body.appendChild(rp);
+  function openReport(a) {
+    rp.innerHTML = `<h3>${esc(ISO.t('rp_title', { name: a.name }))}</h3><form novalidate>
+      <label style="display:block;font-size:13px;color:#a9bfdc;margin:8px 0 4px">${esc(ISO.t('rp_reason'))}</label>
+      <select name="r" style="width:100%;height:40px;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Ubuntu',system-ui,sans-serif">
+      <option value="">${esc(ISO.t('rp_pick'))}</option>${REASONS.map(k => `<option value="${k}">${esc(ISO.t('rp_r_' + k))}</option>`).join('')}</select>
+      <label style="display:block;font-size:13px;color:#a9bfdc;margin:10px 0 4px">${esc(ISO.t('rp_text'))}</label>
+      <textarea name="t" maxlength="500" rows="3" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #3a4560;background:#eef3fb;color:#0e1b33;font:15px 'Ubuntu',system-ui,sans-serif;padding:8px;resize:vertical"></textarea>
+      <button type="submit" class="act danger" disabled>${esc(ISO.t('rp_send'))}</button><button type="button" class="act cancel">${esc(ISO.t('rp_cancel'))}</button></form>`;
+    rp.hidden = false; rp.style.left = '50%'; rp.style.top = '50%'; rp.style.transform = 'translate(-50%,-50%)'; rp.style.bottom = 'auto';
+    const f = rp.querySelector('form'), sel = f.querySelector('select'), send = f.querySelector('[type=submit]');
+    sel.onchange = () => { send.disabled = !sel.value; };
+    f.querySelector('.cancel').onclick = () => { rp.hidden = true; };
+    f.onsubmit = e => {
+      e.preventDefault(); if (!sel.value) return;
+      const text = f.querySelector('textarea').value.trim().slice(0, 500);
+      ISO.net.send({ h: 'report', who: String(a.name).slice(0, 40), reason: ('pixeltown:' + sel.value).slice(0, 60), text: text || undefined });
+      rp.hidden = true; ISO.online.toast(ISO.t('rp_done'));
+    };
+    sel.focus();
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !rp.hidden) rp.hidden = true; });
   // profiilikortin nappi (toisen pelaajan kortissa, online)
   ISO.profileHook = (a, mine, card) => {
-    const b = card.querySelector('.friend');
-    if (mine || !online() || !a.id) { b.hidden = true; return; }
+    const b = card.querySelector('.friend'), m2 = card.querySelector('.mod2');
+    if (mine || !online() || !a.id) { b.hidden = true; m2.hidden = true; return; }
+    m2.hidden = false; const mb = m2.querySelector('.mute'), rb = m2.querySelector('.report'), mu = isMuted(a.id);
+    mb.textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
+    rb.textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
     const st = friends.get(a.id);
     b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
     b.textContent = ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add');
@@ -108,5 +145,5 @@
   };
   ISO.onLang(() => { if (hoverA) tag.textContent = hoverA.name || ISO.skinName(hoverA.skin); paintReq(); });
   function remove(id) { ISO.net.send({ h: 'f_del', id }); friends.delete(id); info.delete(id); refreshProfile(); changed(); }
-  ISO.social = { friends, info, remove, onChange: fn => { subs.add(fn); return () => subs.delete(fn); }, get request() { return cur; } };
+  ISO.social = { friends, info, remove, isMuted, openReport, onChange: fn => { subs.add(fn); return () => subs.delete(fn); }, get request() { return cur; } };
 })(window.ISO = window.ISO || {});

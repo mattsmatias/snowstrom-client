@@ -201,7 +201,7 @@
   function said() { lastRise = performance.now(); }
   // pidä palkki paneelin yläpuolella
   // palkki testipaneelin ja kaverilistan (--fbar, src/friendbar.js) yläpuolelle
-  function layout() { const tp = document.getElementById('tp'), tpH = tp && getComputedStyle(tp).display !== 'none' ? tp.offsetHeight + 6 : 0; bar.style.bottom = `calc(${tpH + 10}px + var(--fbar, 0px) + env(safe-area-inset-bottom))`; }
+  function layout() { bar.style.bottom = 'calc(10px + var(--fbar, 0px) + env(safe-area-inset-bottom))'; }
   window.addEventListener('resize', layout); setTimeout(layout, 0); layout();
   { const tp = document.getElementById('tp'); if (tp && window.ResizeObserver) new ResizeObserver(layout).observe(tp); }   // paneelin korkeus muuttuu (rivitys)
   ISO.chat = { say, said, bubbles, place, input, layout, headData: s => { headIcon(s); return headCache[s] || null; }, headCss: a => { const h = headWorld(a); return toCss(h.x, h.y); } };

@@ -41,7 +41,7 @@
   bar.innerHTML = `<div class="list" role="list"></div><button type="button" class="icon add" aria-expanded="false">${ICON_ADD}</button><button type="button" class="icon gear" aria-expanded="false">${ICON_GEAR}</button>`;
   document.body.appendChild(bar);
   const list = bar.querySelector('.list'), addBtn = bar.querySelector('.add'), gearBtn = bar.querySelector('.gear');
-  const pop = Object.assign(document.createElement('div'), { className: 'fpop', hidden: true }); pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
+  const pop = Object.assign(document.createElement('div'), { className: 'fpop', id: 'friendPop', hidden: true }); pop.setAttribute('role', 'dialog'); document.body.appendChild(pop);
   let popFor = null;   // 'add' | 'gear' | friend id
 
   function headImg(skin) {

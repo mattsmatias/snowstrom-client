@@ -41,6 +41,10 @@
       fb_list: 'Kaverit', fb_none: 'Ei vielä kavereita – lisää kaveri oikealta', fb_online: 'Paikalla', fb_offline: 'Ei paikalla', fb_here: 'Samassa huoneessa',
       fb_profile: 'Näytä profiili', fb_remove: 'Poista kavereista', fb_remove_sure: 'Paina uudelleen: poista', fb_add: 'Lisää kaveri', fb_add_ph: 'Käyttäjänimi',
       fb_send: 'Lähetä kaveripyyntö', fb_settings: 'Asetukset', fb_self: 'Et voi lisätä itseäsi',
+      mu_mute: 'Mykistä', mu_unmute: 'Poista mykistys', mu_on: '{name} mykistetty – et näe hänen viestejään', mu_off: '{name}: mykistys poistettu',
+      rp_btn: 'Ilmoita', rp_title: 'Ilmoita pelaajasta {name}', rp_reason: 'Syy', rp_text: 'Lisätietoja (valinnainen)', rp_send: 'Lähetä ilmoitus', rp_cancel: 'Peruuta',
+      rp_done: 'Ilmoitus lähetetty moderaattoreille – kiitos!', rp_pick: 'Valitse syy',
+      rp_r_bully: 'Kiusaaminen tai häirintä', rp_r_lang: 'Sopimaton kieli', rp_r_scam: 'Huijaus tai tunnusten kalastelu', rp_r_name: 'Sopimaton nimi tai motto', rp_r_other: 'Muu syy',
       h_title: 'Keskusteluhistoria', h_open: 'Näytä keskusteluhistoria', h_close: 'Sulje historia', h_empty: 'Ei vielä viestejä tässä huoneessa',
     },
     en: {
@@ -72,6 +76,10 @@
       fb_list: 'Friends', fb_none: 'No friends yet – add one on the right', fb_online: 'Online', fb_offline: 'Offline', fb_here: 'In this room',
       fb_profile: 'Show profile', fb_remove: 'Remove friend', fb_remove_sure: 'Tap again to remove', fb_add: 'Add friend', fb_add_ph: 'Username',
       fb_send: 'Send friend request', fb_settings: 'Settings', fb_self: 'You cannot add yourself',
+      mu_mute: 'Mute', mu_unmute: 'Unmute', mu_on: '{name} muted – you will not see their messages', mu_off: '{name} unmuted',
+      rp_btn: 'Report', rp_title: 'Report {name}', rp_reason: 'Reason', rp_text: 'Details (optional)', rp_send: 'Send report', rp_cancel: 'Cancel',
+      rp_done: 'Report sent to the moderators – thank you!', rp_pick: 'Pick a reason',
+      rp_r_bully: 'Bullying or harassment', rp_r_lang: 'Inappropriate language', rp_r_scam: 'Scam or phishing', rp_r_name: 'Inappropriate name or motto', rp_r_other: 'Other',
       h_title: 'Chat history', h_open: 'Show chat history', h_close: 'Close history', h_empty: 'No messages in this room yet',
     },
   };
