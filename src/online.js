@@ -20,6 +20,7 @@
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const toast = Object.assign(document.createElement('div'), { id: 'pxToast', hidden: true }); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
   const count = Object.assign(document.createElement('div'), { id: 'pxCount', hidden: true }); document.body.appendChild(count);
+  ISO.ONLINE = { enterMs: 6000 };
   let toastT = 0;
   function say(text, ms = 2600) { toast.textContent = text; toast.hidden = false; clearTimeout(toastT); if (ms) toastT = setTimeout(() => { toast.hidden = true; }, ms); }
   const FAIL = { 'Slow down a little': 'o_slow', 'Code is not allowed in chat': 'o_code', 'Links are not allowed in chat': 'o_link', "Don't repeat the same message": 'o_repeat', full: 'o_full' };
@@ -43,7 +44,7 @@
   function setActors() { app.setActors([me, ...[...byId.values()].filter(a => a !== me)]); showCount(); }
 
   function onRoom(pk) {
-    byId.clear(); myId = pk.me; active = true;
+    byId.clear(); myId = pk.me; active = true; linkUp = true; clearTimeout(enterT); enterTries = 0;
     const def = pk.room, i = ISO.ROOMS.findIndex(r => r.id === def.id);
     if (i >= 0) ISO.ROOMS[i] = def; else ISO.ROOMS.push(def);
     app.loadRoom(def.id);
@@ -62,7 +63,9 @@
   function handle(pk) {
     if (pk.h === 'px_room') { onRoom(pk); return; }
     if (pk.h === '_closed') { lost(pk); return; }
+    if (pk.h === 'restart' || pk.h === 'restart_soon') { if (active) say(ISO.t('o_restart'), 0); return; }
     if (!active) return;
+    if (pk.h === 'px_users') { reconcile(pk); return; }
     const a = pk.id !== undefined ? byId.get(pk.id) : null;
     switch (pk.h) {
       case 'px_join': actorFor(pk.u); setActors(); break;
@@ -88,14 +91,37 @@
     if (ISO.furniInfo) ISO.furniInfo.refresh();
     placeCount();
   }
+  // huoneeseen tulo: jos vastausta ei tule (paketti hukkui), yritetään uudelleen ja lopulta uudella yhteydellä
+  let enterT = 0, enterTries = 0, linkUp = false;
+  function enter() {
+    clearTimeout(enterT); ISO.net.send({ h: 'px_enter' });
+    enterT = setTimeout(() => { if (++enterTries <= 2) enter(); else { enterTries = 0; ISO.net.dead(); } }, ISO.ONLINE.enterMs);
+  }
   function start() {
     me = ISO.testpanel ? ISO.testpanel.actors[0] : R.actors[0];
     me.name = ISO.auth.user ? ISO.auth.user.name : me.name;
-    ISO.net.send({ h: 'px_enter' });
+    enterTries = 0; enter();
   }
+  // Tarkistus: palvelin kertoo, ketkä huoneessa oikeasti ovat. Puuttuvat lisätään, lähteneet poistetaan, seisovat siirretään
+  // oikeaan ruutuun. Näin yksikin hukkunut viesti ei jätä pelaajaa näkymättömiin (ennen auttoi vain sivun päivitys).
+  function reconcile(pk) {
+    const ids = new Set(pk.users.map(u => u.id)); let changed = false;
+    for (const [id, a] of byId) if (a !== me && !ids.has(id)) { byId.delete(id); changed = true; if (ISO.profile && ISO.profile.current === a) ISO.profile.close(); }
+    for (const u of pk.users) {
+      const a = byId.get(u.id);
+      if (!a) { actorFor(u); changed = true; continue; }
+      if (!a.step && !(a.path && a.path.length) && !u.nx && (a.x !== u.x || a.y !== u.y)) { a.x = u.x; a.y = u.y; a.dir = u.dir; a.state = 'idle'; a.fx = a.fy = undefined; changed = true; }
+      if (a.motto !== (u.motto || '')) a.motto = u.motto || '';
+    }
+    for (const f of pk.furni || []) { const x = R.furni.find(q => q.i === f.i); if (x && x.rot !== f.rot) { x.rot = f.rot; changed = true; } }
+    if (changed) { setActors(); redraw(); }
+  }
+  function syncNow() { if (active && linkUp && ISO.net.open) ISO.net.send({ h: 'px_sync' }); }
+  setInterval(syncNow, 15000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
   function stop() {
     if (!active && tries < 0) { applyDev(); return; }
-    tries = -1; clearTimeout(retryT); active = false; byId.clear(); typingSent = false; count.hidden = true; applyDev();
+    tries = -1; clearTimeout(retryT); clearTimeout(enterT); active = false; linkUp = false; byId.clear(); typingSent = false; count.hidden = true; applyDev();
     if (me) { me.net = false; me.netStop = null; me.typing = false; app.setActors([me]); }
     if (ISO.testpanel) ISO.testpanel.renderPanel();
   }
@@ -104,12 +130,12 @@
   const RETRY = [500, 1000, 2000, 3000, 5000, 5000, 8000, 10000, 10000, 15000, 15000, 20000, 20000, 30000, 30000];
   let tries = -1, retryT = 0, connecting = false;
   function lost(pk) {
-    const was = active || tries >= 0; clearOthers();
+    const was = active || tries >= 0; linkUp = false; clearTimeout(enterT);
+    for (const a of byId.values()) a.typing = false;                    // "…"-kuplat pois; hahmot jäävät paikoilleen
     if (!was || !ISO.auth.user) { stop(); return; }
     const why = pk && pk.reason || '';
     if (/somewhere else/i.test(why)) { stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_elsewhere' }); return; }
     if (pk && (pk.code === 4002 || pk.code === 4004 || why === 'logged_out')) { stop(); ISO.auth.user = null; ISO.auth.show('login', pk.code === 4002 ? { key: 'banned' } : pk.code === 4004 ? { key: 'maintenance' } : undefined); return; }
-    active = false; count.hidden = true;
     if (tries < 0) tries = 0;
     say(ISO.t('o_reconnecting'), 0); schedule();
   }
@@ -136,11 +162,11 @@
   ISO.online = {
     get active() { return active; }, get me() { return me; }, byId,
     walk: t => ISO.net.send({ h: 'px_walk', x: t.x, y: t.y }),
-    chat: text => { lastChat = text; typingSent = false; ISO.net.send({ h: 'px_chat', text }); },
+    chat: text => { if (!linkUp || !ISO.net.open) { say(ISO.t('o_reconnecting'), 2500); return false; } lastChat = text; typingSent = false; ISO.net.send({ h: 'px_chat', text }); return true; },
     typing: on => { if (on === typingSent) return; typingSent = on; ISO.net.send({ h: 'px_typing', on }); },
     dir: d => ISO.net.send({ h: 'px_dir', dir: d }),
     motto: (() => { let t = 0; return m => { clearTimeout(t); t = setTimeout(() => ISO.net.send({ h: 'px_motto', text: m }), 500); }; })(),
     rot: i => ISO.net.send({ h: 'px_rot', i }),
-    start, stop, applyDev, isDev, toast: say,
+    start, stop, applyDev, isDev, toast: say, syncNow, get linkUp() { return linkUp; },
   };
 })(window.ISO = window.ISO || {});

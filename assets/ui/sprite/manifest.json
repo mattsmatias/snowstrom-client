@@ -1,0 +1,533 @@
+{
+ "lahde": "käyttäjän UI-spritesheet (1536×1024)",
+ "osat": {
+  "ikkuna_kirjaudu": {
+   "file": "ikkuna_kirjaudu.png",
+   "w": 587,
+   "h": 565,
+   "lahde": [
+    21,
+    13,
+    608,
+    578
+   ]
+  },
+  "ikkuna_rekisteroidy": {
+   "file": "ikkuna_rekisteroidy.png",
+   "w": 579,
+   "h": 566,
+   "lahde": [
+    621,
+    13,
+    1200,
+    579
+   ]
+  },
+  "nappi_kirjaudu": {
+   "file": "nappi_kirjaudu.png",
+   "w": 300,
+   "h": 73,
+   "lahde": [
+    1225,
+    26,
+    1525,
+    99
+   ]
+  },
+  "nappi_kirjaudu_korostus": {
+   "file": "nappi_kirjaudu_korostus.png",
+   "w": 300,
+   "h": 71,
+   "lahde": [
+    1225,
+    101,
+    1525,
+    172
+   ]
+  },
+  "nappi_kirjaudu_painettu": {
+   "file": "nappi_kirjaudu_painettu.png",
+   "w": 300,
+   "h": 72,
+   "lahde": [
+    1225,
+    174,
+    1525,
+    246
+   ]
+  },
+  "nappi_luo_tili": {
+   "file": "nappi_luo_tili.png",
+   "w": 300,
+   "h": 73,
+   "lahde": [
+    1225,
+    264,
+    1525,
+    337
+   ]
+  },
+  "nappi_luo_tili_korostus": {
+   "file": "nappi_luo_tili_korostus.png",
+   "w": 300,
+   "h": 72,
+   "lahde": [
+    1225,
+    339,
+    1525,
+    411
+   ]
+  },
+  "nappi_luo_tili_painettu": {
+   "file": "nappi_luo_tili_painettu.png",
+   "w": 300,
+   "h": 73,
+   "lahde": [
+    1225,
+    413,
+    1525,
+    486
+   ]
+  },
+  "nappi_rekisteroidy": {
+   "file": "nappi_rekisteroidy.png",
+   "w": 300,
+   "h": 61,
+   "lahde": [
+    1225,
+    502,
+    1525,
+    563
+   ]
+  },
+  "nappi_unohditko_salasanan": {
+   "file": "nappi_unohditko_salasanan.png",
+   "w": 300,
+   "h": 60,
+   "lahde": [
+    1225,
+    567,
+    1525,
+    627
+   ]
+  },
+  "ikkuna_tyhja_levea": {
+   "file": "ikkuna_tyhja_levea.png",
+   "w": 325,
+   "h": 290,
+   "lahde": [
+    16,
+    598,
+    341,
+    888
+   ]
+  },
+  "ikkuna_tyhja_kapea": {
+   "file": "ikkuna_tyhja_kapea.png",
+   "w": 218,
+   "h": 284,
+   "lahde": [
+    354,
+    603,
+    572,
+    887
+   ]
+  },
+  "kentta_kayttaja": {
+   "file": "kentta_kayttaja.png",
+   "w": 269,
+   "h": 52,
+   "lahde": [
+    589,
+    611,
+    858,
+    663
+   ]
+  },
+  "kentta_sahkoposti": {
+   "file": "kentta_sahkoposti.png",
+   "w": 269,
+   "h": 52,
+   "lahde": [
+    589,
+    665,
+    858,
+    717
+   ]
+  },
+  "kentta_salasana": {
+   "file": "kentta_salasana.png",
+   "w": 269,
+   "h": 53,
+   "lahde": [
+    589,
+    718,
+    858,
+    771
+   ]
+  },
+  "kentta_salasana_silma": {
+   "file": "kentta_salasana_silma.png",
+   "w": 269,
+   "h": 53,
+   "lahde": [
+    589,
+    771,
+    858,
+    824
+   ]
+  },
+  "kentta_tyhja_silma": {
+   "file": "kentta_tyhja_silma.png",
+   "w": 269,
+   "h": 50,
+   "lahde": [
+    589,
+    824,
+    858,
+    874
+   ]
+  },
+  "otsikkopalkki_levea": {
+   "file": "otsikkopalkki_levea.png",
+   "w": 340,
+   "h": 69,
+   "lahde": [
+    871,
+    605,
+    1211,
+    674
+   ]
+  },
+  "otsikkopalkki_kapea": {
+   "file": "otsikkopalkki_kapea.png",
+   "w": 234,
+   "h": 70,
+   "lahde": [
+    872,
+    678,
+    1106,
+    748
+   ]
+  },
+  "nappi_sulje": {
+   "file": "nappi_sulje.png",
+   "w": 52,
+   "h": 54,
+   "lahde": [
+    1135,
+    688,
+    1187,
+    742
+   ]
+  },
+  "valintaruutu_vaalea": {
+   "file": "valintaruutu_vaalea.png",
+   "w": 53,
+   "h": 52,
+   "lahde": [
+    1250,
+    646,
+    1303,
+    698
+   ]
+  },
+  "valintaruutu_vaalea_valittu": {
+   "file": "valintaruutu_vaalea_valittu.png",
+   "w": 54,
+   "h": 52,
+   "lahde": [
+    1313,
+    646,
+    1367,
+    698
+   ]
+  },
+  "valintaruutu_tumma": {
+   "file": "valintaruutu_tumma.png",
+   "w": 53,
+   "h": 52,
+   "lahde": [
+    1385,
+    645,
+    1438,
+    697
+   ]
+  },
+  "valintaruutu_tumma_valittu": {
+   "file": "valintaruutu_tumma_valittu.png",
+   "w": 53,
+   "h": 52,
+   "lahde": [
+    1447,
+    645,
+    1500,
+    697
+   ]
+  },
+  "nappi_nuoli_vasen": {
+   "file": "nappi_nuoli_vasen.png",
+   "w": 77,
+   "h": 82,
+   "lahde": [
+    892,
+    770,
+    969,
+    852
+   ]
+  },
+  "nappi_nuoli_oikea": {
+   "file": "nappi_nuoli_oikea.png",
+   "w": 78,
+   "h": 82,
+   "lahde": [
+    977,
+    770,
+    1055,
+    852
+   ]
+  },
+  "nappi_kolmio_vasen": {
+   "file": "nappi_kolmio_vasen.png",
+   "w": 74,
+   "h": 76,
+   "lahde": [
+    1088,
+    774,
+    1162,
+    850
+   ]
+  },
+  "nappi_kolmio_oikea": {
+   "file": "nappi_kolmio_oikea.png",
+   "w": 75,
+   "h": 76,
+   "lahde": [
+    1173,
+    774,
+    1248,
+    850
+   ]
+  },
+  "nappi_silma": {
+   "file": "nappi_silma.png",
+   "w": 67,
+   "h": 57,
+   "lahde": [
+    1300,
+    719,
+    1367,
+    776
+   ]
+  },
+  "nappi_silma_piilossa": {
+   "file": "nappi_silma_piilossa.png",
+   "w": 66,
+   "h": 57,
+   "lahde": [
+    1385,
+    719,
+    1451,
+    776
+   ]
+  },
+  "lumi_kasa": {
+   "file": "lumi_kasa.png",
+   "w": 115,
+   "h": 62,
+   "lahde": [
+    1261,
+    806,
+    1376,
+    868
+   ]
+  },
+  "lumi_reunus": {
+   "file": "lumi_reunus.png",
+   "w": 131,
+   "h": 63,
+   "lahde": [
+    1392,
+    808,
+    1523,
+    871
+   ]
+  },
+  "jaapuikot": {
+   "file": "jaapuikot.png",
+   "w": 313,
+   "h": 92,
+   "lahde": [
+    1205,
+    888,
+    1518,
+    980
+   ]
+  },
+  "ikoni_kayttaja": {
+   "file": "ikoni_kayttaja.png",
+   "w": 56,
+   "h": 59,
+   "lahde": [
+    35,
+    921,
+    91,
+    980
+   ]
+  },
+  "ikoni_lukko": {
+   "file": "ikoni_lukko.png",
+   "w": 53,
+   "h": 60,
+   "lahde": [
+    117,
+    920,
+    170,
+    980
+   ]
+  },
+  "ikoni_kirje": {
+   "file": "ikoni_kirje.png",
+   "w": 64,
+   "h": 49,
+   "lahde": [
+    192,
+    925,
+    256,
+    974
+   ]
+  },
+  "ikoni_silma": {
+   "file": "ikoni_silma.png",
+   "w": 64,
+   "h": 47,
+   "lahde": [
+    272,
+    925,
+    336,
+    972
+   ]
+  },
+  "ikoni_silma_piilossa": {
+   "file": "ikoni_silma_piilossa.png",
+   "w": 63,
+   "h": 55,
+   "lahde": [
+    348,
+    921,
+    411,
+    976
+   ]
+  },
+  "ikoni_valinta": {
+   "file": "ikoni_valinta.png",
+   "w": 54,
+   "h": 53,
+   "lahde": [
+    427,
+    922,
+    481,
+    975
+   ]
+  },
+  "ikoni_info": {
+   "file": "ikoni_info.png",
+   "w": 53,
+   "h": 54,
+   "lahde": [
+    502,
+    920,
+    555,
+    974
+   ]
+  },
+  "ikoni_huomio": {
+   "file": "ikoni_huomio.png",
+   "w": 52,
+   "h": 53,
+   "lahde": [
+    570,
+    920,
+    622,
+    973
+   ]
+  },
+  "ikoni_ok": {
+   "file": "ikoni_ok.png",
+   "w": 50,
+   "h": 52,
+   "lahde": [
+    633,
+    921,
+    683,
+    973
+   ]
+  },
+  "ikoni_virhe": {
+   "file": "ikoni_virhe.png",
+   "w": 51,
+   "h": 51,
+   "lahde": [
+    694,
+    922,
+    745,
+    973
+   ]
+  },
+  "ikoni_lumihiutale": {
+   "file": "ikoni_lumihiutale.png",
+   "w": 64,
+   "h": 67,
+   "lahde": [
+    768,
+    914,
+    832,
+    981
+   ]
+  },
+  "ikoni_kruunu": {
+   "file": "ikoni_kruunu.png",
+   "w": 65,
+   "h": 59,
+   "lahde": [
+    848,
+    918,
+    913,
+    977
+   ]
+  },
+  "ikoni_timantti": {
+   "file": "ikoni_timantti.png",
+   "w": 71,
+   "h": 62,
+   "lahde": [
+    924,
+    918,
+    995,
+    980
+   ]
+  },
+  "ikoni_kolikko": {
+   "file": "ikoni_kolikko.png",
+   "w": 64,
+   "h": 64,
+   "lahde": [
+    1009,
+    918,
+    1073,
+    982
+   ]
+  },
+  "ikoni_ratas": {
+   "file": "ikoni_ratas.png",
+   "w": 68,
+   "h": 67,
+   "lahde": [
+    1089,
+    914,
+    1157,
+    981
+   ]
+  }
+ }
+}

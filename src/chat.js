@@ -195,7 +195,7 @@
   }
   requestAnimationFrame(tick);
   bar.addEventListener('submit', e => { e.preventDefault(); const t = input.value; input.value = '';   // kenttä tyhjäksi ensin: "…" piiloon ennen uutta kuplaa
-    if (ISO.online && ISO.online.active) { if (t.trim()) ISO.online.chat(t); else input.value = t; place(); return; }   // online: kupla tulee palvelimelta kaikille
+    if (ISO.online && ISO.online.active) { if (!t.trim() || ISO.online.chat(t) === false) input.value = t; place(); return; }   // katkoksen aikana teksti jää kenttään   // online: kupla tulee palvelimelta kaikille
     if (say(t)) lastRise = performance.now(); else input.value = t; place(); });
   input.addEventListener('input', () => { place(); if (ISO.online && ISO.online.active) ISO.online.typing(!!input.value.trim()); });
   function said() { lastRise = performance.now(); }

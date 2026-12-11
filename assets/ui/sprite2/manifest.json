@@ -1,0 +1,599 @@
+{
+ "lahde": "käyttäjän toinen UI-spritesheet (1536×1024)",
+ "osat": {
+  "ikkuna_kirjaudu": {
+   "file": "ikkuna_kirjaudu.png",
+   "w": 409,
+   "h": 456,
+   "lahde": [
+    18,
+    40,
+    427,
+    496
+   ]
+  },
+  "ikkuna_rekisteroidy": {
+   "file": "ikkuna_rekisteroidy.png",
+   "w": 406,
+   "h": 462,
+   "lahde": [
+    443,
+    35,
+    849,
+    497
+   ]
+  },
+  "ikkuna_tyhja_napeilla": {
+   "file": "ikkuna_tyhja_napeilla.png",
+   "w": 393,
+   "h": 423,
+   "lahde": [
+    864,
+    61,
+    1257,
+    484
+   ]
+  },
+  "karuselli": {
+   "file": "karuselli.png",
+   "w": 688,
+   "h": 192,
+   "lahde": [
+    9,
+    514,
+    697,
+    706
+   ]
+  },
+  "ilmoitus_info": {
+   "file": "ilmoitus_info.png",
+   "w": 312,
+   "h": 51,
+   "lahde": [
+    717,
+    510,
+    1029,
+    561
+   ]
+  },
+  "ilmoitus_ok": {
+   "file": "ilmoitus_ok.png",
+   "w": 312,
+   "h": 51,
+   "lahde": [
+    717,
+    562,
+    1029,
+    613
+   ]
+  },
+  "ilmoitus_varoitus": {
+   "file": "ilmoitus_varoitus.png",
+   "w": 312,
+   "h": 51,
+   "lahde": [
+    717,
+    614,
+    1029,
+    665
+   ]
+  },
+  "ilmoitus_virhe": {
+   "file": "ilmoitus_virhe.png",
+   "w": 312,
+   "h": 53,
+   "lahde": [
+    717,
+    666,
+    1029,
+    719
+   ]
+  },
+  "kupla_valkoinen": {
+   "file": "kupla_valkoinen.png",
+   "w": 211,
+   "h": 73,
+   "lahde": [
+    1047,
+    509,
+    1258,
+    582
+   ]
+  },
+  "kupla_sininen": {
+   "file": "kupla_sininen.png",
+   "w": 211,
+   "h": 68,
+   "lahde": [
+    1047,
+    582,
+    1258,
+    650
+   ]
+  },
+  "kupla_pinkki": {
+   "file": "kupla_pinkki.png",
+   "w": 211,
+   "h": 68,
+   "lahde": [
+    1047,
+    650,
+    1258,
+    718
+   ]
+  },
+  "valuutta_kolikot": {
+   "file": "valuutta_kolikot.png",
+   "w": 236,
+   "h": 64,
+   "lahde": [
+    782,
+    734,
+    1018,
+    798
+   ]
+  },
+  "valuutta_timantit": {
+   "file": "valuutta_timantit.png",
+   "w": 234,
+   "h": 64,
+   "lahde": [
+    1029,
+    734,
+    1263,
+    798
+   ]
+  },
+  "valuutta_kruunut": {
+   "file": "valuutta_kruunut.png",
+   "w": 238,
+   "h": 64,
+   "lahde": [
+    1274,
+    734,
+    1512,
+    798
+   ]
+  },
+  "nappi_pelaa": {
+   "file": "nappi_pelaa.png",
+   "w": 280,
+   "h": 80,
+   "lahde": [
+    20,
+    818,
+    300,
+    898
+   ]
+  },
+  "nappi_pukukaappi": {
+   "file": "nappi_pukukaappi.png",
+   "w": 268,
+   "h": 80,
+   "lahde": [
+    304,
+    818,
+    572,
+    898
+   ]
+  },
+  "nappi_tehtavat": {
+   "file": "nappi_tehtavat.png",
+   "w": 271,
+   "h": 79,
+   "lahde": [
+    583,
+    819,
+    854,
+    898
+   ]
+  },
+  "nappi_kauppa": {
+   "file": "nappi_kauppa.png",
+   "w": 269,
+   "h": 80,
+   "lahde": [
+    864,
+    818,
+    1133,
+    898
+   ]
+  },
+  "nappi_nuoli_vasen": {
+   "file": "nappi_nuoli_vasen.png",
+   "w": 83,
+   "h": 72,
+   "lahde": [
+    1149,
+    820,
+    1232,
+    892
+   ]
+  },
+  "nappi_nuoli_oikea": {
+   "file": "nappi_nuoli_oikea.png",
+   "w": 84,
+   "h": 72,
+   "lahde": [
+    1241,
+    820,
+    1325,
+    892
+   ]
+  },
+  "nappi_nuoli_ylos": {
+   "file": "nappi_nuoli_ylos.png",
+   "w": 84,
+   "h": 72,
+   "lahde": [
+    1334,
+    820,
+    1418,
+    892
+   ]
+  },
+  "nappi_nuoli_alas": {
+   "file": "nappi_nuoli_alas.png",
+   "w": 85,
+   "h": 72,
+   "lahde": [
+    1427,
+    820,
+    1512,
+    892
+   ]
+  },
+  "valikko_etusivu": {
+   "file": "valikko_etusivu.png",
+   "w": 255,
+   "h": 72,
+   "lahde": [
+    1272,
+    59,
+    1527,
+    131
+   ]
+  },
+  "valikko_pelaa": {
+   "file": "valikko_pelaa.png",
+   "w": 255,
+   "h": 67,
+   "lahde": [
+    1272,
+    127,
+    1527,
+    194
+   ]
+  },
+  "valikko_hahmot": {
+   "file": "valikko_hahmot.png",
+   "w": 255,
+   "h": 65,
+   "lahde": [
+    1272,
+    189,
+    1527,
+    254
+   ]
+  },
+  "valikko_skinit": {
+   "file": "valikko_skinit.png",
+   "w": 255,
+   "h": 66,
+   "lahde": [
+    1272,
+    249,
+    1527,
+    315
+   ]
+  },
+  "valikko_tehtavat": {
+   "file": "valikko_tehtavat.png",
+   "w": 255,
+   "h": 65,
+   "lahde": [
+    1272,
+    311,
+    1527,
+    376
+   ]
+  },
+  "valikko_tapahtumat": {
+   "file": "valikko_tapahtumat.png",
+   "w": 255,
+   "h": 66,
+   "lahde": [
+    1272,
+    372,
+    1527,
+    438
+   ]
+  },
+  "valikko_kauppa": {
+   "file": "valikko_kauppa.png",
+   "w": 255,
+   "h": 68,
+   "lahde": [
+    1272,
+    434,
+    1527,
+    502
+   ]
+  },
+  "valikko_rankit": {
+   "file": "valikko_rankit.png",
+   "w": 255,
+   "h": 68,
+   "lahde": [
+    1272,
+    497,
+    1527,
+    565
+   ]
+  },
+  "valikko_asetukset": {
+   "file": "valikko_asetukset.png",
+   "w": 255,
+   "h": 71,
+   "lahde": [
+    1272,
+    561,
+    1527,
+    632
+   ]
+  },
+  "valilehti_yleinen": {
+   "file": "valilehti_yleinen.png",
+   "w": 195,
+   "h": 72,
+   "lahde": [
+    19,
+    728,
+    214,
+    800
+   ]
+  },
+  "valilehti_tiedotteet": {
+   "file": "valilehti_tiedotteet.png",
+   "w": 187,
+   "h": 72,
+   "lahde": [
+    210,
+    728,
+    397,
+    800
+   ]
+  },
+  "valilehti_paivitykset": {
+   "file": "valilehti_paivitykset.png",
+   "w": 184,
+   "h": 72,
+   "lahde": [
+    393,
+    728,
+    577,
+    800
+   ]
+  },
+  "valilehti_tapahtumat": {
+   "file": "valilehti_tapahtumat.png",
+   "w": 188,
+   "h": 72,
+   "lahde": [
+    573,
+    728,
+    761,
+    800
+   ]
+  },
+  "ikoninappi_koti": {
+   "file": "ikoninappi_koti.png",
+   "w": 78,
+   "h": 79,
+   "lahde": [
+    21,
+    919,
+    99,
+    998
+   ]
+  },
+  "ikoninappi_peli": {
+   "file": "ikoninappi_peli.png",
+   "w": 77,
+   "h": 79,
+   "lahde": [
+    106,
+    919,
+    183,
+    998
+   ]
+  },
+  "ikoninappi_hahmot": {
+   "file": "ikoninappi_hahmot.png",
+   "w": 75,
+   "h": 79,
+   "lahde": [
+    189,
+    919,
+    264,
+    998
+   ]
+  },
+  "ikoninappi_skinit": {
+   "file": "ikoninappi_skinit.png",
+   "w": 77,
+   "h": 79,
+   "lahde": [
+    270,
+    919,
+    347,
+    998
+   ]
+  },
+  "ikoninappi_tehtavat": {
+   "file": "ikoninappi_tehtavat.png",
+   "w": 75,
+   "h": 79,
+   "lahde": [
+    354,
+    919,
+    429,
+    998
+   ]
+  },
+  "ikoninappi_kalenteri": {
+   "file": "ikoninappi_kalenteri.png",
+   "w": 77,
+   "h": 79,
+   "lahde": [
+    435,
+    919,
+    512,
+    998
+   ]
+  },
+  "ikoninappi_kauppa": {
+   "file": "ikoninappi_kauppa.png",
+   "w": 78,
+   "h": 79,
+   "lahde": [
+    518,
+    919,
+    596,
+    998
+   ]
+  },
+  "ikoninappi_rankit": {
+   "file": "ikoninappi_rankit.png",
+   "w": 78,
+   "h": 79,
+   "lahde": [
+    603,
+    919,
+    681,
+    998
+   ]
+  },
+  "ikoninappi_asetukset": {
+   "file": "ikoninappi_asetukset.png",
+   "w": 78,
+   "h": 79,
+   "lahde": [
+    689,
+    919,
+    767,
+    998
+   ]
+  },
+  "ikoninappi_viestit": {
+   "file": "ikoninappi_viestit.png",
+   "w": 87,
+   "h": 79,
+   "lahde": [
+    777,
+    919,
+    864,
+    998
+   ]
+  },
+  "ikoninappi_ilmoitukset": {
+   "file": "ikoninappi_ilmoitukset.png",
+   "w": 87,
+   "h": 79,
+   "lahde": [
+    870,
+    919,
+    957,
+    998
+   ]
+  },
+  "ikoninappi_kirjaudu_ulos": {
+   "file": "ikoninappi_kirjaudu_ulos.png",
+   "w": 68,
+   "h": 79,
+   "lahde": [
+    964,
+    919,
+    1032,
+    998
+   ]
+  },
+  "ikoninappi_info": {
+   "file": "ikoninappi_info.png",
+   "w": 64,
+   "h": 79,
+   "lahde": [
+    1045,
+    919,
+    1109,
+    998
+   ]
+  },
+  "ikoninappi_ok": {
+   "file": "ikoninappi_ok.png",
+   "w": 63,
+   "h": 79,
+   "lahde": [
+    1117,
+    919,
+    1180,
+    998
+   ]
+  },
+  "ikoninappi_virhe": {
+   "file": "ikoninappi_virhe.png",
+   "w": 62,
+   "h": 79,
+   "lahde": [
+    1188,
+    919,
+    1250,
+    998
+   ]
+  },
+  "valintaruutu": {
+   "file": "valintaruutu.png",
+   "w": 44,
+   "h": 43,
+   "lahde": [
+    1267,
+    934,
+    1311,
+    977
+   ]
+  },
+  "valintaruutu_valittu": {
+   "file": "valintaruutu_valittu.png",
+   "w": 46,
+   "h": 43,
+   "lahde": [
+    1326,
+    934,
+    1372,
+    977
+   ]
+  },
+  "valintanappi": {
+   "file": "valintanappi.png",
+   "w": 43,
+   "h": 43,
+   "lahde": [
+    1390,
+    934,
+    1433,
+    977
+   ]
+  },
+  "valintanappi_valittu": {
+   "file": "valintanappi_valittu.png",
+   "w": 42,
+   "h": 43,
+   "lahde": [
+    1445,
+    934,
+    1487,
+    977
+   ]
+  }
+ }
+}
