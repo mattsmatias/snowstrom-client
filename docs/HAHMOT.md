@@ -85,3 +85,9 @@ eikä omistajuusjärjestelmää.
 - Käyttäjän toinen spritesheet leikattu 54 osaan, luettelo manifest.json: ikkunat (kirjaudu, rekisteröidy, tyhjä napeilla), karuselli, ilmoituspalkit (info, ok, varoitus, virhe), puhekuplat (valkoinen, sininen, pinkki), valuuttapalkit (kolikot, timantit, kruunut), isot napit (Pelaa, Pukukaappi, Tehtävät, Kauppa), nuolinapit, sivuvalikon napit (Etusivu…Asetukset), välilehdet, ikoninapit (15) sekä valintaruudut ja -napit.
 - Puhekuplat chatissa: kupla_<väri>_runko.png (häntä poistettu, venyy tekstin mukaan border-imagella, kulmat 16 kuvapikseliä → 6 px) + kupla_<väri>_hanta.png keskellä alareunassa. Oma viesti valkoinen; hahmon a.bubble voi olla 'sininen' tai 'pinkki'.
 - Kirjoituskupla "…": valmis kuva kupla_kirjoittaa.png (puhekuplan pienoisversio, kolme pistettä keskellä, häntä keskellä), 32 px leveä, keskellä pään yllä; puhekuplapino nousee sen yläpuolelle, kun se näkyy.
+
+## Huonekalut (src/furni.js, src/furniinfo.js)
+- Kissapatsas (assets/furni/kissapatsas/rot_0..3.png): 4 kuvakulmaa (edestä, oikealle, takaa, vasemmalle), jalusta 64 px = ruudun leveys, alin rivi ruudun alakärjessä.
+- Varaa ruutunsa (tile.blocked): reitti kiertää, ruutuun ei voi kävellä. Piirretään hahmojen kanssa syvyysjärjestyksessä (x + y).
+- Kosketus (pikselitarkka) avaa kortin: nimi, kuva, kulma, Käännä ↻ (0 → 1 → 2 → 3 → 0). Lattia, Esc tai × sulkee.
+- Testisivulla patsas on jokaisen huoneen takaoikeassa kulmaruudussa. Testit: tests/furni_test.py (36).

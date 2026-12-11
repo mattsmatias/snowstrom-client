@@ -10,6 +10,7 @@
       this.sprites = ISO.buildSprites(); this.buffer = document.createElement('canvas');
       this.scale = 1; this.ox = 0; this.oy = 0; this.hover = null; this.selected = null; this.room = null;
       this.camX = 0; this.camY = 0;                              // kameran siirto laitepikseleinä keskitetystä asennosta
+      this.furni = [];                                           // huonekalut { id, x, y, rot } (src/furni.js)
       this.actors = [];                                          // hahmot { x, y, skin, dir } tai pohjahahmo { x, y, H, dir } (tyhjä = huone kuten ennen)
     }
     setRoom(room) {
@@ -31,6 +32,11 @@
           const c = ISO.tileAnchor(k.x, k.y, k.z, 0, 0);
           l = Math.min(l, c.x - f.ax); r = Math.max(r, c.x - f.ax + f.w); t = Math.min(t, c.y - f.ay); b = Math.max(b, c.y - f.ay + f.h);
         }
+      }
+      for (const f of this.furni) {                               // huonekalut puskurin rajoihin
+        const k = room.get(f.x, f.y), fr = ISO.furniFrame(f.id, f.rot); if (!k) continue;
+        const c = ISO.tileAnchor(k.x, k.y, k.z, 0, 0), w = fr ? fr.w : 64, h = fr ? fr.h : 140, ax = fr ? fr.ax : 32, ay = fr ? fr.ay : 124;
+        l = Math.min(l, c.x - ax); r = Math.max(r, c.x - ax + w); t = Math.min(t, c.y - ay); b = Math.max(b, c.y - ay + h);
       }
       this.originX = -l; this.originY = -t;                     // maailman origo puskurissa (ruudun 0,0 yläkärki)
       this.buffer.width = r - l; this.buffer.height = b - t;
@@ -64,8 +70,11 @@
       // hahmot lattian, seinien ja korostusten päälle, takaa eteen (x + y, sitten x); kiinnityspiste = ruudun keskipiste
       // kävellessä sijainti (fx, fy) on liukuluku: piirtopiste pyöristetään kokonaisluvuiksi, joten pikselit pysyvät terävinä
       const px = a => a.fx !== undefined ? a.fx : a.x, py = a => a.fy !== undefined ? a.fy : a.y;
-      for (const a of [...this.actors].sort((p, q) => (px(p) + py(p)) - (px(q) + py(q)) || px(p) - px(q))) {
+      // hahmot ja huonekalut samassa syvyysjärjestyksessä
+      const items = [...this.actors, ...this.furni.map(f => ({ furni: f, x: f.x, y: f.y }))];
+      for (const a of items.sort((p, q) => (px(p) + py(p)) - (px(q) + py(q)) || px(p) - px(q))) {
         const t = room.get(a.x, a.y); if (!t) continue;
+        if (a.furni) { const fr = ISO.furniFrame(a.furni.id, a.furni.rot); if (fr) { const c = ISO.tileAnchor(a.x, a.y, t.z, this.originX, this.originY); g.drawImage(fr.img, Math.round(c.x - fr.ax), Math.round(c.y - fr.ay)); } continue; }
         const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), c = { x: Math.round(c0.x), y: Math.round(c0.y) };
         if (a.skin) { const f = ISO.skinFrame(a.skin, Renderer.actorState(a), a.dir, a.frame || 0); if (f) g.drawImage(f.img, c.x - f.ax, c.y - f.ay); }   // skin: kokonainen hahmo
         else { const sp = ISO.avatarCanvas(a.H, a.dir); g.drawImage(sp.canvas, c.x - sp.ax, c.y - sp.ay); }                       // väliaikainen pohjahahmo
@@ -141,6 +150,16 @@
         const c0 = ISO.tileAnchor(px(a), py(a), t.z, this.originX, this.originY), ix = wx - (Math.round(c0.x) - f.ax), iy = wy - (Math.round(c0.y) - f.ay);
         if (ix < 0 || iy < 0 || ix >= f.w || iy >= f.h) continue;
         if (Renderer.alphaAt(f.img, ix, iy)) return a;
+      }
+      return null;
+    }
+    // laitepikseli -> huonekalu, jonka oma pikseli on kohdassa (edessä oleva ensin), ja sen syvyys; null jos ei osu
+    pickFurni(dx, dy) {
+      const wx = Math.floor((dx - this.ox) / this.scale), wy = Math.floor((dy - this.oy) / this.scale);
+      for (const f of [...this.furni].sort((p, q) => (q.x + q.y) - (p.x + p.y))) {
+        const t = this.room.get(f.x, f.y), fr = ISO.furniFrame(f.id, f.rot); if (!t || !fr) continue;
+        const c = ISO.tileAnchor(f.x, f.y, t.z, this.originX, this.originY), ix = wx - Math.round(c.x - fr.ax), iy = wy - Math.round(c.y - fr.ay);
+        if (ix >= 0 && iy >= 0 && ix < fr.w && iy < fr.h && Renderer.alphaAt(fr.img, ix, iy)) return f;
       }
       return null;
     }

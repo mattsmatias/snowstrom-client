@@ -58,7 +58,10 @@
   const end = e => {
     const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
     if (!p || p.moved || e.type === 'pointercancel') return;            // veto tai nipistys, ei valintaa
-    const hit = R.pickActor(...devPx(e));                                // hahmon pikseli: hahmon valinta (esim. profiili)
+    // hahmon tai huonekalun pikseli: edessä oleva voittaa (syvyys x + y)
+    const hit = R.pickActor(...devPx(e)), fh = R.pickFurni ? R.pickFurni(...devPx(e)) : null;
+    const depth = o => (o.fx !== undefined ? o.fx : o.x) + (o.fy !== undefined ? o.fy : o.y);
+    if (fh && (!hit || depth(fh) > depth(hit)) && ISO.app.onFurniTap) { ISO.app.onFurniTap(fh); return; }
     if (hit && ISO.app.onActorTap) { ISO.app.onActorTap(hit); return; }
     const t = R.pick(...devPx(e)); if (!t) return;                       // huoneen ulkopuolta ei voi valita
     R.selected = t; if (e.pointerType !== 'mouse') R.hover = t; R.dirty = true; draw();
@@ -79,6 +82,8 @@
   resize();
   // setWalls(false) = pelkkä lukittu lattia (testit); pan(dx, dy) laitepikseleinä
   ISO.app = { renderer: R, loadRoom, draw, setScale, setWalls: on => { R.showWalls = on; loadRoom(roomId); }, pan: (dx, dy) => { R.pan(dx, dy); draw(); }, setDev: on => { R.dev = on; draw(); },
+    // huonekalut: varaavat ruutunsa ja kasvattavat piirtopuskuria tarvittaessa
+    setFurni: list => { R.furni = list || []; ISO.applyFurniBlocking(R.room, R.furni); const h = R.hover, sel = R.selected, sc = R.scale; R.setRoom(R.room); R.scale = sc; R.hover = h; R.selected = sel; draw(); },
     setActors: list => { R.actors = list || []; const h = R.hover, sel = R.selected, sc = R.scale; R.setRoom(R.room); R.scale = sc; R.hover = h; R.selected = sel; draw(); },   // hahmot (sama lista elää kävellessä)
     // kävely: hahmo (R.actors-listan olio) kävelee ruutuun; palauttaa false, jos reittiä ei ole
     walk: (a, tile) => { const ok = ISO.walkTo(R.room, R.actors, a, tile); startLoop(); return ok; } };

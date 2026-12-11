@@ -7,6 +7,12 @@
   const ROOMS = ['5x5', 'ovi_vasen', 'ovi_oikea', '8x8', 'L2', 'kulma', '10x15'];
   const START = { '5x5': [[2, 2]], ovi_vasen: [[0, 2]], ovi_oikea: [[2, 0]], '8x8': [[3, 3]], L2: [[1, 5]], kulma: [[1, 4]], '10x15': [[3, 6]] };
   let roomIx = 0, sel = 0, msg = '';
+  // huonekalut: kissapatsas huoneen takaoikeaan kulmaan (suurin x, pienin y), ei hahmon aloitusruutuun eikä oviaukkoon
+  function furniFor(id) {
+    const room = R.room, st = (START[id] || []).map(p => p.join(',')), doors = new Set((R.entrances || []).map(e => e.x + ',' + e.y));
+    const cand = room.list.filter(t => !st.includes(t.x + ',' + t.y) && !doors.has(t.x + ',' + t.y)).sort((a, b) => (b.x - a.x) || (a.y - b.y));
+    return cand.length ? [{ id: 'kissapatsas', x: cand[0].x, y: cand[0].y, rot: 0 }] : [];
+  }
   const actors = [{ x: 2, y: 2, skin: 'neulepaita', state: 'idle', dir: 3 }];
   const css = `#tp{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
     width:fit-content;max-width:calc(100% - 16px);margin:0 auto;padding:8px;border-radius:12px;background:rgba(10,12,18,.86);border:1px solid #2a3040;z-index:5;font:14px/1.2 'Ubuntu',system-ui,sans-serif;color:#dfe3ea}
@@ -31,7 +37,7 @@
     if (b.dataset.room) {
       roomIx = (roomIx + 1) % ROOMS.length; const id = ROOMS[roomIx]; app.loadRoom(id);
       START[id].forEach((p, i) => Object.assign(actors[i], { x: p[0], y: p[1], dir: 3, state: 'idle', step: null, path: [], goal: null, fx: undefined, fy: undefined, frame: 0 }));
-      app.setActors(actors);
+      app.setActors(actors); app.setFurni(furniFor(id));
     }
     if (b.dataset.z) app.setScale(R.scale + (+b.dataset.z));
     R.dirty = true; app.draw(); renderPanel();
@@ -43,6 +49,6 @@
     renderInfo();
   };
   app.onWalkUpdate = renderInfo;
-  app.setActors(actors); renderPanel();
+  app.setActors(actors); app.setFurni(furniFor(R.room.id)); renderPanel();
   Promise.all(Object.keys(ISO.SKINS).map(ISO.preloadSkin)).then(() => { R.dirty = true; app.draw(); });
 })(window.ISO = window.ISO || {});
