@@ -32,7 +32,7 @@
     .fpop .frow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.fpop .frow .st{margin:0;font-size:12px}
     .fpop .sec{margin:10px 0 2px;color:#9fb0c8;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
     .fpop .req{display:flex;align-items:center;gap:6px;margin:4px 0}.fpop .req .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-    .fpop .req button{height:30px;padding:0 10px;border-radius:7px;border:1px solid #3a4560;background:#26314a;color:#fff;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}.fpop .req .yes{background:#2f8a52;border-color:#6fbf8a}
+    .fpop .req button{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:7px;border:1px solid #3a4560;background:#26314a;color:#fff;font:700 12px 'Ubuntu',system-ui,sans-serif;cursor:pointer}.fpop .req .yes{background:#2f8a52;border-color:#6fbf8a}
     .fpop .scroll{max-height:min(50vh,360px);overflow-y:auto;margin:0 -4px;padding:0 4px}
     .fpop .news{margin:8px 0 12px}.fpop .news time{color:#8392ab;font-size:12px}.fpop .news h4{margin:2px 0 4px;font-size:15px}.fpop .news p{margin:0;color:#dfe5ee;white-space:pre-line}
     .fpop{position:fixed;z-index:22;width:min(260px,calc(100% - 16px));box-sizing:border-box;padding:12px;border-radius:12px;background:rgba(20,26,40,.98);border:1px solid #4a5f86;
@@ -125,7 +125,7 @@
     const ins = all.filter(f => f.st === 'in'), outs = all.filter(f => f.st === 'out');
     const oks = all.filter(f => f.st === 'ok').sort((a, b) => (b.on - a.on) || a.name.localeCompare(b.name, ISO.LANG));
     let h = `<h3>${esc(ISO.t('fb_count', { n: oks.length }))}</h3><div class="scroll">`;
-    if (ins.length) h += `<div class="sec">${esc(ISO.t('fb_requests'))}</div>` + ins.map(f => `<div class="req" data-id="${f.id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes">${esc(ISO.t('fr_yes'))}</button><button type="button" class="no">${esc(ISO.t('fr_no'))}</button></div>`).join('');
+    if (ins.length) h += `<div class="sec">${esc(ISO.t('fb_requests'))}</div>` + ins.map(f => `<div class="req" data-id="${f.id}"><span class="nm">${esc(f.name)}</span><button type="button" class="yes"><img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true">${esc(ISO.t('fr_yes'))}</button><button type="button" class="no">${esc(ISO.t('fr_no'))}</button></div>`).join('');
     if (!oks.length && !ins.length) h += `<div class="st">${esc(ISO.t('fb_none'))}</div>`;
     h += oks.map(f => { const here = ISO.online.byId.has(f.id); return `<button type="button" class="frow${f.on ? ' on' : ''}" data-id="${f.id}"><span class="dot"></span><span class="nm">${esc(f.name)}</span><span class="st">${esc(ISO.t(here ? 'fb_here' : f.on ? 'fb_online' : 'fb_offline'))}</span></button>`; }).join('');
     if (outs.length) h += `<div class="sec">${esc(ISO.t('fb_waiting'))}</div>` + outs.map(f => `<div class="frow"><span class="dot"></span><span class="nm">${esc(f.name)}</span></div>`).join('');

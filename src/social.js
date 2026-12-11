@@ -2,7 +2,7 @@
  * - Nimilappu: hiiri hahmon päällä -> käyttäjänimi tummassa lapussa pään yläpuolella (seuraa hahmoa).
  * - Kääntyminen: kun painat toista hahmoa, oma hahmo kääntyy katsomaan sitä (online: kaikki näkevät, px_dir).
  * - Kaverit (emulaattorin valmis kaverijärjestelmä: f_list, f_add, f_accept, f_del, f_req, f_new):
- *   toisen pelaajan profiilissa "Lisää kaveriksi" (tai Pyyntö lähetetty / Hyväksy kaveripyyntö / Kaverit ✓);
+ *   toisen pelaajan profiilissa "Lisää kaveriksi" (tai Pyyntö lähetetty / Hyväksy kaveripyyntö / Kaverit + hyväksymismerkki);
  *   saaja näkee ilmoituksen "X haluaa olla kaverisi" ja napit Hyväksy / Hylkää. Avoimet pyynnöt näytetään myös kirjautuessa. */
 (function (ISO) {
   'use strict';
@@ -14,7 +14,9 @@
       border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
     #friendReq .row{display:flex;gap:8px;margin-top:10px}
     #friendReq button{flex:1;height:38px;border-radius:9px;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer;border:1px solid #3a4560;background:#26314a;color:#fff}
-    #friendReq button.yes{background:#2f8a52;border-color:#6fbf8a}`;
+    #friendReq button.yes{background:#2f8a52;border-color:#6fbf8a}
+    #friendReq button,#profile .friend{display:flex;align-items:center;justify-content:center;gap:6px}
+    .ok-ic{width:20px;height:20px;flex:none;display:block}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   const online = () => ISO.online && ISO.online.active;
@@ -64,7 +66,7 @@
   function paintReq() {
     if (!cur) return;
     box.innerHTML = `<div class="txt">${ISO.t('fr_wants', { name: esc(cur.name) })}</div><div class="row"><button type="button" class="yes"></button><button type="button" class="no"></button></div>`;
-    box.querySelector('.yes').textContent = ISO.t('fr_yes'); box.querySelector('.no').textContent = ISO.t('fr_no');
+    box.querySelector('.yes').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.yes span').textContent = ISO.t('fr_yes'); box.querySelector('.no').textContent = ISO.t('fr_no');
     box.querySelector('.yes').onclick = () => answer(true); box.querySelector('.no').onclick = () => answer(false);
   }
   function answer(yes) {
@@ -136,7 +138,8 @@
     rb.querySelector('span').textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
     const st = friends.get(a.id);
     b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
-    b.textContent = ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add');
+    b.textContent = ''; if (st === 'ok' || st === 'in') b.insertAdjacentHTML('afterbegin', '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true">');
+    b.append(ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add'));
     b.onclick = () => {
       if (st === 'in') { ISO.net.send({ h: 'f_accept', id: a.id }); friends.set(a.id, 'ok'); info.set(a.id, { name: a.name, on: true }); changed(); const i = queue.findIndex(q => q.id === a.id); if (i >= 0) queue.splice(i, 1); if (cur && cur.id === a.id) { cur = null; box.hidden = true; showNext(); } }
       else { ISO.net.send({ h: 'f_add', id: a.id }); friends.set(a.id, 'out'); }

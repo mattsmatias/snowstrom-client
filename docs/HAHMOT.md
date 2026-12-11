@@ -156,3 +156,5 @@ eikä omistajuusjärjestelmää.
 - keskusteluhistoria.png: viestikentän vasen nappi. asetukset.png: kaverilistan ratas. mykista.png / ilmoita.png: toisen pelaajan profiilin napit (allekkain).
 - kaverilista.png: kaverilistan vasen nappi -> koko lista (kaveripyynnöt hyväksy/hylkää, kaverit tiloineen, odottavat pyynnöt).
 - uutiset.png: kaverilistan nappi asetusten vieressä -> uutiset tiedostosta assets/news.json ([{date, fi:{title,text}, en:{title,text}}], uusin ensin).
+- Kuvakkeet päivitetty uuteen sarjaan (sama paikka). Uusi hyvaksy.png (vihreä merkki): profiilin "Kaverit" ja "Hyväksy kaveripyyntö",
+  kaveripyyntöilmoituksen ja kaverilistan Hyväksy-napit.
