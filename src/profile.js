@@ -32,7 +32,7 @@
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
     <div class="lbl l-skin"></div><div class="skin"></div>
-    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" srcset="assets/ui/badges/beta@2x.png 2x" width="40" height="40" alt="Beta"></div>
+    <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" srcset="assets/ui/badges/beta@2x.png 2x, assets/ui/badges/beta@3x.png 3x, assets/ui/badges/beta@4x.png 4x" width="40" height="40" alt="Beta"></div>
     <button type="button" class="friend" hidden></button><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
   document.body.appendChild(box);
   const $ = q => box.querySelector(q), mottoIn = $('.motto'); mottoIn.maxLength = ISO.PROFILE.mottoMax;
