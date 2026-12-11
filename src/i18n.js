@@ -28,6 +28,7 @@
       skin_neulepaita: 'Neulepaita',
       // huonekalut
       f_aria: 'Huonekalu', f_close: 'Sulje', f_turn: 'Käännä ↻', f_angle: 'Kulma {n}/{m} ({r})',
+      rar_common: 'COMMON', rar_rare: 'RARE', rar_ltd: 'LTD', rar_common_sub: '', rar_rare_sub: 'Harvinainen', rar_ltd_sub: 'Limited Edition',
       furni_kissapatsas: 'Kissapatsas', rot0: 'edestä', rot1: 'oikealle', rot2: 'takaa', rot3: 'vasemmalle',
       // online
       o_count1: '{room} · <b>{n}</b> pelaaja paikalla', o_count: '{room} · <b>{n}</b> pelaajaa paikalla', o_lost: 'Yhteys katkesi – yhdistetään uudelleen…',
@@ -66,6 +67,7 @@
       p_aria: 'Character profile', p_close: 'Close profile', p_motto: 'Motto', p_motto_ph: 'Write a motto…', p_outfit: 'Outfit', p_logout: 'Log out', p_char: 'Character',
       skin_neulepaita: 'Knit sweater',
       f_aria: 'Furniture', f_close: 'Close', f_turn: 'Rotate ↻', f_angle: 'Angle {n}/{m} ({r})',
+      rar_common: 'COMMON', rar_rare: 'RARE', rar_ltd: 'LTD', rar_common_sub: '', rar_rare_sub: 'Rare', rar_ltd_sub: 'Limited Edition',
       furni_kissapatsas: 'Cat statue', rot0: 'front', rot1: 'right', rot2: 'back', rot3: 'left',
       o_count1: '{room} · <b>{n}</b> player here', o_count: '{room} · <b>{n}</b> players here', o_lost: 'Connection lost – reconnecting…',
       o_slow: 'Slow down a little', o_code: 'Code cannot be sent', o_link: 'Links cannot be sent', o_repeat: "Don't repeat the same message", o_full: 'The room is full', o_max: 'Max {n} characters',

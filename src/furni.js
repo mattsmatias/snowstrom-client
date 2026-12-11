@@ -6,8 +6,9 @@
  * Huonekalu huoneessa: { id, x, y, rot } */
 (function (ISO) {
   'use strict';
+  ISO.FURNI_RARITY = ['common', 'rare', 'ltd'];   // harvinaisuus: otsikon väri huonekalukortissa (src/furniinfo.js)
   ISO.FURNI = {
-    kissapatsas: { name: 'Kissapatsas', rots: 4, rotNames: ['edestä', 'oikealle', 'takaa', 'vasemmalle'], base: 'assets/furni/kissapatsas/', card: true },   // card: tarkat kortti_0..3.png kortissa
+    kissapatsas: { name: 'Kissapatsas', rots: 4, rotNames: ['edestä', 'oikealle', 'takaa', 'vasemmalle'], base: 'assets/furni/kissapatsas/', card: true, rarity: 'ltd' },   // card: tarkat kortti_0..3.png kortissa
   };
   const cache = {};
   ISO.furniFrame = function (id, rot) {
