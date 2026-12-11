@@ -7,7 +7,7 @@
 (function (ISO) {
   'use strict';
   ISO.FURNI = {
-    kissapatsas: { name: 'Kissapatsas', rots: 4, rotNames: ['edestä', 'oikealle', 'takaa', 'vasemmalle'], base: 'assets/furni/kissapatsas/' },
+    kissapatsas: { name: 'Kissapatsas', rots: 4, rotNames: ['edestä', 'oikealle', 'takaa', 'vasemmalle'], base: 'assets/furni/kissapatsas/', card: true },   // card: tarkat kortti_0..3.png kortissa
   };
   const cache = {};
   ISO.furniFrame = function (id, rot) {

@@ -11,7 +11,7 @@
     #furniCard header span{flex:1;min-width:0}
     #furniCard header button{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
     #furniCard .pic{display:flex;justify-content:center;align-items:flex-end;height:96px;padding:6px 0 4px;background:linear-gradient(#1b2335,#141a28)}
-    #furniCard .pic img{height:88px;width:auto;image-rendering:auto}
+    #furniCard .pic img{height:88px;width:auto;image-rendering:auto;object-fit:contain}
     #furniCard .rows{padding:6px 10px 10px;font-size:13px}
     #furniCard .rot{color:#9fb0c8;font-size:12px}
     #furniCard .turn[hidden]{display:none}
@@ -29,7 +29,7 @@
   function render() {
     const f = current; if (!f) return; const d = ISO.FURNI[f.id], r = ((f.rot % d.rots) + d.rots) % d.rots;
     $('.turn').hidden = !canRotate();                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
-    const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + 'rot_' + r + '.png'; $('.pic img').alt = nm;
+    const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + (d.card ? 'kortti_' : 'rot_') + r + '.png';   // kortissa tarkka kuva (huoneessa pieni) $('.pic img').alt = nm;
     $('.rot').textContent = ISO.t('f_angle', { n: r + 1, m: d.rots, r: ISO.has('rot' + r) ? ISO.t('rot' + r) : d.rotNames[r] });
   }
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }

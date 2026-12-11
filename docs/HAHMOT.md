@@ -168,3 +168,4 @@ eikä omistajuusjärjestelmää.
 - Kaveripyynnöt (oma pikselikuvake kaveripyynnot.png, tools/ikonit.py): punainen numero = saapuneet; ikkunassa hyväksy/hylkää ja lisäys nimellä.
 - Uutiset: keltainen piste, kun news.json:ssa on uudempi uutinen kuin viimeksi luettu. Kaveri tulee paikalle: ilmoitus alapalkin yläpuolella.
 - Kuplan ilmestymisanimaation kohdistus korjattu (transform-origin 50% 0): ei enää hyppäystä animaation lopussa.
+- Huonekalukortin kuva: tarkat kortti_0..3.png (alkuperäisestä kuvasta, ~370×720), huoneessa edelleen pienet rot_0..3.png.
