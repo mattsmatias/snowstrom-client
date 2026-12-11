@@ -129,7 +129,7 @@ eikä omistajuusjärjestelmää.
 - Kaverit emulaattorin valmiilla järjestelmällä (f_list/f_add/f_accept/f_del/f_req/f_new): toisen profiilissa
   Lisää kaveriksi → Kaveripyyntö lähetetty → Kaverit ✓; saaja näkee "X haluaa olla kaverisi" (Hyväksy / Hylkää), myös kirjautuessa.
 - Profiilikuvan tausta: assets/ui/profile/tausta_talvi.png (talviyö, hahmo jääympyrän päällä).
-- Merkit: Beta-merkki näkyy 40×40; tiedosto assets/ui/badges/beta.png on käyttäjän alkuperäinen kuva, josta on vain rajattu läpinäkyvät reunat pois (1158×1158, pikseleitä ei skaalattu); selain pienentää näytölle, merkki täyttää 40×40-ruudun korkeussuunnassa.
+- Merkit: Beta-merkki näkyy 40×40; tiedosto assets/ui/badges/beta.png on käyttäjän alkuperäinen kuva, josta on vain rajattu läpinäkyvät reunat pois (uusi merkki, 1074×1074, pikseleitä ei skaalattu); selain pienentää näytölle, merkki täyttää 40×40-ruudun korkeussuunnassa.
 
 ## Kaverilista (src/friendbar.js)
 - Palkki ruudun alareunassa (online), viestikenttä sen yläpuolella (molemmat enintään 760 px leveät).
