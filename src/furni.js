@@ -1,6 +1,7 @@
 /* Huonekalut (furni): kuvat, kääntäminen ja kiinnityspiste.
- * - Jokaisella huonekalulla on kääntökuvat rot_0..rot_(n-1).png (assets/furni/<id>/). Jalusta on yhden ruudun levyinen (64 px).
- * - Kiinnityspiste: kuvan alin rivi osuu ruudun alakärkeen (ruudun keskipiste + 16 px) ja kuva on vaakasuunnassa keskellä.
+ * - Jokaisella huonekalulla on kääntökuvat rot_0..rot_(n-1).png (assets/furni/<id>/).
+ * - Habbon tapaan jalusta on ruutua pienempi (kissapatsas 44 px / ruutu 64 px) ja seisoo ruudun keskellä:
+ *   kuvan alin rivi on jalustan etukärki = ruudun keskipiste + (TILE_HEIGHT / 2) * (kuvan leveys / TILE_WIDTH).
  * - Huonekalu varaa ruutunsa: sen läpi ei kävellä (tile.blocked), ja se piirretään hahmojen kanssa syvyysjärjestyksessä.
  * Huonekalu huoneessa: { id, x, y, rot } */
 (function (ISO) {
@@ -15,7 +16,7 @@
     if (!img) { img = cache[key] = new Image(); img.src = d.base + 'rot_' + r + '.png'; img.onload = () => { if (ISO.app && ISO.app.renderer) { ISO.app.renderer.dirty = true; ISO.app.draw(); } }; }
     if (!img.complete || !img.naturalWidth) return null;
     const w = img.naturalWidth, h = img.naturalHeight;
-    return { img, w, h, ax: w / 2, ay: h - 1 - ISO.TILE_HEIGHT / 2 };   // alin rivi -> ruudun alakärki
+    return { img, w, h, ax: w / 2, ay: h - 1 - Math.round(ISO.TILE_HEIGHT / 2 * w / ISO.TILE_WIDTH) };   // jalusta keskellä ruutua
   };
   ISO.preloadFurni = id => Promise.all(Array.from({ length: ISO.FURNI[id].rots }, (_, r) => new Promise(res => {
     const f = ISO.furniFrame(id, r); if (f) return res(); const im = cache[id + ':' + r]; im.addEventListener('load', res, { once: true }); im.addEventListener('error', res, { once: true });
