@@ -31,7 +31,7 @@
   }
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }
   function close() { box.hidden = true; current = null; }
-  function rotate(f) { const d = ISO.FURNI[f.id]; f.rot = (f.rot + 1) % d.rots; R.dirty = true; app.draw(); if (f === current) render(); }
+  function rotate(f) { if (ISO.online && ISO.online.active && f.i !== undefined) { ISO.online.rot(f.i); return; } const d = ISO.FURNI[f.id]; f.rot = (f.rot + 1) % d.rots; R.dirty = true; app.draw(); if (f === current) render(); }
   $('.turn').addEventListener('click', () => current && rotate(current));
   $('.close').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
@@ -39,5 +39,5 @@
   app.onFurniTap = f => { if (current === f && !box.hidden) close(); else open(f); };
   const prevTile = app.onTileSelect; app.onTileSelect = t => { if (!box.hidden) close(); if (prevTile) prevTile(t); };
   const prevActor = app.onActorTap; app.onActorTap = a => { if (!box.hidden) close(); if (prevActor) prevActor(a); };
-  ISO.furniInfo = { open, close, rotate, get current() { return current; }, el: box };
+  ISO.furniInfo = { open, close, rotate, refresh: render, get current() { return current; }, el: box };
 })(window.ISO = window.ISO || {});

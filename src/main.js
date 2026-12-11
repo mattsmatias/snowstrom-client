@@ -86,6 +86,7 @@
     setFurni: list => { R.furni = list || []; ISO.applyFurniBlocking(R.room, R.furni); const h = R.hover, sel = R.selected, sc = R.scale; R.setRoom(R.room); R.scale = sc; R.hover = h; R.selected = sel; draw(); },
     setActors: list => { R.actors = list || []; const h = R.hover, sel = R.selected, sc = R.scale; R.setRoom(R.room); R.scale = sc; R.hover = h; R.selected = sel; draw(); },   // hahmot (sama lista elää kävellessä)
     // kävely: hahmo (R.actors-listan olio) kävelee ruutuun; palauttaa false, jos reittiä ei ole
+    kick: () => startLoop(),
     walk: (a, tile) => { const ok = ISO.walkTo(R.room, R.actors, a, tile); startLoop(); return ok; } };
   // animaatiosilmukka pyörii vain, kun joku kävelee
   let looping = false, last = 0;

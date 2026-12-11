@@ -24,7 +24,8 @@
   const info = document.createElement('div'); info.id = 'tpInfo'; document.body.appendChild(info);
   function renderPanel() {
     box.innerHTML = `<button data-rot="-1" aria-label="Käännä vasemmalle">↺</button><button data-rot="1" aria-label="Käännä oikealle">↻</button>` +
-      `<button data-room="1">Huone: ${R.room.name}</button><button data-z="-1" aria-label="Loitonna">−</button><button data-z="1" aria-label="Lähennä">+</button>`;
+      (ISO.online && ISO.online.active ? '' : `<button data-room="1">Huone: ${R.room.name}</button>`) +
+      `<button data-z="-1" aria-label="Loitonna">−</button><button data-z="1" aria-label="Lähennä">+</button>`;
     renderInfo();
   }
   function renderInfo() {
@@ -33,7 +34,7 @@
   }
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const a = actors[sel]; msg = '';
-    if (b.dataset.rot && !a.step) { const order = [3, 2, 1, 0, 7, 6, 5, 4], i = order.indexOf(a.dir); a.dir = order[(i + (+b.dataset.rot) + 8) % 8]; }   // myötäpäivään ruudulla
+    if (b.dataset.rot && !a.step) { const order = [3, 2, 1, 0, 7, 6, 5, 4], i = order.indexOf(a.dir); a.dir = order[(i + (+b.dataset.rot) + 8) % 8]; if (ISO.online && ISO.online.active) ISO.online.dir(a.dir); }   // myötäpäivään ruudulla
     if (b.dataset.room) {
       roomIx = (roomIx + 1) % ROOMS.length; const id = ROOMS[roomIx]; app.loadRoom(id);
       START[id].forEach((p, i) => Object.assign(actors[i], { x: p[0], y: p[1], dir: 3, state: 'idle', step: null, path: [], goal: null, fx: undefined, fy: undefined, frame: 0 }));
@@ -44,11 +45,13 @@
   });
   app.onTileSelect = t => {
     msg = '';
+    if (ISO.online && ISO.online.active) { ISO.online.walk(t); return; }   // online: palvelin laskee reitin ja lähettää askeleet kaikille
     if (actors.some(a => a.x === t.x && a.y === t.y && !a.step)) return;   // oma ruutu: ei liikettä
     if (!app.walk(actors[sel], t)) msg = 'ei reittiä sinne';
     renderInfo();
   };
   app.onWalkUpdate = renderInfo;
+  ISO.testpanel = { renderPanel, actors };
   app.setActors(actors); app.setFurni(furniFor(R.room.id)); renderPanel();
   Promise.all(Object.keys(ISO.SKINS).map(ISO.preloadSkin)).then(() => { R.dirty = true; app.draw(); });
 })(window.ISO = window.ISO || {});

@@ -91,3 +91,11 @@ eikä omistajuusjärjestelmää.
 - Varaa ruutunsa (tile.blocked): reitti kiertää, ruutuun ei voi kävellä. Piirretään hahmojen kanssa syvyysjärjestyksessä (x + y).
 - Kosketus (pikselitarkka) avaa kortin: nimi, kuva, kulma, Käännä ↻ (0 → 1 → 2 → 3 → 0). Lattia, Esc tai × sulkee.
 - Testisivulla patsas on jokaisen huoneen takaoikeassa kulmaruudussa. Testit: tests/furni_test.py (36).
+
+## Online (src/online.js, palvelin: emulaattorin src/rooms/pixel.ts)
+- Kirjautumisen jälkeen pelaaja astuu julkiseen huoneeseen Aula (10×10, ovi vasemmassa seinässä, kissapatsas takakulmassa).
+- Palvelin laskee reitit samalla algoritmilla ja lähettää jokaisen askeleen kaikille: kaikki näkevät saman kävelyn.
+- Kaikille näkyy: tulijat ja lähtijät, kävely, viestit (kupla, suu, :) ja :D), "…"-kupla, kääntyminen, motto ja patsaan kääntö.
+- Palvelimen hylkäämä viesti (liian nopea, koodi, linkki, yli 100 merkkiä) näyttää ilmoituksen ja palauttaa tekstin kenttään.
+- Puhelimella huone näytetään isompana (zoom ×2), reunat näkyvät vetämällä. Pelaajamäärä näkyy vasemmassa yläkulmassa.
+- Yhteyden katketessa yhdistetään uudelleen muistetulla tunnuksella. Testit: tests/online_test.py (25, kaksi selainta).

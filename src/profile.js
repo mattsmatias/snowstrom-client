@@ -64,7 +64,7 @@
   addEventListener('resize', () => { if (!box.hidden) layout(); });
   function open(a) { current = a; box.hidden = false; layout(); render(); }
   function close() { if (document.activeElement === mottoIn) mottoIn.blur(); box.hidden = true; current = null; }
-  mottoIn.addEventListener('input', () => { if (!current) return; current.motto = mottoIn.value.slice(0, ISO.PROFILE.mottoMax); if (own(current)) store.set('pikselihuone.motto', current.motto); });
+  mottoIn.addEventListener('input', () => { if (!current) return; current.motto = mottoIn.value.slice(0, ISO.PROFILE.mottoMax); if (own(current)) { if (ISO.online && ISO.online.active) ISO.online.motto(current.motto); else store.set('pikselihuone.motto', current.motto); } });
   mottoIn.addEventListener('keydown', e => { if (e.key === 'Enter') mottoIn.blur(); });
   $('.close').addEventListener('click', close);
   $('.logout').addEventListener('click', () => { close(); if (ISO.auth) ISO.auth.logout(); });
@@ -72,5 +72,5 @@
   // hahmon kosketus avaa profiilin; lattian kosketus sulkee sen ja toimii muuten kuten ennen
   app.onActorTap = a => { if (current === a && !box.hidden) close(); else open(a); };
   const prevTile = app.onTileSelect; app.onTileSelect = t => { if (!box.hidden) close(); if (prevTile) prevTile(t); };
-  ISO.profile = { open, close, get current() { return current; }, el: box };
+  ISO.profile = { open, close, refresh: () => { if (current && !box.hidden) render(); }, get current() { return current; }, el: box };
 })(window.ISO = window.ISO || {});

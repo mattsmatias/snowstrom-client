@@ -47,7 +47,9 @@
   bar.innerHTML = `<input id="chatInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="Kirjoita viesti…" aria-label="Viesti"><button type="submit">Lähetä</button>`;
   document.body.appendChild(bar);
   const input = bar.querySelector('input'); input.maxLength = ISO.CHAT.maxLength;
-  const typing = document.createElement('div'); typing.className = 'bubble tail typing'; typing.style.zIndex = 2; typing.textContent = '…'; typing.setAttribute('role', 'img'); typing.setAttribute('aria-label', 'kirjoittaa'); typing.hidden = true; layer.appendChild(typing);
+  function typingEl() { const el = document.createElement('div'); el.className = 'bubble tail typing'; el.style.zIndex = 2; el.textContent = '…'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'kirjoittaa'); el.hidden = true; layer.appendChild(el); return el; }
+  const typing = typingEl();                // oman hahmon "…"
+  const typingOthers = new Map();           // muiden pelaajien "…" (online): hahmo -> elementti
 
   // puhujan pään kuva kuplaan: rajataan hahmon edestä-kuvasta (suunta 3) pään alue sellaisenaan, 1 kuvapikseli = 1 CSS-pikseli
   // Rajaus: ylimmästä pikselistä leuan ääriviivaan asti, leveys pään leveimmän rivin mukaan (kaula = kapein rivi).
@@ -110,9 +112,14 @@
     const tnow = performance.now(), dt = Math.min(0.1, (tnow - lastPlace) / 1000); lastPlace = tnow;
     const a = speaker();
     typing.hidden = !(a && input.value.trim());                          // näkyy niin kauan kuin kentässä on tekstiä (myös kävellessä)
-    if (!typing.hidden) {                                                 // hännän kärki keskelle pään yläpuolelle
-      const h = headWorld(a), p = toCss(h.x, h.y + ISO.CHAT.typingAbove); typing.style.left = Math.round(p.x) + 'px'; typing.style.top = Math.round(p.y) + 'px';
+    const putTyping = (el, who) => { const h = headWorld(who), p = toCss(h.x, h.y + ISO.CHAT.typingAbove); el.style.left = Math.round(p.x) + 'px'; el.style.top = Math.round(p.y) + 'px'; };
+    if (!typing.hidden) putTyping(typing, a);                             // hännän kärki keskelle pään yläpuolelle
+    for (const [who, el] of typingOthers) { if (!R.actors.includes(who) || !who.typing) { el.remove(); typingOthers.delete(who); } }
+    for (const who of R.actors) if (who !== a && who.typing) {           // muut pelaajat kirjoittavat
+      let el = typingOthers.get(who); if (!el) { el = typingEl(); el.hidden = false; typingOthers.set(who, el); }
+      putTyping(el, who);
     }
+    const typingOf = who => who === a ? (typing.hidden ? null : typing) : typingOthers.get(who) || null;
     // Kuplat seuraavat puhujaa: pino on aina puhujan pään yläpuolella, myös kävellessä.
     // Uudemmat kuplat ovat alempana; monirivinen kupla vie oman korkeutensa verran tilaa.
     const vw = document.documentElement.clientWidth;
@@ -122,7 +129,7 @@
       const p = toCss(h.x, h.y); let off = 0, newer = 0;
       for (const n of bubbles) if (n.row < b.row) { off += n.el.offsetHeight + 3; newer++; }
       off += (b.row - newer) * ISO.CHAT.rowHeight;
-      if (!typing.hidden && b.actor === a) off += typing.offsetHeight + 8;   // "…" pään yllä: pino nousee sen yläpuolelle
+      const te = typingOf(b.actor); if (te) off += te.offsetHeight + 8;   // "…" pään yllä: pino nousee sen yläpuolelle
       const half = b.el.offsetWidth / 2, x = Math.min(Math.max(p.x, half + 4), vw - half - 4);   // pysyy näytöllä
       // nousu liukuu pehmeästi kohti tavoitekorkeutta (riseSpeed); vaakasuunnassa kupla seuraa hahmoa heti
       if (b.off === undefined) b.off = off; else b.off += (off - b.off) * Math.min(1, dt * ISO.CHAT.riseSpeed);
@@ -132,8 +139,8 @@
       if (b.el.classList.contains('tail') !== (b.row === 0)) b.el.classList.toggle('tail', b.row === 0);
     }
   }
-  function say(text) {
-    text = String(text).replace(/\s+/g, ' ').trim().slice(0, ISO.CHAT.maxLength); const a = speaker();
+  function say(text, who) {
+    text = String(text).replace(/\s+/g, ' ').trim().slice(0, ISO.CHAT.maxLength); const a = who || speaker();
     if (!text || !a) return null;
     for (const b of bubbles) b.row++;                                    // vanhat ylös
     const el = document.createElement('div'); el.className = 'bubble tail ' + (a.bubble || 'valkoinen');
@@ -170,11 +177,13 @@
   }
   requestAnimationFrame(tick);
   bar.addEventListener('submit', e => { e.preventDefault(); const t = input.value; input.value = '';   // kenttä tyhjäksi ensin: "…" piiloon ennen uutta kuplaa
+    if (ISO.online && ISO.online.active) { if (t.trim()) ISO.online.chat(t); else input.value = t; place(); return; }   // online: kupla tulee palvelimelta kaikille
     if (say(t)) lastRise = performance.now(); else input.value = t; place(); });
-  input.addEventListener('input', place);
+  input.addEventListener('input', () => { place(); if (ISO.online && ISO.online.active) ISO.online.typing(!!input.value.trim()); });
+  function said() { lastRise = performance.now(); }
   // pidä palkki paneelin yläpuolella
   function layout() { const tp = document.getElementById('tp'); bar.style.bottom = `calc(${(tp ? tp.offsetHeight + 16 : 10)}px + env(safe-area-inset-bottom))`; }
   window.addEventListener('resize', layout); setTimeout(layout, 0); layout();
   { const tp = document.getElementById('tp'); if (tp && window.ResizeObserver) new ResizeObserver(layout).observe(tp); }   // paneelin korkeus muuttuu (rivitys)
-  ISO.chat = { say, bubbles, place, input };
+  ISO.chat = { say, said, bubbles, place, input };
 })(window.ISO = window.ISO || {});

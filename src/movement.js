@@ -68,6 +68,17 @@
     a.goal = { x: to.x, y: to.y }; a.path = path; if (!path.length) { a.goal = null; }
     return true;
   };
+  // Palvelimen askel (online): hahmo lähtee ruudusta x,y ruutuun nx,ny nyt. Kesken oleva askel hypätään loppuun.
+  ISO.netStep = function (a, x, y, nx, ny, dir) {
+    a.net = true; a.netStop = null; a.x = x; a.y = y; a.step = { x: nx, y: ny }; a.t = 0; a.dir = dir; a.state = 'walk'; a.path = []; a.goal = null;
+  };
+  // Palvelimen pysähdys: kesken oleva askel kävellään loppuun, sitten seisotaan ruudussa x,y suuntaan dir.
+  ISO.netStop = function (a, stop) {
+    a.net = true; if (stop) a.netStop = stop;
+    if (a.step) return;                                                  // askeleen loputtua (updateWalkers)
+    const s = a.netStop || { x: a.x, y: a.y, dir: a.dir };
+    a.x = s.x; a.y = s.y; a.dir = s.dir; a.state = 'idle'; a.frame = 0; a.anim = 0; a.netStop = null; a.fx = a.fy = undefined; a.path = []; a.goal = null;
+  };
   // Etene dt sekuntia. Palauttaa true, jos jokin hahmo liikkuu yhä (animaatiosilmukka jatkuu).
   ISO.updateWalkers = function (room, actors, dt) {
     let moving = false;
@@ -85,6 +96,11 @@
         const T = ISO.stepSeconds(a.step.x - a.x, a.step.y - a.y), k = Math.min(1, a.t / T);
         a.fx = a.x + (a.step.x - a.x) * k; a.fy = a.y + (a.step.y - a.y) * k;
         a.frame = Math.floor(a.anim * ISO.WALK.fps);
+        if (k >= 1 && a.net) {                                           // verkkohahmo: seuraava askel tulee palvelimelta
+          a.x = a.step.x; a.y = a.step.y; a.step = null; a.fx = a.fy = undefined; a.path = [];
+          if (a.netStop) ISO.netStop(a);                                  // muuten odottaa seuraavaa askelta kävelyasennossa
+          continue;
+        }
         if (k >= 1) {                                                    // askel valmis
           a.x = a.step.x; a.y = a.step.y; a.step = null; a.fx = a.fy = undefined; const rest = a.t - T;
           if (a.goal && (a.goal.x !== (a.path.length ? a.path[a.path.length - 1].x : a.x) || a.goal.y !== (a.path.length ? a.path[a.path.length - 1].y : a.y))) {
