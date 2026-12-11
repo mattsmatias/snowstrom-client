@@ -34,7 +34,6 @@
   const box = document.createElement('aside'); box.id = 'profile'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
     <div class="pic"><canvas width="1" height="1"></canvas></div>
     <div class="rows"><div class="lbl l-motto"></div><input class="motto" type="text" autocomplete="off"><div class="motto-view"></div>
-    <div class="lbl l-skin"></div><div class="skin"></div>
     <div class="lbl l-badges"></div><div class="badges"><img src="assets/ui/badges/beta.png" width="40" height="40" alt="Beta" decoding="async"></div>
     <button type="button" class="friend" hidden></button><div class="mod2" hidden><button type="button" class="mute"></button><button type="button" class="report"></button></div><div class="langrow"><span class="lbl l-lang"></span></div><button type="button" class="logout"></button></div>`;
   document.body.appendChild(box);
@@ -42,7 +41,7 @@
   $('.langrow').appendChild(ISO.langPicker());
   function texts() {
     box.setAttribute('aria-label', ISO.t('p_aria')); $('.close').setAttribute('aria-label', ISO.t('p_close'));
-    $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph'); $('.l-skin').textContent = ISO.t('p_outfit');
+    $('.l-motto').textContent = ISO.t('p_motto'); mottoIn.placeholder = ISO.t('p_motto_ph');
     $('.l-lang').textContent = ISO.t('lang'); $('.l-badges').textContent = ISO.t('p_badges');
     const bi = $('.badges img'); bi.alt = ISO.t('badge_beta'); bi.title = ISO.t('badge_beta_desc'); $('.logout').textContent = ISO.t('p_logout');
   }
@@ -69,7 +68,6 @@
   function render() {
     const a = current; if (!a) return; const sk = ISO.SKINS[a.skin];
     $('.name').textContent = a.name || (sk ? ISO.skinName(a.skin) : ISO.t('p_char'));
-    $('.skin').textContent = sk ? ISO.skinName(a.skin) : '–';
     const mine = own(a); $('.langrow').hidden = !mine; mottoIn.hidden = !mine; $('.motto-view').hidden = mine; $('.logout').hidden = !(mine && ISO.auth && ISO.auth.user);
     if (mine) { if (document.activeElement !== mottoIn) mottoIn.value = a.motto || ''; } else $('.motto-view').textContent = a.motto || '–';
     drawPic(a);
