@@ -90,6 +90,7 @@ eikä omistajuusjärjestelmää.
 - Kissapatsas (assets/furni/kissapatsas/rot_0..3.png): 4 kuvakulmaa (edestä, oikealle, takaa, vasemmalle). Habbon mittakaava: jalusta 44 px (ruutu 64 px), korkeus ~85 px (hahmo 70 px), jalusta keskellä ruutua.
 - Varaa ruutunsa (tile.blocked): reitti kiertää, ruutuun ei voi kävellä. Piirretään hahmojen kanssa syvyysjärjestyksessä (x + y).
 - Kosketus (pikselitarkka) avaa kortin: nimi, kuva, kulma, Käännä ↻ (0 → 1 → 2 → 3 → 0). Lattia, Esc tai × sulkee.
+- Online: Käännä-nappi vain Maestrolle (ISO.DEV_USERS); palvelin hyväksyy käännön vain PX_ADMINS-tileiltä (oletus maestro) ja moderaattoreilta.
 - Testisivulla patsas on jokaisen huoneen takaoikeassa kulmaruudussa. Testit: tests/furni_test.py (36).
 
 ## Online (src/online.js, palvelin: emulaattorin src/rooms/pixel.ts)

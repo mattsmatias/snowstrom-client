@@ -81,9 +81,10 @@
 
   // kehitystyökalut (infopalkki, kääntö- ja zoomausnapit) näkyvät online-tilassa vain näille tileille
   ISO.DEV_USERS = ['maestro'];
+  const isDev = () => !!ISO.auth.user && ISO.DEV_USERS.includes(String(ISO.auth.user.name).toLowerCase());
   function applyDev() {
-    const n = ISO.auth.user ? String(ISO.auth.user.name).toLowerCase() : '';
-    document.body.classList.toggle('pxNoDev', active && !ISO.DEV_USERS.includes(n));
+    document.body.classList.toggle('pxNoDev', active && !isDev());
+    if (ISO.furniInfo) ISO.furniInfo.refresh();
     placeCount();
   }
   function start() {
@@ -139,6 +140,6 @@
     dir: d => ISO.net.send({ h: 'px_dir', dir: d }),
     motto: (() => { let t = 0; return m => { clearTimeout(t); t = setTimeout(() => ISO.net.send({ h: 'px_motto', text: m }), 500); }; })(),
     rot: i => ISO.net.send({ h: 'px_rot', i }),
-    start, stop, applyDev,
+    start, stop, applyDev, isDev,
   };
 })(window.ISO = window.ISO || {});

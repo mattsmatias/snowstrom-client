@@ -14,6 +14,7 @@
     #furniCard .pic img{height:88px;width:auto;image-rendering:auto}
     #furniCard .rows{padding:6px 10px 10px;font-size:13px}
     #furniCard .rot{color:#9fb0c8;font-size:12px}
+    #furniCard .turn[hidden]{display:none}
     #furniCard .turn{display:block;width:100%;height:36px;margin-top:8px;border-radius:8px;border:1px solid #77b3d5;background:#2c6fa8;color:#fff;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const box = document.createElement('aside'); box.id = 'furniCard'; box.hidden = true; box.innerHTML = `<header><span class="name"></span><button type="button" class="close">×</button></header>
@@ -27,12 +28,14 @@
     box.style.setProperty('--furni-bottom', Math.max(8, Math.round(document.documentElement.clientHeight - top + 8)) + 'px'); }
   function render() {
     const f = current; if (!f) return; const d = ISO.FURNI[f.id], r = ((f.rot % d.rots) + d.rots) % d.rots;
+    $('.turn').hidden = !canRotate();                                    // online: vain Maestro (ISO.DEV_USERS) kääntää
     const nm = ISO.furniName(f.id); $('.name').textContent = nm; $('.pic img').src = d.base + 'rot_' + r + '.png'; $('.pic img').alt = nm;
     $('.rot').textContent = ISO.t('f_angle', { n: r + 1, m: d.rots, r: ISO.has('rot' + r) ? ISO.t('rot' + r) : d.rotNames[r] });
   }
   function open(f) { if (ISO.profile) ISO.profile.close(); current = f; box.hidden = false; layout(); render(); }
   function close() { box.hidden = true; current = null; }
-  function rotate(f) { if (ISO.online && ISO.online.active && f.i !== undefined) { ISO.online.rot(f.i); return; } const d = ISO.FURNI[f.id]; f.rot = (f.rot + 1) % d.rots; R.dirty = true; app.draw(); if (f === current) render(); }
+  const canRotate = () => !(ISO.online && ISO.online.active) || ISO.online.isDev();
+  function rotate(f) { if (!canRotate()) return; if (ISO.online && ISO.online.active && f.i !== undefined) { ISO.online.rot(f.i); return; } const d = ISO.FURNI[f.id]; f.rot = (f.rot + 1) % d.rots; R.dirty = true; app.draw(); if (f === current) render(); }
   $('.turn').addEventListener('click', () => current && rotate(current));
   $('.close').addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
