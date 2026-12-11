@@ -15,7 +15,8 @@
     #pxToast[hidden]{display:none!important}
     #pxCount{position:fixed;left:10px;top:10px;z-index:5;padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Ubuntu',system-ui,sans-serif}
     #pxCount[hidden]{display:none!important}
-    #pxCount b{color:#7fe08f}`;
+    #pxCount b{color:#7fe08f}
+    body.pxNoDev #tp, body.pxNoDev #tpInfo{display:none!important}`;
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const toast = Object.assign(document.createElement('div'), { id: 'pxToast', hidden: true }); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
   const count = Object.assign(document.createElement('div'), { id: 'pxCount', hidden: true }); document.body.appendChild(count);
@@ -27,7 +28,7 @@
 
   function redraw() { R.dirty = true; app.draw(); }
   function placeCount() {                  // pelaajamäärä testipaneelin infon alle, ettei mene sen päälle
-    const info = document.getElementById('tpInfo'); count.style.top = (info ? Math.round(info.getBoundingClientRect().bottom + 6) : 10) + 'px';
+    const info = document.getElementById('tpInfo'), b = info && info.offsetParent ? info.getBoundingClientRect().bottom : 4; count.style.top = Math.round(b + 6) + 'px';
   }
   { const info = document.getElementById('tpInfo'); if (info && window.ResizeObserver) new ResizeObserver(placeCount).observe(info); addEventListener('resize', placeCount); }
   function showCount() { placeCount(); count.hidden = !active; count.innerHTML = `${R.room.name} · <b>${byId.size}</b> ${byId.size === 1 ? 'pelaaja' : 'pelaajaa'} paikalla`; }
@@ -52,6 +53,7 @@
     const s = R.fitScale(), W = R.buffer.width, H = R.buffer.height, cw = R.canvas.width, ch = R.canvas.height;
     if (W * (s + 1) <= cw * 1.25 && H * (s + 1) <= ch * 0.95) app.setScale(s + 1);
     if (ISO.testpanel) ISO.testpanel.renderPanel();
+    applyDev();
     if (ISO.furniInfo) ISO.furniInfo.close(); if (ISO.profile) ISO.profile.close();
     redraw();
   }
@@ -75,6 +77,13 @@
   }
   ISO.net.on(handle);
 
+  // kehitystyökalut (infopalkki, kääntö- ja zoomausnapit) näkyvät online-tilassa vain näille tileille
+  ISO.DEV_USERS = ['maestro'];
+  function applyDev() {
+    const n = ISO.auth.user ? String(ISO.auth.user.name).toLowerCase() : '';
+    document.body.classList.toggle('pxNoDev', active && !ISO.DEV_USERS.includes(n));
+    placeCount();
+  }
   function start() {
     me = ISO.testpanel ? ISO.testpanel.actors[0] : R.actors[0];
     me.name = ISO.auth.user ? ISO.auth.user.name : me.name;
@@ -82,7 +91,7 @@
   }
   function stop() {
     if (!active) return;
-    active = false; byId.clear(); typingSent = false; count.hidden = true;
+    active = false; byId.clear(); typingSent = false; count.hidden = true; applyDev();
     if (me) { me.net = false; me.netStop = null; me.typing = false; app.setActors([me]); }
     if (ISO.testpanel) ISO.testpanel.renderPanel();
   }
@@ -106,6 +115,6 @@
     dir: d => ISO.net.send({ h: 'px_dir', dir: d }),
     motto: (() => { let t = 0; return m => { clearTimeout(t); t = setTimeout(() => ISO.net.send({ h: 'px_motto', text: m }), 500); }; })(),
     rot: i => ISO.net.send({ h: 'px_rot', i }),
-    start, stop,
+    start, stop, applyDev,
   };
 })(window.ISO = window.ISO || {});
