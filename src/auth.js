@@ -89,7 +89,9 @@
     } catch (e) { btn.disabled = false; fail(e.message); }
   }
   // sisään huoneeseen: tilin nimi hahmolle; tunnus talteen, jos Muista minut
+  let memToken = null;   // tämän käynnin tunnus: yhteyden katketessa kirjaudutaan sillä takaisin, vaikka Muista minut ei olisi valittu
   function enter(r, remember) {
+    if (r.token) memToken = r.token;
     if (remember && r.token) store.set(TOKEN, r.token); else store.del(TOKEN);
     const R = ISO.app && ISO.app.renderer, a = R && R.actors[0]; if (a) a.name = r.user.name;
     ISO.auth.user = r.user; root.hidden = true; root.innerHTML = '';
@@ -97,7 +99,9 @@
     if (R) { R.dirty = true; ISO.app.draw(); }
     if (ISO.auth.onEnter) ISO.auth.onEnter(r.user);
   }
-  function logout() { ISO.net.logout(); store.del(TOKEN); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true }); }
+  // hiljainen paluu katkoksen jälkeen: ei kirjautumissivua; virhe heitetään kutsujalle
+  async function reconnect() { const t = store.get(TOKEN) || memToken; if (!t) throw new Error('session_expired'); enter(await ISO.net.resume(t), !!store.get(TOKEN)); }
+  function logout() { memToken = null; ISO.net.logout(); store.del(TOKEN); ISO.auth.user = null; show('login', { key: 'a_logged_out', ok: true }); }
   // alussa: muistettu tunnus -> automaattinen kirjautuminen, muuten kirjautumissivu
   async function start() {
     const t = store.get(TOKEN);
@@ -106,6 +110,6 @@
     try { enter(await ISO.net.resume(t), true); }
     catch (e) { if (e.message === 'session_expired') store.del(TOKEN); show('login', MSG[e.message] ? { key: e.message } : { text: e.message }); }
   }
-  ISO.auth = { show, logout, start, el: root, user: null, get screen() { return screen; }, get MSG() { return Object.fromEntries(MSG_KEYS.map(k => [k, ISO.t(k)])); } };
+  ISO.auth = { show, logout, start, reconnect, el: root, user: null, get screen() { return screen; }, get MSG() { return Object.fromEntries(MSG_KEYS.map(k => [k, ISO.t(k)])); } };
   start();
 })(window.ISO = window.ISO || {});

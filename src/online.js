@@ -27,7 +27,7 @@
 
   function redraw() { R.dirty = true; app.draw(); }
   function placeCount() {                  // pelaajamäärä testipaneelin infon alle, ettei mene sen päälle
-    const info = document.getElementById('tpInfo'), b = info && info.offsetParent ? info.getBoundingClientRect().bottom : 4; count.style.top = Math.round(b + 6) + 'px';
+    const info = document.getElementById('tpInfo'), b = info && getComputedStyle(info).display !== 'none' ? info.getBoundingClientRect().bottom : 4; count.style.top = Math.round(b + 6) + 'px';
   }
   { const info = document.getElementById('tpInfo'); if (info && window.ResizeObserver) new ResizeObserver(placeCount).observe(info); addEventListener('resize', placeCount); }
   function showCount() { placeCount(); count.hidden = !active; const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -54,13 +54,14 @@
     const s = R.fitScale(), W = R.buffer.width, H = R.buffer.height, cw = R.canvas.width, ch = R.canvas.height;
     if (W * (s + 1) <= cw * 1.25 && H * (s + 1) <= ch * 0.95) app.setScale(s + 1);
     if (ISO.testpanel) ISO.testpanel.renderPanel();
+    if (ISO.chatlog) ISO.chatlog.set(pk.history || []);
     applyDev();
     if (ISO.furniInfo) ISO.furniInfo.close(); if (ISO.profile) ISO.profile.close();
     redraw();
   }
   function handle(pk) {
     if (pk.h === 'px_room') { onRoom(pk); return; }
-    if (pk.h === '_closed') { lost(); return; }
+    if (pk.h === '_closed') { lost(pk); return; }
     if (!active) return;
     const a = pk.id !== undefined ? byId.get(pk.id) : null;
     switch (pk.h) {
@@ -68,7 +69,7 @@
       case 'px_left': if (a && a !== me) { byId.delete(pk.id); setActors(); if (ISO.profile && ISO.profile.current === a) ISO.profile.close(); } break;
       case 'px_step': if (a) { ISO.netStep(a, pk.x, pk.y, pk.nx, pk.ny, pk.dir); app.kick(); } break;
       case 'px_stop': if (a) { ISO.netStop(a, { x: pk.x, y: pk.y, dir: pk.dir }); redraw(); app.kick(); } break;
-      case 'px_chat': if (a) { a.typing = false; if (ISO.chat.say(pk.text, a)) ISO.chat.said(); if (a === me) lastChat = ''; } break;
+      case 'px_chat': if (a) { a.typing = false; if (ISO.chat.say(pk.text, a, pk.t)) ISO.chat.said(); if (a === me) lastChat = ''; } break;
       case 'px_typing': if (a && a !== me) { a.typing = pk.on; ISO.chat.place(); } break;
       case 'px_dir': if (a && !a.step) { a.dir = pk.dir; redraw(); } break;
       case 'px_motto': if (a) { a.motto = pk.motto; if (ISO.profile) ISO.profile.refresh(); } break;
@@ -91,18 +92,40 @@
     ISO.net.send({ h: 'px_enter' });
   }
   function stop() {
-    if (!active) return;
-    active = false; byId.clear(); typingSent = false; count.hidden = true; applyDev();
+    if (!active && tries < 0) { applyDev(); return; }
+    tries = -1; clearTimeout(retryT); active = false; byId.clear(); typingSent = false; count.hidden = true; applyDev();
     if (me) { me.net = false; me.netStop = null; me.typing = false; app.setActors([me]); }
     if (ISO.testpanel) ISO.testpanel.renderPanel();
   }
-  // yhteys katkesi: yritetään uudelleen muistetulla tunnuksella (ei uloskirjautumisen jälkeen)
-  function lost() {
-    const was = active; stop();
-    if (!was || !ISO.auth.user) return;
-    say(ISO.t('o_lost'), 0);
-    setTimeout(() => { toast.hidden = true; ISO.auth.start(); }, 1500);
+  // Yhteys katkesi (verkko, puhelin lukittui, palvelimen päivitys): huone jää näkyviin ja yhdistetään hiljaa uudelleen
+  // samalla tunnuksella, kunnes onnistuu (yhä harvemmin, enintään ~3 min). Toisessa ikkunassa kirjautuminen ja uloskirjautuminen eivät yhdistä.
+  const RETRY = [500, 1000, 2000, 3000, 5000, 5000, 8000, 10000, 10000, 15000, 15000, 20000, 20000, 30000, 30000];
+  let tries = -1, retryT = 0, connecting = false;
+  function lost(pk) {
+    const was = active || tries >= 0; clearOthers();
+    if (!was || !ISO.auth.user) { stop(); return; }
+    const why = pk && pk.reason || '';
+    if (/somewhere else/i.test(why)) { stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_elsewhere' }); return; }
+    if (pk && (pk.code === 4002 || pk.code === 4004 || why === 'logged_out')) { stop(); ISO.auth.user = null; ISO.auth.show('login', pk.code === 4002 ? { key: 'banned' } : pk.code === 4004 ? { key: 'maintenance' } : undefined); return; }
+    active = false; count.hidden = true;
+    if (tries < 0) tries = 0;
+    say(ISO.t('o_reconnecting'), 0); schedule();
   }
+  function clearOthers() { for (const [id, a] of byId) if (a !== me) byId.delete(id); if (me) { me.typing = false; app.setActors([me]); } }
+  function schedule(now) { clearTimeout(retryT); if (tries < 0) return; retryT = setTimeout(retry, now ? 0 : RETRY[Math.min(tries, RETRY.length - 1)]); }
+  async function retry() {
+    if (connecting || tries < 0 || !ISO.auth.user) return;
+    connecting = true;
+    try { await ISO.auth.reconnect(); tries = -1; say(ISO.t('o_back')); }     // auth.onEnter -> start() -> px_enter
+    catch (e) {
+      if (e.message === 'session_expired' || e.message === 'banned' || e.message === 'maintenance') { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: e.message }); }
+      else if (++tries > RETRY.length + 3) { tries = -1; stop(); ISO.auth.user = null; ISO.auth.show('login', { key: 'o_gave_up' }); }
+      else schedule();
+    } finally { connecting = false; }
+  }
+  // takaisin näkyviin (puhelin avattiin, välilehti valittiin): yhdistetään heti, jos yhteys on poikki
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tries >= 0) schedule(true); });
+  addEventListener('online', () => { if (tries >= 0) schedule(true); });
   const prevEnter = ISO.auth.onEnter;
   ISO.auth.onEnter = user => { if (prevEnter) prevEnter(user); start(); };
   const prevLogout = ISO.auth.logout;

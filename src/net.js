@@ -53,5 +53,6 @@
     resume: token => auth({ h: 'acc_resume', token }),
     logout() { send({ h: 'acc_logout' }); },
     get open() { return !!ws && ws.readyState === WebSocket.OPEN; },
+    get socket() { return ws; },   // testeihin
   };
 })(window.ISO = window.ISO || {});

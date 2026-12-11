@@ -33,6 +33,8 @@
       o_count1: '{room} · <b>{n}</b> pelaaja paikalla', o_count: '{room} · <b>{n}</b> pelaajaa paikalla', o_lost: 'Yhteys katkesi – yhdistetään uudelleen…',
       o_slow: 'Hidasta vähän', o_code: 'Koodia ei voi lähettää', o_link: 'Linkkejä ei voi lähettää', o_repeat: 'Älä toista samaa viestiä', o_full: 'Huone on täynnä', o_max: 'Enintään {n} merkkiä',
       room_aula: 'Aula',
+      o_reconnecting: 'Yhteys katkesi – yhdistetään uudelleen…', o_back: 'Yhteys palasi', o_elsewhere: 'Kirjauduit toisessa ikkunassa tai laitteessa', o_gave_up: 'Palvelimeen ei saada yhteyttä – kirjaudu uudelleen',
+      h_title: 'Keskusteluhistoria', h_open: 'Näytä keskusteluhistoria', h_close: 'Sulje historia', h_empty: 'Ei vielä viestejä tässä huoneessa',
     },
     en: {
       a_login_title: 'Log in', a_register_title: 'Create account', a_email: 'Email', a_pass: 'Password', a_pass2: 'Confirm password',
@@ -55,6 +57,8 @@
       o_count1: '{room} · <b>{n}</b> player here', o_count: '{room} · <b>{n}</b> players here', o_lost: 'Connection lost – reconnecting…',
       o_slow: 'Slow down a little', o_code: 'Code cannot be sent', o_link: 'Links cannot be sent', o_repeat: "Don't repeat the same message", o_full: 'The room is full', o_max: 'Max {n} characters',
       room_aula: 'Lobby',
+      o_reconnecting: 'Connection lost – reconnecting…', o_back: 'Connection restored', o_elsewhere: 'You logged in from another window or device', o_gave_up: 'Cannot reach the server – please log in again',
+      h_title: 'Chat history', h_open: 'Show chat history', h_close: 'Close history', h_empty: 'No messages in this room yet',
     },
   };
   let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) { /* - */ }

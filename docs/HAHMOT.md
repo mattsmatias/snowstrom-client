@@ -105,3 +105,12 @@ eikä omistajuusjärjestelmää.
 - Vaihto on heti: kirjautumissivut (kirjoitettu teksti säilyy), palvelimen virheilmoitukset, viestikenttä, profiili, huonekalukortti,
   pelaajamäärä, huoneen nimi (Aula / Lobby), asun ja huonekalun nimet sekä ilmoitukset. Valinta tallentuu selaimeen.
 - Infopalkki ja testinapit (vain Maestro) ovat edelleen suomeksi. Testit: tests/lang_test.py (20).
+
+## Yhteyden pysyvyys ja keskusteluhistoria
+- Katkoksen syy oli taustalla oleva välilehti tai lukittu puhelin: selain hidastaa ajastimia, pelin pingit jäivät ja palvelin
+  katkaisi 35 s jälkeen. Nyt palvelin lähettää WebSocket-pingit, joihin selain vastaa itse taustallakin.
+- Jos yhteys silti katkeaa (verkko, palvelimen päivitys): huone jää näkyviin, ilmoitus "Yhteys katkesi – yhdistetään uudelleen…"
+  ja peli yhdistää itse samalla tunnuksella (myös ilman Muista minut) yhä harvemmin noin 3 min ajan; heti kun sivu tulee
+  näkyviin tai verkko palaa. Kirjautuminen toisessa ikkunassa: vanha näyttää ilmoituksen eikä jää kilpailemaan.
+- Keskusteluhistoria: nappi viestikentän vasemmalla puolella. Huoneeseen tullessa palvelin lähettää huoneen 100 viimeisintä
+  viestiä; rivillä kellonaika, nimi ja viesti. Päivittyy auki ollessa. Esc / × / nappi sulkee.

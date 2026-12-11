@@ -141,7 +141,7 @@
       if (b.el.classList.contains('tail') !== (b.row === 0)) b.el.classList.toggle('tail', b.row === 0);
     }
   }
-  function say(text, who) {
+  function say(text, who, at) {
     text = String(text).replace(/\s+/g, ' ').trim().slice(0, ISO.CHAT.maxLength); const a = who || speaker();
     if (!text || !a) return null;
     for (const b of bubbles) b.row++;                                    // vanhat ylös
@@ -157,6 +157,7 @@
     const expr = /:-?D/.test(text) ? 'laugh' : /:-?\)/.test(text) ? 'smile' : null;
     if (expr) { a.expr = expr; a.exprStart = now; a.exprUntil = now + ISO.TALK.exprMs; }
     R.dirty = true; app.draw();                                           // suu/ilme näkyy heti
+    if (ISO.chatlog) ISO.chatlog.add({ name: a.name || (ISO.SKINS[a.skin] ? ISO.skinName(a.skin) : ISO.t('p_char')), text, t: at || Date.now() });
     return b;
   }
   function prune() {
