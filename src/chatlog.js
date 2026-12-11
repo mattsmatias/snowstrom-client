@@ -8,7 +8,7 @@
   const list = [];
   const css = `#chatBar .hist{flex:none;width:44px;padding:0;display:flex;align-items:center;justify-content:center;background:#1b2130;border-color:#3a4256}
     #chatBar .hist[aria-expanded=true]{background:#2c6fa8;border-color:#77b3d5}
-    #chatBar .hist svg{width:22px;height:22px}
+    #chatBar .hist img{width:30px;height:30px;display:block}
     #chatLog{position:fixed;left:8px;right:8px;max-width:520px;margin:0 auto;z-index:8;display:flex;flex-direction:column;max-height:min(46vh,420px);
       border-radius:12px;background:rgba(14,18,28,.96);border:1px solid #3a4560;box-shadow:0 8px 24px rgba(0,0,0,.45);color:#e8ecf3;font-family:'Ubuntu',system-ui,sans-serif}
     #chatLog[hidden]{display:none!important}
@@ -23,7 +23,7 @@
   document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
   const bar = document.getElementById('chatBar');
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hist'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'chatLog');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  btn.innerHTML = '<img src="assets/ui/icons/keskusteluhistoria.png" alt="" aria-hidden="true">';
   if (bar) bar.prepend(btn);
   const box = document.createElement('section'); box.id = 'chatLog'; box.hidden = true;
   box.innerHTML = '<header><span class="title"></span><button type="button" class="close">×</button></header><ol></ol>';

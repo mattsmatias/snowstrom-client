@@ -132,8 +132,8 @@
     const b = card.querySelector('.friend'), m2 = card.querySelector('.mod2');
     if (mine || !online() || !a.id) { b.hidden = true; m2.hidden = true; return; }
     m2.hidden = false; const mb = m2.querySelector('.mute'), rb = m2.querySelector('.report'), mu = isMuted(a.id);
-    mb.textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
-    rb.textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
+    mb.querySelector('span').textContent = ISO.t(mu ? 'mu_unmute' : 'mu_mute'); mb.classList.toggle('on', mu); mb.onclick = () => setMuted(a, !mu);
+    rb.querySelector('span').textContent = ISO.t('rp_btn'); rb.onclick = () => openReport(a);
     const st = friends.get(a.id);
     b.hidden = false; b.disabled = st === 'ok' || st === 'out'; b.classList.toggle('accept', st === 'in');
     b.textContent = ISO.t(st === 'ok' ? 'fr_ok' : st === 'out' ? 'fr_sent' : st === 'in' ? 'fr_accept' : 'fr_add');

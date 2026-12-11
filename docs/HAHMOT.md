@@ -151,3 +151,8 @@ eikä omistajuusjärjestelmää.
 - Useampi välilehti (PC-testaus): jokainen välilehti muistaa oman tilinsä (sessionStorage 'snowstorm.tabToken' + muisti).
   Katkoksen jälkeinen paluu ja sivun päivitys käyttävät aina välilehden omaa tiliä; "Muista minut" (localStorage) vain uusille
   välilehdille. Uloskirjautuminen poistaa muistetun tunnuksen vain, jos se on tämän välilehden. Testi: tests/tabs_test.py (9).
+
+## Kuvakkeet (assets/ui/icons/, käyttäjän piirtämät, vain läpinäkyvät reunat rajattu)
+- keskusteluhistoria.png: viestikentän vasen nappi. asetukset.png: kaverilistan ratas. mykista.png / ilmoita.png: toisen pelaajan profiilin napit (allekkain).
+- kaverilista.png: kaverilistan vasen nappi -> koko lista (kaveripyynnöt hyväksy/hylkää, kaverit tiloineen, odottavat pyynnöt).
+- uutiset.png: kaverilistan nappi asetusten vieressä -> uutiset tiedostosta assets/news.json ([{date, fi:{title,text}, en:{title,text}}], uusin ensin).
