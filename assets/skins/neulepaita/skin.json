@@ -1,0 +1,72 @@
+{
+ "id": "neulepaita",
+ "size": [
+  96,
+  96
+ ],
+ "anchor": [
+  49,
+  77
+ ],
+ "states": [
+  "idle",
+  "walk",
+  "talk",
+  "smile",
+  "laugh"
+ ],
+ "frames": {
+  "idle": 1,
+  "walk": 6,
+  "talk": 1,
+  "smile": 1,
+  "laugh": 1
+ },
+ "walk_offset": {
+  "0": [
+   0,
+   0
+  ],
+  "1": [
+   8,
+   8
+  ],
+  "2": [
+   8,
+   8
+  ],
+  "3": [
+   8,
+   8
+  ],
+  "4": [
+   7,
+   8
+  ],
+  "5": [
+   7,
+   8
+  ],
+  "6": [
+   -1,
+   0
+  ],
+  "7": [
+   0,
+   0
+  ]
+ },
+ "walk_source": "PixelLab Walking, 6 kuvaa / suunta; walk_<suunta>_<kuva>.png; suunnat 1–5 112×112 kankaalla (hahmo samassa kohdassa + kohdistus)",
+ "walk_size": {
+  "0": 96,
+  "1": 112,
+  "2": 112,
+  "3": 112,
+  "4": 112,
+  "5": 112,
+  "6": 96,
+  "7": 96
+ },
+ "talk_source": "talk_<suunta>.png = idle + suu auki (1–2 pikseliä ihonväristä suun sisäväriksi #2e1c10; suunnat 1–5). Suunnat 0, 6, 7 = idle (suu ei näy). Alkuperäiset idle-kuvat ennallaan.",
+ "expr_source": "smile_<d>.png (hymy, :) ) ja laugh_<d>.png (nauru, :D ) = seisova kuva + suun pikselit; suunnat 1–3 piirretty, 4 ja 5 peilattu 2:sta ja 1:stä; 0, 6, 7 = idle. Työkalu: tools/ilmeet.py"
+}

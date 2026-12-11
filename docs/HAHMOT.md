@@ -1,0 +1,87 @@
+# Hahmojärjestelmä – päätökset (ei vielä toteutettu)
+
+## Kokonaiset skinit, ei vaatekerroksia
+- Pelissä ei ole erikseen puettavia vaatteita, kampauksia, kenkiä tai asusteita.
+- Hahmo on aina yksi kokonainen skin. Hahmon vaihtaminen vaihtaa koko skinin.
+- Kerroksittaista vaatejärjestelmää ei rakenneta.
+- Kaikki skinit perustuvat samaan hyväksyttyyn pohjahahmoon: samat mittasuhteet,
+  sama 2:1-perspektiivi ja sama kiinnityspiste.
+- Kaikki grafiikka on omaa. Muiden pelien hahmoja tai spritejä ei käytetä eikä jäljitellä.
+
+## Skinin tiedot (myöhemmin)
+| Kenttä        | Kuvaus                                                         |
+|---------------|----------------------------------------------------------------|
+| skinId        | yksilöllinen tunniste                                          |
+| name          | nimi                                                           |
+| rarity        | harvinaisuus                                                   |
+| directions    | 8 katselusuuntaa, ISO.DIRS-numeroinnilla 0–7                   |
+| animations    | yhtenäiset animaatiot (samat nimet ja ruutumäärät kaikilla)    |
+| acquisition   | hankintatapa                                                   |
+| ownership     | omistajuustieto                                                |
+
+## Suuntastandardi (ISO.DIRS, src/doors.js)
+0 = −y, 1 = +x −y, 2 = +x, 3 = +x +y, 4 = +y, 5 = −x +y, 6 = −x, 7 = −x −y.
+Sama numerointi koskee sisäänkäyntien katselusuuntaa ja kaikkia tulevia hahmoja.
+
+## Tässä vaiheessa
+Vain pohjahahmon mittasuhteiden testaus. Ei skinivalikkoa, kauppaa, animaatioita
+eikä omistajuusjärjestelmää.
+
+## Vaihe 4.0 – väliaikainen pohjahahmo (src/avatar.js)
+- Vain mittasuhteiden testaukseen, ei lopullinen pelihahmo. Koot 64 / 68 / 72 / 80 px, samat suhteelliset mitat.
+- Kiinnityspiste: jalkojen keskikohta = lattiaruudun keskipiste (kokonaisluvut), sama kaikissa suunnissa.
+- Suunnat ISO.DIRS 0–7; 4, 5 ja 6 ovat suuntien 2, 1 ja 0 peilikuvia. Valo tulee aina näytön vasemmalta, joten varjostus ei peilaudu.
+- Hahmot piirretään lattian, seinien ja ruudun korostuksen päälle takaa eteen (x + y, sitten x).
+- Lopullisia mittoja ei ole lukittu.
+
+## Skin `neulepaita`
+- Lähde: PixelLab-vienti 96×96 (assets/skins/neulepaita/lahde.json), 8 suuntaa.
+- Suunnat: north-east 0, east 1, south-east 2, south 3, south-west 4, west 5, north-west 6, north 7 (ISO.DIRS).
+- Kävely: 6 kuvaa / suunta (walk_<suunta>_<kuva>.png), suunnat 1–5 112×112-kankaalla, kohdistus skin.json walk_offset.
+- Suunta 4 (idle + walk) = suunnan 2 peilikuva (samat ohuet silmät); alkuperäiset alkuperainen_suunta4/.
+- Suunta 5 (idle + walk) = suunnan 1 peilikuva (samat silmät); alkuperäiset alkuperainen_suunta5/.
+- Sivusuunnat 1 ja 5 olivat PixelLabissa 73 px (edestä 70 px): suunnasta 1 poistettu 3 pikseliriviä -> 70 px, ei skaalausta; alkuperäiset alkuperainen_sivu/.
+- Kiinnityspiste (49, 77): kenkien keskikohta (8 suunnan keskiarvo 48,5 / 77,0).
+- Korkeus noin 70–73 px hiukset mukaan lukien, mahtuu oviaukkoon (88 px).
+- Puuttuva tila näytetään seisovana asentona.
+
+## Skinien kokostandardi
+- Kangas 96×96, hahmo noin 70 px hiukset mukaan lukien (mahtuu oviaukkoon 88 px).
+- Paras laatu saadaan tekemällä skini suoraan 96-kankaalle PixelLabissa.
+
+## Poistettu
+- Testihahmo (testi_poika) poistettu käyttäjän pyynnöstä 11.12.2026.
+
+## Chat ja puhekuplat (src/chat.js)
+- Toiminta Habbo-henkinen: kupla pään yläpuolelle, uusi kupla työntää vanhat ylös, kuplat nousevat ajan myötä ja häviävät, "…"-indikaattori kirjoittaessa.
+- Ulkoasu on täysin oma: valkoinen pyöristetty laatikko, tumma 2 px reuna, oma häntä, järjestelmäfontti (ei Habbon kuplagrafiikkaa, Volter-fonttia, värejä tai kuvia). Mitään Habbon tiedostoja ei käytetä.
+- Puhuminen: talk_<suunta>.png = seisova kuva, jossa suu auki (1–2 pikseliä; suunnat 1–5, muissa suu ei näy). Puhuessa seisova hahmo vuorottelee suu kiinni/auki 150 ms välein, kesto viestin pituuden mukaan (0,9–4 s). Kävellessä käytetään kävelykuvia.
+- Kuplat: 12 px teksti, ohut reuna; monirivinen kupla pinotaan oman korkeutensa mukaan.
+- Ilmeet: smile_<suunta>.png (hymy, viestissä :) tai :-) ) ja laugh_<suunta>.png (nauru, :D tai :-D ). Kesto 3 s; nauru vuorottelee suu auki / hymy 180 ms välein. Nauru voittaa, jos viestissä on molemmat. Suunnat 1–3 piirretty (tools/ilmeet.py), 4 ja 5 peilattu, 0/6/7 = idle (suu ei näy).
+- Kuplatyyli (käyttäjän mallikuvan mukaan): puhujan koko pää leukaan asti vasemmalla, pystysuunnassa keskellä (rajaus hahmon edestä-kuvasta, neulepaidalla 30×27 leuan ääriviivaan asti; näytetään noin 2/3 koossa kokonaisella määrällä näytön pikseleitä per kuvapikseli, jotta mahtuu kuplaan ja pysyy terävänä – 3× näytöllä 2 px, 2× näytöllä 1 px, 1× näytöllä 1 px), nimi lihavoituna, vaalea liukuväri, tumma reuna ja varjo, häntä alhaalla keskellä.
+- Kuplat liikkuessa: koko kuplapino seuraa puhujaa ja on aina tämän pään yläpuolella (käyttäjän pyyntö). "…" on pieni (fontti astetta kuplia pienempi: 3× näytöllä 3 px per fontin pikseli, kupla noin 15×10 px) ja suun vieressä kasvojen oikealla puolella, häntä osoittaa suuhun; seuraa hahmoa ja näkyy niin kauan kuin kentässä on tekstiä. Kuplat pysyvät näytöllä.
+- Fontti koko sivulla: Ubuntu (Ubuntu Font Licence 1.0, assets/fonts/, src/fonts.js ladataan ensimmäisenä). Koskee kuplia (12 px, "…" 10 px lihava), testipaneelia, infotekstiä, kirjoituskenttää, Lähetä-nappia ja kehitysnäkymän canvas-tekstejä. (Aiempi Tiny5 poistettu.)
+- Korjattu: piilotettu "…" jäi näkyviin (CSS display ohitti hidden-määreen); nyt .bubble[hidden] piilottaa aina.
+- Kuplien nousu (Habbo-tyyli): rivi ylös 3 s välein pehmeästi liukuen, häivytys ja poisto 5 rivin jälkeen (~15 s). Uusi kupla työntää vanhat ylös samalla liukumalla.
+
+## Profiili (src/profile.js)
+- Hahmon kosketus (pikselitarkka osuma hahmon omiin pikseleihin, Renderer.pickActor) avaa profiilikortin oikeaan alakulmaan kirjoituspalkin yläpuolelle.
+- Kortissa: nimi, hahmon kuva (seisova suunta 2, 1:1 pikselit kokonaisilla näytön pikseleillä), motto (oma muokattavissa, max 38 merkkiä, tallennetaan selaimeen) ja asu.
+- Sulkeutuu ruksista, Esc:llä tai lattian kosketuksella (hahmo kävelee kuten ennen). Kävelevän hahmon voi koskettaa.
+
+## Kirjautuminen ja rekisteröityminen – oikeat tilit (src/net.js, src/auth.js)
+- Tilit ovat Snowstormin palvelimella (emulaattori, GitHub mattsmatias/snowstrom, Fly.io, Supabase `snowstorm`): WebSocket hello → acc_register / acc_login / acc_resume / acc_logout → auth_ok / auth_fail.
+- Palvelimen osoite: ?server=… tai oletus wss://snowstrom.fly.dev/ws. Paikallinen testi: (cd emu && PORT=8090 npx tsx src/server.ts) ja testi.html?server=ws://127.0.0.1:8090/ws.
+- Perussivut (yksinkertainen ulkoasu, hiotaan myöhemmin; spritepohjainen versio gitissä): Kirjaudu (sähköposti, salasana, Muista minut), Luo tili (nimi 3–16, sähköposti, salasana ≥ 6, vahvistus). Palvelimen vastaukset suomeksi.
+- Muista minut: palvelimen 30 päivän kirjautumistunnus selaimeen (snowstorm.token), automaattinen kirjautuminen latauksessa. Salasanaa ei tallenneta.
+- Tilin nimi hahmolle (kuplat, profiili). Kirjaudu ulos omasta profiilikortista.
+- Palvelin rajoittaa yrityksiä: yli 10 / 5 min samasta osoitteesta -> "Liian monta yritystä".
+
+## UI-spritesheet (assets/ui/sprite/)
+- Käyttäjän spritesheet leikattu 48 osaan, luettelo manifest.json (nimi, koko, lähdealue). Alkuperäinen _spritesheet.png.
+- Osat: ikkunat (kirjaudu, rekisteröidy, tyhjä leveä/kapea), napit (Kirjaudu, Luo tili: normaali/korostus/painettu; Rekisteröidy, Unohditko salasanan?, sulje, nuolet, kolmiot, silmä/piilossa), kentät (käyttäjä, sähköposti, salasana, salasana+silmä, tyhjä+silmä), otsikkopalkit (leveä, kapea), valintaruudut (vaalea/tumma, tyhjä/valittu), lumi (kasa, reunus, jääpuikot), ikonit (käyttäjä, lukko, kirje, silmä, silmä piilossa, valinta, info, huomio, ok, virhe, lumihiutale, kruunu, timantti, kolikko, ratas).
+
+## UI-spritesheet 2 (assets/ui/sprite2/)
+- Käyttäjän toinen spritesheet leikattu 54 osaan, luettelo manifest.json: ikkunat (kirjaudu, rekisteröidy, tyhjä napeilla), karuselli, ilmoituspalkit (info, ok, varoitus, virhe), puhekuplat (valkoinen, sininen, pinkki), valuuttapalkit (kolikot, timantit, kruunut), isot napit (Pelaa, Pukukaappi, Tehtävät, Kauppa), nuolinapit, sivuvalikon napit (Etusivu…Asetukset), välilehdet, ikoninapit (15) sekä valintaruudut ja -napit.
+- Puhekuplat chatissa: kupla_<väri>_runko.png (häntä poistettu, venyy tekstin mukaan border-imagella, kulmat 16 kuvapikseliä → 6 px) + kupla_<väri>_hanta.png keskellä alareunassa. Oma viesti valkoinen; hahmon a.bubble voi olla 'sininen' tai 'pinkki'.
+- Kirjoituskupla "…": valmis kuva kupla_kirjoittaa.png (puhekuplan pienoisversio, kolme pistettä keskellä, häntä keskellä), 32 px leveä, keskellä pään yllä; puhekuplapino nousee sen yläpuolelle, kun se näkyy.

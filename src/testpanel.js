@@ -1,0 +1,48 @@
+/* Testipenkki (vain testi.html / testisivu) – EI osa pelin käyttöliittymää.
+ * Hahmon kokeilu: kosketa ruutua -> hahmo kävelee sinne reittiä pitkin kävelyanimaatiolla.
+ * Painikkeet: kääntö ↺ ↻ (paikallaan), huone, zoom. */
+(function (ISO) {
+  'use strict';
+  const app = ISO.app, R = app.renderer;
+  const ROOMS = ['5x5', 'ovi_vasen', 'ovi_oikea', '8x8', 'L2', 'kulma', '10x15'];
+  const START = { '5x5': [[2, 2]], ovi_vasen: [[0, 2]], ovi_oikea: [[2, 0]], '8x8': [[3, 3]], L2: [[1, 5]], kulma: [[1, 4]], '10x15': [[3, 6]] };
+  let roomIx = 0, sel = 0, msg = '';
+  const actors = [{ x: 2, y: 2, skin: 'neulepaita', state: 'idle', dir: 3 }];
+  const css = `#tp{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+    width:fit-content;max-width:calc(100% - 16px);margin:0 auto;padding:8px;border-radius:12px;background:rgba(10,12,18,.86);border:1px solid #2a3040;z-index:5;font:14px/1.2 'Ubuntu',system-ui,sans-serif;color:#dfe3ea}
+    #tp button{min-width:44px;height:44px;padding:0 12px;border-radius:9px;border:1px solid #3a4256;background:#1b2130;color:#eef1f6;font:inherit;cursor:pointer}
+    #tp button.on{background:#2c6fa8;border-color:#77b3d5}#tp button:active{transform:translateY(1px)}
+    #tpInfo{position:fixed;left:10px;top:10px;padding:6px 10px;border-radius:8px;background:rgba(10,12,18,.8);color:#dfe3ea;font:13px/1.35 'Ubuntu',system-ui,sans-serif;z-index:5;max-width:calc(100% - 20px)}`;
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: css }));
+  const box = document.createElement('div'); box.id = 'tp'; document.body.appendChild(box);
+  const info = document.createElement('div'); info.id = 'tpInfo'; document.body.appendChild(info);
+  function renderPanel() {
+    box.innerHTML = `<button data-rot="-1" aria-label="Käännä vasemmalle">↺</button><button data-rot="1" aria-label="Käännä oikealle">↻</button>` +
+      `<button data-room="1">Huone: ${R.room.name}</button><button data-z="-1" aria-label="Loitonna">−</button><button data-z="1" aria-label="Lähennä">+</button>`;
+    renderInfo();
+  }
+  function renderInfo() {
+    const a = actors[sel], sk = ISO.SKINS[a.skin], walking = !!a.step || (a.path && a.path.length);
+    info.textContent = `${a.name || sk.name}: ruutu ${a.x},${a.y} · suunta ${a.dir} (${ISO.DIRS[a.dir].name}) · ${walking ? 'kävelee' : 'seisoo'} · zoom ×${R.scale}` + (msg ? ` · ${msg}` : ' – kosketa ruutua kävelläksesi');
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const a = actors[sel]; msg = '';
+    if (b.dataset.rot && !a.step) { const order = [3, 2, 1, 0, 7, 6, 5, 4], i = order.indexOf(a.dir); a.dir = order[(i + (+b.dataset.rot) + 8) % 8]; }   // myötäpäivään ruudulla
+    if (b.dataset.room) {
+      roomIx = (roomIx + 1) % ROOMS.length; const id = ROOMS[roomIx]; app.loadRoom(id);
+      START[id].forEach((p, i) => Object.assign(actors[i], { x: p[0], y: p[1], dir: 3, state: 'idle', step: null, path: [], goal: null, fx: undefined, fy: undefined, frame: 0 }));
+      app.setActors(actors);
+    }
+    if (b.dataset.z) app.setScale(R.scale + (+b.dataset.z));
+    R.dirty = true; app.draw(); renderPanel();
+  });
+  app.onTileSelect = t => {
+    msg = '';
+    if (actors.some(a => a.x === t.x && a.y === t.y && !a.step)) return;   // oma ruutu: ei liikettä
+    if (!app.walk(actors[sel], t)) msg = 'ei reittiä sinne';
+    renderInfo();
+  };
+  app.onWalkUpdate = renderInfo;
+  app.setActors(actors); renderPanel();
+  Promise.all(Object.keys(ISO.SKINS).map(ISO.preloadSkin)).then(() => { R.dirty = true; app.draw(); });
+})(window.ISO = window.ISO || {});

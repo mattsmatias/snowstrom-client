@@ -1,0 +1,64 @@
+{
+ "source": "PixelLab export 3.1",
+ "group_id": "98e18095-0d14-4533-aa3f-d8b9847f5810",
+ "states": {
+  "Idle": "b30a6b09-f4e7-47b7-898a-049fa551b03a"
+ },
+ "prompt": "Young male character with thick, messy, layered golden-blonde hair, a long side-swept fringe, light peach skin, black pixel eyes, a small nose and a subtle friendly smile.\n\nWearing a dark gray knitted turtleneck sweater with white and light gray Nordic geometric patterns across the chest and sleeves. Thick ribbed collar, cuffs and waistband. Brown and beige plaid trousers with rolled-up cuffs and dark brown leather lace-up boots with thick brown soles.\n\nSlightly oversized head, clearly defined facial features, compact torso, natural arms, readable hands and balanced legs.\n\nClassic old-school isometric pixel art with crisp single-pixel dark outlines, clean shapes, controlled colors and simple pixel shading. Match the body proportions, character scale and visual style of the supplied reference image.\n\nPreserve the exact hairstyle, facial features, clothing patterns, colors and character identity across all eight directions.\n\nNeutral standing idle pose, relaxed arms, empty hands, full body visible, consistent foot alignment, transparent background, no ground shadow, no anti-aliasing, no blur, no stray pixels, no additional accessories and no redesign.",
+ "canvas": [
+  96,
+  96
+ ],
+ "view": "low top-down",
+ "direction_map": {
+  "north-east": 0,
+  "east": 1,
+  "south-east": 2,
+  "south": 3,
+  "south-west": 4,
+  "west": 5,
+  "north-west": 6,
+  "north": 7
+ },
+ "walk_animation": {
+  "frames": 6,
+  "source_zip": "Young_male_character_with_thick_messy_layered_gold_2.zip",
+  "canvas_offset_vs_idle": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    8,
+    8
+   ],
+   "2": [
+    8,
+    8
+   ],
+   "3": [
+    8,
+    8
+   ],
+   "4": [
+    7,
+    8
+   ],
+   "5": [
+    7,
+    8
+   ],
+   "6": [
+    -1,
+    0
+   ],
+   "7": [
+    0,
+    0
+   ]
+  }
+ },
+ "suunta4": "idle_4 ja walk_4_0..5 = suunnan 2 kuvien peilikuvat (käyttäjän pyyntö: samat ohuet silmät). Alkuperäiset: alkuperainen_suunta4/",
+ "suunta5": "idle_5 ja walk_5_0..5 = suunnan 1 kuvien peilikuvat (käyttäjän pyyntö: samat silmät). Alkuperäiset: alkuperainen_suunta5/",
+ "sivusuunnat_lyhennetty": "Suunnat 1 ja 5 (idle + walk) olivat 73 px, muut 67–71 px. Suunnasta 1 poistettu 3 lähes samanlaista pikseliriviä (hiukset/kaula, pusero, housut; idle-rivit 30, 39, 65) -> 70 px; suunta 5 = peilikuva. Ei uusia värejä, ei skaalausta. Alkuperäiset: alkuperainen_sivu/"
+}
