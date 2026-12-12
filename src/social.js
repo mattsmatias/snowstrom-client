@@ -10,8 +10,9 @@
   const css = `#nameTag{position:fixed;z-index:7;transform:translate(-50%,-100%);padding:2px 7px 3px;border-radius:6px;background:rgba(10,12,18,.82);
       border:1px solid rgba(255,255,255,.18);color:#fff;font:700 12px/1.25 'Ubuntu',system-ui,sans-serif;white-space:nowrap;pointer-events:none}
     #nameTag[hidden],#friendReq[hidden]{display:none!important}
-    #friendReq{position:fixed;left:50%;top:52px;transform:translateX(-50%);z-index:21;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
+    #friendReq{position:fixed;left:50%;bottom:calc(64px + var(--fbar,0px) + env(safe-area-inset-bottom));transform:translateX(-50%);animation:frIn .18s ease-out;z-index:21;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
       border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
+    @keyframes frIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
     #friendReq .row{display:flex;gap:8px;margin-top:10px}
     #friendReq button{flex:1;height:38px;border-radius:9px;font:700 14px 'Ubuntu',system-ui,sans-serif;cursor:pointer;border:1px solid #3a4560;background:#26314a;color:#fff}
     #friendReq button.yes{background:#2f8a52;border-color:#6fbf8a}
