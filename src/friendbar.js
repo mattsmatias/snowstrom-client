@@ -172,8 +172,8 @@
       `<button type="submit" class="act main">${esc(ISO.t('fb_send'))}</button></form>`);
     for (const rq of pop.querySelectorAll('.req')) {
       const id = +rq.dataset.id;
-      rq.querySelector('.yes').onclick = () => { ISO.net.send({ h: 'f_accept', id }); ISO.social.friends.set(id, 'ok'); const i = ISO.social.info.get(id); if (i) i.on = true; render(); openAdd(); };
-      rq.querySelector('.no').onclick = () => { ISO.social.remove(id); openAdd(); };
+      rq.querySelector('.yes').onclick = () => { if (ISO.social.reply(id, true)) { render(); openAdd(); } };
+      rq.querySelector('.no').onclick = () => { if (ISO.social.reply(id, false)) { render(); openAdd(); } };
     }
     const inp = pop.querySelector('input'); if (!ins.length) inp.focus();
     pop.querySelector('form').onsubmit = e => {

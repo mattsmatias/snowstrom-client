@@ -10,7 +10,7 @@
   const css = `#nameTag{position:fixed;z-index:7;transform:translate(-50%,-100%);padding:2px 7px 3px;border-radius:6px;background:rgba(10,12,18,.82);
       border:1px solid rgba(255,255,255,.18);color:#fff;font:700 12px/1.25 'Ubuntu',system-ui,sans-serif;white-space:nowrap;pointer-events:none}
     #nameTag[hidden],#friendReq[hidden]{display:none!important}
-    #friendReq{position:fixed;left:50%;bottom:calc(64px + var(--fbar,0px) + env(safe-area-inset-bottom));transform:translateX(-50%);animation:frIn .18s ease-out;z-index:21;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
+    #friendReq{position:fixed;left:50%;bottom:calc(64px + var(--fbar,0px) + env(safe-area-inset-bottom));transform:translateX(-50%);animation:frIn .18s ease-out;z-index:30;width:min(320px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;
       border-radius:12px;background:rgba(20,26,40,.97);border:1px solid #4a5f86;box-shadow:0 8px 24px rgba(0,0,0,.5);color:#eef2f8;font:14px/1.35 'Ubuntu',system-ui,sans-serif}
     @keyframes frIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
     #friendReq .row{display:flex;gap:8px;margin-top:10px}
@@ -61,31 +61,50 @@
   const box = Object.assign(document.createElement('div'), { id: 'friendReq', hidden: true }); box.setAttribute('role', 'alertdialog'); document.body.appendChild(box);
   let cur = null;
   function showNext() {
-    if (cur || !queue.length) return;
-    cur = queue.shift(); box.hidden = false; paintReq();
+    while (!cur && queue.length) { const q = queue.shift(); if (friends.get(q.id) === 'in' && here(q.id)) cur = q; }
+    if (cur) { box.hidden = false; paintReq(); }
   }
+  // pyytäjä lähti huoneesta tai pelistä: ponnahdus pois, pyyntö jää kaveripyyntöihin
+  setInterval(() => { if (cur && !here(cur.id)) drop(cur.id); for (const q of [...queue]) if (!here(q.id)) drop(q.id); }, 500);
   function paintReq() {
     if (!cur) return;
     box.innerHTML = `<div class="txt">${ISO.t('fr_wants', { name: esc(cur.name) })}</div><div class="row"><button type="button" class="yes"></button><button type="button" class="no"></button></div>`;
     box.querySelector('.yes').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hyvaksy.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.yes span').textContent = ISO.t('fr_yes'); box.querySelector('.no').innerHTML = '<img class="ok-ic" src="assets/ui/icons/hylkaa.png" alt="" aria-hidden="true"><span></span>'; box.querySelector('.no span').textContent = ISO.t('fr_no');
     box.querySelector('.yes').onclick = () => answer(true); box.querySelector('.no').onclick = () => answer(false);
   }
-  function answer(yes) {
-    const r = cur; cur = null; box.hidden = true;
-    if (yes) { ISO.net.send({ h: 'f_accept', id: r.id }); friends.set(r.id, 'ok'); info.set(r.id, { name: r.name, on: true }); changed(); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: r.name })); }
-    else { ISO.net.send({ h: 'f_del', id: r.id }); friends.delete(r.id); info.delete(r.id); changed(); }
-    refreshProfile(); setTimeout(showNext, 250);
+  // Ponnahdus näkyy vain, kun pyytäjä on samassa huoneessa. Muuten (tai kun hän lähtee) pyyntö odottaa
+  // kaveripyynnöissä alhaalla (punainen numero) ja siihen vastataan sieltä.
+  const here = id => !!(ISO.online && ISO.online.active && ISO.online.byId.has(id));
+  const linked = () => !!(ISO.net.open && ISO.online && ISO.online.linkUp);
+  function answer(yes) { if (cur) reply(cur.id, yes, cur.name); }
+  /** vastaus pyyntöön (ponnahdus tai kaveripyyntölista). Katkoksen aikana ei lähetetä: pyyntö jää odottamaan */
+  function reply(id, yes, name) {
+    if (!linked()) { ISO.online && ISO.online.toast(ISO.t('o_reconnecting')); return false; }
+    name = name || (info.get(id) || {}).name || '';
+    if (yes) { ISO.net.send({ h: 'f_accept', id }); friends.set(id, 'ok'); info.set(id, { name, on: true }); ISO.online && ISO.online.toast(ISO.t('fr_new', { name })); }
+    else { ISO.net.send({ h: 'f_del', id }); friends.delete(id); info.delete(id); }
+    shown.delete(id); drop(id); changed(); refreshProfile(); return true;
   }
-  function ask(r) { if (shown.has(r.id)) return; shown.add(r.id); queue.push(r); showNext(); }
+  /** ponnahdus pois tältä pelaajalta (vastattu, lähti huoneesta tai pelistä); pyyntö jää listaan, jos siihen ei vastattu */
+  function drop(id) {
+    for (let i = queue.length - 1; i >= 0; i--) if (queue[i].id === id) queue.splice(i, 1);
+    if (cur && cur.id === id) { cur = null; box.hidden = true; setTimeout(showNext, 250); }
+  }
+  function ask(r) {
+    if (shown.has(r.id) || !here(r.id)) return;      // ei huoneessa: vain kaveripyyntöihin
+    shown.add(r.id); queue.push(r); showNext();
+  }
   function refreshProfile() { if (ISO.profile) ISO.profile.refresh(); }
   ISO.net.on(pk => {
     switch (pk.h) {
       case 'f_list':
         friends.clear(); info.clear();
-        for (const f of pk.list || []) { friends.set(f.id, f.status); info.set(f.id, { name: f.name, on: !!f.on }); if (f.status === 'in') ask({ id: f.id, name: f.name }); }
+        for (const f of pk.list || []) { friends.set(f.id, f.status); info.set(f.id, { name: f.name, on: !!f.on }); }
+        if (cur && friends.get(cur.id) !== 'in') drop(cur.id);   // vastattu jo muualla (toinen välilehti)
         refreshProfile(); changed(); break;
       case 'f_on': { const i = info.get(pk.id); if (i) { i.on = !!pk.on; changed(); } break; }
-      case 'f_req': friends.set(pk.from.id, 'in'); ask({ id: pk.from.id, name: pk.from.name }); refreshProfile(); break;
+      case 'f_req': friends.set(pk.from.id, 'in'); if (!info.has(pk.from.id)) info.set(pk.from.id, { name: pk.from.name, on: true });
+        ask({ id: pk.from.id, name: pk.from.name }); refreshProfile(); changed(); break;
       case 'f_new': friends.set(pk.id, 'ok'); info.set(pk.id, { name: pk.name, on: true }); ISO.online && ISO.online.toast(ISO.t('fr_new', { name: pk.name })); refreshProfile(); changed(); break;
       case 'notice':
         if (pk.key === 'f_sent') ISO.online && ISO.online.toast(ISO.t('fr_sent'));
@@ -93,7 +112,7 @@
         else if (pk.key === 'f_now_friends') refreshProfile();
         else if (pk.key === 'f_not_found') ISO.online && ISO.online.toast(ISO.t('fr_notfound'));
         break;
-      case '_closed': cur = null; box.hidden = true; queue.length = 0; shown.clear(); changed(); break;
+      case '_closed': cur = null; box.hidden = true; queue.length = 0; changed(); break;   // ei näytetä samaa uudelleen yhdistämisen jälkeen
     }
   });
   // ---- mykistys (tässä selaimessa, tilikohtainen) ja ilmoitus moderaattoreille (palvelimen report-paketti) ----
@@ -150,5 +169,5 @@
   };
   ISO.onLang(() => { if (hoverA) tag.textContent = hoverA.name || ISO.skinName(hoverA.skin); paintReq(); });
   function remove(id) { ISO.net.send({ h: 'f_del', id }); friends.delete(id); info.delete(id); refreshProfile(); changed(); }
-  ISO.social = { friends, info, remove, isMuted, openReport, onChange: fn => { subs.add(fn); return () => subs.delete(fn); }, get request() { return cur; } };
+  ISO.social = { friends, info, remove, reply, isMuted, openReport, onChange: fn => { subs.add(fn); return () => subs.delete(fn); }, get request() { return cur; } };
 })(window.ISO = window.ISO || {});
